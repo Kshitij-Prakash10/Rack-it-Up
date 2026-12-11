@@ -40,7 +40,7 @@ flowchart LR
   GEO --> NOM[(Photon / Nominatim)]
   GEO --> OM[(Open-Meteo)]
   GEO --> CACHE[(data/cache  committed JSON)]
-  TR & PL & MA --> SEED[(data/seed/&lt;city&gt;/*.json)]
+  TR & PL & MA --> SEED[(data/seed/city/*.json)]
   UI --> TILES[(OpenFreeMap / OSM tiles)]
 ```
 
