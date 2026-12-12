@@ -116,6 +116,7 @@ Sources: [docs/DATA.md](docs/DATA.md).
 |---|---|
 | [AGENTS.md](AGENTS.md) | Rules for humans and AI coding agents working in parallel (read first) |
 | [CLAUDE.md](CLAUDE.md) | Claude Code notes (imports AGENTS.md) |
+| [docs/PROJECT_REVIEW.md](docs/PROJECT_REVIEW.md) | Current state, known issues, next steps (review of 12 Dec 2026) |
 | [docs/PLAN.md](docs/PLAN.md) | Positioning, scope and cut list, 48h timeline by role, milestones, risks, post-hack plan |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System diagram, module boundaries, API contracts, scoring formulas, LLM policy, external APIs, env vars, reliability checklist |
 | [docs/DATA.md](docs/DATA.md) | India seed data (tariffs, fares, speeds, CO2) with sources and dates; seed file schemas |

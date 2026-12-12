@@ -4,6 +4,7 @@ This repo is **SmartJourney AI (Plan → Move → Match)** for the Rack It Up 20
 
 ## Read order (before your first change)
 
+0. [docs/PROJECT_REVIEW.md](docs/PROJECT_REVIEW.md) — current state, known issues, next steps.
 1. [docs/TASKS.md](docs/TASKS.md) — what to do, who owns it, status.
 2. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — module boundaries, API contracts, scoring, LLM policy.
 3. [docs/PLAN.md](docs/PLAN.md) — scope, cut list, timeline, milestones.
