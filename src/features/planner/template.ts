@@ -35,13 +35,17 @@ export interface PlannerSeed {
 
 /** Representative clock time for each slot (legs depart at the target item's slot time). */
 export const SLOT_TIMES: Record<TimeSlot, string> = {
-  early_morning: "07:00",
+  early_morning: "06:30",
   morning_peak: "09:30",
   midday: "13:00",
   evening_peak: "17:30",
   night: "21:00",
   late_night: "23:00",
 };
+
+export function previousEvening(departAt: string | null): boolean {
+  return departAt !== null && departAt >= "17:00";
+}
 
 export const DEFAULT_STAY_LANDMARK = "indiranagar";
 /** rough per-leg transport allowance used only to size the activity budget */
@@ -134,7 +138,7 @@ export function assembleDays(c: Constraints, seed: PlannerSeed, activitiesByDay:
       order++;
     };
     if (day === 1 && arrivesAtHub && origin) {
-      const lateArrival = c.departAt !== null && c.departAt >= "17:00";
+      const lateArrival = previousEvening(c.departAt);
       push({
         timeSlot: c.departAt ? slotForTime(c.departAt) : "morning_peak",
         title: `Arrive at ${origin.name}`,
@@ -145,8 +149,9 @@ export function assembleDays(c: Constraints, seed: PlannerSeed, activitiesByDay:
         note: lateArrival ? `Arrives ${c.departAt}, the evening before day 1's sightseeing` : null,
       });
     }
+    const startSlot = activities[0]?.timeSlot === "early_morning" ? "early_morning" : "morning_peak";
     push({
-      timeSlot: "morning_peak",
+      timeSlot: day === 1 && arrivesAtHub && c.departAt ? slotForTime(c.departAt) : startSlot,
       title: day === 1 ? `Check in: ${stayName}` : `Start from ${stayName}`,
       placeLandmarkId: stayLandmark ? stayLm : null,
       kind: "stay",
