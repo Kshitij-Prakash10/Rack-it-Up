@@ -1,3 +1,5 @@
+import { parseFixture } from "@/lib/ai/fixtures";
+import { demoMode } from "@/lib/ai/providers";
 import { NextResponse } from "next/server";
 import { parseRequest } from "@/features/planner";
 import { errorResponse, parseBody } from "@/lib/http/respond";
@@ -12,7 +14,8 @@ export async function POST(req: Request) {
   const body = await parseBody(req, ParseRequest);
   if (!body.ok) return body.response;
   try {
-    return NextResponse.json(await parseRequest(body.data));
+    const fixture = demoMode() ? parseFixture(body.data) : null;
+    return NextResponse.json(fixture ?? await parseRequest(body.data));
   } catch (err) {
     console.error("[api/parse] failed:", (err as Error).message?.slice(0, 200));
     return errorResponse(500, "parse_failed", "Could not understand the request.");
