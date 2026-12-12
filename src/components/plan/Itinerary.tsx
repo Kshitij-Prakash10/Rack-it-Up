@@ -9,19 +9,29 @@ const KIND_ICON: Record<ItineraryItem["kind"], string> = { visit: "🏛️", foo
 
 type Row = { type: "item"; item: ItineraryItem } | { type: "leg"; leg: Leg };
 
-/** Put each leg between the items it connects; legs that don't match an item go where they best fit. */
+/**
+ * Put each leg between the items it connects. Legs arrive in travel order, so
+ * walk items in order and attach the next pending leg when it ends at this item
+ * and starts where we last were. Unmatched legs go at the end.
+ */
 function rowsForDay(items: ItineraryItem[], legs: Leg[]): Row[] {
   const sorted = [...items].sort((a, b) => a.order - b.order);
   const pending = [...legs];
   const rows: Row[] = [];
+  let here: string | null = null;
   for (const item of sorted) {
-    for (let i = 0; i < pending.length; ) {
-      if (item.placeLandmarkId && pending[i].toLandmarkId === item.placeLandmarkId) {
-        rows.push({ type: "leg", leg: pending[i] });
-        pending.splice(i, 1);
-      } else i++;
+    const next = pending[0];
+    if (
+      next &&
+      item.placeLandmarkId &&
+      next.toLandmarkId === item.placeLandmarkId &&
+      (here === null || next.fromLandmarkId === here)
+    ) {
+      rows.push({ type: "leg", leg: next });
+      pending.shift();
     }
     rows.push({ type: "item", item });
+    if (item.placeLandmarkId) here = item.placeLandmarkId;
   }
   for (const leg of pending) rows.push({ type: "leg", leg });
   return rows;

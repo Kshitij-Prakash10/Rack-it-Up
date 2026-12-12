@@ -5,10 +5,10 @@ import type { LandmarkLite } from "./landmarks";
 const selectCls =
   "w-full appearance-none rounded-xl border border-line bg-card px-3 py-2.5 pr-8 text-[15px] font-medium text-ink focus:border-metro focus:outline-none";
 
-function LandmarkSelect({ id, label, value, onChange, landmarks }: { id: string; label: string; value: string; onChange: (v: string) => void; landmarks: LandmarkLite[] }) {
+function LandmarkSelect({ id, label, value, onChange, landmarks, className = "" }: { id: string; label: string; value: string; onChange: (v: string) => void; landmarks: LandmarkLite[]; className?: string }) {
   const known = landmarks.some((l) => l.id === value);
   return (
-    <label htmlFor={id} className="block">
+    <label htmlFor={id} className={`block min-w-0 ${className}`}>
       <span className="mb-1 block text-sm font-medium text-ink-soft">{label}</span>
       <span className="relative block">
         <select id={id} className={selectCls} value={value} onChange={(e) => onChange(e.target.value)}>
@@ -16,7 +16,7 @@ function LandmarkSelect({ id, label, value, onChange, landmarks }: { id: string;
           {landmarks.map((l) => (
             <option key={l.id} value={l.id}>
               {l.name}
-              {l.area && l.area !== l.name ? ` — ${l.area}` : ""}
+              {l.area && !l.name.toLowerCase().includes(l.area.toLowerCase()) ? ` — ${l.area}` : ""}
             </option>
           ))}
         </select>
@@ -42,21 +42,21 @@ export function LegPicker({
   landmarks: LandmarkLite[];
 }) {
   return (
-    <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
-      <LandmarkSelect id="leg-from" label="From" value={from} onChange={onFrom} landmarks={landmarks} />
+    <div className="grid grid-cols-[1fr_auto] items-end gap-2 sm:grid-cols-[1fr_auto_1fr]">
+      <LandmarkSelect id="leg-from" label="From" value={from} onChange={onFrom} landmarks={landmarks} className="col-span-2 sm:col-span-1" />
       <button
         type="button"
         onClick={() => {
           onFrom(to);
           onTo(from);
         }}
-        className="mb-1 grid h-9 w-9 place-items-center rounded-full border border-line bg-card text-ink-soft hover:border-metro hover:text-metro"
+        className="col-start-2 row-start-2 mb-1 grid h-9 w-9 sm:col-start-auto sm:row-start-auto place-items-center rounded-full border border-line bg-card text-ink-soft hover:border-metro hover:text-metro"
         aria-label="Swap from and to"
         title="Swap"
       >
         ⇄
       </button>
-      <LandmarkSelect id="leg-to" label="To" value={to} onChange={onTo} landmarks={landmarks} />
+      <LandmarkSelect id="leg-to" label="To" value={to} onChange={onTo} landmarks={landmarks} className="col-start-1 row-start-2 sm:col-start-auto sm:row-start-auto" />
     </div>
   );
 }
