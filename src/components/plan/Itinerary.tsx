@@ -1,0 +1,113 @@
+"use client";
+
+import Link from "next/link";
+import type { Itinerary, ItineraryItem, Leg } from "@/lib/schemas";
+import { EstBadge } from "../ui";
+import { formatCo2, formatInr, formatMinutes, MODE_META, SLOT_LABEL } from "../format";
+
+const KIND_ICON: Record<ItineraryItem["kind"], string> = { visit: "🏛️", food: "🍛", stay: "🛏️", transit: "🚉" };
+
+type Row = { type: "item"; item: ItineraryItem } | { type: "leg"; leg: Leg };
+
+/** Put each leg between the items it connects; legs that don't match an item go where they best fit. */
+function rowsForDay(items: ItineraryItem[], legs: Leg[]): Row[] {
+  const sorted = [...items].sort((a, b) => a.order - b.order);
+  const pending = [...legs];
+  const rows: Row[] = [];
+  for (const item of sorted) {
+    for (let i = 0; i < pending.length; ) {
+      if (item.placeLandmarkId && pending[i].toLandmarkId === item.placeLandmarkId) {
+        rows.push({ type: "leg", leg: pending[i] });
+        pending.splice(i, 1);
+      } else i++;
+    }
+    rows.push({ type: "item", item });
+  }
+  for (const leg of pending) rows.push({ type: "leg", leg });
+  return rows;
+}
+
+function LegRow({ leg, nameOf, highlighted }: { leg: Leg; nameOf: (id: string) => string; highlighted: boolean }) {
+  const meta = MODE_META[leg.chosenMode];
+  const href = `/move?from=${encodeURIComponent(leg.fromLandmarkId)}&to=${encodeURIComponent(leg.toLandmarkId)}&at=${encodeURIComponent(leg.departAt)}`;
+  return (
+    <li className="relative pl-11">
+      <span aria-hidden className="absolute bottom-0 left-[17px] top-0 w-[5px] rounded" style={{ background: meta.color }} />
+      <div className={`my-1 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl px-3 py-2 text-sm ${highlighted ? "diff-in bg-leaf-soft ring-1 ring-leaf/40" : "bg-paper"}`}>
+        <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-bold" style={{ background: meta.color, color: meta.text }}>
+          <span aria-hidden>{meta.emoji}</span>
+          {leg.chosenLabel}
+        </span>
+        <span className="font-semibold">{formatInr(leg.costInr)}</span>
+        {leg.chosenMode === "cab" || leg.chosenMode === "bus" ? <EstBadge /> : null}
+        <span className="text-ink-soft">{formatMinutes(leg.minutes)}</span>
+        <span className="text-ink-soft">{formatCo2(leg.co2g)} CO2</span>
+        <span className="text-ink-soft">{leg.departAt}</span>
+        <Link
+          href={href}
+          className="ml-auto text-sm font-semibold text-metro underline-offset-4 hover:underline"
+          aria-label={`Compare rides from ${nameOf(leg.fromLandmarkId)} to ${nameOf(leg.toLandmarkId)}`}
+        >
+          Compare
+        </Link>
+      </div>
+    </li>
+  );
+}
+
+function ItemRow({ item }: { item: ItineraryItem }) {
+  return (
+    <li className="relative pl-11">
+      <span aria-hidden className="absolute bottom-0 left-[18px] top-0 w-[3px] bg-metro/20" />
+      <span aria-hidden className="absolute left-[9px] top-4 z-10 grid h-[21px] w-[21px] place-items-center rounded-full border-[3px] border-ink bg-card" />
+      <div className="py-2.5">
+        <p className="text-xs font-medium text-ink-soft">{SLOT_LABEL[item.timeSlot] ?? item.timeSlot}</p>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <h4 className="text-[16px] font-semibold leading-snug">
+            <span aria-hidden className="mr-1">{KIND_ICON[item.kind]}</span>
+            {item.title}
+          </h4>
+          {item.estCostInr !== null ? (
+            <span className="inline-flex items-center gap-1.5 text-sm">
+              <span className="font-semibold">{item.estCostInr === 0 ? "Free" : formatInr(item.estCostInr)}</span>
+              {item.costEstimated && item.estCostInr !== 0 ? <EstBadge /> : null}
+            </span>
+          ) : null}
+        </div>
+        {item.note ? <p className="mt-0.5 text-sm text-ink-soft">{item.note}</p> : null}
+      </div>
+    </li>
+  );
+}
+
+export function ItineraryView({ itinerary, nameOf, changedLegIds }: { itinerary: Itinerary; nameOf: (id: string) => string; changedLegIds: Set<string> }) {
+  const days = Array.from(new Set([...itinerary.items.map((i) => i.day), ...itinerary.legs.map((l) => l.day)])).sort((a, b) => a - b);
+  if (days.length === 0) return <p className="text-ink-soft">The plan came back empty. Try adding a place or interest to your request.</p>;
+
+  return (
+    <div className="space-y-6">
+      {days.map((day) => {
+        const items = itinerary.items.filter((i) => i.day === day);
+        const legs = itinerary.legs.filter((l) => l.day === day);
+        const dayTransport = legs.reduce((s, l) => s + l.costInr, 0);
+        return (
+          <section key={day} aria-labelledby={`day-${day}`}>
+            <div className="mb-1 flex items-baseline justify-between gap-2">
+              <h3 id={`day-${day}`} className="text-xl font-extrabold">
+                Day {day}
+              </h3>
+              <span className="text-sm text-ink-soft">
+                {items.length} stops · {legs.length} rides · {formatInr(dayTransport)} on transport
+              </span>
+            </div>
+            <ol>
+              {rowsForDay(items, legs).map((r) =>
+                r.type === "item" ? <ItemRow key={r.item.id} item={r.item} /> : <LegRow key={r.leg.id} leg={r.leg} nameOf={nameOf} highlighted={changedLegIds.has(r.leg.id)} />,
+              )}
+            </ol>
+          </section>
+        );
+      })}
+    </div>
+  );
+}

@@ -1,0 +1,84 @@
+import { describe, expect, it } from "vitest";
+import landmarksJson from "../../../data/seed/bengaluru/landmarks.json";
+import placesJson from "../../../data/seed/bengaluru/places.json";
+import tariffsJson from "../../../data/seed/bengaluru/tariffs.json";
+import routeCacheJson from "../../../data/cache/osrm/bengaluru.json";
+import { getLandmark, getLandmarks, getPlaces, getTariffs, resolveLandmark } from "./load";
+import { Landmark, Place, RouteCache, Tariffs } from "./schemas";
+
+const HERO_IDS = [
+  "blr_airport", "indiranagar", "mg_road", "majestic", "cubbon_park", "lalbagh", "koramangala", "church_street",
+  "bangalore_palace", "vv_puram", "ulsoor_lake", "commercial_street", "iskcon", "tipu_palace", "malleshwaram", "jayanagar",
+];
+
+describe("bengaluru seed files", () => {
+  it("every seed file parses against its schema", () => {
+    expect(Landmark.array().safeParse(landmarksJson).success).toBe(true);
+    expect(Place.array().safeParse(placesJson).success).toBe(true);
+    const t = Tariffs.safeParse(tariffsJson);
+    if (!t.success) console.error(t.error.issues);
+    expect(t.success).toBe(true);
+    expect(RouteCache.safeParse(routeCacheJson).success).toBe(true);
+  });
+
+  it("all hero landmark IDs exist; ids are unique; ~30 landmarks inside Bengaluru", () => {
+    for (const id of HERO_IDS) expect(getLandmark("bengaluru", id), id).toBeDefined();
+    const ls = getLandmarks("bengaluru");
+    expect(new Set(ls.map((l) => l.id)).size).toBe(ls.length);
+    expect(ls.length).toBeGreaterThanOrEqual(28);
+    for (const l of ls) {
+      expect(l.lat).toBeGreaterThan(12.7);
+      expect(l.lat).toBeLessThan(13.3);
+      expect(l.lon).toBeGreaterThan(77.4);
+      expect(l.lon).toBeLessThan(77.8);
+      expect((l.metroStation === null) === (l.metroAccessKm === null)).toBe(true);
+    }
+  });
+
+  it("places reference existing landmarks and have unique ids", () => {
+    const places = getPlaces("bengaluru");
+    expect(places.length).toBeGreaterThanOrEqual(30);
+    expect(new Set(places.map((p) => p.id)).size).toBe(places.length);
+    for (const p of places) expect(getLandmark("bengaluru", p.landmarkId), p.id).toBeDefined();
+  });
+
+  it("tariff sources referenced by sourceIds exist; bike taxi disallowed; metro CO2 estimated", () => {
+    const t = getTariffs("bengaluru");
+    const ids = new Set(t.sources.map((s) => s.id));
+    const refs = [...t.auto.sourceIds, ...t.metro.sourceIds, ...t.bus.sourceIds, ...t.airportBus.sourceIds, ...t.cab.sourceIds, ...Object.values(t.co2.factors).flatMap((f) => f.sourceIds)];
+    for (const r of refs) expect(ids.has(r), r).toBe(true);
+    expect(t.bikeTaxiAllowed).toBe(false);
+    expect(t.co2.factors.metro.estimated).toBe(true);
+    expect(t.co2.factors.two_wheeler.estimated).toBe(true);
+    for (const id of Object.keys(t.airportBus.dropPoints)) expect(getLandmark("bengaluru", id), id).toBeDefined();
+  });
+
+  it("cities without seed return empty lists", () => {
+    expect(getLandmarks("delhi")).toEqual([]);
+    expect(getPlaces("delhi")).toEqual([]);
+  });
+});
+
+describe("resolveLandmark", () => {
+  it.each([
+    ["airport", "blr_airport"],
+    ["KIA", "blr_airport"],
+    ["indiranagar hostel", "indiranagar"],
+    ["Indiranagar Hostel", "indiranagar"],
+    ["indranagar", "indiranagar"],
+    ["majestic", "majestic"],
+    ["MG Road", "mg_road"],
+    ["kormangla", "koramangala"],
+    ["Tipu Sultan Palace", "tipu_palace"],
+    ["lalbag", "lalbagh"],
+    ["cubbon_park", "cubbon_park"],
+  ])("%s → %s", (text, id) => {
+    expect(resolveLandmark("bengaluru", text)?.id).toBe(id);
+  });
+
+  it("returns null for unknown text", () => {
+    expect(resolveLandmark("bengaluru", "eiffel tower")).toBeNull();
+    expect(resolveLandmark("bengaluru", "")).toBeNull();
+    expect(resolveLandmark("delhi", "airport")).toBeNull();
+  });
+});

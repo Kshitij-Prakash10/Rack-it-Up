@@ -46,8 +46,9 @@ export default function Home() {
         <h2 id="how-heading" className="sr-only">
           How it works
         </h2>
-        <ol className="relative grid gap-4 md:grid-cols-3">
+        <div className="relative">
           <div aria-hidden className="absolute bottom-8 left-[22px] top-8 w-[3px] rounded bg-metro/25 md:bottom-auto md:left-8 md:right-8 md:top-[30px] md:h-[3px] md:w-auto" />
+          <ol className="relative grid gap-4 md:grid-cols-3">
           {STOPS.map((s) => (
             <li key={s.href} className="relative">
               <Link
@@ -64,7 +65,8 @@ export default function Home() {
               </Link>
             </li>
           ))}
-        </ol>
+          </ol>
+        </div>
       </section>
 
       <section className="grid gap-6 rounded-[24px] bg-ink px-5 py-7 text-white sm:grid-cols-[1.2fr_1fr] sm:px-8">
