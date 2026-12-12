@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import type { Itinerary, RebudgetResponse } from "@/lib/schemas";
 import { Badge, Card } from "../ui";
 import { formatCo2, formatInr, formatMinutes } from "../format";
@@ -94,6 +95,8 @@ export function BudgetSlider({
   const step = base >= 2000 ? 100 : 50;
   const min = Math.max(step, Math.round((base * 0.3) / step) * step);
   const max = Math.max(min + step, Math.round((base * 1.5) / step) * step);
+  const keyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => clearTimeout(keyTimer.current ?? undefined), []);
   const commit = (e: { currentTarget: HTMLInputElement }) => onCommit(Number(e.currentTarget.value));
   return (
     <Card className="p-4">
@@ -113,11 +116,15 @@ export function BudgetSlider({
         max={max}
         step={step}
         value={value}
-        disabled={busy}
+        aria-busy={busy}
         onChange={(e) => onInput(Number(e.target.value))}
         onPointerUp={commit}
         onKeyUp={(e) => {
-          if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(e.key)) commit(e);
+          if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(e.key)) return;
+          // Keyboard: wait until the user stops pressing before re-planning
+          const v = Number(e.currentTarget.value);
+          clearTimeout(keyTimer.current ?? undefined);
+          keyTimer.current = setTimeout(() => onCommit(v), 450);
         }}
       />
       <div className="mt-1 flex justify-between text-xs text-ink-soft">

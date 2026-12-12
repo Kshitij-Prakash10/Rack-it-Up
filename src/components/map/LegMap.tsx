@@ -25,7 +25,7 @@ export function LegMap({ from, to, className = "h-56 sm:h-64" }: { from: MapPoin
     <div className="grid h-full w-full place-items-center bg-paper px-4 text-center text-sm text-ink-soft">{msg}</div>
   );
   return (
-    <div className={`relative overflow-hidden rounded-[20px] border border-line ${className}`}>
+    <div className={`relative isolate overflow-hidden rounded-[20px] border border-line ${className}`}>
       {from && to ? (
         <MapBoundary fallback={placeholder("Map couldn't load. The comparison below still works.")}>
           <Inner from={from} to={to} />
@@ -33,7 +33,7 @@ export function LegMap({ from, to, className = "h-56 sm:h-64" }: { from: MapPoin
       ) : (
         placeholder("Map appears when landmark locations are available.")
       )}
-      <span className="pointer-events-none absolute left-2 top-2 z-[500] rounded-full bg-card/95 px-2 py-0.5 text-xs font-medium text-ink-soft shadow-sm">
+      <span className="pointer-events-none absolute right-2 top-2 z-[500] rounded-full bg-card/95 px-2 py-0.5 text-xs font-medium text-ink-soft shadow-sm">
         Straight line · approximate
       </span>
     </div>

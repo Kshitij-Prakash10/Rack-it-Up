@@ -52,11 +52,17 @@ export function templateReason(options: TransportOption[], ctx: FactsContext): s
   const { best, runner } = topTwo(options);
   if (!best) return "No transport option is available for this leg.";
   const pool = options.filter((o) => !o.excluded);
-  let text = `${best.label} is ${trait(best, pool.length ? pool : [best])}: ${formatCost(best)}, ${best.minutes} min.`;
+  const cost = best.costMaxInr === 0 ? "free" : formatCost(best);
+  let text = `${best.label} is ${trait(best, pool.length ? pool : [best])}: ${cost}, ${best.minutes} min.`;
   if (runner) text += ` ${whyRunnerLost(best, runner)}`;
   if (ctx.night) {
     const skipped = options.find((o) => o.id !== best.id && o.penalties.nightWalk > 0 && o.id !== runner?.id);
-    if (skipped && best.penalties.nightWalk === 0) text += ` After dark we avoid ${skipped.label.toLowerCase()} options with ${skipped.walkMeters} m on foot.`;
+    if (skipped && best.penalties.nightWalk === 0) {
+      text +=
+        skipped.id === "walk"
+          ? ` After dark we skip the ${skipped.walkMeters} m walk.`
+          : ` After dark we rank ${skipped.label} lower because of ${skipped.walkMeters} m on foot.`;
+    }
   }
   return text;
 }

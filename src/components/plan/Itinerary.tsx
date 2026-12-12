@@ -97,7 +97,7 @@ export function ItineraryView({ itinerary, nameOf, changedLegIds }: { itinerary:
                 Day {day}
               </h3>
               <span className="text-sm text-ink-soft">
-                {items.length} stops · {legs.length} rides · {formatInr(dayTransport)} on transport
+                {items.length} {items.length === 1 ? "stop" : "stops"} · {legs.length} {legs.length === 1 ? "ride" : "rides"} · {formatInr(dayTransport)} on transport
               </span>
             </div>
             <ol>
