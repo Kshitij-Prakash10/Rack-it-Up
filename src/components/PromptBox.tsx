@@ -52,13 +52,13 @@ export function PromptBox({
         className="block w-full resize-none rounded-2xl bg-transparent px-3 py-2.5 text-[17px] leading-snug text-ink placeholder:text-ink-soft/70 focus:outline-none"
       />
       <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1">
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex min-w-0 max-w-full flex-wrap gap-1.5">
           {HERO_PROMPTS.map((p) => (
             <button
               key={p}
               type="button"
               onClick={() => setText(p)}
-              className="max-w-full truncate rounded-full border border-metro/25 bg-metro-soft px-3 py-1 text-left text-[13px] text-metro hover:border-metro"
+              className="max-w-full rounded-2xl border border-metro/25 bg-metro-soft px-3 py-1 text-left text-[13px] text-metro hover:border-metro"
               title={p}
             >
               “{p}”
