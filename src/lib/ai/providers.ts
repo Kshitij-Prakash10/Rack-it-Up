@@ -48,11 +48,16 @@ function build(provider: ProviderName, modelId: string | undefined): ResolvedMod
   }
 }
 
+export function demoMode(): boolean {
+  return process.env.DEMO_MODE === "true";
+}
+
 /**
  * Provider chain from env. If AI_PROVIDER is unset we pick the first provider
  * whose key is present, so setting just one key in Vercel is enough.
  */
 export function providerChain(): ResolvedModel[] {
+  if (demoMode()) return [];
   const chain: ResolvedModel[] = [];
   const primary = process.env.AI_PROVIDER;
   const fallback = process.env.AI_FALLBACK_PROVIDER;

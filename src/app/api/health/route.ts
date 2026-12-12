@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { AI_KEY_ENVS, providerSummary } from "@/lib/ai/providers";
+import { AI_KEY_ENVS, demoMode, providerSummary } from "@/lib/ai/providers";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -10,7 +10,7 @@ export function GET() {
   return NextResponse.json({
     ok: true,
     ...providerSummary(),
-    demoMode: process.env.DEMO_MODE === "true",
+    demoMode: demoMode(),
     commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
     envPresent,
     time: new Date().toISOString(),

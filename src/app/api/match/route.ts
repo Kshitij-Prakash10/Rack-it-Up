@@ -1,3 +1,4 @@
+import { demoMode } from "@/lib/ai/providers";
 import { NextResponse } from "next/server";
 import { findCompanions, UnknownLandmarkError } from "@/features/matcher";
 import { errorResponse, parseBody } from "@/lib/http/respond";
@@ -12,7 +13,7 @@ export async function POST(req: Request) {
   const body = await parseBody(req, MatchRequest);
   if (!body.ok) return body.response;
   try {
-    return NextResponse.json(await findCompanions(body.data, { withWhy: true }));
+    return NextResponse.json(await findCompanions(body.data, { withWhy: !demoMode() }));
   } catch (err) {
     if (err instanceof UnknownLandmarkError) return errorResponse(400, "unknown_landmark", err.message);
     console.error("[api/match] failed:", (err as Error).message?.slice(0, 200));
