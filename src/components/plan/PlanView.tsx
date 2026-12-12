@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Constraints, ParseResponse, PlanResponse, RebudgetResponse, Source } from "@/lib/schemas";
 import { errorMessage, isAbort, postJson } from "../api";
-import { prettifyId } from "../format";
+import { formatInr, prettifyId } from "../format";
 import { useLandmarks } from "../landmarks";
 import { PromptBox } from "../PromptBox";
 import { Badge, Button, Card, ErrorState, OfflineBadge, Skeleton, SkeletonStack, Spinner } from "../ui";
@@ -14,40 +14,74 @@ import { BudgetSlider, Co2Badge, DiffBanner, TotalsCard } from "./PlanSummary";
 type Phase = "idle" | "parsing" | "planning" | "rebudgeting";
 type Stage = "parse" | "plan" | "rebudget";
 
+/** One displayed plan and the budget it answers. `sliderValue` is the slider position that produced it. */
+interface ShownPlan {
+  plan: PlanResponse;
+  /** Exact budget the user asked for; null when the original request had none. */
+  budget: number | null;
+  sliderValue: number;
+}
+
 export function PlanView({ initialQuery }: { initialQuery: string }) {
   const { nameOf } = useLandmarks();
   const [phase, setPhase] = useState<Phase>(initialQuery ? "parsing" : "idle");
-  const [error, setError] = useState<{ stage: Stage; message: string } | null>(null);
+  const [error, setError] = useState<{ stage: Stage; message: string; budget?: number } | null>(null);
   const [parseSource, setParseSource] = useState<Source | null>(null);
   const [constraints, setConstraints] = useState<Constraints | null>(null);
   const [planned, setPlanned] = useState<Constraints | null>(null);
-  const [plan, setPlan] = useState<PlanResponse | null>(null);
-  const [baseBudget, setBaseBudget] = useState<number | null>(null);
+  // Snapshot of the plan as first built (never mutated by rebudgets) and the plan on screen.
+  const [original, setOriginalState] = useState<ShownPlan | null>(null);
+  const [current, setCurrentState] = useState<ShownPlan | null>(null);
   const [slider, setSlider] = useState<number>(0);
-  const [rebudget, setRebudget] = useState<{ result: RebudgetResponse; budget: number } | null>(null);
-  const ctrl = useRef<AbortController | null>(null);
-  const lastQuery = useRef(initialQuery);
+  // The last rebudget result vs the original plan, and whether its summary is showing.
+  const [diff, setDiff] = useState<{ result: RebudgetResponse; budget: number } | null>(null);
+  const [showDiff, setShowDiff] = useState(false);
 
-  const fresh = () => {
-    ctrl.current?.abort();
-    ctrl.current = new AbortController();
-    return ctrl.current.signal;
+  const ctrl = useRef<AbortController | null>(null);
+  const seq = useRef(0); // bumps on every new request; late responses with an old id are ignored
+  const lastQuery = useRef(initialQuery);
+  // Mirrors so callbacks fired later (debounced keyboard commits) never read stale state.
+  const originalRef = useRef<ShownPlan | null>(null);
+  const currentRef = useRef<ShownPlan | null>(null);
+  const plannedRef = useRef<Constraints | null>(null);
+
+  const setOriginal = (v: ShownPlan | null) => {
+    originalRef.current = v;
+    setOriginalState(v);
+  };
+  const setCurrent = (v: ShownPlan | null) => {
+    currentRef.current = v;
+    setCurrentState(v);
   };
 
-  async function buildPlan(c: Constraints, signal: AbortSignal) {
+  /** Start a new request: cancel the previous one and return its id + signal. */
+  const begin = () => {
+    ctrl.current?.abort();
+    ctrl.current = new AbortController();
+    seq.current += 1;
+    return { id: seq.current, signal: ctrl.current.signal };
+  };
+  const isStale = (id: number) => id !== seq.current;
+
+  async function buildPlan(c: Constraints, req: { id: number; signal: AbortSignal }) {
     setPhase("planning");
     setError(null);
-    setRebudget(null);
     try {
-      const res = await postJson<PlanResponse>("/api/plan", { constraints: c }, { signal });
-      setPlan(res);
+      const res = await postJson<PlanResponse>("/api/plan", { constraints: c }, { signal: req.signal, timeoutMs: 60_000 });
+      if (isStale(req.id)) return;
+      const budget = c.budgetInr ?? res.itinerary.budgetInr ?? null;
+      const sliderValue = budget && budget > 0 ? budget : res.itinerary.totals.totalInr;
+      const view: ShownPlan = { plan: res, budget: budget && budget > 0 ? budget : null, sliderValue };
+      setOriginal(view);
+      setCurrent(view);
       setPlanned(c);
-      const base = c.budgetInr ?? res.itinerary.budgetInr ?? res.itinerary.totals.totalInr;
-      setBaseBudget(base > 0 ? base : null);
-      setSlider(base);
+      plannedRef.current = c;
+      setSlider(sliderValue);
+      setDiff(null);
+      setShowDiff(false);
       setPhase("idle");
     } catch (e) {
-      if (isAbort(e)) return;
+      if (isAbort(e) || isStale(req.id)) return;
       setError({ stage: "plan", message: errorMessage(e) });
       setPhase("idle");
     }
@@ -55,40 +89,77 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
 
   async function run(text: string) {
     lastQuery.current = text;
-    const signal = fresh();
+    const req = begin();
+    // A new query starts from nothing, so a failed parse can't rebuild the previous trip.
     setPhase("parsing");
     setError(null);
-    setPlan(null);
-    setRebudget(null);
+    setConstraints(null);
+    setPlanned(null);
+    plannedRef.current = null;
+    setParseSource(null);
+    setOriginal(null);
+    setCurrent(null);
+    setDiff(null);
+    setShowDiff(false);
     try {
-      const res = await postJson<ParseResponse>("/api/parse", { text, city: null }, { signal });
+      const res = await postJson<ParseResponse>("/api/parse", { text, city: null }, { signal: req.signal });
+      if (isStale(req.id)) return;
       setConstraints(res.constraints);
       setParseSource(res.source);
-      await buildPlan(res.constraints, signal);
+      await buildPlan(res.constraints, req);
     } catch (e) {
-      if (isAbort(e)) return;
+      if (isAbort(e) || isStale(req.id)) return;
       setError({ stage: "parse", message: errorMessage(e) });
       setPhase("idle");
     }
   }
 
-  async function applyBudget(newBudget: number) {
-    if (!plan || newBudget === (rebudget?.budget ?? baseBudget)) return;
-    const signal = fresh();
+  async function applyBudget(value: number) {
+    const orig = originalRef.current;
+    const cur = currentRef.current;
+    if (!orig || !cur) return;
+
+    // Back to what's already on screen: just cancel anything in flight.
+    if (value === cur.sliderValue) {
+      begin();
+      setSlider(value);
+      setPhase((p) => (p === "rebudgeting" ? "idle" : p));
+      setError((e) => (e?.stage === "rebudget" ? null : e));
+      return;
+    }
+    // Back to the original budget: restore the snapshot (itinerary, totals, warnings) locally.
+    if (value === orig.sliderValue) {
+      begin();
+      setCurrent(orig);
+      setSlider(value);
+      setDiff(null);
+      setShowDiff(false);
+      setError((e) => (e?.stage === "rebudget" ? null : e));
+      setPhase("idle");
+      return;
+    }
+
+    const req = begin();
     setPhase("rebudgeting");
-    setError(null);
+    setError((e) => (e?.stage === "rebudget" ? null : e));
     try {
+      // Always rebudget from the original plan so moves are reversible and diffs read "vs your plan".
       const res = await postJson<RebudgetResponse>(
         "/api/plan/rebudget",
-        { itinerary: plan.itinerary, newBudgetInr: newBudget, preference: planned?.preference ?? "balanced" },
-        { signal },
+        { itinerary: orig.plan.itinerary, newBudgetInr: value, preference: plannedRef.current?.preference ?? "balanced" },
+        { signal: req.signal },
       );
-      setPlan({ itinerary: res.itinerary, source: plan.source });
-      setRebudget({ result: res, budget: newBudget });
+      if (isStale(req.id)) return;
+      setCurrent({ plan: { itinerary: res.itinerary, source: orig.plan.source }, budget: value, sliderValue: value });
+      setSlider(value);
+      setDiff({ result: res, budget: value });
+      setShowDiff(true);
       setPhase("idle");
     } catch (e) {
-      if (isAbort(e)) return;
-      setError({ stage: "rebudget", message: errorMessage(e) });
+      if (isAbort(e) || isStale(req.id)) return;
+      // Keep slider and plan in agreement: snap back to the budget the plan on screen answers.
+      setSlider(currentRef.current?.sliderValue ?? orig.sliderValue);
+      setError({ stage: "rebudget", message: errorMessage(e), budget: value });
       setPhase("idle");
     }
   }
@@ -105,10 +176,12 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const plan = current?.plan ?? null;
   const dirty = useMemo(() => !!constraints && !!planned && JSON.stringify(constraints) !== JSON.stringify(planned), [constraints, planned]);
-  const changedLegIds = useMemo(() => new Set(rebudget?.result.diff.map((d) => d.legId) ?? []), [rebudget]);
+  const changedLegIds = useMemo(() => new Set(showDiff && diff ? diff.result.diff.map((d) => d.legId) : []), [diff, showDiff]);
   const busy = phase !== "idle";
   const offlineSource = plan?.source === "fallback" || plan?.source === "fixture" ? plan.source : parseSource === "fallback" || parseSource === "fixture" ? parseSource : null;
+  const partySize = planned?.partySize ?? 1;
 
   return (
     <div className="space-y-6">
@@ -144,7 +217,7 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
                 size="sm"
                 disabled={busy}
                 onClick={() => {
-                  void buildPlan(constraints, fresh());
+                  void buildPlan(constraints, begin());
                 }}
               >
                 {phase === "planning" ? <Spinner /> : null}
@@ -157,7 +230,7 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
       ) : null}
 
       {error?.stage === "plan" ? (
-        <ErrorState title="Couldn't build the plan" message={error.message} onRetry={() => constraints && buildPlan(constraints, fresh())} />
+        <ErrorState title="Couldn't build the plan" message={error.message} onRetry={() => constraints && buildPlan(constraints, begin())} />
       ) : null}
 
       {phase === "planning" ? (
@@ -173,8 +246,14 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
       {plan && phase !== "planning" ? (
         <div className="grid items-start gap-5 md:grid-cols-[1fr_320px]">
           <div className="order-2 space-y-4 md:order-1">
-            {rebudget ? <DiffBanner result={rebudget.result} budget={rebudget.budget} onDismiss={() => setRebudget(null)} /> : null}
-            {error?.stage === "rebudget" ? <ErrorState title="Couldn't re-plan for that budget" message={error.message} /> : null}
+            {showDiff && diff ? <DiffBanner result={diff.result} budget={diff.budget} onDismiss={() => setShowDiff(false)} /> : null}
+            {error?.stage === "rebudget" ? (
+              <ErrorState
+                title={`Couldn't re-plan for ${formatInr(error.budget ?? slider)}`}
+                message={`${error.message} The plan below is unchanged.`}
+                onRetry={error.budget !== undefined ? () => void applyBudget(error.budget as number) : undefined}
+              />
+            ) : null}
             <Card className="p-4 sm:p-5">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg font-bold">
@@ -186,10 +265,10 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
             </Card>
           </div>
           <aside className="order-1 space-y-3 md:sticky md:top-20 md:order-2">
-            <TotalsCard itinerary={plan.itinerary} />
+            <TotalsCard itinerary={plan.itinerary} budget={current?.budget ?? null} partySize={partySize} />
             <Co2Badge co2g={plan.itinerary.totals.co2g} co2AllCabG={plan.itinerary.totals.co2AllCabG} />
-            {baseBudget ? (
-              <BudgetSlider base={baseBudget} value={slider} onInput={setSlider} onCommit={applyBudget} busy={phase === "rebudgeting"} />
+            {original && original.sliderValue > 0 ? (
+              <BudgetSlider base={original.sliderValue} value={slider} onInput={setSlider} onCommit={(v) => void applyBudget(v)} busy={phase === "rebudgeting"} />
             ) : null}
           </aside>
         </div>

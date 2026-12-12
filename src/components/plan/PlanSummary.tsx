@@ -4,31 +4,26 @@ import { useEffect, useRef } from "react";
 import type { Itinerary, RebudgetResponse } from "@/lib/schemas";
 import { Badge, Card } from "../ui";
 import { formatCo2, formatInr, formatMinutes } from "../format";
+import { budgetStatus, budgetUsedPct, groupLabel, type BudgetStatus } from "./budget";
 
-export function TotalsCard({ itinerary }: { itinerary: Itinerary }) {
-  const { totals, budgetInr, withinBudget, warnings } = itinerary;
-  const pctOfBudget = budgetInr && budgetInr > 0 ? Math.min(100, Math.round((totals.totalInr / budgetInr) * 100)) : null;
+export function TotalsCard({ itinerary, budget, partySize }: { itinerary: Itinerary; budget: number | null; partySize: number }) {
+  const { totals, warnings } = itinerary;
+  const status = budgetStatus(totals.totalInr, budget);
+  const pct = budgetUsedPct(totals.totalInr, budget);
+  const over = status.kind === "over";
   return (
     <Card className="p-4">
       <div className="flex items-start justify-between gap-2">
         <h2 className="text-lg font-bold">Trip total</h2>
-        {budgetInr !== null ? (
-          withinBudget ? (
-            <Badge tone="leaf">Within budget</Badge>
-          ) : (
-            <Badge tone="signal">Over budget</Badge>
-          )
-        ) : (
-          <Badge>No budget set</Badge>
-        )}
+        <StatusBadge status={status} />
       </div>
       <p className="font-display mt-1 text-4xl font-extrabold">
         {formatInr(totals.totalInr)}
-        {budgetInr !== null ? <span className="text-lg font-semibold text-ink-soft"> / {formatInr(budgetInr)}</span> : null}
+        {budget !== null ? <span className="text-lg font-semibold text-ink-soft"> / {formatInr(budget)}</span> : null}
       </p>
-      {pctOfBudget !== null ? (
+      {pct !== null ? (
         <div className="mt-2 h-2 overflow-hidden rounded-full bg-paper" aria-hidden>
-          <div className={`h-full rounded-full ${withinBudget ? "bg-leaf" : "bg-signal"}`} style={{ width: `${pctOfBudget}%` }} />
+          <div className={`h-full rounded-full ${over ? "bg-signal" : "bg-leaf"}`} style={{ width: `${pct}%` }} />
         </div>
       ) : null}
       <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
@@ -41,7 +36,12 @@ export function TotalsCard({ itinerary }: { itinerary: Itinerary }) {
           <dd className="font-semibold">{formatInr(totals.transportInr)}</dd>
         </div>
       </dl>
-      <p className="mt-2 text-xs text-ink-soft">Per person. Includes estimates (marked ~₹ est.); totals are computed in code.</p>
+      <p className="mt-2 text-xs text-ink-soft">
+        {partySize > 1
+          ? `Total for ${groupLabel(partySize)}: entry and food for each person, plus each ride's full fare.`
+          : `Total for ${groupLabel(partySize)}.`}{" "}
+        Includes estimates (marked ~₹ est.); totals are computed in code.
+      </p>
       {warnings.length > 0 ? (
         <ul className="mt-3 space-y-1.5">
           {warnings.map((w) => (
@@ -54,6 +54,19 @@ export function TotalsCard({ itinerary }: { itinerary: Itinerary }) {
       ) : null}
     </Card>
   );
+}
+
+function StatusBadge({ status }: { status: BudgetStatus }) {
+  switch (status.kind) {
+    case "none":
+      return <Badge>No budget set</Badge>;
+    case "exact":
+      return <Badge tone="leaf">Exactly on budget</Badge>;
+    case "under":
+      return <Badge tone="leaf">{formatInr(status.leftInr)} under budget</Badge>;
+    case "over":
+      return <Badge tone="signal">{formatInr(status.overInr)} over budget</Badge>;
+  }
 }
 
 export function Co2Badge({ co2g, co2AllCabG }: { co2g: number; co2AllCabG: number }) {
@@ -97,7 +110,10 @@ export function BudgetSlider({
   const max = Math.max(min + step, Math.round((base * 1.5) / step) * step);
   const keyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => clearTimeout(keyTimer.current ?? undefined), []);
-  const commit = (e: { currentTarget: HTMLInputElement }) => onCommit(Number(e.currentTarget.value));
+  const commit = (e: { currentTarget: HTMLInputElement }) => {
+    clearTimeout(keyTimer.current ?? undefined);
+    onCommit(Number(e.currentTarget.value));
+  };
   return (
     <Card className="p-4">
       <div className="flex items-baseline justify-between gap-2">
@@ -138,24 +154,35 @@ export function BudgetSlider({
 
 export function DiffBanner({ result, budget, onDismiss }: { result: RebudgetResponse; budget: number; onDismiss: () => void }) {
   const { diff, savedInr, feasible, itinerary } = result;
+  const total = itinerary.totals.totalInr;
+  const status = budgetStatus(total, budget);
+  const over = status.kind === "over";
+  const rides = (n: number) => `${n} ${n === 1 ? "ride" : "rides"}`;
+
   let headline: string;
-  if (diff.length === 0) headline = feasible ? `No changes needed — the plan already fits ${formatInr(budget)}.` : `Couldn't fit ${formatInr(budget)}.`;
-  else if (savedInr > 0) headline = `Saved ${formatInr(savedInr)} by switching ${diff.length} ${diff.length === 1 ? "ride" : "rides"}.`;
-  else if (savedInr < 0) headline = `Upgraded ${diff.length} ${diff.length === 1 ? "ride" : "rides"} for ${formatInr(-savedInr)} more.`;
-  else headline = `Switched ${diff.length} ${diff.length === 1 ? "ride" : "rides"}.`;
+  if (diff.length === 0) headline = over ? `Couldn't bring this plan down to ${formatInr(budget)}.` : `No ride changes needed for ${formatInr(budget)}.`;
+  else if (savedInr > 0) headline = `Saved ${formatInr(savedInr)} on your original plan by switching ${rides(diff.length)}.`;
+  else if (savedInr < 0) headline = `Upgraded ${rides(diff.length)} for ${formatInr(-savedInr)} more than your original plan.`;
+  else headline = `Switched ${rides(diff.length)}.`;
+
+  const fit =
+    status.kind === "over"
+      ? `New total ${formatInr(total)}, ${formatInr(status.overInr)} over your ${formatInr(budget)} budget.`
+      : status.kind === "exact"
+        ? `New total ${formatInr(total)}, exactly your ${formatInr(budget)} budget.`
+        : status.kind === "under"
+          ? `New total ${formatInr(total)}, ${formatInr(status.leftInr)} under your ${formatInr(budget)} budget.`
+          : `New total ${formatInr(total)}.`;
 
   return (
-    <div role="status" className={`diff-in rounded-[20px] border-2 p-4 ${feasible ? "border-leaf bg-leaf-soft" : "border-signal bg-signal-soft"}`}>
+    <div role="status" className={`diff-in rounded-[20px] border-2 p-4 ${over ? "border-signal bg-signal-soft" : "border-leaf bg-leaf-soft"}`}>
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-display text-lg font-extrabold leading-tight">{headline}</p>
-          {!feasible ? (
-            <p className="mt-1 text-sm">
-              Even the cheapest sensible rides come to {formatInr(itinerary.totals.totalInr)}. Try dropping a paid activity or a day.
-            </p>
-          ) : null}
+          <p className="mt-1 text-sm">{fit}</p>
+          {over && !feasible ? <p className="mt-1 text-sm">These are already the cheapest sensible rides. To go lower, drop a paid activity or a day.</p> : null}
         </div>
-        <button type="button" onClick={onDismiss} className="rounded-full px-2 text-lg text-ink-soft hover:text-ink" aria-label="Dismiss changes summary">
+        <button type="button" onClick={onDismiss} className="rounded-full px-2 text-lg text-ink-soft hover:text-ink" aria-label="Hide changes summary">
           ×
         </button>
       </div>
