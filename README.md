@@ -37,7 +37,7 @@ Design rule: **code owns every rupee, minute and gram of CO2. The LLM only trans
 | Judging | **30%** working deployed demo · **25%** impact · **25%** technical depth · **20%** presentation |
 | Rules | Teams of 1–4. All code is written during the hackathon. OSS, APIs and AI tools are allowed. Pre-built projects are not. |
 | After the hack | Panel review 14–15 Dec → top 10 per theme on 16 Dec → **semi-final resubmission by 17 Dec, 22:00** → finalists on 18 Dec → tech check on 19 Dec → **live Demo Day on Sun 20 Dec**. The app has to stay up until then. |
-| Sponsor track | Best Use of Adaption (optional): see [docs/PLAN.md §7](docs/PLAN.md#7-adaption-track-optional-best-use-of-adaption) |
+| Sponsor tracks | Not pursued (team decision, 12 Dec) |
 
 **Submission checklist (Unstop):**
 - [ ] Project name + theme (AI for Everyday India)
@@ -109,7 +109,7 @@ Sources: [docs/DATA.md](docs/DATA.md).
 |---|---|
 | [AGENTS.md](AGENTS.md) | Rules for humans and AI coding agents working in parallel (read first) |
 | [CLAUDE.md](CLAUDE.md) | Claude Code notes (imports AGENTS.md) |
-| [docs/PLAN.md](docs/PLAN.md) | Positioning, scope and cut list, 48h timeline by role, milestones, risks, Adaption go/no-go, post-hack plan |
+| [docs/PLAN.md](docs/PLAN.md) | Positioning, scope and cut list, 48h timeline by role, milestones, risks, post-hack plan |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System diagram, module boundaries, API contracts, scoring formulas, LLM policy, external APIs, env vars, reliability checklist |
 | [docs/DATA.md](docs/DATA.md) | India seed data (tariffs, fares, speeds, CO2) with sources and dates; seed file schemas |
 | [docs/DEMO_AND_PITCH.md](docs/DEMO_AND_PITCH.md) | Priya story, 3-minute video script, deck outline, live-demo safeguards, submission checklist |

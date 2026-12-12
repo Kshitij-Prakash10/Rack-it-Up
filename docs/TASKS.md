@@ -27,9 +27,9 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
   - Pages `/`, `/plan`, `/move`, `/match`; mobile-first layout; `EstBadge` ("~₹ est."), `OfflineBadge`, `SourcesTooltip`; attribution footer (OSM, Open-Meteo CC BY 4.0, map tiles).
   - ✅ Deployed; navigable on a phone.
 - [ ] **T06 Tonight's verification sweep** · D · deps: — · 1h
-  - Adaption referral sign-up, workshop time, credit amount; download official deck template; P0 rows in [VERIFY.md](VERIFY.md).
+  - ~~Adaption sign-up~~ (not pursued); download official deck template; P0 rows in [VERIFY.md](VERIFY.md).
   - ✅ P0 rows filled in VERIFY.md; template in team drive.
-- [ ] **T07 Decisions: theme + OxCode** · D (all) · deps: — · 15m
+- [x] **T07 Decisions: theme + OxCode** (theme AI for Everyday India; no sponsor tracks) · D (all) · deps: — · 15m
   - Theme = AI for Everyday India; decide whether anyone opts into the OxCode internship (commits via OxCode agent).
   - ✅ Recorded in PLAN.md / team chat.
 
@@ -127,13 +127,13 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 - [ ] **T39 Fallback drill** · A + C · deps: T37 · 45m — (a) no LLM key, (b) dead OSRM URL, (c) DEMO_MODE on. ✅ All three complete the hero journey without error screens.
 - [ ] **T40 README getting started** · D (A reviews) · deps: T01 · 1h — fill README "Getting started", env table, live / estimated / mocked table, attributions, Adaption section if GO. ✅ A teammate sets up from README alone.
 
-## Optional track — Adaption (gates in [PLAN.md §7](PLAN.md#7-adaption-track-optional-best-use-of-adaption))
+## Optional track — Adaption — **CUT** (sponsor tracks not pursued, 12 Dec)
 
-- [ ] **T41 Invent dataset** · D · deps: T04, T06 · 2h + wall-clock — `scripts/adaption/invent.py`: Hinglish/English requests → `Constraints` JSON; `estimate=True` first; record run ID & credits. ✅ ≥300 usable rows by Sat 09:00 (Gate #1).
-- [ ] **T42 Expand + eval split** · D · deps: T41 · 1.5h — long-tail expand (tier-2, night, women-solo, low budget, code-mixed spelling); hold out ~150 eval rows; few-shot bank. ✅ Files in `data/adaption/` + run IDs in README.
+- [-] **T41 Invent dataset** · D · deps: T04, T06 · 2h + wall-clock — `scripts/adaption/invent.py`: Hinglish/English requests → `Constraints` JSON; `estimate=True` first; record run ID & credits. ✅ ≥300 usable rows by Sat 09:00 (Gate #1).
+- [-] **T42 Expand + eval split** · D · deps: T41 · 1.5h — long-tail expand (tier-2, night, women-solo, low budget, code-mixed spelling); hold out ~150 eval rows; few-shot bank. ✅ Files in `data/adaption/` + run IDs in README.
 - [ ] **T43 Competitor hands-on screenshots** · D · deps: — · 1h — VERIFY §6. ✅ Screenshots in team drive; slide 3 table filled.
-- [ ] **T44 Wire few-shot bank into parser** · A · deps: T18, T42 · 1h ✅ Parser uses bank; no latency regression > 1 s.
-- [ ] **T45 Before/after eval (+ fine-tune if Gate #2 GO)** · D + A · deps: T42, T44 · 2h — `scripts/adaption/eval.ts|py`: field-level accuracy before vs after; optional Together AI fine-tune behind provider interface. ✅ Number + run IDs recorded for video/deck.
+- [-] **T44 Wire few-shot bank into parser** · A · deps: T18, T42 · 1h ✅ Parser uses bank; no latency regression > 1 s.
+- [-] **T45 Before/after eval (+ fine-tune if Gate #2 GO)** · D + A · deps: T42, T44 · 2h — `scripts/adaption/eval.ts|py`: field-level accuracy before vs after; optional Together AI fine-tune behind provider interface. ✅ Number + run IDs recorded for video/deck.
 
 ## M6 — Assets (due Sun 14:00)
 

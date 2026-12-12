@@ -22,7 +22,7 @@ Priority: **P0** = tonight (Fri 11 Dec, before ~21:00 IST) · **P1** = before th
 | [ ] | P3 | Same weights in semi-final and Demo Day? | Unknown | Organizers | |
 | [ ] | P3 | Demo Day format (slot length, tool) | "live online"; slot by email on 19 Dec | Email | |
 
-## 2. Sponsors: Adaption & OxCode
+## 2. Sponsors: Adaption & OxCode — not pursued (rows kept for reference only)
 
 | ✓ | Pri | Item | Current belief | Where to check | Result |
 |---|---|---|---|---|---|

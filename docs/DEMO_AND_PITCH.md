@@ -57,7 +57,7 @@ Production notes: start recording Sun 10:00 at the latest (editing always takes 
 | 6 | The "explain-why" engine | Scoring formula (weighted cost, time, traffic, CO2, walking, time-of-day safety) + LLM explanation grounded in those numbers + validator |
 | 7 | Safety-by-design | Opt-in same-gender filter, 18+, first name + college only, masked connect, public pickup points, share trip, report/block; KYC/DigiLocker/college-email OTP = roadmap. Never "safe"/"verified" |
 | 8 | Architecture & data honesty | Diagram; table of **live vs estimated vs mocked** (OSRM live/cached, tariffs official, cab band estimated, profiles fictional, traffic = calibrated heuristic) |
-| 9 | Impact | ₹ saved per trip vs all-cab, CO2 avoided, languages; Everyday-India fit; (if GO) Adaption eval gain with run IDs |
+| 9 | Impact | ₹ saved per trip vs all-cab, CO2 avoided, languages; Everyday-India fit |
 | 10 | Roadmap & ask | ONDC-ready ticketing (not "integrated"), one-college pilot, Delhi + more cities, voice, verified sign-in |
 
 ---
@@ -85,12 +85,10 @@ Production notes: start recording Sun 10:00 at the latest (editing always takes 
 - [ ] **Public code repository** — visibility set to public; README has getting started, live/estimated/mocked table, attributions
 - [ ] **Demo video ≤ 3:00** — link plays logged-out / incognito
 - [ ] **Presentation (PPT or PDF) on the official Rack It Up template**
-- [ ] (If Adaption) Adaption usage described in README + deck; run IDs; scripts committed in `scripts/adaption/`
-- [ ] (If OxCode internship) commits made via the OxCode agent as required
 - [ ] `main` frozen; tag `submission-2026-12-13` pushed
 - [ ] Submission confirmation screenshotted and shared in team chat
 - [ ] Calendar reminders: 16 Dec 10:00 (shortlist), 17 Dec 22:00 (semi-final resubmission), 18 Dec 20:00 (finalists), 19 Dec (tech check), 20 Dec (Demo Day)
 
 ### Semi-final resubmission (by Thu 17 Dec, 22:00 IST; aim 20:00)
 - [ ] Updated live link · repo · video · deck (official template)
-- [ ] **Short change note** — e.g. "Added Delhi; Adaption fine-tuned parser (+X pts); voice output; fixes from panel feedback"
+- [ ] **Short change note** — e.g. "Added Delhi; voice output; fixes from panel feedback"
