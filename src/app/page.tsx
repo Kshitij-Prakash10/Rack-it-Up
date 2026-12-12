@@ -1,69 +1,87 @@
-import Image from "next/image";
+import Link from "next/link";
+import { LandingPrompt } from "@/components/LandingPrompt";
+
+const STOPS = [
+  {
+    href: "/plan",
+    name: "Plan",
+    line: "One sentence in, a day-by-day plan out.",
+    body: "Budget, days and night-safety are pulled from what you type. Every rupee in the plan is added up by code, not guessed by the AI.",
+    dot: "bg-auto",
+  },
+  {
+    href: "/move",
+    name: "Move",
+    line: "Metro, bus, auto, cab or walk — ranked, with a reason.",
+    body: "Compare fare, minutes, estimated traffic and CO2 for any leg. Late at night it avoids long walks and empty bus stops.",
+    dot: "bg-metro",
+  },
+  {
+    href: "/match",
+    name: "Match",
+    line: "Someone on the same leg? Split the fare.",
+    body: "Find students heading the same way within minutes of you. First name and college only, masked requests, public pickup points.",
+    dot: "bg-leaf",
+  },
+] as const;
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="space-y-14">
+      <section className="pt-2 sm:pt-6">
+        <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-sm text-ink-soft">
+          <span aria-hidden className="h-2 w-2 rounded-full bg-leaf" />
+          Now in Bengaluru
+        </p>
+        <h1 className="max-w-3xl text-[clamp(2.6rem,9vw,5.2rem)] font-extrabold leading-[0.95]">Kahaan jaana hai?</h1>
+        <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
+          Tell us the trip in one line. We plan the days, pick the cheapest sensible way to get around, explain why — and find someone to split the ride with.
+        </p>
+        <div className="mt-7 max-w-3xl">
+          <LandingPrompt />
+        </div>
+      </section>
+
+      <section aria-labelledby="how-heading">
+        <h2 id="how-heading" className="sr-only">
+          How it works
+        </h2>
+        <ol className="relative grid gap-4 md:grid-cols-3">
+          <div aria-hidden className="absolute bottom-8 left-[22px] top-8 w-[3px] rounded bg-metro/25 md:bottom-auto md:left-8 md:right-8 md:top-[30px] md:h-[3px] md:w-auto" />
+          {STOPS.map((s) => (
+            <li key={s.href} className="relative">
+              <Link
+                href={s.href}
+                className="group flex h-full gap-4 rounded-[20px] border border-line bg-card p-4 transition-colors hover:border-ink md:flex-col md:gap-3 md:p-5"
+              >
+                <span aria-hidden className={`relative z-10 mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border-[3px] border-ink ${s.dot}`} />
+                <span className="block">
+                  <span className="font-display block text-2xl font-extrabold">{s.name}</span>
+                  <span className="mt-1 block font-semibold leading-snug">{s.line}</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-ink-soft">{s.body}</span>
+                  <span className="mt-3 inline-block text-sm font-semibold text-metro underline-offset-4 group-hover:underline">Open {s.name}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="grid gap-6 rounded-[24px] bg-ink px-5 py-7 text-white sm:grid-cols-[1.2fr_1fr] sm:px-8">
+        <div>
+          <h2 className="text-2xl font-extrabold sm:text-3xl">A referee, not a reseller.</h2>
+          <p className="mt-3 max-w-md leading-relaxed text-white/75">
+            We don&apos;t sell tickets or take a cut from any operator. The AI reads your request and writes the explanation; fares, minutes and CO2 come from
+            published tariffs and tested code. Anything estimated is marked <span className="rounded bg-auto px-1 text-ink">~₹ est.</span>
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        <ul className="space-y-2 self-center text-[15px]">
+          <li className="flex gap-2"><span aria-hidden className="text-auto">●</span>Hinglish and English understood</li>
+          <li className="flex gap-2"><span aria-hidden className="text-auto">●</span>Night-time rules: shorter walks, no empty bus stops</li>
+          <li className="flex gap-2"><span aria-hidden className="text-auto">●</span>Drag the budget and see exactly what changes</li>
+          <li className="flex gap-2"><span aria-hidden className="text-auto">●</span>CO2 compared with taking a cab everywhere</li>
+        </ul>
+      </section>
     </div>
   );
 }
