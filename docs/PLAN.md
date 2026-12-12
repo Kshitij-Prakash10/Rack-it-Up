@@ -40,7 +40,7 @@ Hinglish input and the CO2 badge are polish (ixigo already ships Hinglish).
 | **Move — Transport Companion** | **SOLID (hero)** | Deterministic TS scorer over walk / metro / bus / auto / cab (+ combos like bus + last-mile auto); fares from seeded tariffs; OSRM durations × time-of-day traffic multiplier; CO2 per mode; night-safety & rain penalties; LLM parses request + writes 1–2 sentence reason; template fallback | Live traffic, ticketing, GTFS routing, bike taxis in Bengaluru (banned since 16 Jun 2025) |
 | **Plan — Trip Planner** | **SOLID** | LLM → flat structured JSON itinerary (Zod); costs and totals recomputed in code; business checks (day count = request; total ≤ 1.1 × budget); budget slider → deterministic re-budget + diff | Hotel/flight booking, real-time replanning, rich POI discovery |
 | **Match — Companion Matcher** | **THIN** | ~40 seeded fictional profiles; hard filters (same leg, ±20 min window, 18+, opt-in same-gender) → similarity score; per-head split; masked connect, share-trip, report/block UI | Real accounts, KYC/DigiLocker (roadmap), chat backend, live location |
-| Hinglish parsing | Polish | Parser prompt + few-shot (optionally Adaption-built) | Voice |
+| Hinglish parsing | Polish | Parser prompt + few-shot + rule-based fallback | Voice |
 | CO2 badge | Polish | Trip total vs all-cab baseline | Certified carbon accounting |
 | Map | Last | react-leaflet *or* MapLibre + OpenFreeMap, client-only | Turn-by-turn nav |
 | Voice, offline, emergency assistant, live replanning, translation, expense tracker | **ROADMAP ONLY** | Slide 10 mention | Everything |
@@ -52,7 +52,7 @@ Hinglish input and the CO2 badge are polish (ixigo already ships Hinglish).
 2. Open-Meteo rain penalty.
 3. Live geocoding search (keep seeded landmark picker).
 4. Matcher embeddings (Jaccard on tags is fine).
-5. Adaption fine-tune (keep eval-set / few-shot path, or drop the track).
+5. ~~Adaption fine-tune~~ (sponsor tracks not pursued).
 6. LLM itinerary (fall back to a fixture + seeded template itinerary; transport scorer and slider still work).
 
 Never cut: scorer, comparison card with reason, budget slider diff, same-leg split, `/api/health`, DEMO_MODE fixtures.
@@ -129,31 +129,13 @@ Sleep rule: everyone gets ≥5 h across the window; never two of {A, C} asleep d
 | Pre-hack material questioned | Low | High | Only docs/plans/research exist pre-start; all code written after 18:00 Fri with frequent commits; ask organizers if committing seed data or designs (UNVERIFIED rule) |
 | Deployment dies between 13 and 20 Dec | Low | High | Vercel (no sleeping backend); no Render; Supabase avoided (pauses after ~1 week idle) — if used, touch it 17 and 19 Dec; daily `/api/health` check |
 | Late submission / Unstop issues | Medium | Critical | Submit by 17:00; all links tested logged-out by 16:30 |
-| Adaption burns hours with nothing to show | Medium | Medium | Two go/no-go gates (§7); never on the demo critical path |
 | Matcher looks like "Tinder for travel" / safety backlash | Medium | Medium | Same-leg framing; first name + college only; masked connect; public pickup points; "safety-by-design"; KYC as roadmap |
 
 ---
 
-## 7. Adaption track (optional, "Best Use of Adaption")
+## 7. Sponsor tracks — not pursued
 
-Prize: **$1,000 credits per member** (+ goodies, within a **$3,050+/member** package). Everyone who submits reportedly gets **$1,250** Adaption credits (Eventopia says $250 + 3 months Premium — conflicting). Claiming reportedly requires signing up via the **event referral link before the workshop** and **attending the workshop** ("a must" per Unstop). Workshop time: **unknown — check tonight**. No rubric was published; our inference is that token use loses.
-
-**Genuine use = Adaption-built data that measurably changes the product:**
-1. **Invent a dataset** (Python SDK `adaption`): Hinglish/English commute & trip requests → the exact `Constraints` JSON our parser emits (origin, destination, budget INR, time of day, safety preference, party size…).
-2. **Adapt/Expand** toward the long tail: tier-2 cities, night travel, women-solo, very low budgets, code-mixed spelling. Use `estimate=True` first (Expand ≈ 1 credit / 100 rows).
-3. **Use it — cheap path (default):** hold out an **eval set** (e.g. 150 rows) and a **few-shot bank**; report parser exact-match / field-level accuracy before vs after few-shot.
-4. **Use it — ambitious path:** fine-tune a small parser via **Together AI** and serve it behind the same provider interface in `src/lib/ai/client.ts`.
-5. Commit SDK scripts in `scripts/adaption/` during the window; show run IDs and the before/after number in the video and on slide 9.
-
-| Gate | When | GO if | NO-GO action |
-|---|---|---|---|
-| **#0 Eligibility** | Fri 21:00 | Referral sign-up done; workshop time known and attendable | Note in VERIFY.md; continue but deprioritize |
-| **#1 Dataset** | **Sat 09:00** | Credits present, invent run completed with ≥300 usable rows, D has ≤4 h more to spend | Drop the track; D moves to matcher/pitch full-time |
-| **#2 Fine-tune** | **Sat 21:00** | Eval-set path already working + Together AI fine-tune access confirmed + job can finish by Sun 03:00 | Ship few-shot + eval only; hold fine-tune for semi-final change note |
-
-Rule: the live demo **never** depends on an Adaption run or fine-tune finishing.
-
----
+**Decision (12 Dec):** the team is not entering sponsor tracks (Best Use of Adaption, OxCode). Build the core product only. Rows and tasks that mention Adaption/OxCode are cut (`[-]`).
 
 ## 8. Post-hackathon phase (the app must live until 20 Dec)
 

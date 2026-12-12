@@ -6,7 +6,7 @@
 
 Built for **Rack It Up 2026** (48-hour online hackathon by Rack'Em / Karma Enterprises) · Theme: **AI for Everyday India**
 
-> **Status: planning complete, build not started.** This repo holds docs and research only. The hackathon rule is that all code is written during the window, so no application code exists yet. The live link, video and deck will be added here.
+> **Status: MVP built (12 Dec 2026).** Plan, Move and Match work end to end, with or without an LLM key (rule-based fallbacks). Deploys to Vercel with zero config. The live link, video and deck will be added here.
 
 ---
 
@@ -37,7 +37,7 @@ Design rule: **code owns every rupee, minute and gram of CO2. The LLM only trans
 | Judging | **30%** working deployed demo · **25%** impact · **25%** technical depth · **20%** presentation |
 | Rules | Teams of 1–4. All code is written during the hackathon. OSS, APIs and AI tools are allowed. Pre-built projects are not. |
 | After the hack | Panel review 14–15 Dec → top 10 per theme on 16 Dec → **semi-final resubmission by 17 Dec, 22:00** → finalists on 18 Dec → tech check on 19 Dec → **live Demo Day on Sun 20 Dec**. The app has to stay up until then. |
-| Sponsor track | Best Use of Adaption (optional): see [docs/PLAN.md §7](docs/PLAN.md#7-adaption-track-optional-best-use-of-adaption) |
+| Sponsor tracks | Not pursued (team decision, 12 Dec) |
 
 **Submission checklist (Unstop):**
 - [ ] Project name + theme (AI for Everyday India)
@@ -48,7 +48,7 @@ Design rule: **code owns every rupee, minute and gram of CO2. The LLM only trans
 
 Full checklist: [docs/DEMO_AND_PITCH.md §5](docs/DEMO_AND_PITCH.md#5-unstop-submission-checklist-target-sun-13-dec-1700-ist-official-deadline-1800-grace-unconfirmed).
 
-## Tech stack (planned)
+## Tech stack
 
 - **Next.js** (App Router, TypeScript, Tailwind), a single app on **Vercel**. Route handlers run on the Node runtime.
 - **Vercel AI SDK + Zod** for structured LLM output. Provider chain: Gemini / Groq / other → fallback → fixtures.
@@ -57,7 +57,7 @@ Full checklist: [docs/DEMO_AND_PITCH.md §5](docs/DEMO_AND_PITCH.md#5-unstop-sub
 - **react-leaflet** or **MapLibre + OpenFreeMap** for the map, loaded client-only.
 - **Vitest** for the scorer and matcher. **`DEMO_MODE`** fixtures and **`/api/health`** for reliability.
 
-## Planned repo structure
+## Repo structure
 
 ```
 src/app/                 pages (/, /plan, /move, /match) + api/{health,parse,plan,plan/rebudget,transport,match,geocode}
@@ -75,15 +75,22 @@ docs/                    plan, architecture, data, demo, tasks, verify
 
 ## Getting started
 
-> _To be filled in once code exists (task T40)._
-
 ```bash
-# prerequisites: Node.js (version TBD), pnpm
+# prerequisites: Node.js 20+ (22 recommended), pnpm 10
 pnpm install
-cp .env.example .env.local   # fill in keys; see docs/ARCHITECTURE.md §8
+cp .env.example .env.local   # optional: add ONE LLM key; the app works without any
 pnpm dev                     # http://localhost:3000
-pnpm test && pnpm typecheck && pnpm lint
+pnpm typecheck && pnpm lint && pnpm test
 ```
+
+Pages: `/` (prompt), `/plan` (itinerary + budget slider + CO2), `/move` (ride comparison), `/match` (split the ride).
+API: `GET /api/health`, `GET /api/landmarks`, `POST /api/parse`, `/api/plan`, `/api/plan/rebudget`, `/api/transport`, `/api/match` — contracts in `src/lib/schemas/`.
+
+### Deploy to Vercel
+
+1. vercel.com → **Add New… → Project** → import `Rack-it-Up` from GitHub. Framework: Next.js (auto-detected); no build settings to change.
+2. Optional env vars (Production + Preview): one of `GOOGLE_GENERATIVE_AI_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY` (plus `AI_PROVIDER` / `AI_MODEL` to pin one). Without a key the app runs in rule-based mode and says so in the UI.
+3. Deploy. Every push to `main` redeploys; every PR gets a preview URL. Check `/api/health`.
 
 - Live demo: _TBD_
 - Health check: _TBD_/api/health
@@ -109,7 +116,7 @@ Sources: [docs/DATA.md](docs/DATA.md).
 |---|---|
 | [AGENTS.md](AGENTS.md) | Rules for humans and AI coding agents working in parallel (read first) |
 | [CLAUDE.md](CLAUDE.md) | Claude Code notes (imports AGENTS.md) |
-| [docs/PLAN.md](docs/PLAN.md) | Positioning, scope and cut list, 48h timeline by role, milestones, risks, Adaption go/no-go, post-hack plan |
+| [docs/PLAN.md](docs/PLAN.md) | Positioning, scope and cut list, 48h timeline by role, milestones, risks, post-hack plan |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System diagram, module boundaries, API contracts, scoring formulas, LLM policy, external APIs, env vars, reliability checklist |
 | [docs/DATA.md](docs/DATA.md) | India seed data (tariffs, fares, speeds, CO2) with sources and dates; seed file schemas |
 | [docs/DEMO_AND_PITCH.md](docs/DEMO_AND_PITCH.md) | Priya story, 3-minute video script, deck outline, live-demo safeguards, submission checklist |
@@ -122,8 +129,10 @@ Sources: [docs/DATA.md](docs/DATA.md).
 ## Status
 
 - [x] Research and planning complete (11 Dec 2026)
-- [ ] M0 skeleton live (Fri 21:00 IST)
-- [ ] M1 scorer + data · M2 Plan + Move on prod · M3 budget diff + Match + CO2
+- [x] Scaffold, contracts, AI client with fallbacks (T01, T03, T04, T16)
+- [x] Seed data, geo fallbacks, fares, scorer, grounded reason, `/api/transport` (M1)
+- [x] Parser, planner, rebudget, matcher, all UI pages (M2, M3) — 123 unit tests
+- [ ] Vercel production deploy + LLM key (T02)
 - [ ] M5 demo-ready · M6 video + deck · M7 submitted
 
 ## Team & credits

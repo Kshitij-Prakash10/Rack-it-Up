@@ -1,0 +1,231 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import type { Preference, SafetyPref, TransportRequestInput, TransportResponse } from "@/lib/schemas";
+import { errorMessage, isAbort, postJson } from "../api";
+import { useLandmarks } from "../landmarks";
+import { fieldLabel, inputCls, LegPicker, Segmented, Toggle } from "../LegPicker";
+import { LegMap } from "../map/LegMap";
+import { Badge, Button, Card, ErrorState, SkeletonStack, Spinner, buttonClass } from "../ui";
+import { formatCo2, formatInrRange, formatMinutes } from "../format";
+import { OptionCard } from "./OptionCard";
+
+const PREFS: ReadonlyArray<{ value: Preference; label: string }> = [
+  { value: "balanced", label: "Balanced" },
+  { value: "cheapest", label: "Cheapest" },
+  { value: "fastest", label: "Fastest" },
+  { value: "greenest", label: "Greenest" },
+  { value: "safest", label: "Safest" },
+];
+
+const ROUTING_LABEL: Record<TransportResponse["routingSource"], string> = {
+  osrm: "Road distance: OSRM",
+  ors: "Road distance: OpenRouteService",
+  cache: "Road distance: cached OSRM",
+  haversine: "Distance: straight-line estimate",
+};
+
+export interface MoveInitial {
+  from: string;
+  to: string;
+  at: string;
+}
+
+export function MoveView({ initial }: { initial: MoveInitial }) {
+  const { landmarks, byId, nameOf, offline } = useLandmarks();
+  const [from, setFrom] = useState(initial.from);
+  const [to, setTo] = useState(initial.to);
+  const [at, setAt] = useState(initial.at);
+  const [preference, setPreference] = useState<Preference>("balanced");
+  const [safety, setSafety] = useState<SafetyPref>("high");
+  const [partySize, setPartySize] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [data, setData] = useState<{ res: TransportResponse; from: string; to: string; at: string; partySize: number } | null>(null);
+  const ctrl = useRef<AbortController | null>(null);
+
+  async function compare(overrides: Partial<{ preference: Preference }> = {}) {
+    if (from === to) {
+      setError("Pick two different places.");
+      setLoading(false);
+      return;
+    }
+    ctrl.current?.abort();
+    const c = new AbortController();
+    ctrl.current = c;
+    setLoading(true);
+    setError(null);
+    const body: TransportRequestInput = {
+      city: "bengaluru",
+      fromLandmarkId: from,
+      toLandmarkId: to,
+      from: null,
+      to: null,
+      departAt: at,
+      preference: overrides.preference ?? preference,
+      safety,
+      partySize,
+      rainCheck: true,
+    };
+    try {
+      const res = await postJson<TransportResponse>("/api/transport", body, { signal: c.signal });
+      setData({ res, from, to, at, partySize });
+    } catch (e) {
+      if (isAbort(e)) return;
+      setError(errorMessage(e));
+    } finally {
+      if (ctrl.current === c) setLoading(false);
+    }
+  }
+
+  // Run once on arrival (StrictMode mounts twice in dev; the cleanup cancels the first run).
+  useEffect(() => {
+    // Deferred so state updates happen in a callback, not the effect body.
+    const t = setTimeout(() => void compare(), 0);
+    return () => {
+      clearTimeout(t);
+      ctrl.current?.abort();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const res = data?.res;
+  const options = res ? [...res.options].sort((a, b) => Number(a.excluded) - Number(b.excluded) || a.rank - b.rank) : [];
+  const rec = res?.options.find((o) => o.id === res.recommendedId) ?? null;
+  const fromL = byId(data?.from ?? from);
+  const toL = byId(data?.to ?? to);
+  const pt = (l: typeof fromL) => (l && l.lat !== null && l.lon !== null ? { lat: l.lat, lon: l.lon, label: l.name } : null);
+  const matchHref = `/match?from=${encodeURIComponent(data?.from ?? from)}&to=${encodeURIComponent(data?.to ?? to)}&at=${encodeURIComponent(data?.at ?? at)}`;
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-4xl font-extrabold sm:text-5xl">Move</h1>
+        <p className="mt-2 max-w-xl text-ink-soft">Every way to make one trip, ranked on fare, time, estimated traffic and CO2 — with the reason for our pick.</p>
+      </div>
+
+      <Card className="p-4">
+        <form
+          className="space-y-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void compare();
+          }}
+        >
+          <LegPicker from={from} to={to} onFrom={setFrom} onTo={setTo} landmarks={landmarks} />
+          {offline ? <p className="text-xs text-ink-soft">Couldn&apos;t load the full place list — showing the main Bengaluru stops.</p> : null}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-[140px_120px_1fr]">
+            <label className="block">
+              <span className={fieldLabel}>Leave at</span>
+              <input type="time" className={inputCls} value={at} required onChange={(e) => setAt(e.target.value)} />
+            </label>
+            <label className="block">
+              <span className={fieldLabel}>People</span>
+              <select className={inputCls} value={partySize} onChange={(e) => setPartySize(Number(e.target.value))}>
+                {[1, 2, 3, 4, 5, 6].map((n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="col-span-2 self-end sm:col-span-1">
+              <Toggle label="Night-safety rules" hint="Shorter walks and no late buses after dark" checked={safety === "high"} onChange={(v) => setSafety(v ? "high" : "standard")} />
+            </div>
+          </div>
+          <Segmented
+            label="What matters most"
+            value={preference}
+            options={PREFS}
+            onChange={(p) => {
+              setPreference(p);
+              if (data) void compare({ preference: p });
+            }}
+          />
+          <Button type="submit" disabled={loading} size="lg" className="w-full sm:w-auto">
+            {loading ? <Spinner /> : null}
+            Compare rides
+          </Button>
+        </form>
+      </Card>
+
+      {error ? <ErrorState title="Couldn't compare rides" message={error} onRetry={() => compare()} /> : null}
+
+      {loading && !res ? <SkeletonStack rows={4} label="Comparing rides" /> : null}
+
+      {res ? (
+        <div className={`grid items-start gap-5 md:grid-cols-[1fr_340px] ${loading ? "opacity-60 transition-opacity" : ""}`} aria-busy={loading}>
+          <div className="space-y-4">
+            {rec ? (
+              <section className="rounded-[22px] bg-ink p-4 text-white sm:p-5" aria-labelledby="rec-heading">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="text-sm text-white/70">
+                    {nameOf(data!.from)} → {nameOf(data!.to)} at {data!.at}
+                  </p>
+                  <span className="ml-auto">
+                    {res.reasonSource === "llm" ? (
+                      <Badge tone="auto" title="Written by the AI from the facts below">AI explanation</Badge>
+                    ) : (
+                      <Badge tone="neutral" title="Written from a template — the AI model wasn't used">Rule-based explanation</Badge>
+                    )}
+                  </span>
+                </div>
+                <h2 id="rec-heading" className="mt-2 text-2xl font-extrabold leading-tight sm:text-3xl">
+                  {rec.label}
+                </h2>
+                <p className="mt-1 text-lg font-semibold text-auto">
+                  {formatInrRange(rec.costMinInr, rec.costMaxInr)}
+                  {rec.costEstimated ? " ~est." : ""} · {formatMinutes(rec.minutes)} · {formatCo2(rec.co2g)} CO2
+                </p>
+                <p className="mt-3 max-w-prose leading-relaxed text-white/90">{res.reason}</p>
+                {res.facts.length > 0 ? (
+                  <details className="group mt-3">
+                    <summary className="cursor-pointer list-none text-sm font-semibold text-auto underline-offset-4 hover:underline">
+                      <span className="inline-block transition-transform group-open:rotate-90" aria-hidden>
+                        ▸
+                      </span>{" "}
+                      Why? See the facts behind this
+                    </summary>
+                    <ul className="mt-2 space-y-1 border-l-2 border-auto/50 pl-3 text-sm text-white/80">
+                      {res.facts.map((f) => (
+                        <li key={f}>{f}</li>
+                      ))}
+                    </ul>
+                  </details>
+                ) : null}
+              </section>
+            ) : null}
+
+            <div className="flex flex-wrap gap-1.5">
+              <Badge tone="metro">{ROUTING_LABEL[res.routingSource]}</Badge>
+              {res.weather.source === "open-meteo" && res.weather.precipProbability !== null ? (
+                <Badge tone={res.weather.precipProbability >= 50 ? "signal" : "neutral"}>🌦️ Rain chance {Math.round(res.weather.precipProbability)}%</Badge>
+              ) : (
+                <Badge>Weather not checked</Badge>
+              )}
+              <Badge>Times include {res.estTrafficLabel}</Badge>
+            </div>
+
+            <ol className="space-y-3" aria-label="All options, best first">
+              {options.map((o) => (
+                <OptionCard key={o.id} option={o} recommended={o.id === res.recommendedId} />
+              ))}
+            </ol>
+          </div>
+
+          <aside className="space-y-3 md:sticky md:top-20">
+            <LegMap from={pt(fromL)} to={pt(toL)} />
+            <Card className="p-4">
+              <h2 className="text-lg font-bold">Going alone?</h2>
+              <p className="mt-1 text-sm text-ink-soft">Students on the same route around {data!.at} can share an auto or cab and split the fare.</p>
+              <Link href={matchHref} className={buttonClass("primary", "md", "mt-3 w-full")}>
+                Find someone to split this ride
+              </Link>
+            </Card>
+          </aside>
+        </div>
+      ) : null}
+    </div>
+  );
+}

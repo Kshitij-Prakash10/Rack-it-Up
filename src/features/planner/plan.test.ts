@@ -1,0 +1,110 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { PlanResponse, RebudgetResponse } from "@/lib/schemas";
+
+const generateStructured = vi.fn();
+vi.mock("@/lib/ai/client", () => ({
+  generateStructured: (...a: unknown[]) => generateStructured(...a),
+  generateReason: async () => null,
+}));
+
+const { buildPlan } = await import("./plan");
+const { parseRequest } = await import("./parse");
+const { rebudget } = await import("./rebudget");
+
+async function priyaPlan() {
+  const { constraints } = await parseRequest({ text: "Kal Bangalore ghoomna hai, budget 3000, raat ko safe travel chahiye", city: null });
+  return buildPlan(constraints);
+}
+
+describe("buildPlan (template fallback)", () => {
+  beforeEach(() => generateStructured.mockReset().mockResolvedValue(null));
+
+  it("Priya: schema-valid 2-day plan, totals = sum of parts", async () => {
+    const r = await priyaPlan();
+    expect(PlanResponse.safeParse(r).success).toBe(true);
+    expect(r.source).toBe("fallback");
+    const it = r.itinerary;
+    expect(it.days).toBe(2);
+    expect(new Set(it.items.map((i) => i.day))).toEqual(new Set([1, 2]));
+    const acts = it.items.reduce((s, i) => s + (i.estCostInr ?? 0), 0);
+    const transport = it.legs.reduce((s, l) => s + l.costInr, 0);
+    expect(it.totals.activitiesInr).toBe(acts);
+    expect(it.totals.transportInr).toBe(transport);
+    expect(it.totals.totalInr).toBe(acts + transport);
+    expect(it.totals.co2g).toBe(it.legs.reduce((s, l) => s + l.co2g, 0));
+    expect(it.totals.co2AllCabG).toBeGreaterThanOrEqual(it.totals.co2g);
+    expect(it.withinBudget).toBe(it.totals.totalInr <= 3300);
+    expect(it.legs.length).toBeGreaterThan(0);
+    // night legs with safety high: no bus, no >500 m walk segment
+    for (const l of it.legs.filter((x) => x.departAt >= "21:00")) expect(l.chosenMode).not.toBe("bus");
+  });
+
+  it("party size multiplies activities; legs connect consecutive landmarks", async () => {
+    const { constraints } = await parseRequest({ text: "we are 3 friends, 1 day, history and food", city: null });
+    const r = await buildPlan(constraints);
+    const perHead = r.itinerary.items.reduce((s, i) => s + (i.estCostInr ?? 0), 0);
+    expect(r.itinerary.totals.activitiesInr).toBe(perHead * 3);
+    for (const l of r.itinerary.legs) expect(l.fromLandmarkId).not.toBe(l.toLandmarkId);
+  });
+
+  it("delhi (no seed) falls back to a Bengaluru plan with a warning", async () => {
+    const { constraints } = await parseRequest({ text: "Delhi 1 day trip", city: null });
+    const r = await buildPlan(constraints);
+    expect(r.itinerary.city).toBe("bengaluru");
+    expect(r.itinerary.warnings.join(" ")).toMatch(/delhi/i);
+  });
+
+  it("rebudget on the real plan: lowering never increases cost, < 50 ms", async () => {
+    const { itinerary } = await priyaPlan();
+    const t0 = performance.now();
+    const r = rebudget({ itinerary, newBudgetInr: 1800, preference: "balanced" });
+    expect(performance.now() - t0).toBeLessThan(50);
+    expect(RebudgetResponse.safeParse(r).success).toBe(true);
+    expect(r.itinerary.totals.totalInr).toBeLessThanOrEqual(itinerary.totals.totalInr);
+    expect(r.savedInr).toBe(-r.diff.reduce((s, d) => s + d.deltaInr, 0));
+    expect(r.savedInr).toBe(itinerary.totals.totalInr - r.itinerary.totals.totalInr);
+  });
+});
+
+describe("buildPlan (LLM draft)", () => {
+  it("drops unknown IDs, overwrites costs from seed, adds stay bookends", async () => {
+    const draft = {
+      provider: "mock",
+      data: {
+        items: [
+          { day: 1, order: 1, timeSlot: "morning_peak", title: "Lalbagh", placeLandmarkId: "lalbagh", kind: "visit", estCostInr: 9999, note: "Go early" },
+          { day: 1, order: 2, timeSlot: "midday", title: "Fake place", placeLandmarkId: "atlantis", kind: "visit", estCostInr: 50, note: null },
+          { day: 1, order: 3, timeSlot: "night", title: "VV Puram", placeLandmarkId: "vv_puram", kind: "food", estCostInr: 1, note: null },
+          { day: 5, order: 1, timeSlot: "midday", title: "Out of range", placeLandmarkId: "cubbon_park", kind: "visit", estCostInr: 0, note: null },
+        ],
+      },
+    };
+    generateStructured.mockReset().mockImplementation(async (o: { feature: string }) => (o.feature === "plan" ? draft : null));
+    const { constraints } = await parseRequest({ text: "1 day in bangalore, budget 2000", city: null });
+    const r = await buildPlan(constraints);
+    expect(r.source).toBe("live");
+    const titles = r.itinerary.items.map((i) => i.placeLandmarkId);
+    expect(titles).not.toContain("atlantis");
+    expect(titles).not.toContain("cubbon_park");
+    expect(r.itinerary.items[0].kind).toBe("stay");
+    expect(r.itinerary.items.at(-1)!.kind).toBe("stay");
+    const lalbagh = r.itinerary.items.find((i) => i.placeLandmarkId === "lalbagh")!;
+    expect(lalbagh.estCostInr).toBe(30);
+  });
+
+  it("falls back to the template when a day is empty after validation", async () => {
+    generateStructured.mockReset().mockImplementation(async (o: { feature: string }) => (o.feature === "plan" ? { provider: "mock", data: { items: [] } } : null));
+    const { constraints } = await parseRequest({ text: "2 days in bangalore", city: null });
+    expect((await buildPlan(constraints)).source).toBe("fallback");
+  });
+});
+
+describe("buildPlan (arrival leg)", () => {
+  it("airport → Indiranagar at 22:00: arrival leg departs at the stated time", async () => {
+    generateStructured.mockReset().mockResolvedValue(null);
+    const { constraints } = await parseRequest({ text: "Airport to Indiranagar hostel at 10 pm, cheapest safe option", city: null });
+    const r = await buildPlan(constraints);
+    expect(r.itinerary.legs[0]).toMatchObject({ fromLandmarkId: "blr_airport", toLandmarkId: "indiranagar", departAt: "22:00" });
+    expect(r.itinerary.legs[1].departAt).toBe("09:30");
+  });
+});

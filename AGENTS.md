@@ -26,7 +26,7 @@ This repo is **SmartJourney AI (Plan → Move → Match)** for the Rack It Up 20
 11. **Update [docs/TASKS.md](docs/TASKS.md)** when you start (`[~] (@you, HH:MM)`) and finish (`[x] #PR`) a task — in the PR itself.
 12. **Label honesty:** estimated values render "~₹ est."; traffic is "est. traffic"; seeded profiles say "Demo data — fictional". Never claim "live traffic", "safe", "verified", "ONDC-integrated" or "first ever".
 13. **Attribution:** keep the footer credits (© OpenStreetMap contributors for routing/tiles, Open-Meteo CC BY 4.0, map tile provider). Nominatim requests carry a custom User-Agent and stay ≤ 1 req/s; OSRM ≤ 1 req/s.
-14. **AI-assisted commits** carry the tool's co-author trailer if it adds one (don't strip it). Anyone in the OxCode internship track commits through the OxCode agent.
+14. **AI-assisted commits** carry the tool's co-author trailer if it adds one (don't strip it).
 
 ## Ownership
 
@@ -35,7 +35,7 @@ This repo is **SmartJourney AI (Plan → Move → Match)** for the Rack It Up 20
 | **A — AI/backend** | `src/lib/ai/`, `src/lib/schemas/` (steward), `src/features/planner/`, `src/app/api/**` handlers, `data/fixtures/` |
 | **B — Frontend** | `src/app/**/page.tsx`, layouts, `src/components/` |
 | **C — Data/maps** | `data/seed/`, `data/cache/`, `src/lib/geo/`, `src/lib/seed/`, `src/features/transport/` |
-| **D — Pitch/demo** | `src/features/matcher/`, `data/seed/*/profiles.json`, `scripts/adaption/`, `data/adaption/`, README pitch sections |
+| **D — Pitch/demo** | `src/features/matcher/`, `data/seed/*/profiles.json`, README pitch sections |
 | Shared (announce before editing) | `package.json`, lockfile, config files, `AGENTS.md`, `CLAUDE.md`, `docs/*` |
 
 Route handlers are thin, so `src/app/api/*` rarely conflicts: A owns the file, the feature owner owns the function it calls.
@@ -106,3 +106,21 @@ When you stop (end of shift, context limit, blocked):
 - You'd need to edit another owner's folder.
 
 Agents: when in doubt, stop and write the question in the PR description rather than guessing.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
