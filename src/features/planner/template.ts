@@ -1,5 +1,6 @@
 import { haversineKm } from "@/lib/geo/haversine";
 import type { Constraints, ItineraryItem, TimeSlot } from "@/lib/schemas";
+import { slotForTime } from "./fallback";
 
 /**
  * Deterministic template planner (no LLM, no I/O). Seed data is passed in so
@@ -133,7 +134,16 @@ export function assembleDays(c: Constraints, seed: PlannerSeed, activitiesByDay:
       order++;
     };
     if (day === 1 && arrivesAtHub && origin) {
-      push({ timeSlot: "morning_peak", title: `Arrive at ${origin.name}`, placeLandmarkId: origin.id, kind: "transit", estCostInr: 0, costEstimated: false, note: null });
+      const lateArrival = c.departAt !== null && c.departAt >= "17:00";
+      push({
+        timeSlot: c.departAt ? slotForTime(c.departAt) : "morning_peak",
+        title: `Arrive at ${origin.name}`,
+        placeLandmarkId: origin.id,
+        kind: "transit",
+        estCostInr: 0,
+        costEstimated: false,
+        note: lateArrival ? `Arrives ${c.departAt}, the evening before day 1's sightseeing` : null,
+      });
     }
     push({
       timeSlot: "morning_peak",

@@ -79,12 +79,14 @@ export function MoveView({ initial }: { initial: MoveInitial }) {
     }
   }
 
-  const ran = useRef(false);
+  // Run once on arrival (StrictMode mounts twice in dev; the cleanup cancels the first run).
   useEffect(() => {
-    if (ran.current) return;
-    ran.current = true;
-    void compare();
-    return () => ctrl.current?.abort();
+    // Deferred so state updates happen in a callback, not the effect body.
+    const t = setTimeout(() => void compare(), 0);
+    return () => {
+      clearTimeout(t);
+      ctrl.current?.abort();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

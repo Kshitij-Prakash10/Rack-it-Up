@@ -148,8 +148,10 @@ export async function buildLegs(
       const from = dayItems[k - 1].placeLandmarkId!;
       const to = dayItems[k].placeLandmarkId!;
       if (from === to) continue;
-      const departAt = legDepartAt(dayItems[k], prevDepart);
-      prevDepart = departAt;
+      const arrival = day === 1 && k === 1 && dayItems[0].kind === "transit";
+      // the arrival leg runs at the user's stated time (e.g. 22:00 the night before) and doesn't shift the day
+      const departAt: string = arrival ? (c.departAt ?? SLOT_TIMES[dayItems[0].timeSlot]) : legDepartAt(dayItems[k], prevDepart);
+      if (!arrival) prevDepart = departAt;
       pairs.push({ id: `leg-d${day}-${++n}`, day, from, to, departAt });
     }
   }

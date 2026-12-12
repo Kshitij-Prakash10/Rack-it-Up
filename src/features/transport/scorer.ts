@@ -302,7 +302,7 @@ function finalize(ctx: LegContext, d: Draft): TransportOption {
   }
 
   const rainy = ctx.precipProbability !== null && ctx.precipProbability > RAIN_THRESHOLD;
-  const rainExposed = d.segs.some((s) => s.mode === "auto") || d.id === "walk" || walkMeters > NIGHT_WALK_SEGMENT_M;
+  const rainExposed = d.segs.some((s) => s.mode === "auto") || d.id === "walk" || longWalkMeters > 0;
 
   return {
     id: d.id,
@@ -340,13 +340,21 @@ export function buildOptions(ctx: LegContext): TransportOption[] {
 
 export const costMid = (o: Pick<TransportOption, "costMinInr" | "costMaxInr">) => (o.costMinInr + o.costMaxInr) / 2;
 
-/** Min-max normalizer over the given values; 0 when all equal; never NaN; clamped to [0, 1]. */
-export function normalizer(values: number[]): (x: number) => number {
+/**
+ * Smallest spread treated as a full 0→1 difference. Plain min-max blows a ₹10
+ * or 3-minute gap up to the whole range on legs with few options; with these
+ * floors a 900 m daytime walk isn't beaten by a ₹36 auto just because it's
+ * 5 minutes slower. Design choice (ARCHITECTURE §4.2 "tune with tests").
+ */
+export const MIN_SPAN = { cost: 50, minutes: 20, co2g: 500, walkMeters: 1500 } as const;
+
+/** Min-max normalizer over the given values (span floored at `minSpan`); 0 when all equal; never NaN; clamped to [0, 1]. */
+export function normalizer(values: number[], minSpan = 0): (x: number) => number {
   const finite = values.filter(Number.isFinite);
   if (finite.length === 0) return () => 0;
   const min = Math.min(...finite);
   const max = Math.max(...finite);
-  const span = max - min;
+  const span = max - min <= 1e-9 ? 0 : Math.max(max - min, minSpan);
   return (x) => {
     if (!Number.isFinite(x) || span <= 1e-9) return 0;
     return Math.min(1, Math.max(0, (x - min) / span));
@@ -370,10 +378,10 @@ export function rankOptions(options: TransportOption[], ctx: Pick<LegContext, "c
   const w = effectiveWeights(ctx);
   const pool = options.filter((o) => !o.excluded);
   const base = pool.length ? pool : options;
-  const nCost = normalizer(base.map(costMid));
-  const nTime = normalizer(base.map((o) => o.minutes));
-  const nCo2 = normalizer(base.map((o) => o.co2g));
-  const nWalk = normalizer(base.map((o) => o.walkMeters));
+  const nCost = normalizer(base.map(costMid), MIN_SPAN.cost);
+  const nTime = normalizer(base.map((o) => o.minutes), MIN_SPAN.minutes);
+  const nCo2 = normalizer(base.map((o) => o.co2g), MIN_SPAN.co2g);
+  const nWalk = normalizer(base.map((o) => o.walkMeters), MIN_SPAN.walkMeters);
   const maxMult = maxTrafficMultiplier(ctx.city);
 
   const scored = options.map((o) => {

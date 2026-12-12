@@ -1,0 +1,139 @@
+import { describe, expect, it } from "vitest";
+import { TransportRequest, type TransportOption } from "@/lib/schemas";
+import { compareLeg } from "./index";
+import { buildOptions, effectiveWeights, normalizer, rankOptions, scoreLeg, type LegContext } from "./scorer";
+
+const leg = (over: Partial<TransportRequest> = {}) =>
+  TransportRequest.parse({ city: "bengaluru", fromLandmarkId: "blr_airport", toLandmarkId: "indiranagar", departAt: "22:00", ...over });
+
+/** Short synthetic leg with no landmarks (no metro/airport bus). */
+const shortCtx = (over: Partial<LegContext> = {}): LegContext => ({
+  city: "bengaluru",
+  departAt: "14:00",
+  preference: "balanced",
+  safety: "standard",
+  partySize: 1,
+  from: { lat: 12.97, lon: 77.6, landmark: null },
+  to: { lat: 12.977, lon: 77.6, landmark: null },
+  road: { km: 0.9, minutesFreeFlow: 2.5 },
+  walkKm: 0.9,
+  precipProbability: null,
+  ...over,
+});
+
+const byId = (opts: TransportOption[], id: string) => opts.find((o) => o.id === id)!;
+
+describe("ranking on the hero leg Airport → Indiranagar", () => {
+  it("#5 cheapest ranks bus/metro above cab (22:00 and midday)", async () => {
+    for (const departAt of ["22:00", "13:00"]) {
+      const r = await compareLeg(leg({ preference: "cheapest", departAt }));
+      const transit = r.options.filter((o) => !o.excluded && (o.modes.includes("bus") || o.modes.includes("metro")));
+      expect(transit.length).toBeGreaterThan(0);
+      const cab = byId(r.options, "cab");
+      expect(Math.min(...transit.map((o) => o.rank))).toBeLessThan(cab.rank);
+      expect(r.options[0].modes).toContain("bus");
+    }
+  });
+
+  it("#6 fastest at 03:00 (multiplier 1.0) ranks cab first", async () => {
+    const r = await compareLeg(leg({ preference: "fastest", departAt: "03:00" }));
+    expect(r.options[0].id).toBe("cab");
+    expect(r.recommendedId).toBe("cab");
+    expect(byId(r.options, "cab").trafficMultiplier).toBe(1);
+  });
+
+  it("offers several modes, never a bike taxi, metro absent at the airport, all numbers finite", async () => {
+    const r = await compareLeg(leg());
+    expect(r.options.map((o) => o.id)).toEqual(expect.arrayContaining(["airport_bus", "auto", "cab"]));
+    expect(r.options.some((o) => /bike/i.test(o.label))).toBe(false);
+    for (const o of r.options) {
+      for (const v of [o.score, o.costMinInr, o.costMaxInr, o.minutes, o.co2g, o.walkMeters]) expect(Number.isFinite(v)).toBe(true);
+      expect(Number.isInteger(o.costMinInr) && Number.isInteger(o.costMaxInr) && Number.isInteger(o.co2g)).toBe(true);
+      expect(o.costMinInr).toBeLessThanOrEqual(o.costMaxInr);
+    }
+    expect(r.options.map((o) => o.rank)).toEqual(r.options.map((_, i) => i + 1));
+    expect(r.estTrafficLabel).toBe("est. traffic");
+  });
+
+  it("night auto fare is 1.5× the day fare for the same distance", async () => {
+    const night = byId((await compareLeg(leg({ departAt: "23:00" }))).options, "auto");
+    const day = byId((await compareLeg(leg({ departAt: "13:00" }))).options, "auto");
+    expect(night.costMinInr).toBe(Math.round(day.costMinInr * 1.5));
+  });
+});
+
+describe("penalties & exclusions", () => {
+  it("#7 night penalty: a walk segment > 500 m after 21:00 lowers its rank", () => {
+    const day = scoreLeg(shortCtx({ departAt: "14:00" }));
+    const night = scoreLeg(shortCtx({ departAt: "22:30" }));
+    const walkDay = byId(day, "walk");
+    const walkNight = byId(night, "walk");
+    expect(walkDay.rank).toBe(1);
+    expect(walkNight.penalties.nightWalk).toBeGreaterThan(0);
+    expect(walkNight.rank).toBeGreaterThan(walkDay.rank);
+  });
+
+  it("walk over 3 km is excluded and ranked last", () => {
+    const opts = scoreLeg(shortCtx({ road: { km: 4.5, minutesFreeFlow: 11 }, walkKm: 4.2 }));
+    const walk = byId(opts, "walk");
+    expect(walk.excluded).toBe(true);
+    expect(walk.excludedReason).toMatch(/3 km/);
+    expect(walk.rank).toBe(opts.length);
+  });
+
+  it("metro is excluded outside service hours", () => {
+    const ctx = async (departAt: string) => byId((await compareLeg(leg({ fromLandmarkId: "majestic", departAt }))).options, "metro");
+    return Promise.all([ctx("09:00"), ctx("23:30")]).then(([day, late]) => {
+      expect(day.excluded).toBe(false);
+      expect(late.excluded).toBe(true);
+    });
+  });
+
+  it("rain > 60% flips the ranking away from auto/walk", () => {
+    const ctx = shortCtx({ road: { km: 2.5, minutesFreeFlow: 7 }, walkKm: 2.4 });
+    const dry = scoreLeg(ctx);
+    const wet = scoreLeg({ ...ctx, precipProbability: 85 });
+    expect(["auto", "walk"]).toContain(dry[0].id);
+    expect(["auto", "walk"]).not.toContain(wet[0].id);
+    expect(byId(wet, "auto").penalties.rain).toBe(0.2);
+    expect(byId(scoreLeg({ ...ctx, precipProbability: 40 }), "auto").penalties.rain).toBe(0);
+  });
+
+  it("safety high / night doubles the safety weight; weights sum to 1", () => {
+    const day = effectiveWeights({ city: "bengaluru", departAt: "14:00", preference: "balanced", safety: "standard" });
+    const high = effectiveWeights({ city: "bengaluru", departAt: "14:00", preference: "balanced", safety: "high" });
+    const night = effectiveWeights({ city: "bengaluru", departAt: "22:00", preference: "balanced", safety: "standard" });
+    for (const w of [day, high, night]) expect(Object.values(w).reduce((a, b) => a + b, 0)).toBeCloseTo(1, 9);
+    expect(high.safety).toBeGreaterThan(day.safety);
+    expect(night.safety).toBeCloseTo(high.safety, 9);
+  });
+});
+
+describe("normalization", () => {
+  it("#8 all-equal values do not produce NaN", () => {
+    const n = normalizer([5, 5, 5]);
+    expect(n(5)).toBe(0);
+    expect(normalizer([])(3)).toBe(0);
+    const base = buildOptions(shortCtx());
+    const clones = base.map((o) => ({ ...o, costMinInr: 50, costMaxInr: 50, minutes: 10, co2g: 100, walkMeters: 0, trafficMultiplier: 1, penalties: { nightWalk: 0, nightBus: 0, rain: 0 } }));
+    const ranked = rankOptions(clones, shortCtx());
+    for (const o of ranked) expect(Number.isNaN(o.score)).toBe(false);
+    expect(ranked.every((o) => o.score === 0)).toBe(true);
+  });
+
+  it("tie-break: lower cost midpoint, then fewer minutes", () => {
+    const [a] = buildOptions(shortCtx());
+    const mk = (id: string, cost: number, minutes: number) => ({ ...a, id, costMinInr: cost, costMaxInr: cost, minutes, co2g: 0, walkMeters: 0, excluded: false, penalties: { nightWalk: 0, nightBus: 0, rain: 0 } });
+    // cost +₹30 (0.6 of the ₹50 floor × 0.35) exactly offsets −14 min (0.7 of the 20 min floor × 0.30) → equal scores
+    const ranked = rankOptions([mk("slow_cheap", 10, 34), mk("fast_dear", 40, 20)], shortCtx());
+    expect(ranked[0].score).toBe(ranked[1].score);
+    expect(ranked[0].id).toBe("slow_cheap");
+  });
+
+  it("same origin and destination yields a single zero-cost walk", async () => {
+    const r = await compareLeg(leg({ fromLandmarkId: "mg_road", toLandmarkId: "mg_road" }));
+    expect(r.options).toHaveLength(1);
+    expect(r.options[0].costMinInr).toBe(0);
+    expect(r.recommendedId).toBe("walk");
+  });
+});

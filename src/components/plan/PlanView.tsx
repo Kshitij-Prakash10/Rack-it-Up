@@ -94,12 +94,14 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
   }
 
   // Auto-run once when arriving with ?q=
-  const autoRan = useRef(false);
   useEffect(() => {
-    if (autoRan.current || !initialQuery) return;
-    autoRan.current = true;
-    void run(initialQuery);
-    return () => ctrl.current?.abort();
+    if (!initialQuery) return;
+    // Deferred so state updates happen in a callback, not the effect body.
+    const t = setTimeout(() => void run(initialQuery), 0);
+    return () => {
+      clearTimeout(t);
+      ctrl.current?.abort();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

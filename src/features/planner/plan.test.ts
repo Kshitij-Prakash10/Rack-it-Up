@@ -98,3 +98,13 @@ describe("buildPlan (LLM draft)", () => {
     expect((await buildPlan(constraints)).source).toBe("fallback");
   });
 });
+
+describe("buildPlan (arrival leg)", () => {
+  it("airport → Indiranagar at 22:00: arrival leg departs at the stated time", async () => {
+    generateStructured.mockReset().mockResolvedValue(null);
+    const { constraints } = await parseRequest({ text: "Airport to Indiranagar hostel at 10 pm, cheapest safe option", city: null });
+    const r = await buildPlan(constraints);
+    expect(r.itinerary.legs[0]).toMatchObject({ fromLandmarkId: "blr_airport", toLandmarkId: "indiranagar", departAt: "22:00" });
+    expect(r.itinerary.legs[1].departAt).toBe("09:30");
+  });
+});
