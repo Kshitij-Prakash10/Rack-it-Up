@@ -16,6 +16,7 @@ export const en = {
     plan: "Plan",
     move: "Move",
     match: "Match",
+    account: "Account",
   },
   prefs: {
     language: "Language",

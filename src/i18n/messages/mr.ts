@@ -12,6 +12,7 @@ export const mr: Messages = {
     plan: "प्लॅन",
     move: "प्रवास",
     match: "सोबती",
+    account: "खाते",
   },
   prefs: {
     language: "भाषा",

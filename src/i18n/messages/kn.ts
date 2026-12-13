@@ -12,6 +12,7 @@ export const kn: Messages = {
     plan: "ಯೋಜನೆ",
     move: "ಪ್ರಯಾಣ",
     match: "ಜೊತೆಗಾರರು",
+    account: "ಖಾತೆ",
   },
   prefs: {
     language: "ಭಾಷೆ",
