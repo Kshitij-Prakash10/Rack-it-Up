@@ -1,23 +1,30 @@
 import type { Metadata } from "next";
 import { MoveView } from "@/components/move/MoveView";
-import { firstParam, isHHMM } from "@/components/format";
+import { parseMoveParams } from "@/components/move/params";
+import type { SourceNames } from "@/components/move/labels";
+import { firstParam } from "@/components/format";
+import { getTariffs } from "@/lib/seed/load";
 
 export const metadata: Metadata = {
   title: "Move",
   description: "Compare metro, bus, auto, cab and walking for one trip on fare, time, estimated traffic and CO2.",
 };
 
-const ID = /^[a-z0-9_-]{1,64}$/;
+// Publisher names for the fare sources, so option cards don't show raw seed IDs.
+const SOURCE_NAMES: SourceNames = Object.fromEntries(
+  getTariffs("bengaluru").sources.map((s) => [s.id, { publisher: s.publisher, title: s.title }]),
+);
 
 export default async function MovePage(props: PageProps<"/move">) {
   const sp = await props.searchParams;
-  const from = firstParam(sp.from);
-  const to = firstParam(sp.to);
-  const at = firstParam(sp.at);
-  const initial = {
-    from: from && ID.test(from) ? from : "blr_airport",
-    to: to && ID.test(to) ? to : "indiranagar",
-    at: isHHMM(at) ? at : "22:00",
-  };
-  return <MoveView key={`${initial.from}|${initial.to}|${initial.at}`} initial={initial} />;
+  const initial = parseMoveParams({
+    from: firstParam(sp.from),
+    to: firstParam(sp.to),
+    at: firstParam(sp.at),
+    party: firstParam(sp.party),
+    pref: firstParam(sp.pref),
+    safety: firstParam(sp.safety),
+  });
+  const key = [initial.from, initial.to, initial.at, initial.partySize, initial.preference, initial.safety].join("|");
+  return <MoveView key={key} initial={initial} sourceNames={SOURCE_NAMES} />;
 }

@@ -16,9 +16,9 @@
   --color-metro-soft: #efe6f8;
   --color-auto: #ffc93c;
   --color-auto-deep: #b98500;
-  --color-leaf: #1e8a4c;
+  --color-leaf: #176b3b; /* 5.74:1 on leaf-soft, 6.56:1 on white (WCAG AA) */
   --color-leaf-soft: #e3f4ea;
-  --color-signal: #d7263d;
+  --color-signal: #b81f33; /* 5.46:1 on signal-soft, 6.40:1 on white (WCAG AA) */
   --color-signal-soft: #fde8eb;
   --color-bus: #c2410c;
   --font-sans: var(--font-instrument);

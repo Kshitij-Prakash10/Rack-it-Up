@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { computeSplit } from "@/features/matcher/split";
+import { CAPACITY, computeSplit } from "@/features/matcher/split";
 import type { AgeBand, Gender, MatchRequestInput, MatchResponse, Split, TravelStyle, Vehicle } from "@/lib/schemas";
 import { errorMessage, isAbort, postJson } from "../api";
 import { useLandmarks } from "../landmarks";
@@ -139,6 +139,11 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
       })
     : null;
   const cheaper = split && split.perHeadMaxInr < split.bestSoloInr;
+  // The split seats you plus as many top companions as the vehicle holds.
+  const seatsForOthers = split ? split.riders - 1 : 0;
+  const fitNote = split && companions.length > seatsForOthers
+    ? `Top ${seatsForOthers} fit ${split.vehicle === "auto" ? "an auto" : "a cab"} with you (${CAPACITY[split.vehicle]} seats), so the split is for ${split.riders} riders.`
+    : null;
   const fromL = data ? byId(data.from) : undefined;
   const meetingPoint = fromL?.publicPickup
     ? `the official pickup point at ${fromL.name}`
@@ -230,7 +235,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
 
         <Card className="space-y-4 p-4">
           <h2 className="text-lg font-bold">About you</h2>
-          <p className="-mt-3 text-sm text-ink-soft">Used only to rank matches. Others see your first name and college, nothing else.</p>
+          <p className="-mt-3 text-sm text-ink-soft">Used only to rank matches. In the real app, others would see only your first name and college.</p>
           <Segmented label="Age" value={ageBand} options={AGE_BANDS} onChange={setAgeBand} />
           <Segmented label="Gender" value={gender} options={GENDERS} onChange={setGender} />
           <Toggle
@@ -321,9 +326,12 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
                 </div>
               </section>
 
-              <h2 className="text-xl font-extrabold">
-                {companions.length} {companions.length === 1 ? "student" : "students"} on your route
-              </h2>
+              <div role="status">
+                <h2 className="text-xl font-extrabold">
+                  {companions.length} {companions.length === 1 ? "student" : "students"} on your route
+                </h2>
+                {fitNote ? <p className="text-sm text-ink-soft">{fitNote}</p> : null}
+              </div>
               <ul className="grid gap-3 md:grid-cols-3">
                 {companions.map((c) => (
                   <CompanionCard key={c.profileId} c={c} meetingPoint={meetingPoint} onShare={share} onBlock={() => block(c.profileId)} />
@@ -332,7 +340,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
             </>
           ) : (
             <Card className="p-5 text-center">
-              <p className="font-semibold">No available demo profiles on this route within ±{windowMinutes} min.</p>
+              <p role="status" className="font-semibold">No available demo profiles on this route within ±{windowMinutes} min.</p>
               <p className="mt-1 text-sm text-ink-soft">Widen the time window, try a nearby landmark, or turn off the same-gender filter.</p>
             </Card>
           )}

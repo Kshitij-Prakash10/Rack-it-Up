@@ -1,7 +1,21 @@
-import type { TransportOption } from "@/lib/schemas";
+import type { TransportOption, TransportResponse } from "@/lib/schemas";
 import { Badge, EstBadge } from "../ui";
 import { formatCo2, formatInrRange, formatMeters, formatMinutes } from "../format";
+import { publisherNames, routingAwareFareBadge, type SourceNames } from "./labels";
 import { ModeStrip } from "./ModeStrip";
+
+function FareBadge({ option, routingSource }: { option: TransportOption; routingSource: TransportResponse["routingSource"] }) {
+  switch (routingAwareFareBadge(option, routingSource)) {
+    case "est":
+      return <EstBadge />;
+    case "tariff":
+      return <Badge tone="leaf" title="Published tariff on road distance">tariff</Badge>;
+    case "tariff-est-distance":
+      return <Badge tone="auto" title="Published tariff applied to a straight-line distance estimate">tariff · est. distance</Badge>;
+    default:
+      return null;
+  }
+}
 
 function PenaltyChips({ p }: { p: TransportOption["penalties"] }) {
   const chips: Array<{ k: string; label: string; title: string }> = [];
@@ -20,8 +34,15 @@ function PenaltyChips({ p }: { p: TransportOption["penalties"] }) {
   );
 }
 
-export function OptionCard({ option, recommended }: { option: TransportOption; recommended: boolean }) {
+export function OptionCard({ option, recommended, routingSource, sourceNames }: {
+  option: TransportOption;
+  recommended: boolean;
+  routingSource: TransportResponse["routingSource"];
+  sourceNames: SourceNames;
+}) {
   const o = option;
+  const publishers = publisherNames(o.sources, sourceNames);
+  const sourceTitles = o.sources.map((id) => (sourceNames[id] ? `${sourceNames[id].publisher}: ${sourceNames[id].title}` : id)).join("\n");
   return (
     <li
       className={`rounded-[16px] border bg-card p-3.5 sm:p-4 ${
@@ -42,7 +63,7 @@ export function OptionCard({ option, recommended }: { option: TransportOption; r
         <div className="shrink-0 text-right">
           <p className="font-display text-xl font-extrabold leading-tight">{formatInrRange(o.costMinInr, o.costMaxInr)}</p>
           <div className="mt-0.5 flex justify-end gap-1">
-            {o.costEstimated ? <EstBadge /> : <Badge tone="leaf" title="From published tariff">tariff</Badge>}
+            <FareBadge option={o} routingSource={routingSource} />
           </div>
         </div>
       </div>
@@ -79,8 +100,8 @@ export function OptionCard({ option, recommended }: { option: TransportOption; r
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
           <PenaltyChips p={o.penalties} />
           {o.sources.length > 0 ? (
-            <span className="text-xs text-ink-soft" title={o.sources.join("\n")}>
-              Sources: {o.sources.join(", ")}
+            <span className="text-xs text-ink-soft" title={sourceTitles}>
+              Sources: {publishers.join(", ")}
             </span>
           ) : null}
         </div>

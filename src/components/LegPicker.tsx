@@ -3,7 +3,7 @@
 import type { LandmarkLite } from "./landmarks";
 
 const selectCls =
-  "w-full appearance-none rounded-xl border border-line bg-card px-3 py-2.5 pr-8 text-[15px] font-medium text-ink focus:border-metro focus:outline-none";
+  "w-full appearance-none rounded-xl border border-line bg-card px-3 py-2.5 pr-8 text-[15px] font-medium text-ink focus:border-metro";
 
 function LandmarkSelect({ id, label, value, onChange, landmarks, className = "" }: { id: string; label: string; value: string; onChange: (v: string) => void; landmarks: LandmarkLite[]; className?: string }) {
   const known = landmarks.some((l) => l.id === value);
@@ -62,7 +62,7 @@ export function LegPicker({
 }
 
 export const fieldLabel = "mb-1 block text-sm font-medium text-ink-soft";
-export const inputCls = "w-full rounded-xl border border-line bg-card px-3 py-2.5 text-[15px] font-medium text-ink focus:border-metro focus:outline-none";
+export const inputCls = "w-full rounded-xl border border-line bg-card px-3 py-2.5 text-[15px] font-medium text-ink focus:border-metro";
 
 /** Segmented control (radio group) */
 export function Segmented<T extends string>({
