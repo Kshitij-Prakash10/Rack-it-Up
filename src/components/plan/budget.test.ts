@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { budgetStatus, budgetUsedPct, groupLabel } from "./budget";
+import { budgetSliderRange, budgetStatus, budgetUsedPct, groupLabel } from "./budget";
 
 describe("budgetStatus", () => {
   it("reports exact overage even inside the API's 10% tolerance", () => {
@@ -17,6 +17,17 @@ describe("budgetStatus", () => {
   });
   it("reports infeasible plans far over budget", () => {
     expect(budgetStatus(2925, 1800)).toEqual({ kind: "over", overInr: 1125 });
+  });
+});
+
+describe("budgetSliderRange", () => {
+  it("snaps an off-step budget to the range input's grid", () => {
+    expect(budgetSliderRange(3050)).toEqual({ min: 900, max: 4600, step: 100, initialValue: 3100 });
+    expect(budgetSliderRange(1975)).toEqual({ min: 600, max: 2950, step: 50, initialValue: 2000 });
+  });
+
+  it("keeps tiny positive budgets inside the range", () => {
+    expect(budgetSliderRange(1)).toEqual({ min: 50, max: 100, step: 50, initialValue: 50 });
   });
 });
 

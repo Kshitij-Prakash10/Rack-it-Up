@@ -86,7 +86,7 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 - [x] **T23 Planner UI** · B · deps: T05, T22 · 3h
   - Constraint chips, day-by-day list, legs clickable → comparison card, totals, offline badge.
   - ✅ Hero steps 1–2 work end-to-end on prod. **= M2 exit.**
-- [~] **T50 Hero landing and Plan UI audit fixes** · B · (@Codex, 11:29 IST) — Airport example, Compare context, estimate labels, demo badge, and budget slider.
+- [x] **T50 Hero landing and Plan UI audit fixes** · B · #10 — Airport example, Compare context, estimate labels, demo badge, and budget slider.
 - [ ] **T24 Hero fixtures v1** · A · deps: T18, T19, T22 · 45m
   - Save schema-valid live responses for hero prompts to `data/fixtures/`.
   - ✅ Fixture validation test passes.
