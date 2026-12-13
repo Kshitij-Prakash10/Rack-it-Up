@@ -1,3 +1,4 @@
+import { demoMode } from "@/lib/ai/providers";
 import { NextResponse } from "next/server";
 import { TransportRequest } from "@/lib/schemas";
 import { errorResponse, parseBody } from "@/lib/http/respond";
@@ -12,7 +13,8 @@ export async function POST(req: Request) {
   const body = await parseBody(req, TransportRequest);
   if (!body.ok) return body.response;
   try {
-    const result = await compareLeg(body.data, { network: true, withReason: true });
+    const online = !demoMode();
+    const result = await compareLeg(body.data, { network: online, withReason: online });
     return NextResponse.json(result);
   } catch (err) {
     if (err instanceof TransportInputError) return errorResponse(400, err.code, err.message);

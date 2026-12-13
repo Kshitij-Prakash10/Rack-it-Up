@@ -1,24 +1,65 @@
 import "server-only";
 import { generateText, Output } from "ai";
 import type { z } from "zod";
-import { providerChain } from "./providers";
+import { demoMode, providerChain, type ResolvedModel } from "./providers";
 
-/**
- * The ONLY entry point for model calls. Callers always get either a
- * schema-valid result or null — never an exception — and must then use
- * their own deterministic fallback (rule-based parser, template, fixture).
- *
- * Policy (docs/ARCHITECTURE.md §6): timeout per attempt, one retry with the
- * validation error appended, then the next provider in the chain.
- */
-
-const TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS ?? 18000);
 const cache = new Map<string, unknown>();
 const CACHE_MAX = 200;
+// Leave room for routing (up to 6s) and deterministic fallbacks on 30s routes.
+const STRUCTURED_BUDGET_MS = 18_000;
+const REASON_BUDGET_MS = 12_000;
 
-function remember(key: string, value: unknown) {
-  if (cache.size >= CACHE_MAX) cache.delete(cache.keys().next().value as string);
-  cache.set(key, value);
+function retryable(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  if ("statusCode" in error && typeof error.statusCode === "number") {
+    return error.statusCode === 429 || (error.statusCode >= 500 && error.statusCode < 600);
+  }
+  return /429|5\d\d|rate limit|overloaded|validation|schema|parse|NoObjectGenerated/i.test(error.name + " " + error.message);
+}
+
+type Attempt<T> = (provider: ResolvedModel, signal: AbortSignal) => Promise<T | null>;
+
+/** Null from an attempt means validation failed. Share one deadline across
+ * retries and providers, reserving time for the fallback when configured. */
+async function runWithFallback<T>(key: string, budgetMs: number, timeoutMs: number | undefined, run: Attempt<T>): Promise<T | null> {
+  if (demoMode()) return null;
+  if (cache.has(key)) return cache.get(key) as T;
+
+  const deadline = performance.now() + budgetMs;
+  const configured = timeoutMs ?? Number(process.env.AI_TIMEOUT_MS);
+  const attemptLimit = Number.isFinite(configured) && configured > 0 ? configured : budgetMs;
+  const providers = providerChain();
+  for (const [index, provider] of providers.entries()) {
+    const now = performance.now();
+    const providerDeadline = now + (deadline - now) / (providers.length - index);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const remaining = providerDeadline - performance.now();
+      if (remaining <= 0) break;
+      const controller = new AbortController();
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      // Race the abort as well, so a provider ignoring cancellation cannot
+      // hold the caller past the deadline.
+      const timeout = new Promise<null>((resolve) => {
+        timer = setTimeout(() => {
+          controller.abort();
+          resolve(null);
+        }, Math.min(attemptLimit, remaining));
+      });
+      try {
+        const result = await Promise.race([run(provider, controller.signal), timeout]);
+        if (controller.signal.aborted) break;
+        if (result === null) continue;
+        if (cache.size >= CACHE_MAX) cache.delete(cache.keys().next().value as string);
+        cache.set(key, result);
+        return result;
+      } catch (error) {
+        if (controller.signal.aborted || !retryable(error)) break;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+  }
+  return null;
 }
 
 export interface StructuredResult<T> {
@@ -31,54 +72,35 @@ export async function generateStructured<S extends z.ZodType>(opts: {
   schema: S;
   system: string;
   prompt: string;
-  /** extra business validation; return an error message to trigger a retry */
   check?: (data: z.infer<S>) => string | null;
   timeoutMs?: number;
 }): Promise<StructuredResult<z.infer<S>> | null> {
-  const key = `${opts.feature}::${opts.system.length}::${opts.prompt}`;
-  if (cache.has(key)) return cache.get(key) as StructuredResult<z.infer<S>>;
-
-  for (const { name, model } of providerChain()) {
-    let prompt = opts.prompt;
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const { output } = await generateText({
-          model,
-          system: opts.system,
-          prompt,
-          output: Output.object({ schema: opts.schema }),
-          abortSignal: AbortSignal.timeout(opts.timeoutMs ?? TIMEOUT_MS),
-          maxRetries: 0,
-          temperature: 0.3,
-        });
-        const parsed = opts.schema.safeParse(output);
-        if (!parsed.success) {
-          prompt = `${opts.prompt}\n\nYour previous answer failed validation: ${parsed.error.message.slice(0, 500)}. Return valid JSON only.`;
-          continue;
-        }
-        const problem = opts.check?.(parsed.data) ?? null;
-        if (problem) {
-          prompt = `${opts.prompt}\n\nYour previous answer was rejected: ${problem}. Fix it.`;
-          continue;
-        }
-        const result = { data: parsed.data, provider: name };
-        remember(key, result);
-        return result;
-      } catch (err) {
-        console.warn(`[ai] ${opts.feature} via ${name} failed (attempt ${attempt + 1}):`, (err as Error).message?.slice(0, 200));
-        // timeouts / 4xx: go straight to the next provider; 429/5xx get one retry
-        const msg = String((err as Error).message ?? "");
-        if (!/429|5\d\d|rate|overloaded|validation|schema|parse/i.test(msg)) break;
-      }
+  const key = JSON.stringify(["structured", opts.feature, opts.system, opts.prompt]);
+  let prompt = opts.prompt;
+  return runWithFallback(key, STRUCTURED_BUDGET_MS, opts.timeoutMs, async ({ name, model }, signal) => {
+    const { output } = await generateText({
+      model,
+      system: opts.system,
+      prompt,
+      output: Output.object({ schema: opts.schema }),
+      abortSignal: signal,
+      maxRetries: 0,
+      temperature: 0.3,
+    });
+    const parsed = opts.schema.safeParse(output);
+    if (!parsed.success) {
+      prompt = `${opts.prompt}\n\nYour previous answer failed validation: ${parsed.error.message.slice(0, 500)}. Return valid JSON only.`;
+      return null;
     }
-  }
-  return null;
+    const problem = opts.check?.(parsed.data);
+    if (problem) {
+      prompt = `${opts.prompt}\n\nYour previous answer was rejected: ${problem}. Fix it.`;
+      return null;
+    }
+    return { data: parsed.data, provider: name };
+  });
 }
 
-/**
- * Short grounded prose (1–2 sentences). `validate` should reject text that
- * mentions numbers not present in the supplied facts.
- */
 export async function generateReason(opts: {
   feature: string;
   system: string;
@@ -86,32 +108,20 @@ export async function generateReason(opts: {
   validate?: (text: string) => boolean;
   timeoutMs?: number;
 }): Promise<{ text: string; provider: string } | null> {
-  const key = `reason::${opts.feature}::${opts.prompt}`;
-  if (cache.has(key)) return cache.get(key) as { text: string; provider: string };
-
-  for (const { name, model } of providerChain()) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const { text } = await generateText({
-          model,
-          system: opts.system,
-          prompt: opts.prompt,
-          abortSignal: AbortSignal.timeout(opts.timeoutMs ?? Math.min(TIMEOUT_MS, 12000)),
-          maxRetries: 0,
-          temperature: 0.4,
-        });
-        const clean = text.trim().replace(/^["']|["']$/g, "");
-        if (!clean || clean.length > 400 || (opts.validate && !opts.validate(clean))) continue;
-        const result = { text: clean, provider: name };
-        remember(key, result);
-        return result;
-      } catch (err) {
-        console.warn(`[ai] reason ${opts.feature} via ${name} failed:`, (err as Error).message?.slice(0, 200));
-        break;
-      }
-    }
-  }
-  return null;
+  const key = JSON.stringify(["reason", opts.feature, opts.system, opts.prompt]);
+  return runWithFallback(key, REASON_BUDGET_MS, opts.timeoutMs, async ({ name, model }, signal) => {
+    const { text } = await generateText({
+      model,
+      system: opts.system,
+      prompt: opts.prompt,
+      abortSignal: signal,
+      maxRetries: 0,
+      temperature: 0.4,
+    });
+    const clean = text.trim().replace(/^["']|["']$/g, "");
+    if (!clean || clean.length > 400 || (opts.validate && !opts.validate(clean))) return null;
+    return { text: clean, provider: name };
+  });
 }
 
 export function aiConfigured(): boolean {
