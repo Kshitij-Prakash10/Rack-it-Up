@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Baloo_Tamma_2, Baloo_Tammudu_2, Bricolage_Grotesque, Instrument_Sans, Mukta, Mukta_Malar } from "next/font/google";
-import { AuthProvider } from "@/components/auth/AuthProvider";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { I18nProvider } from "@/i18n/client";
@@ -75,13 +74,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${body.variable} ${devanagari.variable} ${kannada.variable} ${tamil.variable} ${telugu.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <AuthProvider>
-          <I18nProvider locale={locale}>
-            <Header theme={theme} />
-            <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-6 pt-6 sm:pt-10">{children}</main>
-            <Footer />
-          </I18nProvider>
-        </AuthProvider>
+        <I18nProvider locale={locale}>
+          <Header theme={theme} />
+          <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-6 pt-6 sm:pt-10">{children}</main>
+          <Footer />
+        </I18nProvider>
       </body>
     </html>
   );

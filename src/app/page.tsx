@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LandingPromptGate } from "@/components/LandingPromptGate";
+import { LandingPrompt } from "@/components/LandingPrompt";
 import { getMessages } from "@/i18n/server";
 
 const STEPS = [
@@ -184,7 +184,7 @@ export default async function Home() {
             </p>
 
             <div className="mt-6">
-              <LandingPromptGate />
+              <LandingPrompt />
             </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-ink-soft">
@@ -453,8 +453,8 @@ export default async function Home() {
             Ready to plan your next trip?
           </h2>
           <p className="mt-1 text-sm text-ink-soft">
-            Create your free account or log in to save preferences and start planning, comparing,
-            and splitting rides.
+            No account needed: plan, compare and split rides as a guest. Sign up or log in if you
+            want an account.
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5">

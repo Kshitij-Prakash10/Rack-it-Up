@@ -12,9 +12,9 @@ Built for **Rack It Up 2026** (48-hour online hackathon by Rack'Em / Karma Enter
 
 ---
 
-## The problem
+## The problem statement :
 
-Travellers in India use several apps for one trip, and none of them answers the small daily question: *"Metro, bus, auto or cab — which is cheapest, fast enough and sensible at 10 pm, and why?"* Every operator app shows its own inventory. Maps shows routes, but it doesn't weigh your budget, the time of day, safety and CO2 together across operators. Cheap, safe options are hardest to find for students and solo women. The original brief is in [docs/PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md).
+A traveller in India uses several apps for one trip, and none of them answers the small daily question: *"Metro, bus, auto or cab — which is cheapest, fast enough and sensible at 10 pm, and why?"* Every operator app shows its own inventory. Maps shows routes, but it doesn't weigh your budget, the time of day, safety and CO2 together across operators. Cheap, safe options are hardest to find for students and solo women. The original brief is in [docs/PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md).
 
 Meet **Priya**: 20, a student from Indore, landing at Bengaluru airport at 10 pm with ₹3,000 for two days.
 
@@ -114,7 +114,7 @@ The app deploys as-is: no `vercel.json` and no build settings to change. It buil
    | `GOOGLE_GENERATIVE_AI_API_KEY` / `GROQ_API_KEY` / `OPENAI_API_KEY` / `OPENROUTER_API_KEY` | Optional, one or two | Turns on live AI parsing and explanations. Without one, the UI says "AI offline — rule-based mode". |
    | `AI_PROVIDER`, `AI_MODEL`, `AI_FALLBACK_PROVIDER`, `AI_FALLBACK_MODEL` | Optional | Pin a provider/model and a fallback. Empty means the first key found. |
    | `AI_TIMEOUT_MS` | Optional | LLM timeout, default `18000`. |
-   | `AUTH_DATABASE_URL` + `AUTH_DATABASE_TOKEN` | Optional, for sign-in | A hosted libSQL/Turso database (`libsql://…` URL and its token). A `file:` URL is ignored on Vercel because its disk is read-only, so accounts stay off. |
+   | `AUTH_DATABASE_URL` + `AUTH_DATABASE_TOKEN` (or `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN`) | Optional, for sign-in | A hosted libSQL/Turso database (`libsql://…` URL and its token). The `TURSO_*` names, which Turso's Vercel integration creates, also work; `AUTH_*` wins if both are set. A `file:` URL is ignored on Vercel because its disk is read-only, so accounts stay off. |
    | `DEMO_MODE` | Optional | `true` serves saved fixture answers with no LLM calls, a safe mode for a live demo. |
    | `RATE_LIMIT_PER_10MIN` | Optional | Per-IP API limit, default `60`. Sign-in attempts are capped at 10. |
    | `OSRM_BASE_URL`, `ORS_API_KEY`, `GEOCODER_USER_AGENT` | Optional | Routing overrides. The defaults use the public OSRM server. |

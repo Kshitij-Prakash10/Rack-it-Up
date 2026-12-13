@@ -14,11 +14,20 @@ const DUMMY_HASH = Buffer.alloc(64);
 
 let database: Promise<Client> | undefined;
 
+// AUTH_DATABASE_* wins; TURSO_* are the names Turso's Vercel integration creates.
+function databaseUrl() {
+  return (process.env.AUTH_DATABASE_URL?.trim() || process.env.TURSO_DATABASE_URL?.trim()) ?? "";
+}
+
+function databaseToken() {
+  return (process.env.AUTH_DATABASE_TOKEN?.trim() || process.env.TURSO_AUTH_TOKEN?.trim()) || undefined;
+}
+
 export function accountsEnabled() {
-  const url = process.env.AUTH_DATABASE_URL?.trim();
+  const url = databaseUrl();
   if (!url) return false;
   if (url.startsWith("file:")) return process.env.VERCEL !== "1";
-  return /^(libsql|https):\/\//.test(url) && Boolean(process.env.AUTH_DATABASE_TOKEN);
+  return /^(libsql|https):\/\//.test(url) && Boolean(databaseToken());
 }
 
 export async function initializeAccounts(db: Client) {
@@ -41,7 +50,7 @@ export async function initializeAccounts(db: Client) {
 export function accountDatabase() {
   if (!accountsEnabled()) throw new Error("Accounts database is disabled");
   if (!database) {
-    const db = createClient({ url: process.env.AUTH_DATABASE_URL!.trim(), authToken: process.env.AUTH_DATABASE_TOKEN });
+    const db = createClient({ url: databaseUrl(), authToken: databaseToken() });
     database = initializeAccounts(db).then(() => db).catch((error: unknown) => {
       db.close();
       database = undefined;
