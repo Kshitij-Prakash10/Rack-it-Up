@@ -59,7 +59,7 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 - [x] **T15 Transport scorer** · C · deps: T09, T12, T14 · 3h
   - Pure `scorer.ts` + `facts.ts`: options incl. combos (bus + last-mile auto, metro + walk), min-max normalization, preference weights, night/rain penalties, exclusions, tie-break.
   - ✅ ≥8 Vitest tests (ARCHITECTURE §4.5 #5–8) green; ranks 5 modes for Airport → Indiranagar. **= M1 exit.**
-- [~] **T53 (audit) Transport night rules and reason accuracy** · C · 11:31 IST — scorer, fares, grounded explanations and input bounds.
+- [x] **T53 (audit) Transport night rules and reason accuracy** · C · #12 — scorer, fares, grounded explanations and input bounds, verified locally.
 - [x] **T16 AI client** · A · deps: T04 · 2.5h
   - `lib/ai/client.ts`: AI SDK `generateText` + `Output.object`; timeout; 1 retry (429/5xx/validation); fallback provider; fixture; `source` field; in-memory LRU.
   - ✅ With no keys set, returns fixture + `source: "fixture"`; with key, live result validated.
