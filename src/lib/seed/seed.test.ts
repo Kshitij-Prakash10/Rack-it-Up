@@ -63,6 +63,12 @@ describe("resolveLandmark", () => {
   it.each([
     ["airport", "blr_airport"],
     ["KIA", "blr_airport"],
+    ["Kempegowda airport", "blr_airport"],
+    ["Hebbal", "hebbal"],
+    ["Silk Board", "silk_board"],
+    ["Marathahalli", "marathahalli"],
+    ["BTM", "btm_layout"],
+    ["BTM Layout", "btm_layout"],
     ["indiranagar hostel", "indiranagar"],
     ["Indiranagar Hostel", "indiranagar"],
     ["indranagar", "indiranagar"],
@@ -78,6 +84,7 @@ describe("resolveLandmark", () => {
 
   it("returns null for unknown text", () => {
     expect(resolveLandmark("bengaluru", "eiffel tower")).toBeNull();
+    expect(resolveLandmark("bengaluru", "Kempegowda")).toBeNull();
     expect(resolveLandmark("bengaluru", "")).toBeNull();
     expect(resolveLandmark("delhi", "airport")).toBeNull();
   });
