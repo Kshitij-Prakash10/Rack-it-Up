@@ -12,6 +12,7 @@ export const te: Messages = {
     plan: "ప్లాన్",
     move: "ప్రయాణం",
     match: "తోడు",
+    account: "ఖాతా",
   },
   prefs: {
     language: "భాష",

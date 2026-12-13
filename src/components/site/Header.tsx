@@ -7,7 +7,7 @@ import { useI18n } from "@/i18n/client";
 import { LogoMark } from "./Logo";
 import { LanguagePicker, ThemeToggle } from "./Preferences";
 
-const STOPS = ["plan", "move", "match"] as const;
+const STOPS = ["plan", "move", "match", "account"] as const;
 
 export function Header({ theme }: { theme: Theme | null }) {
   const pathname = usePathname();
@@ -22,14 +22,14 @@ export function Header({ theme }: { theme: Theme | null }) {
           </span>
         </Link>
 
-        {/* Nav drawn as a transit line: Plan → Move → Match */}
+        {/* Keep the transit links and account accessible on narrow screens. */}
         <nav aria-label={t.nav.main} className="relative order-last flex w-full justify-center sm:order-none sm:w-auto">
           <div className="relative">
           <div aria-hidden className="absolute left-4 right-4 top-1/2 h-[3px] -translate-y-1/2 rounded bg-metro/25" />
-          <ol className="relative flex items-center gap-1.5 sm:gap-3">
+          <ol className="relative flex flex-wrap items-center justify-center gap-1.5 sm:gap-3">
             {STOPS.map((s) => {
               const href = `/${s}`;
-              const active = pathname?.startsWith(href);
+              const active = pathname === href || (s === "account" && (pathname === "/login" || pathname === "/signup"));
               return (
                 <li key={s}>
                   <Link
@@ -39,7 +39,7 @@ export function Header({ theme }: { theme: Theme | null }) {
                       active ? "border-ink bg-auto text-on-auto" : "border-metro/30 bg-paper text-ink-soft hover:border-metro hover:text-metro"
                     }`}
                   >
-                    <span aria-hidden className={`h-2 w-2 rounded-full ${active ? "bg-on-auto" : "bg-metro/50"}`} />
+                    <span aria-hidden className={`hidden h-2 w-2 shrink-0 rounded-full sm:inline-block ${active ? "bg-on-auto" : "bg-metro/50"}`} />
                     {t.nav[s]}
                   </Link>
                 </li>

@@ -12,6 +12,7 @@ export const ta: Messages = {
     plan: "திட்டம்",
     move: "பயணம்",
     match: "துணை",
+    account: "கணக்கு",
   },
   prefs: {
     language: "மொழி",

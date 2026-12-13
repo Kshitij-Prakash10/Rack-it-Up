@@ -96,6 +96,12 @@ pnpm typecheck && pnpm lint && pnpm test
 Pages: `/` (prompt), `/plan` (itinerary + budget slider + CO2), `/move` (ride comparison), `/match` (split the ride).
 API: `GET /api/health`, `GET /api/landmarks`, `POST /api/parse`, `/api/plan`, `/api/plan/rebudget`, `/api/transport`, `/api/match` — contracts in `src/lib/schemas/`.
 
+### Optional accounts
+
+Use `/signup` to create a username and password, or `/login` to sign in. Plan, Move and Match are available to guests. For local testing, run `mkdir -p .data` and set `AUTH_DATABASE_URL=file:./.data/accounts.db` in `.env.local`. The app creates the tables on first use.
+
+On Vercel, set `AUTH_DATABASE_URL` to a hosted libSQL/Turso database URL and `AUTH_DATABASE_TOKEN` to its server-side token. Use a separate database for previews. Accounts stay unavailable when the database settings are missing. Password reset and email recovery are outside this flow.
+
 ### Deploy to Vercel
 
 1. vercel.com → **Add New… → Project** → import `Rack-it-Up` from GitHub. Framework: Next.js (auto-detected); no build settings to change.
