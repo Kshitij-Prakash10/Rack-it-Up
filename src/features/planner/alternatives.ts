@@ -1,6 +1,6 @@
 import { haversineKm } from "@/lib/geo/haversine";
-import { haversineRoute } from "@/lib/geo/route";
-import { getCachedRoute, getLandmark, getTariffs } from "@/lib/seed/load";
+import { offlineRoute } from "@/lib/geo/route";
+import { getLandmark, getTariffs } from "@/lib/seed/load";
 import { scoreLeg } from "@/features/transport/scorer";
 import type { TransportOption } from "@/lib/schemas";
 import type { AlternativesFn, LegAlternative } from "./rebudget";
@@ -20,7 +20,7 @@ export function toAlternative(o: TransportOption): LegAlternative {
     costInr: optionCost(o),
     minutes: Math.round(o.minutes),
     co2g: Math.round(o.co2g),
-    maxWalkM: Math.round(Math.max(0, ...o.segments.filter((s) => s.mode === "walk").map((s) => s.km * 1000))),
+    maxWalkM: Math.max(0, ...o.segments.filter((s) => s.mode === "walk").map((s) => s.km * 1000)),
     hasBus: o.modes.includes("bus"),
     excluded: o.excluded,
   };
@@ -30,8 +30,7 @@ export const defaultAlternatives: AlternativesFn = (leg, { city, partySize }) =>
   const a = getLandmark(city, leg.fromLandmarkId);
   const b = getLandmark(city, leg.toLandmarkId);
   if (!a || !b) return [];
-  const cached = getCachedRoute(city, a.id, b.id, "driving");
-  const road = cached ? { km: cached.km, minutesFreeFlow: cached.minutes } : haversineRoute(city, a, b, "driving");
+  const road = offlineRoute({ city, from: a, to: b, fromId: a.id, toId: b.id, profile: "driving" });
   const walkKm = Math.min(road.km, haversineKm(a, b) * getTariffs(city).detourFactor);
   const options = scoreLeg({
     city,

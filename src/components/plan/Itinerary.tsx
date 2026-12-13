@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import type { Itinerary, ItineraryItem, Leg } from "@/lib/schemas";
+import type { Constraints, Itinerary, ItineraryItem, Leg } from "@/lib/schemas";
 import { EstBadge } from "../ui";
 import { formatCo2, formatInr, formatMinutes, MODE_META, SLOT_LABEL } from "../format";
 
 const KIND_ICON: Record<ItineraryItem["kind"], string> = { visit: "🏛️", food: "🍛", stay: "🛏️", transit: "🚉" };
 
 type Row = { type: "item"; item: ItineraryItem } | { type: "leg"; leg: Leg };
+type CompareConstraints = Pick<Constraints, "partySize" | "preference" | "safety">;
 
 /**
  * Put each leg between the items it connects. Legs arrive in travel order, so
@@ -37,9 +38,13 @@ function rowsForDay(items: ItineraryItem[], legs: Leg[]): Row[] {
   return rows;
 }
 
-function LegRow({ leg, nameOf, highlighted }: { leg: Leg; nameOf: (id: string) => string; highlighted: boolean }) {
+function LegRow({ leg, constraints, nameOf, highlighted }: {
+  leg: Leg;
+  constraints: CompareConstraints;
+  nameOf: (id: string) => string;
+  highlighted: boolean;
+}) {
   const meta = MODE_META[leg.chosenMode];
-  const href = `/move?from=${encodeURIComponent(leg.fromLandmarkId)}&to=${encodeURIComponent(leg.toLandmarkId)}&at=${encodeURIComponent(leg.departAt)}`;
   return (
     <li className="relative pl-11">
       <span aria-hidden className="absolute bottom-0 left-[17px] top-0 w-[5px] rounded" style={{ background: meta.color }} />
@@ -49,12 +54,22 @@ function LegRow({ leg, nameOf, highlighted }: { leg: Leg; nameOf: (id: string) =
           {leg.chosenLabel}
         </span>
         <span className="font-semibold">{formatInr(leg.costInr)}</span>
-        {leg.chosenMode === "cab" || leg.chosenMode === "bus" ? <EstBadge /> : null}
+        {leg.chosenMode !== "walk" ? <EstBadge /> : null}
         <span className="text-ink-soft">{formatMinutes(leg.minutes)}</span>
         <span className="text-ink-soft">{formatCo2(leg.co2g)} CO2</span>
         <span className="text-ink-soft">{leg.departAt}</span>
         <Link
-          href={href}
+          href={{
+            pathname: "/move",
+            query: {
+              from: leg.fromLandmarkId,
+              to: leg.toLandmarkId,
+              at: leg.departAt,
+              party: constraints.partySize,
+              pref: constraints.preference,
+              safety: constraints.safety,
+            },
+          }}
           className="ml-auto text-sm font-semibold text-metro underline-offset-4 hover:underline"
           aria-label={`Compare rides from ${nameOf(leg.fromLandmarkId)} to ${nameOf(leg.toLandmarkId)}`}
         >
@@ -90,7 +105,12 @@ function ItemRow({ item }: { item: ItineraryItem }) {
   );
 }
 
-export function ItineraryView({ itinerary, nameOf, changedLegIds }: { itinerary: Itinerary; nameOf: (id: string) => string; changedLegIds: Set<string> }) {
+export function ItineraryView({ itinerary, constraints, nameOf, changedLegIds }: {
+  itinerary: Itinerary;
+  constraints: CompareConstraints;
+  nameOf: (id: string) => string;
+  changedLegIds: Set<string>;
+}) {
   const days = Array.from(new Set([...itinerary.items.map((i) => i.day), ...itinerary.legs.map((l) => l.day)])).sort((a, b) => a - b);
   if (days.length === 0) return <p className="text-ink-soft">The plan came back empty. Try adding a place or interest to your request.</p>;
 
@@ -112,7 +132,9 @@ export function ItineraryView({ itinerary, nameOf, changedLegIds }: { itinerary:
             </div>
             <ol>
               {rowsForDay(items, legs).map((r) =>
-                r.type === "item" ? <ItemRow key={r.item.id} item={r.item} /> : <LegRow key={r.leg.id} leg={r.leg} nameOf={nameOf} highlighted={changedLegIds.has(r.leg.id)} />,
+                r.type === "item" ? <ItemRow key={r.item.id} item={r.item} /> : (
+                  <LegRow key={r.leg.id} leg={r.leg} constraints={constraints} nameOf={nameOf} highlighted={changedLegIds.has(r.leg.id)} />
+                ),
               )}
             </ol>
           </section>

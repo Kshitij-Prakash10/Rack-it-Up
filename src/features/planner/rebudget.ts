@@ -1,5 +1,6 @@
 import type { DiffEntry, Itinerary, Leg, Mode, Preference, RebudgetRequest, RebudgetResponse } from "@/lib/schemas";
-import { computeTotals, inferPartySize, isNight, isWithinBudget } from "./totals";
+import { isNight } from "@/features/transport/time";
+import { computeTotals, inferPartySize, isWithinBudget } from "./totals";
 import { defaultAlternatives } from "./alternatives";
 
 /**
@@ -27,24 +28,6 @@ export interface LegAlternative {
 
 export type AlternativesFn = (leg: Leg, ctx: { city: Itinerary["city"]; partySize: number }) => LegAlternative[];
 
-function nightUnsafe(leg: Leg, alt: LegAlternative): boolean {
-  return isNight(leg.departAt) && (alt.maxWalkM > 500 || alt.hasBus);
-}
-
-function asAlt(leg: Leg): LegAlternative {
-  return {
-    optionId: leg.chosenOptionId,
-    label: leg.chosenLabel,
-    mode: leg.chosenMode,
-    costInr: leg.costInr,
-    minutes: leg.minutes,
-    co2g: leg.co2g,
-    maxWalkM: 0,
-    hasBus: false,
-    excluded: false,
-  };
-}
-
 function applyAlt(leg: Leg, alt: LegAlternative): Leg {
   return {
     ...leg,
@@ -60,25 +43,34 @@ function applyAlt(leg: Leg, alt: LegAlternative): Leg {
 function reasonFor(fromLabel: string, toLabel: string, day: number, deltaInr: number, deltaMinutes: number, night: boolean): string {
   if (deltaInr < 0) {
     const time = deltaMinutes > 0 ? `, ${deltaMinutes} min longer` : deltaMinutes < 0 ? `, ${-deltaMinutes} min faster` : "";
-    const safe = night ? " Night-safe option kept (no long walks or buses after 21:00)." : "";
-    return `Swapped ${fromLabel} → ${toLabel} on day ${day}: saves ₹${-deltaInr}${time}.${safe}`;
+    const nightNote = night ? " Kept options without long walks or late buses after 21:00." : "";
+    return `Swapped ${fromLabel} → ${toLabel} on day ${day}: saves ₹${-deltaInr}${time}.${nightNote}`;
   }
   return `Upgraded ${fromLabel} → ${toLabel} on day ${day}: ${-deltaMinutes} min faster for ₹${deltaInr} more.`;
 }
 
-export function rebudgetWith(req: RebudgetRequest, alternatives: AlternativesFn): RebudgetResponse {
+export function rebudgetWith(req: RebudgetRequest, alternatives: AlternativesFn, partySize = inferPartySize(req.itinerary)): RebudgetResponse {
   const it = req.itinerary;
   const budget = req.newBudgetInr;
   const preference: Preference = req.preference;
-  const partySize = inferPartySize(it);
+  const currentTotalFits = isWithinBudget(it.totals.totalInr, budget);
+  if (budget === it.budgetInr) {
+    return { itinerary: { ...it, withinBudget: currentTotalFits }, diff: [], savedInr: 0, feasible: currentTotalFits };
+  }
+  if (partySize === null) {
+    const warning = "Can't re-plan this itinerary safely";
+    const warnings = it.warnings.includes(warning) ? it.warnings : [...it.warnings, warning];
+    return { itinerary: { ...it, warnings }, diff: [], savedInr: 0, feasible: currentTotalFits };
+  }
   const original = new Map(it.legs.map((l) => [l.id, l]));
   const legs = it.legs.map((l) => ({ ...l }));
 
-  // candidate options per leg (current option always present)
+  // Night rules constrain alternatives while preserving the original ride as a baseline.
   const options = legs.map((leg) => {
-    const alts = alternatives(leg, { city: it.city, partySize }).filter((a) => !a.excluded);
-    if (!alts.some((a) => a.optionId === leg.chosenOptionId)) alts.push(asAlt(leg));
-    return alts;
+    const night = isNight(it.city, leg.departAt);
+    return alternatives(leg, { city: it.city, partySize }).filter((a) =>
+      !a.excluded && (!night || (a.maxWalkM <= 500 && !a.hasBus)),
+    );
   });
 
   const activities = computeTotals(it.items, [], partySize, 0).activitiesInr;
@@ -91,7 +83,7 @@ export function rebudgetWith(req: RebudgetRequest, alternatives: AlternativesFn)
       let best: { i: number; alt: LegAlternative; ratio: number } | null = null;
       legs.forEach((leg, i) => {
         const cheaper = options[i]
-          .filter((a) => a.costInr < leg.costInr && !nightUnsafe(leg, a))
+          .filter((a) => a.optionId !== leg.chosenOptionId && a.costInr < leg.costInr)
           .sort((a, b) => b.costInr - a.costInr || a.minutes - b.minutes || a.optionId.localeCompare(b.optionId));
         const next = cheaper[0];
         if (!next) return;
@@ -112,7 +104,7 @@ export function rebudgetWith(req: RebudgetRequest, alternatives: AlternativesFn)
         for (const a of options[i]) {
           const extraInr = a.costInr - leg.costInr;
           const savedMin = leg.minutes - a.minutes;
-          if (savedMin < 5 || extraInr <= 0 || extraInr > headroom || nightUnsafe(leg, a)) continue;
+          if (a.optionId === leg.chosenOptionId || savedMin < 5 || extraInr <= 0 || extraInr > headroom) continue;
           const ratio = savedMin / extraInr;
           if (!best || ratio > best.ratio || (ratio === best.ratio && leg.id < legs[best.i].id)) best = { i, alt: a, ratio };
         }
@@ -126,7 +118,7 @@ export function rebudgetWith(req: RebudgetRequest, alternatives: AlternativesFn)
   const diff: DiffEntry[] = [];
   for (const leg of legs) {
     const before = original.get(leg.id)!;
-    if (before.chosenOptionId === leg.chosenOptionId && before.costInr === leg.costInr) continue;
+    if (before.chosenOptionId === leg.chosenOptionId) continue;
     const deltaInr = leg.costInr - before.costInr;
     const deltaMinutes = leg.minutes - before.minutes;
     diff.push({
@@ -138,29 +130,31 @@ export function rebudgetWith(req: RebudgetRequest, alternatives: AlternativesFn)
       toLabel: leg.chosenLabel,
       deltaInr,
       deltaMinutes,
-      reason: reasonFor(before.chosenLabel, leg.chosenLabel, leg.day, deltaInr, deltaMinutes, isNight(leg.departAt)),
+      reason: reasonFor(before.chosenLabel, leg.chosenLabel, leg.day, deltaInr, deltaMinutes, isNight(it.city, leg.departAt)),
     });
   }
 
   const totals = computeTotals(it.items, legs, partySize, it.totals.co2AllCabG);
   const withinBudget = isWithinBudget(totals.totalInr, budget);
-  const warnings = it.warnings.filter((w) => !/budget|skipping/i.test(w));
+  const warnings = it.warnings.filter((w) =>
+    !w.startsWith("Even with the cheapest ") && !w.startsWith("Estimated total ~₹") && !w.startsWith("Adjusted ") && w !== "Can't re-plan this itinerary safely",
+  );
   if (!withinBudget) {
     const priciest = [...it.items]
       .filter((i) => (i.kind === "visit" || i.kind === "food") && (i.estCostInr ?? 0) > 0)
       .sort((a, b) => (b.estCostInr ?? 0) - (a.estCostInr ?? 0))[0];
     const tip = priciest ? ` Skipping ${priciest.title} would save ~₹${(priciest.estCostInr ?? 0) * partySize}.` : "";
-    warnings.push(`Even with the cheapest night-safe legs the trip is ~₹${totals.totalInr}, over your ₹${budget} budget.${tip}`);
+    warnings.push(`Even with the cheapest legs that follow the night rules the trip is ~₹${totals.totalInr}, over your ₹${budget} budget.${tip}`);
   }
 
   return {
     itinerary: { ...it, budgetInr: budget, legs, totals, withinBudget, warnings },
     diff,
-    savedInr: -diff.reduce((s, d) => s + d.deltaInr, 0),
+    savedInr: diff.reduce((s, d) => s - d.deltaInr, 0),
     feasible: withinBudget,
   };
 }
 
-export function rebudget(req: RebudgetRequest): RebudgetResponse {
-  return rebudgetWith(req, defaultAlternatives);
+export function rebudget(req: RebudgetRequest, partySize?: number): RebudgetResponse {
+  return rebudgetWith(req, defaultAlternatives, partySize);
 }

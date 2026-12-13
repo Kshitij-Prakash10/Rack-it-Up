@@ -14,13 +14,13 @@ export function computeTotals(
 }
 
 export function isWithinBudget(totalInr: number, budgetInr: number | null): boolean {
-  return budgetInr === null || totalInr <= 1.1 * budgetInr;
+  return budgetInr === null || totalInr <= budgetInr;
 }
 
-/** Itinerary has no partySize field; recover it from activitiesInr / Σ item costs (≥ 1). */
-export function inferPartySize(it: Itinerary): number {
+/** Recover party size from activitiesInr / Σ item costs. Null means we cannot reprice the legs. */
+export function inferPartySize(it: Itinerary): number | null {
   const perHead = it.items.reduce((s, i) => s + (i.estCostInr ?? 0), 0);
-  if (perHead <= 0) return 1;
+  if (perHead <= 0) return it.legs.length === 0 ? 1 : null;
   return Math.min(6, Math.max(1, Math.round(it.totals.activitiesInr / perHead)));
 }
 
@@ -28,9 +28,4 @@ export function inferPartySize(it: Itinerary): number {
 export function addMinutes(hhmm: string, mins: number): string {
   const total = (((Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5)) + mins) % 1440) + 1440) % 1440;
   return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
-}
-
-export function isNight(hhmm: string): boolean {
-  const h = Number(hhmm.slice(0, 2));
-  return h >= 21 || h < 5;
 }
