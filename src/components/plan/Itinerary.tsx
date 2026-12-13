@@ -68,6 +68,7 @@ function LegRow({ leg, constraints, nameOf, highlighted }: {
               party: constraints.partySize,
               pref: constraints.preference,
               safety: constraints.safety,
+              routing: "plan",
             },
           }}
           className="ml-auto text-sm font-semibold text-metro underline-offset-4 hover:underline"

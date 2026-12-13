@@ -1,7 +1,7 @@
 import { Preference, SafetyPref } from "@/lib/schemas";
 import { isHHMM } from "../format";
 
-/** Initial Move state, read from the Plan "Compare" link (from, to, at, party, pref, safety). */
+/** Initial Move state, including the routing basis from a Plan Compare link. */
 export interface MoveInitial {
   from: string;
   to: string;
@@ -9,6 +9,7 @@ export interface MoveInitial {
   partySize: number;
   preference: Preference;
   safety: SafetyPref;
+  usePlanRouting: boolean;
 }
 
 export const MOVE_DEFAULTS: MoveInitial = {
@@ -18,12 +19,13 @@ export const MOVE_DEFAULTS: MoveInitial = {
   partySize: 1,
   preference: "balanced",
   safety: "high",
+  usePlanRouting: false,
 };
 
 const ID = /^[a-z0-9_-]{1,64}$/;
 
 /** Parse Move query params. Any missing or bad value falls back to its default. */
-export function parseMoveParams(p: Partial<Record<"from" | "to" | "at" | "party" | "pref" | "safety", string | undefined>>): MoveInitial {
+export function parseMoveParams(p: Partial<Record<"from" | "to" | "at" | "party" | "pref" | "safety" | "routing", string | undefined>>): MoveInitial {
   const party = p.party !== undefined && /^\d{1,2}$/.test(p.party) ? Number(p.party) : NaN;
   const pref = Preference.safeParse(p.pref);
   const safety = SafetyPref.safeParse(p.safety);
@@ -34,5 +36,6 @@ export function parseMoveParams(p: Partial<Record<"from" | "to" | "at" | "party"
     partySize: party >= 1 && party <= 6 ? party : MOVE_DEFAULTS.partySize,
     preference: pref.success ? pref.data : MOVE_DEFAULTS.preference,
     safety: safety.success ? safety.data : MOVE_DEFAULTS.safety,
+    usePlanRouting: p.routing === "plan",
   };
 }

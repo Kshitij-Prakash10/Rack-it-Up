@@ -4,13 +4,14 @@ import { publisherNames, routingAwareFareBadge } from "./labels";
 
 describe("parseMoveParams", () => {
   it("reads the Plan Compare link params", () => {
-    expect(parseMoveParams({ from: "majestic", to: "mg_road", at: "09:30", party: "6", pref: "cheapest", safety: "standard" })).toEqual({
+    expect(parseMoveParams({ from: "majestic", to: "mg_road", at: "09:30", party: "6", pref: "cheapest", safety: "standard", routing: "plan" })).toEqual({
       from: "majestic",
       to: "mg_road",
       at: "09:30",
       partySize: 6,
       preference: "cheapest",
       safety: "standard",
+      usePlanRouting: true,
     });
   });
 

@@ -68,7 +68,9 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
       rainCheck: true,
     };
     try {
-      const res = await postJson<TransportResponse>("/api/transport", body, { signal: c.signal });
+      const usePlanRouting = initial.usePlanRouting && from === initial.from && to === initial.to;
+      const endpoint = usePlanRouting ? "/api/transport?routing=plan" : "/api/transport";
+      const res = await postJson<TransportResponse>(endpoint, body, { signal: c.signal });
       setData({ res, from, to, at, partySize });
     } catch (e) {
       if (isAbort(e)) return;

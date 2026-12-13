@@ -15,7 +15,8 @@ export async function POST(req: Request) {
   if (!body.ok) return body.response;
   try {
     const online = !demoMode();
-    const result = await compareLeg(body.data, { network: online, withReason: online });
+    const usePlanRouting = new URL(req.url).searchParams.get("routing") === "plan";
+    const result = await compareLeg(body.data, { network: online && !usePlanRouting, withReason: online });
     return NextResponse.json(result);
   } catch (err) {
     if (err instanceof TransportInputError) return errorResponse(400, err.code, err.message);

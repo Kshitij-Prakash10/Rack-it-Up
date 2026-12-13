@@ -50,7 +50,7 @@ Rules: product on screen within seconds, **no logo intro**; voiceover explains *
 
 **Spoken numbers to avoid** (stale from earlier builds or not on screen): "five options" / "three options" (it's 2), "₹290", "75 min", "₹650 more", "₹602 more", "₹930", "₹588", "₹1,800", "saved ₹420", "saved ₹210", "₹2,979", "₹3,189", "₹2,925", "₹4,374", "₹935", "₹217 each", "₹147–485 each", "62%", "54%", "4.1 kg", "two women", "123 tests", "148 tests", "9:40 pm".
 
-**Recording-mode note:** the numbers above are from localhost, offline mode. Before recording, either (a) **warm the routing cache** (`pnpm dlx tsx src/lib/geo/warmCache.ts` on a laptop with network, commit `data/cache/osrm/bengaluru.json`, redeploy), so Plan, Move and Match agree on prod, or (b) record with **`DEMO_MODE=true`** and say "offline demo mode". Then re-capture every number on prod in that same mode and update this table. **Never mix localhost and prod numbers** in one take: on prod with live OSRM, Move's distances (and so its fares) can differ from the Plan row until the cache is warmed.
+**Recording mode.** The numbers above are from localhost in offline mode. For the same deterministic workflow on Vercel, set **`DEMO_MODE=true`** and say "offline demo mode". Follow the **Compare** link from Plan to keep its routing estimate in Move. Opening Move directly can use live OSRM when demo mode is off. Re-capture every number on the deployed build in the mode you record.
 
 Production notes: keep a second take in the other mode as backup; upload as unlisted (host requirement **UNVERIFIED**) and test the link logged-out.
 

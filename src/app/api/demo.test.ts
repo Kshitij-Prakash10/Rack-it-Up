@@ -7,6 +7,7 @@ import { POST as plan } from "./plan/route";
 import { POST as rebudget } from "./plan/rebudget/route";
 import { POST as transport } from "./transport/route";
 import { POST as match } from "./match/route";
+import { AI_KEY_ENVS } from "@/lib/ai/providers";
 
 vi.mock("server-only", () => ({}));
 
@@ -15,8 +16,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-async function post(handler: (req: Request) => Promise<Response>, body: unknown) {
-  const result = await handler(new Request("http://localhost/", { method: "POST", body: JSON.stringify(body) }));
+async function post(handler: (req: Request) => Promise<Response>, body: unknown, path = "/") {
+  const result = await handler(new Request(new URL(path, "http://localhost"), { method: "POST", body: JSON.stringify(body) }));
   expect(result.status).toBe(200);
   return result.json();
 }
@@ -50,4 +51,24 @@ it("replays all demo intents offline, recomputes edited plans and skips AI, rout
   expect(matches.companions.length).toBeGreaterThan(0);
   expect(matches.companions.every((c) => c.whySource === "template")).toBe(true);
   expect(fetchMock).not.toHaveBeenCalled();
+});
+
+it("keeps Plan comparisons on the planner's distance when live Move routing is enabled", async () => {
+  vi.stubEnv("DEMO_MODE", "false");
+  for (const key of AI_KEY_ENVS) vi.stubEnv(key, "");
+  const fetchMock = vi.fn().mockResolvedValue(
+    Response.json({ code: "Ok", routes: [{ distance: 42_000, duration: 3_000 }] }),
+  );
+  vi.stubGlobal("fetch", fetchMock);
+  const constraints = fixtures[2].constraints;
+  const planned = PlanResponse.parse(await post(plan, { constraints }));
+  const first = planned.itinerary.legs[0];
+  const leg = { city: "bengaluru", fromLandmarkId: first.fromLandmarkId, toLandmarkId: first.toLandmarkId,
+    departAt: first.departAt, preference: constraints.preference, safety: constraints.safety, rainCheck: false };
+  const live = TransportResponse.parse(await post(transport, leg));
+  expect(live.routingSource).toBe("osrm");
+  const linked = TransportResponse.parse(await post(transport, leg, "/api/transport?routing=plan"));
+  const chosen = linked.options.find((option) => option.id === first.chosenOptionId);
+  expect(chosen).toMatchObject({ costMinInr: first.costInr, minutes: first.minutes });
+  expect(fetchMock).toHaveBeenCalledTimes(1);
 });

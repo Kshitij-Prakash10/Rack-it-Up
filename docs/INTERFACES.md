@@ -58,7 +58,7 @@ offlineRoute(q: RouteQuery): RouteResult
 getRoute(q: RouteQuery & { network?: boolean }): Promise<RouteResult>
 ```
 
-The planner prices plan legs offline and its rebudget alternatives with `offlineRoute`, so Plan and rebudget always agree (#11, #14). `/move` calls `/api/transport`, which may use live OSRM on prod; until the routing cache is warmed, Move's km can differ from the Plan row there.
+The planner and its rebudget alternatives use `offlineRoute` (#11, #14). Move uses the same routing basis for a leg opened from Plan by calling `/api/transport?routing=plan`. Standalone Move can use live OSRM and Open-Meteo when demo mode is off.
 
 ## Budget rule (owner A)
 
@@ -66,7 +66,7 @@ The planner prices plan legs offline and its rebudget alternatives with `offline
 
 ## `/move` query params (owner B)
 
-`/move?from=<landmarkId>&to=<landmarkId>&at=HH:MM&party=1..6&pref=balanced|cheapest|fastest|greenest|safest&safety=high|standard`. The Plan's Compare link sets all six from the trip (e.g. `/move?from=blr_airport&to=indiranagar&at=22%3A00&party=1&pref=balanced&safety=high`); `/move` reads them (#15) and falls back to defaults for missing or invalid values.
+`/move?from=<landmarkId>&to=<landmarkId>&at=HH:MM&party=1..6&pref=balanced|cheapest|fastest|greenest|safest&safety=high|standard`. The Plan's Compare link sets these trip values and adds `routing=plan`. Move falls back to defaults for missing or invalid values and uses the Plan routing basis for the linked endpoints.
 
 ## `@/features/matcher` (owner D)
 

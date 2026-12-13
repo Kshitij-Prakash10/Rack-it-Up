@@ -24,7 +24,8 @@ export default async function MovePage(props: PageProps<"/move">) {
     party: firstParam(sp.party),
     pref: firstParam(sp.pref),
     safety: firstParam(sp.safety),
+    routing: firstParam(sp.routing),
   });
-  const key = [initial.from, initial.to, initial.at, initial.partySize, initial.preference, initial.safety].join("|");
+  const key = [initial.from, initial.to, initial.at, initial.partySize, initial.preference, initial.safety, initial.usePlanRouting].join("|");
   return <MoveView key={key} initial={initial} sourceNames={SOURCE_NAMES} />;
 }
