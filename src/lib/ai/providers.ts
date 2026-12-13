@@ -7,7 +7,7 @@ import { createOpenAI } from "@ai-sdk/openai";
 export type ProviderName = "google" | "groq" | "openai" | "openrouter";
 
 const DEFAULT_MODELS: Record<ProviderName, string> = {
-  google: "gemini-2.5-flash-lite",
+  google: "gemini-3.5-flash-lite",
   groq: "llama-3.3-70b-versatile",
   openai: "gpt-4.1-mini",
   openrouter: "meta-llama/llama-3.3-70b-instruct:free",
@@ -21,7 +21,7 @@ const KEY_ENV: Record<ProviderName, string> = {
 };
 
 export interface ResolvedModel {
-  name: string; // "google:gemini-2.5-flash-lite"
+  name: string; // "google:gemini-3.5-flash-lite"
   model: LanguageModel;
 }
 
