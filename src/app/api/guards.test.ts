@@ -103,3 +103,19 @@ it("reports disabled demo mode accurately and preserves key-presence flags", asy
   vi.stubEnv("GROQ_API_KEY", "");
   expect(await health().json()).toMatchObject({ demoMode: false, envPresent: { GROQ_API_KEY: false } });
 });
+
+it("does not reprice legs when the party size cannot be inferred", async () => {
+  const ip = "192.0.2.9";
+  const response0 = await post(plan, { constraints: { ...fixtures[2].constraints, partySize: 3 } }, ip);
+  expect(response0.status).toBe(200);
+  const itinerary = PlanResponse.parse(await response0.json()).itinerary;
+  expect(itinerary.totals.transportInr).toBeGreaterThan(0);
+  const ambiguous = { ...itinerary, items: itinerary.items.map((item) => ({ ...item, estCostInr: 0 })) };
+  const response = await post(rebudget, { itinerary: ambiguous, newBudgetInr: (itinerary.budgetInr ?? 3000) - 500 }, ip);
+  expect(response.status).toBe(200);
+  const result = RebudgetResponse.parse(await response.json());
+  expect(result.diff).toEqual([]);
+  expect(result.itinerary.legs.map((leg) => leg.costInr)).toEqual(itinerary.legs.map((leg) => leg.costInr));
+  expect(result.itinerary.totals.transportInr).toBe(itinerary.totals.transportInr);
+  expect(result.itinerary.warnings).toContain("Can't re-plan this itinerary safely");
+});

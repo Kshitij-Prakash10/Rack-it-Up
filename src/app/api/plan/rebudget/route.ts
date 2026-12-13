@@ -43,7 +43,10 @@ export async function POST(req: Request) {
   }
 
   try {
-    const partySize = inferPartySize(itinerary) ?? 1;
+    const partySize = inferPartySize(itinerary);
+    // Party size unknown: don't reprice per person (it would charge one rider for a group's legs).
+    // The planner refuses to re-plan and echoes the itinerary unchanged with a warning.
+    if (partySize === null) return NextResponse.json(rebudget(body.data));
     const repriced: typeof legs = [];
     let cabCo2g = 0;
     for (const leg of legs) {
