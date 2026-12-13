@@ -1,0 +1,365 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "ooty_station__ooty_bus_stand__driving": {
+   "km": 2.337,
+   "minutes": 3.5
+  },
+  "ooty_station__ooty_charing_cross__driving": {
+   "km": 2.513,
+   "minutes": 3.4
+  },
+  "ooty_station__ooty_botanical__driving": {
+   "km": 3.574,
+   "minutes": 6.4
+  },
+  "ooty_station__ooty_lake__driving": {
+   "km": 0.834,
+   "minutes": 1.6
+  },
+  "ooty_station__ooty_rose_garden__driving": {
+   "km": 2.428,
+   "minutes": 4.0
+  },
+  "ooty_station__ooty_doddabetta__driving": {
+   "km": 9.601,
+   "minutes": 17.3
+  },
+  "ooty_station__ooty_tea_factory__driving": {
+   "km": 5.793,
+   "minutes": 8.4
+  },
+  "ooty_station__ooty_st_stephens__driving": {
+   "km": 1.85,
+   "minutes": 2.8
+  },
+  "ooty_station__ooty_pykara__driving": {
+   "km": 21.326,
+   "minutes": 32.7
+  },
+  "ooty_bus_stand__ooty_station__driving": {
+   "km": 2.68,
+   "minutes": 3.6
+  },
+  "ooty_bus_stand__ooty_charing_cross__driving": {
+   "km": 0.853,
+   "minutes": 1.2
+  },
+  "ooty_bus_stand__ooty_botanical__driving": {
+   "km": 1.913,
+   "minutes": 4.3
+  },
+  "ooty_bus_stand__ooty_lake__driving": {
+   "km": 3.104,
+   "minutes": 3.9
+  },
+  "ooty_bus_stand__ooty_rose_garden__driving": {
+   "km": 1.978,
+   "minutes": 3.5
+  },
+  "ooty_bus_stand__ooty_doddabetta__driving": {
+   "km": 7.941,
+   "minutes": 15.1
+  },
+  "ooty_bus_stand__ooty_tea_factory__driving": {
+   "km": 4.132,
+   "minutes": 6.2
+  },
+  "ooty_bus_stand__ooty_st_stephens__driving": {
+   "km": 0.694,
+   "minutes": 1.2
+  },
+  "ooty_bus_stand__ooty_pykara__driving": {
+   "km": 21.487,
+   "minutes": 32.0
+  },
+  "ooty_charing_cross__ooty_station__driving": {
+   "km": 2.014,
+   "minutes": 3.0
+  },
+  "ooty_charing_cross__ooty_bus_stand__driving": {
+   "km": 1.105,
+   "minutes": 1.8
+  },
+  "ooty_charing_cross__ooty_botanical__driving": {
+   "km": 1.158,
+   "minutes": 3.3
+  },
+  "ooty_charing_cross__ooty_lake__driving": {
+   "km": 2.439,
+   "minutes": 3.3
+  },
+  "ooty_charing_cross__ooty_rose_garden__driving": {
+   "km": 1.313,
+   "minutes": 2.8
+  },
+  "ooty_charing_cross__ooty_doddabetta__driving": {
+   "km": 7.275,
+   "minutes": 14.5
+  },
+  "ooty_charing_cross__ooty_tea_factory__driving": {
+   "km": 3.466,
+   "minutes": 5.6
+  },
+  "ooty_charing_cross__ooty_st_stephens__driving": {
+   "km": 1.171,
+   "minutes": 1.6
+  },
+  "ooty_charing_cross__ooty_pykara__driving": {
+   "km": 21.964,
+   "minutes": 32.5
+  },
+  "ooty_botanical__ooty_station__driving": {
+   "km": 3.148,
+   "minutes": 6.2
+  },
+  "ooty_botanical__ooty_bus_stand__driving": {
+   "km": 2.496,
+   "minutes": 4.9
+  },
+  "ooty_botanical__ooty_charing_cross__driving": {
+   "km": 1.159,
+   "minutes": 3.5
+  },
+  "ooty_botanical__ooty_lake__driving": {
+   "km": 3.572,
+   "minutes": 6.5
+  },
+  "ooty_botanical__ooty_rose_garden__driving": {
+   "km": 2.446,
+   "minutes": 6.0
+  },
+  "ooty_botanical__ooty_doddabetta__driving": {
+   "km": 7.494,
+   "minutes": 16.6
+  },
+  "ooty_botanical__ooty_tea_factory__driving": {
+   "km": 3.686,
+   "minutes": 7.7
+  },
+  "ooty_botanical__ooty_st_stephens__driving": {
+   "km": 2.562,
+   "minutes": 4.7
+  },
+  "ooty_botanical__ooty_pykara__driving": {
+   "km": 23.355,
+   "minutes": 35.6
+  },
+  "ooty_lake__ooty_station__driving": {
+   "km": 0.681,
+   "minutes": 1.5
+  },
+  "ooty_lake__ooty_bus_stand__driving": {
+   "km": 2.968,
+   "minutes": 4.3
+  },
+  "ooty_lake__ooty_charing_cross__driving": {
+   "km": 3.144,
+   "minutes": 4.2
+  },
+  "ooty_lake__ooty_botanical__driving": {
+   "km": 4.204,
+   "minutes": 7.2
+  },
+  "ooty_lake__ooty_rose_garden__driving": {
+   "km": 2.788,
+   "minutes": 4.3
+  },
+  "ooty_lake__ooty_doddabetta__driving": {
+   "km": 10.232,
+   "minutes": 18.0
+  },
+  "ooty_lake__ooty_tea_factory__driving": {
+   "km": 6.423,
+   "minutes": 9.1
+  },
+  "ooty_lake__ooty_st_stephens__driving": {
+   "km": 2.481,
+   "minutes": 3.6
+  },
+  "ooty_lake__ooty_pykara__driving": {
+   "km": 21.956,
+   "minutes": 33.5
+  },
+  "ooty_rose_garden__ooty_station__driving": {
+   "km": 2.344,
+   "minutes": 4.0
+  },
+  "ooty_rose_garden__ooty_bus_stand__driving": {
+   "km": 1.925,
+   "minutes": 3.6
+  },
+  "ooty_rose_garden__ooty_charing_cross__driving": {
+   "km": 1.283,
+   "minutes": 2.8
+  },
+  "ooty_rose_garden__ooty_botanical__driving": {
+   "km": 2.416,
+   "minutes": 6.0
+  },
+  "ooty_rose_garden__ooty_lake__driving": {
+   "km": 2.769,
+   "minutes": 4.3
+  },
+  "ooty_rose_garden__ooty_doddabetta__driving": {
+   "km": 8.163,
+   "minutes": 16.6
+  },
+  "ooty_rose_garden__ooty_tea_factory__driving": {
+   "km": 4.354,
+   "minutes": 7.7
+  },
+  "ooty_rose_garden__ooty_st_stephens__driving": {
+   "km": 1.99,
+   "minutes": 3.4
+  },
+  "ooty_rose_garden__ooty_pykara__driving": {
+   "km": 22.784,
+   "minutes": 34.2
+  },
+  "ooty_doddabetta__ooty_station__driving": {
+   "km": 8.827,
+   "minutes": 16.4
+  },
+  "ooty_doddabetta__ooty_bus_stand__driving": {
+   "km": 7.849,
+   "minutes": 15.0
+  },
+  "ooty_doddabetta__ooty_charing_cross__driving": {
+   "km": 7.208,
+   "minutes": 14.2
+  },
+  "ooty_doddabetta__ooty_botanical__driving": {
+   "km": 7.434,
+   "minutes": 16.5
+  },
+  "ooty_doddabetta__ooty_lake__driving": {
+   "km": 9.251,
+   "minutes": 16.7
+  },
+  "ooty_doddabetta__ooty_rose_garden__driving": {
+   "km": 7.998,
+   "minutes": 16.2
+  },
+  "ooty_doddabetta__ooty_tea_factory__driving": {
+   "km": 4.641,
+   "minutes": 10.1
+  },
+  "ooty_doddabetta__ooty_st_stephens__driving": {
+   "km": 7.915,
+   "minutes": 14.8
+  },
+  "ooty_doddabetta__ooty_pykara__driving": {
+   "km": 28.708,
+   "minutes": 45.7
+  },
+  "ooty_tea_factory__ooty_station__driving": {
+   "km": 5.09,
+   "minutes": 7.7
+  },
+  "ooty_tea_factory__ooty_bus_stand__driving": {
+   "km": 4.113,
+   "minutes": 6.3
+  },
+  "ooty_tea_factory__ooty_charing_cross__driving": {
+   "km": 3.472,
+   "minutes": 5.5
+  },
+  "ooty_tea_factory__ooty_botanical__driving": {
+   "km": 3.697,
+   "minutes": 7.8
+  },
+  "ooty_tea_factory__ooty_lake__driving": {
+   "km": 5.515,
+   "minutes": 8.0
+  },
+  "ooty_tea_factory__ooty_rose_garden__driving": {
+   "km": 4.262,
+   "minutes": 7.5
+  },
+  "ooty_tea_factory__ooty_doddabetta__driving": {
+   "km": 4.713,
+   "minutes": 10.2
+  },
+  "ooty_tea_factory__ooty_st_stephens__driving": {
+   "km": 4.179,
+   "minutes": 6.1
+  },
+  "ooty_tea_factory__ooty_pykara__driving": {
+   "km": 24.972,
+   "minutes": 37.0
+  },
+  "ooty_st_stephens__ooty_station__driving": {
+   "km": 2.134,
+   "minutes": 3.4
+  },
+  "ooty_st_stephens__ooty_bus_stand__driving": {
+   "km": 0.695,
+   "minutes": 1.3
+  },
+  "ooty_st_stephens__ooty_charing_cross__driving": {
+   "km": 0.871,
+   "minutes": 1.2
+  },
+  "ooty_st_stephens__ooty_botanical__driving": {
+   "km": 1.932,
+   "minutes": 4.2
+  },
+  "ooty_st_stephens__ooty_lake__driving": {
+   "km": 2.558,
+   "minutes": 3.6
+  },
+  "ooty_st_stephens__ooty_rose_garden__driving": {
+   "km": 1.997,
+   "minutes": 3.4
+  },
+  "ooty_st_stephens__ooty_doddabetta__driving": {
+   "km": 7.959,
+   "minutes": 15.0
+  },
+  "ooty_st_stephens__ooty_tea_factory__driving": {
+   "km": 4.151,
+   "minutes": 6.1
+  },
+  "ooty_st_stephens__ooty_pykara__driving": {
+   "km": 21.037,
+   "minutes": 31.5
+  },
+  "ooty_pykara__ooty_station__driving": {
+   "km": 21.575,
+   "minutes": 33.1
+  },
+  "ooty_pykara__ooty_bus_stand__driving": {
+   "km": 21.49,
+   "minutes": 32.1
+  },
+  "ooty_pykara__ooty_charing_cross__driving": {
+   "km": 21.665,
+   "minutes": 32.0
+  },
+  "ooty_pykara__ooty_botanical__driving": {
+   "km": 22.726,
+   "minutes": 35.0
+  },
+  "ooty_pykara__ooty_lake__driving": {
+   "km": 22.0,
+   "minutes": 33.4
+  },
+  "ooty_pykara__ooty_rose_garden__driving": {
+   "km": 22.791,
+   "minutes": 34.2
+  },
+  "ooty_pykara__ooty_doddabetta__driving": {
+   "km": 28.753,
+   "minutes": 45.8
+  },
+  "ooty_pykara__ooty_tea_factory__driving": {
+   "km": 24.945,
+   "minutes": 36.9
+  },
+  "ooty_pykara__ooty_st_stephens__driving": {
+   "km": 21.003,
+   "minutes": 31.4
+  }
+ }
+}

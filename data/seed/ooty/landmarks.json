@@ -1,0 +1,12 @@
+[
+  {"id": "ooty_station", "name": "Udhagamandalam Railway Station", "aliases": ["ooty station", "railway station", "station", "toy train", "udhagamandalam station"], "lat": 11.40518, "lon": 76.69635, "area": "Ooty", "kind": "station", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ooty_bus_stand", "name": "Ooty Central Bus Stand", "aliases": ["bus stand", "ooty bus stand"], "lat": 11.41149, "lon": 76.70518, "area": "Ooty", "kind": "bus_stand", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ooty_charing_cross", "name": "Charing Cross", "aliases": ["charing cross", "commercial road", "ooty market"], "lat": 11.41335, "lon": 76.70843, "area": "Charing Cross", "kind": "hostel_area", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ooty_botanical", "name": "Government Botanical Garden", "aliases": ["botanical garden", "botanical gardens"], "lat": 11.41934, "lon": 76.71201, "area": "Ooty", "kind": "park", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ooty_lake", "name": "Ooty Lake", "aliases": ["boat house", "ooty lake"], "lat": 11.40342, "lon": 76.69168, "area": "Ooty", "kind": "attraction", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ooty_rose_garden", "name": "Government Rose Garden", "aliases": ["rose garden"], "lat": 11.40579, "lon": 76.70857, "area": "Ooty", "kind": "park", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ooty_doddabetta", "name": "Doddabetta Peak", "aliases": ["doddabetta", "doddabetta peak"], "lat": 11.40069, "lon": 76.73568, "area": "Ooty", "kind": "attraction", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ooty_tea_factory", "name": "Tea Factory & Museum", "aliases": ["tea factory", "tea museum"], "lat": 11.41174, "lon": 76.7208, "area": "Ooty", "kind": "attraction", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ooty_st_stephens", "name": "St. Stephen's Church", "aliases": ["st stephens church", "st. stephen's church"], "lat": 11.41471, "lon": 76.70223, "area": "Ooty", "kind": "attraction", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ooty_pykara", "name": "Pykara Lake & Falls", "aliases": ["pykara", "pykara falls", "pykara lake"], "lat": 11.46641, "lon": 76.60351, "area": "Ooty", "kind": "attraction", "publicPickup": true, "metroStation": null, "metroAccessKm": null}
+]

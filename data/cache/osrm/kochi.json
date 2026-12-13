@@ -1,0 +1,629 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "cok_airport__cok_ernakulam__driving": {
+   "km": 30.313,
+   "minutes": 36.8
+  },
+  "cok_airport__cok_ksrtc__driving": {
+   "km": 28.971,
+   "minutes": 32.3
+  },
+  "cok_airport__cok_fort_kochi__driving": {
+   "km": 37.248,
+   "minutes": 50.2
+  },
+  "cok_airport__cok_fishing_nets__driving": {
+   "km": 37.056,
+   "minutes": 50.0
+  },
+  "cok_airport__cok_st_francis__driving": {
+   "km": 37.315,
+   "minutes": 50.5
+  },
+  "cok_airport__cok_mattancherry__driving": {
+   "km": 41.555,
+   "minutes": 48.1
+  },
+  "cok_airport__cok_marine_drive__driving": {
+   "km": 29.392,
+   "minutes": 35.0
+  },
+  "cok_airport__cok_folklore__driving": {
+   "km": 34.093,
+   "minutes": 38.1
+  },
+  "cok_airport__cok_kathakali__driving": {
+   "km": 37.193,
+   "minutes": 50.1
+  },
+  "cok_airport__cok_lulu__driving": {
+   "km": 23.091,
+   "minutes": 26.6
+  },
+  "cok_airport__cok_hill_palace__driving": {
+   "km": 34.079,
+   "minutes": 36.1
+  },
+  "cok_airport__cok_cherai__driving": {
+   "km": 26.968,
+   "minutes": 31.3
+  },
+  "cok_ernakulam__cok_airport__driving": {
+   "km": 30.384,
+   "minutes": 37.0
+  },
+  "cok_ernakulam__cok_ksrtc__driving": {
+   "km": 4.905,
+   "minutes": 9.0
+  },
+  "cok_ernakulam__cok_fort_kochi__driving": {
+   "km": 12.834,
+   "minutes": 18.3
+  },
+  "cok_ernakulam__cok_fishing_nets__driving": {
+   "km": 12.808,
+   "minutes": 18.1
+  },
+  "cok_ernakulam__cok_st_francis__driving": {
+   "km": 12.854,
+   "minutes": 18.4
+  },
+  "cok_ernakulam__cok_mattancherry__driving": {
+   "km": 10.19,
+   "minutes": 15.5
+  },
+  "cok_ernakulam__cok_marine_drive__driving": {
+   "km": 2.368,
+   "minutes": 4.9
+  },
+  "cok_ernakulam__cok_folklore__driving": {
+   "km": 5.196,
+   "minutes": 10.6
+  },
+  "cok_ernakulam__cok_kathakali__driving": {
+   "km": 12.327,
+   "minutes": 17.8
+  },
+  "cok_ernakulam__cok_lulu__driving": {
+   "km": 9.365,
+   "minutes": 15.1
+  },
+  "cok_ernakulam__cok_hill_palace__driving": {
+   "km": 9.56,
+   "minutes": 14.1
+  },
+  "cok_ernakulam__cok_cherai__driving": {
+   "km": 28.762,
+   "minutes": 34.6
+  },
+  "cok_ksrtc__cok_airport__driving": {
+   "km": 29.058,
+   "minutes": 32.4
+  },
+  "cok_ksrtc__cok_ernakulam__driving": {
+   "km": 4.691,
+   "minutes": 8.5
+  },
+  "cok_ksrtc__cok_fort_kochi__driving": {
+   "km": 16.096,
+   "minutes": 21.0
+  },
+  "cok_ksrtc__cok_fishing_nets__driving": {
+   "km": 16.071,
+   "minutes": 20.8
+  },
+  "cok_ksrtc__cok_st_francis__driving": {
+   "km": 16.116,
+   "minutes": 21.1
+  },
+  "cok_ksrtc__cok_mattancherry__driving": {
+   "km": 13.453,
+   "minutes": 18.2
+  },
+  "cok_ksrtc__cok_marine_drive__driving": {
+   "km": 6.513,
+   "minutes": 11.3
+  },
+  "cok_ksrtc__cok_folklore__driving": {
+   "km": 5.991,
+   "minutes": 8.2
+  },
+  "cok_ksrtc__cok_kathakali__driving": {
+   "km": 15.59,
+   "minutes": 20.5
+  },
+  "cok_ksrtc__cok_lulu__driving": {
+   "km": 8.058,
+   "minutes": 10.5
+  },
+  "cok_ksrtc__cok_hill_palace__driving": {
+   "km": 5.408,
+   "minutes": 7.1
+  },
+  "cok_ksrtc__cok_cherai__driving": {
+   "km": 30.66,
+   "minutes": 33.2
+  },
+  "cok_fort_kochi__cok_airport__driving": {
+   "km": 44.353,
+   "minutes": 50.6
+  },
+  "cok_fort_kochi__cok_ernakulam__driving": {
+   "km": 12.835,
+   "minutes": 18.1
+  },
+  "cok_fort_kochi__cok_ksrtc__driving": {
+   "km": 16.595,
+   "minutes": 21.1
+  },
+  "cok_fort_kochi__cok_fishing_nets__driving": {
+   "km": 0.192,
+   "minutes": 0.2
+  },
+  "cok_fort_kochi__cok_st_francis__driving": {
+   "km": 0.067,
+   "minutes": 0.2
+  },
+  "cok_fort_kochi__cok_mattancherry__driving": {
+   "km": 2.901,
+   "minutes": 4.5
+  },
+  "cok_fort_kochi__cok_marine_drive__driving": {
+   "km": 7.697,
+   "minutes": 18.0
+  },
+  "cok_fort_kochi__cok_folklore__driving": {
+   "km": 10.385,
+   "minutes": 13.2
+  },
+  "cok_fort_kochi__cok_kathakali__driving": {
+   "km": 0.872,
+   "minutes": 1.1
+  },
+  "cok_fort_kochi__cok_lulu__driving": {
+   "km": 23.353,
+   "minutes": 28.7
+  },
+  "cok_fort_kochi__cok_hill_palace__driving": {
+   "km": 16.223,
+   "minutes": 20.4
+  },
+  "cok_fort_kochi__cok_cherai__driving": {
+   "km": 23.343,
+   "minutes": 30.5
+  },
+  "cok_fishing_nets__cok_airport__driving": {
+   "km": 44.327,
+   "minutes": 50.4
+  },
+  "cok_fishing_nets__cok_ernakulam__driving": {
+   "km": 12.809,
+   "minutes": 18.0
+  },
+  "cok_fishing_nets__cok_ksrtc__driving": {
+   "km": 16.57,
+   "minutes": 20.9
+  },
+  "cok_fishing_nets__cok_fort_kochi__driving": {
+   "km": 0.192,
+   "minutes": 0.2
+  },
+  "cok_fishing_nets__cok_st_francis__driving": {
+   "km": 0.259,
+   "minutes": 0.5
+  },
+  "cok_fishing_nets__cok_mattancherry__driving": {
+   "km": 2.709,
+   "minutes": 4.3
+  },
+  "cok_fishing_nets__cok_marine_drive__driving": {
+   "km": 7.505,
+   "minutes": 17.8
+  },
+  "cok_fishing_nets__cok_folklore__driving": {
+   "km": 10.36,
+   "minutes": 13.1
+  },
+  "cok_fishing_nets__cok_kathakali__driving": {
+   "km": 0.68,
+   "minutes": 0.9
+  },
+  "cok_fishing_nets__cok_lulu__driving": {
+   "km": 23.327,
+   "minutes": 28.5
+  },
+  "cok_fishing_nets__cok_hill_palace__driving": {
+   "km": 16.197,
+   "minutes": 20.3
+  },
+  "cok_fishing_nets__cok_cherai__driving": {
+   "km": 23.151,
+   "minutes": 30.3
+  },
+  "cok_st_francis__cok_airport__driving": {
+   "km": 44.133,
+   "minutes": 50.6
+  },
+  "cok_st_francis__cok_ernakulam__driving": {
+   "km": 12.615,
+   "minutes": 18.2
+  },
+  "cok_st_francis__cok_ksrtc__driving": {
+   "km": 16.375,
+   "minutes": 21.2
+  },
+  "cok_st_francis__cok_fort_kochi__driving": {
+   "km": 0.067,
+   "minutes": 0.2
+  },
+  "cok_st_francis__cok_fishing_nets__driving": {
+   "km": 0.259,
+   "minutes": 0.4
+  },
+  "cok_st_francis__cok_mattancherry__driving": {
+   "km": 2.591,
+   "minutes": 4.6
+  },
+  "cok_st_francis__cok_marine_drive__driving": {
+   "km": 7.764,
+   "minutes": 18.2
+  },
+  "cok_st_francis__cok_folklore__driving": {
+   "km": 10.165,
+   "minutes": 13.3
+  },
+  "cok_st_francis__cok_kathakali__driving": {
+   "km": 0.607,
+   "minutes": 1.2
+  },
+  "cok_st_francis__cok_lulu__driving": {
+   "km": 23.133,
+   "minutes": 28.7
+  },
+  "cok_st_francis__cok_hill_palace__driving": {
+   "km": 16.003,
+   "minutes": 20.5
+  },
+  "cok_st_francis__cok_cherai__driving": {
+   "km": 23.41,
+   "minutes": 30.7
+  },
+  "cok_mattancherry__cok_airport__driving": {
+   "km": 41.709,
+   "minutes": 47.9
+  },
+  "cok_mattancherry__cok_ernakulam__driving": {
+   "km": 10.192,
+   "minutes": 15.5
+  },
+  "cok_mattancherry__cok_ksrtc__driving": {
+   "km": 13.952,
+   "minutes": 18.4
+  },
+  "cok_mattancherry__cok_fort_kochi__driving": {
+   "km": 2.901,
+   "minutes": 4.5
+  },
+  "cok_mattancherry__cok_fishing_nets__driving": {
+   "km": 2.709,
+   "minutes": 4.3
+  },
+  "cok_mattancherry__cok_st_francis__driving": {
+   "km": 2.591,
+   "minutes": 4.6
+  },
+  "cok_mattancherry__cok_marine_drive__driving": {
+   "km": 11.329,
+   "minutes": 17.9
+  },
+  "cok_mattancherry__cok_folklore__driving": {
+   "km": 7.742,
+   "minutes": 10.6
+  },
+  "cok_mattancherry__cok_kathakali__driving": {
+   "km": 2.499,
+   "minutes": 4.1
+  },
+  "cok_mattancherry__cok_lulu__driving": {
+   "km": 20.71,
+   "minutes": 26.0
+  },
+  "cok_mattancherry__cok_hill_palace__driving": {
+   "km": 13.58,
+   "minutes": 17.8
+  },
+  "cok_mattancherry__cok_cherai__driving": {
+   "km": 25.317,
+   "minutes": 33.7
+  },
+  "cok_marine_drive__cok_airport__driving": {
+   "km": 29.41,
+   "minutes": 35.0
+  },
+  "cok_marine_drive__cok_ernakulam__driving": {
+   "km": 2.577,
+   "minutes": 5.3
+  },
+  "cok_marine_drive__cok_ksrtc__driving": {
+   "km": 6.734,
+   "minutes": 11.7
+  },
+  "cok_marine_drive__cok_fort_kochi__driving": {
+   "km": 7.565,
+   "minutes": 17.7
+  },
+  "cok_marine_drive__cok_fishing_nets__driving": {
+   "km": 7.373,
+   "minutes": 17.5
+  },
+  "cok_marine_drive__cok_st_francis__driving": {
+   "km": 7.632,
+   "minutes": 17.9
+  },
+  "cok_marine_drive__cok_mattancherry__driving": {
+   "km": 11.561,
+   "minutes": 18.2
+  },
+  "cok_marine_drive__cok_folklore__driving": {
+   "km": 6.566,
+   "minutes": 13.3
+  },
+  "cok_marine_drive__cok_kathakali__driving": {
+   "km": 7.51,
+   "minutes": 17.5
+  },
+  "cok_marine_drive__cok_lulu__driving": {
+   "km": 8.391,
+   "minutes": 13.1
+  },
+  "cok_marine_drive__cok_hill_palace__driving": {
+   "km": 11.389,
+   "minutes": 16.8
+  },
+  "cok_marine_drive__cok_cherai__driving": {
+   "km": 26.05,
+   "minutes": 30.0
+  },
+  "cok_folklore__cok_airport__driving": {
+   "km": 34.121,
+   "minutes": 38.1
+  },
+  "cok_folklore__cok_ernakulam__driving": {
+   "km": 5.208,
+   "minutes": 10.4
+  },
+  "cok_folklore__cok_ksrtc__driving": {
+   "km": 6.364,
+   "minutes": 8.6
+  },
+  "cok_folklore__cok_fort_kochi__driving": {
+   "km": 10.259,
+   "minutes": 13.4
+  },
+  "cok_folklore__cok_fishing_nets__driving": {
+   "km": 10.234,
+   "minutes": 13.2
+  },
+  "cok_folklore__cok_st_francis__driving": {
+   "km": 10.279,
+   "minutes": 13.4
+  },
+  "cok_folklore__cok_mattancherry__driving": {
+   "km": 7.616,
+   "minutes": 10.6
+  },
+  "cok_folklore__cok_marine_drive__driving": {
+   "km": 6.345,
+   "minutes": 12.8
+  },
+  "cok_folklore__cok_kathakali__driving": {
+   "km": 9.752,
+   "minutes": 12.9
+  },
+  "cok_folklore__cok_lulu__driving": {
+   "km": 13.121,
+   "minutes": 16.2
+  },
+  "cok_folklore__cok_hill_palace__driving": {
+   "km": 5.991,
+   "minutes": 7.9
+  },
+  "cok_folklore__cok_cherai__driving": {
+   "km": 35.724,
+   "minutes": 38.8
+  },
+  "cok_kathakali__cok_airport__driving": {
+   "km": 43.863,
+   "minutes": 50.1
+  },
+  "cok_kathakali__cok_ernakulam__driving": {
+   "km": 12.345,
+   "minutes": 17.7
+  },
+  "cok_kathakali__cok_ksrtc__driving": {
+   "km": 16.105,
+   "minutes": 20.6
+  },
+  "cok_kathakali__cok_fort_kochi__driving": {
+   "km": 0.872,
+   "minutes": 1.2
+  },
+  "cok_kathakali__cok_fishing_nets__driving": {
+   "km": 0.68,
+   "minutes": 1.0
+  },
+  "cok_kathakali__cok_st_francis__driving": {
+   "km": 0.607,
+   "minutes": 1.1
+  },
+  "cok_kathakali__cok_mattancherry__driving": {
+   "km": 2.499,
+   "minutes": 4.0
+  },
+  "cok_kathakali__cok_marine_drive__driving": {
+   "km": 7.642,
+   "minutes": 17.8
+  },
+  "cok_kathakali__cok_folklore__driving": {
+   "km": 9.896,
+   "minutes": 12.7
+  },
+  "cok_kathakali__cok_lulu__driving": {
+   "km": 22.863,
+   "minutes": 28.2
+  },
+  "cok_kathakali__cok_hill_palace__driving": {
+   "km": 15.733,
+   "minutes": 20.0
+  },
+  "cok_kathakali__cok_cherai__driving": {
+   "km": 23.288,
+   "minutes": 30.3
+  },
+  "cok_lulu__cok_airport__driving": {
+   "km": 22.377,
+   "minutes": 25.4
+  },
+  "cok_lulu__cok_ernakulam__driving": {
+   "km": 8.707,
+   "minutes": 14.2
+  },
+  "cok_lulu__cok_ksrtc__driving": {
+   "km": 7.377,
+   "minutes": 9.4
+  },
+  "cok_lulu__cok_fort_kochi__driving": {
+   "km": 22.605,
+   "minutes": 27.9
+  },
+  "cok_lulu__cok_fishing_nets__driving": {
+   "km": 22.579,
+   "minutes": 27.7
+  },
+  "cok_lulu__cok_st_francis__driving": {
+   "km": 22.625,
+   "minutes": 28.0
+  },
+  "cok_lulu__cok_mattancherry__driving": {
+   "km": 19.961,
+   "minutes": 25.1
+  },
+  "cok_lulu__cok_marine_drive__driving": {
+   "km": 7.786,
+   "minutes": 12.3
+  },
+  "cok_lulu__cok_folklore__driving": {
+   "km": 12.499,
+   "minutes": 15.1
+  },
+  "cok_lulu__cok_kathakali__driving": {
+   "km": 22.098,
+   "minutes": 27.4
+  },
+  "cok_lulu__cok_hill_palace__driving": {
+   "km": 12.032,
+   "minutes": 14.5
+  },
+  "cok_lulu__cok_cherai__driving": {
+   "km": 24.087,
+   "minutes": 26.4
+  },
+  "cok_hill_palace__cok_airport__driving": {
+   "km": 34.301,
+   "minutes": 37.1
+  },
+  "cok_hill_palace__cok_ernakulam__driving": {
+   "km": 9.716,
+   "minutes": 13.3
+  },
+  "cok_hill_palace__cok_ksrtc__driving": {
+   "km": 5.778,
+   "minutes": 6.7
+  },
+  "cok_hill_palace__cok_fort_kochi__driving": {
+   "km": 16.291,
+   "minutes": 21.2
+  },
+  "cok_hill_palace__cok_fishing_nets__driving": {
+   "km": 16.265,
+   "minutes": 21.0
+  },
+  "cok_hill_palace__cok_st_francis__driving": {
+   "km": 16.311,
+   "minutes": 21.3
+  },
+  "cok_hill_palace__cok_mattancherry__driving": {
+   "km": 13.648,
+   "minutes": 18.4
+  },
+  "cok_hill_palace__cok_marine_drive__driving": {
+   "km": 11.539,
+   "minutes": 16.1
+  },
+  "cok_hill_palace__cok_folklore__driving": {
+   "km": 6.186,
+   "minutes": 8.4
+  },
+  "cok_hill_palace__cok_kathakali__driving": {
+   "km": 15.784,
+   "minutes": 20.7
+  },
+  "cok_hill_palace__cok_lulu__driving": {
+   "km": 13.083,
+   "minutes": 15.3
+  },
+  "cok_hill_palace__cok_cherai__driving": {
+   "km": 35.686,
+   "minutes": 37.9
+  },
+  "cok_cherai__cok_airport__driving": {
+   "km": 26.992,
+   "minutes": 31.9
+  },
+  "cok_cherai__cok_ernakulam__driving": {
+   "km": 28.761,
+   "minutes": 34.8
+  },
+  "cok_cherai__cok_ksrtc__driving": {
+   "km": 30.663,
+   "minutes": 32.9
+  },
+  "cok_cherai__cok_fort_kochi__driving": {
+   "km": 23.358,
+   "minutes": 30.5
+  },
+  "cok_cherai__cok_fishing_nets__driving": {
+   "km": 23.166,
+   "minutes": 30.3
+  },
+  "cok_cherai__cok_st_francis__driving": {
+   "km": 23.425,
+   "minutes": 30.8
+  },
+  "cok_cherai__cok_mattancherry__driving": {
+   "km": 25.332,
+   "minutes": 33.8
+  },
+  "cok_cherai__cok_marine_drive__driving": {
+   "km": 26.116,
+   "minutes": 30.2
+  },
+  "cok_cherai__cok_folklore__driving": {
+   "km": 35.785,
+   "minutes": 38.7
+  },
+  "cok_cherai__cok_kathakali__driving": {
+   "km": 23.303,
+   "minutes": 30.4
+  },
+  "cok_cherai__cok_lulu__driving": {
+   "km": 23.654,
+   "minutes": 25.4
+  },
+  "cok_cherai__cok_hill_palace__driving": {
+   "km": 35.318,
+   "minutes": 38.0
+  }
+ }
+}

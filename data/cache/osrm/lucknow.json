@@ -1,0 +1,533 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "lko_airport__lko_charbagh__driving": {
+   "km": 11.469,
+   "minutes": 14.2
+  },
+  "lko_airport__lko_alambagh__driving": {
+   "km": 9.918,
+   "minutes": 12.1
+  },
+  "lko_airport__lko_bara_imambara__driving": {
+   "km": 14.437,
+   "minutes": 18.0
+  },
+  "lko_airport__lko_rumi__driving": {
+   "km": 14.935,
+   "minutes": 18.5
+  },
+  "lko_airport__lko_chota_imambara__driving": {
+   "km": 15.458,
+   "minutes": 19.2
+  },
+  "lko_airport__lko_chowk__driving": {
+   "km": 13.412,
+   "minutes": 17.1
+  },
+  "lko_airport__lko_aminabad__driving": {
+   "km": 12.94,
+   "minutes": 16.4
+  },
+  "lko_airport__lko_hazratganj__driving": {
+   "km": 13.916,
+   "minutes": 16.7
+  },
+  "lko_airport__lko_residency__driving": {
+   "km": 14.589,
+   "minutes": 20.2
+  },
+  "lko_airport__lko_ambedkar__driving": {
+   "km": 20.086,
+   "minutes": 24.8
+  },
+  "lko_airport__lko_charbagh_stay__driving": {
+   "km": 11.107,
+   "minutes": 13.2
+  },
+  "lko_charbagh__lko_airport__driving": {
+   "km": 11.469,
+   "minutes": 13.9
+  },
+  "lko_charbagh__lko_alambagh__driving": {
+   "km": 3.075,
+   "minutes": 3.7
+  },
+  "lko_charbagh__lko_bara_imambara__driving": {
+   "km": 5.201,
+   "minutes": 7.6
+  },
+  "lko_charbagh__lko_rumi__driving": {
+   "km": 6.069,
+   "minutes": 7.8
+  },
+  "lko_charbagh__lko_chota_imambara__driving": {
+   "km": 6.21,
+   "minutes": 8.6
+  },
+  "lko_charbagh__lko_chowk__driving": {
+   "km": 4.679,
+   "minutes": 7.6
+  },
+  "lko_charbagh__lko_aminabad__driving": {
+   "km": 2.827,
+   "minutes": 5.0
+  },
+  "lko_charbagh__lko_hazratganj__driving": {
+   "km": 3.803,
+   "minutes": 5.3
+  },
+  "lko_charbagh__lko_residency__driving": {
+   "km": 4.476,
+   "minutes": 8.8
+  },
+  "lko_charbagh__lko_ambedkar__driving": {
+   "km": 9.973,
+   "minutes": 13.4
+  },
+  "lko_charbagh__lko_charbagh_stay__driving": {
+   "km": 0.994,
+   "minutes": 1.8
+  },
+  "lko_alambagh__lko_airport__driving": {
+   "km": 8.394,
+   "minutes": 10.3
+  },
+  "lko_alambagh__lko_charbagh__driving": {
+   "km": 3.915,
+   "minutes": 4.4
+  },
+  "lko_alambagh__lko_bara_imambara__driving": {
+   "km": 8.191,
+   "minutes": 9.3
+  },
+  "lko_alambagh__lko_rumi__driving": {
+   "km": 8.628,
+   "minutes": 9.5
+  },
+  "lko_alambagh__lko_chota_imambara__driving": {
+   "km": 8.769,
+   "minutes": 10.3
+  },
+  "lko_alambagh__lko_chowk__driving": {
+   "km": 7.167,
+   "minutes": 8.4
+  },
+  "lko_alambagh__lko_aminabad__driving": {
+   "km": 5.386,
+   "minutes": 6.6
+  },
+  "lko_alambagh__lko_hazratganj__driving": {
+   "km": 6.362,
+   "minutes": 6.9
+  },
+  "lko_alambagh__lko_residency__driving": {
+   "km": 7.035,
+   "minutes": 10.3
+  },
+  "lko_alambagh__lko_ambedkar__driving": {
+   "km": 12.532,
+   "minutes": 15.0
+  },
+  "lko_alambagh__lko_charbagh_stay__driving": {
+   "km": 3.553,
+   "minutes": 3.4
+  },
+  "lko_bara_imambara__lko_airport__driving": {
+   "km": 14.87,
+   "minutes": 18.0
+  },
+  "lko_bara_imambara__lko_charbagh__driving": {
+   "km": 5.564,
+   "minutes": 7.6
+  },
+  "lko_bara_imambara__lko_alambagh__driving": {
+   "km": 7.34,
+   "minutes": 8.6
+  },
+  "lko_bara_imambara__lko_rumi__driving": {
+   "km": 0.612,
+   "minutes": 1.2
+  },
+  "lko_bara_imambara__lko_chota_imambara__driving": {
+   "km": 1.525,
+   "minutes": 3.0
+  },
+  "lko_bara_imambara__lko_chowk__driving": {
+   "km": 1.652,
+   "minutes": 3.5
+  },
+  "lko_bara_imambara__lko_aminabad__driving": {
+   "km": 3.785,
+   "minutes": 5.6
+  },
+  "lko_bara_imambara__lko_hazratganj__driving": {
+   "km": 4.742,
+   "minutes": 6.4
+  },
+  "lko_bara_imambara__lko_residency__driving": {
+   "km": 3.213,
+   "minutes": 5.0
+  },
+  "lko_bara_imambara__lko_ambedkar__driving": {
+   "km": 9.85,
+   "minutes": 13.1
+  },
+  "lko_bara_imambara__lko_charbagh_stay__driving": {
+   "km": 5.202,
+   "minutes": 6.6
+  },
+  "lko_rumi__lko_airport__driving": {
+   "km": 15.104,
+   "minutes": 18.0
+  },
+  "lko_rumi__lko_charbagh__driving": {
+   "km": 5.798,
+   "minutes": 7.7
+  },
+  "lko_rumi__lko_alambagh__driving": {
+   "km": 7.574,
+   "minutes": 8.6
+  },
+  "lko_rumi__lko_bara_imambara__driving": {
+   "km": 0.893,
+   "minutes": 1.6
+  },
+  "lko_rumi__lko_chota_imambara__driving": {
+   "km": 0.999,
+   "minutes": 1.9
+  },
+  "lko_rumi__lko_chowk__driving": {
+   "km": 1.592,
+   "minutes": 3.3
+  },
+  "lko_rumi__lko_aminabad__driving": {
+   "km": 4.221,
+   "minutes": 5.5
+  },
+  "lko_rumi__lko_hazratganj__driving": {
+   "km": 4.712,
+   "minutes": 5.9
+  },
+  "lko_rumi__lko_residency__driving": {
+   "km": 3.182,
+   "minutes": 4.5
+  },
+  "lko_rumi__lko_ambedkar__driving": {
+   "km": 9.82,
+   "minutes": 12.6
+  },
+  "lko_rumi__lko_charbagh_stay__driving": {
+   "km": 5.436,
+   "minutes": 6.6
+  },
+  "lko_chota_imambara__lko_airport__driving": {
+   "km": 15.93,
+   "minutes": 19.3
+  },
+  "lko_chota_imambara__lko_charbagh__driving": {
+   "km": 6.583,
+   "minutes": 8.8
+  },
+  "lko_chota_imambara__lko_alambagh__driving": {
+   "km": 8.359,
+   "minutes": 9.8
+  },
+  "lko_chota_imambara__lko_bara_imambara__driving": {
+   "km": 1.887,
+   "minutes": 3.4
+  },
+  "lko_chota_imambara__lko_rumi__driving": {
+   "km": 0.999,
+   "minutes": 1.8
+  },
+  "lko_chota_imambara__lko_chowk__driving": {
+   "km": 2.151,
+   "minutes": 4.1
+  },
+  "lko_chota_imambara__lko_aminabad__driving": {
+   "km": 4.803,
+   "minutes": 6.8
+  },
+  "lko_chota_imambara__lko_hazratganj__driving": {
+   "km": 5.706,
+   "minutes": 7.7
+  },
+  "lko_chota_imambara__lko_residency__driving": {
+   "km": 4.176,
+   "minutes": 6.3
+  },
+  "lko_chota_imambara__lko_ambedkar__driving": {
+   "km": 10.813,
+   "minutes": 14.4
+  },
+  "lko_chota_imambara__lko_charbagh_stay__driving": {
+   "km": 6.221,
+   "minutes": 7.7
+  },
+  "lko_chowk__lko_airport__driving": {
+   "km": 13.841,
+   "minutes": 17.4
+  },
+  "lko_chowk__lko_charbagh__driving": {
+   "km": 5.032,
+   "minutes": 8.1
+  },
+  "lko_chowk__lko_alambagh__driving": {
+   "km": 6.521,
+   "minutes": 8.9
+  },
+  "lko_chowk__lko_bara_imambara__driving": {
+   "km": 1.853,
+   "minutes": 3.4
+  },
+  "lko_chowk__lko_rumi__driving": {
+   "km": 2.118,
+   "minutes": 3.8
+  },
+  "lko_chowk__lko_chota_imambara__driving": {
+   "km": 2.121,
+   "minutes": 4.1
+  },
+  "lko_chowk__lko_aminabad__driving": {
+   "km": 3.253,
+   "minutes": 6.0
+  },
+  "lko_chowk__lko_hazratganj__driving": {
+   "km": 6.49,
+   "minutes": 8.3
+  },
+  "lko_chowk__lko_residency__driving": {
+   "km": 4.96,
+   "minutes": 6.9
+  },
+  "lko_chowk__lko_ambedkar__driving": {
+   "km": 11.598,
+   "minutes": 15.0
+  },
+  "lko_chowk__lko_charbagh_stay__driving": {
+   "km": 4.67,
+   "minutes": 7.0
+  },
+  "lko_aminabad__lko_airport__driving": {
+   "km": 13.066,
+   "minutes": 16.2
+  },
+  "lko_aminabad__lko_charbagh__driving": {
+   "km": 2.675,
+   "minutes": 4.9
+  },
+  "lko_aminabad__lko_alambagh__driving": {
+   "km": 4.673,
+   "minutes": 5.9
+  },
+  "lko_aminabad__lko_bara_imambara__driving": {
+   "km": 4.137,
+   "minutes": 5.8
+  },
+  "lko_aminabad__lko_rumi__driving": {
+   "km": 4.178,
+   "minutes": 5.6
+  },
+  "lko_aminabad__lko_chota_imambara__driving": {
+   "km": 4.827,
+   "minutes": 6.8
+  },
+  "lko_aminabad__lko_chowk__driving": {
+   "km": 3.296,
+   "minutes": 5.8
+  },
+  "lko_aminabad__lko_hazratganj__driving": {
+   "km": 2.051,
+   "minutes": 4.6
+  },
+  "lko_aminabad__lko_residency__driving": {
+   "km": 1.801,
+   "minutes": 4.6
+  },
+  "lko_aminabad__lko_ambedkar__driving": {
+   "km": 8.487,
+   "minutes": 12.5
+  },
+  "lko_aminabad__lko_charbagh_stay__driving": {
+   "km": 2.313,
+   "minutes": 3.8
+  },
+  "lko_hazratganj__lko_airport__driving": {
+   "km": 14.787,
+   "minutes": 17.2
+  },
+  "lko_hazratganj__lko_charbagh__driving": {
+   "km": 3.713,
+   "minutes": 5.0
+  },
+  "lko_hazratganj__lko_alambagh__driving": {
+   "km": 6.393,
+   "minutes": 6.9
+  },
+  "lko_hazratganj__lko_bara_imambara__driving": {
+   "km": 4.625,
+   "minutes": 6.2
+  },
+  "lko_hazratganj__lko_rumi__driving": {
+   "km": 4.665,
+   "minutes": 6.0
+  },
+  "lko_hazratganj__lko_chota_imambara__driving": {
+   "km": 5.659,
+   "minutes": 7.8
+  },
+  "lko_hazratganj__lko_chowk__driving": {
+   "km": 5.675,
+   "minutes": 7.9
+  },
+  "lko_hazratganj__lko_aminabad__driving": {
+   "km": 2.053,
+   "minutes": 4.6
+  },
+  "lko_hazratganj__lko_residency__driving": {
+   "km": 2.839,
+   "minutes": 5.6
+  },
+  "lko_hazratganj__lko_ambedkar__driving": {
+   "km": 6.785,
+   "minutes": 10.2
+  },
+  "lko_hazratganj__lko_charbagh_stay__driving": {
+   "km": 3.41,
+   "minutes": 4.3
+  },
+  "lko_residency__lko_airport__driving": {
+   "km": 14.793,
+   "minutes": 19.9
+  },
+  "lko_residency__lko_charbagh__driving": {
+   "km": 4.764,
+   "minutes": 8.1
+  },
+  "lko_residency__lko_alambagh__driving": {
+   "km": 6.399,
+   "minutes": 9.6
+  },
+  "lko_residency__lko_bara_imambara__driving": {
+   "km": 2.406,
+   "minutes": 4.2
+  },
+  "lko_residency__lko_rumi__driving": {
+   "km": 2.447,
+   "minutes": 3.9
+  },
+  "lko_residency__lko_chota_imambara__driving": {
+   "km": 3.441,
+   "minutes": 5.8
+  },
+  "lko_residency__lko_chowk__driving": {
+   "km": 3.457,
+   "minutes": 5.9
+  },
+  "lko_residency__lko_aminabad__driving": {
+   "km": 1.801,
+   "minutes": 4.6
+  },
+  "lko_residency__lko_hazratganj__driving": {
+   "km": 2.858,
+   "minutes": 5.6
+  },
+  "lko_residency__lko_ambedkar__driving": {
+   "km": 7.966,
+   "minutes": 12.3
+  },
+  "lko_residency__lko_charbagh_stay__driving": {
+   "km": 3.945,
+   "minutes": 7.3
+  },
+  "lko_ambedkar__lko_airport__driving": {
+   "km": 20.633,
+   "minutes": 24.4
+  },
+  "lko_ambedkar__lko_charbagh__driving": {
+   "km": 9.559,
+   "minutes": 12.2
+  },
+  "lko_ambedkar__lko_alambagh__driving": {
+   "km": 12.239,
+   "minutes": 14.1
+  },
+  "lko_ambedkar__lko_bara_imambara__driving": {
+   "km": 9.789,
+   "minutes": 12.5
+  },
+  "lko_ambedkar__lko_rumi__driving": {
+   "km": 9.829,
+   "minutes": 12.3
+  },
+  "lko_ambedkar__lko_chota_imambara__driving": {
+   "km": 10.823,
+   "minutes": 14.1
+  },
+  "lko_ambedkar__lko_chowk__driving": {
+   "km": 10.839,
+   "minutes": 14.2
+  },
+  "lko_ambedkar__lko_aminabad__driving": {
+   "km": 8.516,
+   "minutes": 12.1
+  },
+  "lko_ambedkar__lko_hazratganj__driving": {
+   "km": 7.278,
+   "minutes": 10.1
+  },
+  "lko_ambedkar__lko_residency__driving": {
+   "km": 8.004,
+   "minutes": 11.9
+  },
+  "lko_ambedkar__lko_charbagh_stay__driving": {
+   "km": 9.256,
+   "minutes": 11.4
+  },
+  "lko_charbagh_stay__lko_airport__driving": {
+   "km": 12.186,
+   "minutes": 13.8
+  },
+  "lko_charbagh_stay__lko_charbagh__driving": {
+   "km": 1.112,
+   "minutes": 1.7
+  },
+  "lko_charbagh_stay__lko_alambagh__driving": {
+   "km": 3.792,
+   "minutes": 3.6
+  },
+  "lko_charbagh_stay__lko_bara_imambara__driving": {
+   "km": 5.918,
+   "minutes": 7.5
+  },
+  "lko_charbagh_stay__lko_rumi__driving": {
+   "km": 7.298,
+   "minutes": 7.6
+  },
+  "lko_charbagh_stay__lko_chota_imambara__driving": {
+   "km": 6.927,
+   "minutes": 8.5
+  },
+  "lko_charbagh_stay__lko_chowk__driving": {
+   "km": 5.397,
+   "minutes": 7.5
+  },
+  "lko_charbagh_stay__lko_aminabad__driving": {
+   "km": 2.833,
+   "minutes": 4.0
+  },
+  "lko_charbagh_stay__lko_hazratganj__driving": {
+   "km": 2.809,
+   "minutes": 3.5
+  },
+  "lko_charbagh_stay__lko_residency__driving": {
+   "km": 5.472,
+   "minutes": 7.2
+  },
+  "lko_charbagh_stay__lko_ambedkar__driving": {
+   "km": 8.979,
+   "minutes": 11.6
+  }
+ }
+}

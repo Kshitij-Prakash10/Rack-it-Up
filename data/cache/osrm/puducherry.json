@@ -1,0 +1,445 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "pdy_bus_stand__pdy_station__driving": {
+   "km": 1.723,
+   "minutes": 4.9
+  },
+  "pdy_bus_stand__pdy_promenade__driving": {
+   "km": 2.814,
+   "minutes": 7.2
+  },
+  "pdy_bus_stand__pdy_white_town__driving": {
+   "km": 1.885,
+   "minutes": 4.7
+  },
+  "pdy_bus_stand__pdy_ashram__driving": {
+   "km": 2.599,
+   "minutes": 6.7
+  },
+  "pdy_bus_stand__pdy_sacred_heart__driving": {
+   "km": 1.91,
+   "minutes": 5.1
+  },
+  "pdy_bus_stand__pdy_museum__driving": {
+   "km": 2.811,
+   "minutes": 7.1
+  },
+  "pdy_bus_stand__pdy_mission_street__driving": {
+   "km": 2.358,
+   "minutes": 6.0
+  },
+  "pdy_bus_stand__pdy_paradise_beach__driving": {
+   "km": 12.576,
+   "minutes": 21.1
+  },
+  "pdy_bus_stand__pdy_auroville__driving": {
+   "km": 14.0,
+   "minutes": 25.1
+  },
+  "pdy_bus_stand__pdy_serenity__driving": {
+   "km": 7.012,
+   "minutes": 14.2
+  },
+  "pdy_station__pdy_bus_stand__driving": {
+   "km": 2.839,
+   "minutes": 6.6
+  },
+  "pdy_station__pdy_promenade__driving": {
+   "km": 1.783,
+   "minutes": 4.4
+  },
+  "pdy_station__pdy_white_town__driving": {
+   "km": 0.734,
+   "minutes": 2.0
+  },
+  "pdy_station__pdy_ashram__driving": {
+   "km": 1.971,
+   "minutes": 4.3
+  },
+  "pdy_station__pdy_sacred_heart__driving": {
+   "km": 0.183,
+   "minutes": 0.7
+  },
+  "pdy_station__pdy_museum__driving": {
+   "km": 1.78,
+   "minutes": 4.3
+  },
+  "pdy_station__pdy_mission_street__driving": {
+   "km": 1.392,
+   "minutes": 3.6
+  },
+  "pdy_station__pdy_paradise_beach__driving": {
+   "km": 11.64,
+   "minutes": 21.1
+  },
+  "pdy_station__pdy_auroville__driving": {
+   "km": 15.61,
+   "minutes": 27.2
+  },
+  "pdy_station__pdy_serenity__driving": {
+   "km": 6.41,
+   "minutes": 13.1
+  },
+  "pdy_promenade__pdy_bus_stand__driving": {
+   "km": 2.946,
+   "minutes": 7.7
+  },
+  "pdy_promenade__pdy_station__driving": {
+   "km": 1.598,
+   "minutes": 4.6
+  },
+  "pdy_promenade__pdy_white_town__driving": {
+   "km": 0.863,
+   "minutes": 2.6
+  },
+  "pdy_promenade__pdy_ashram__driving": {
+   "km": 0.734,
+   "minutes": 2.3
+  },
+  "pdy_promenade__pdy_sacred_heart__driving": {
+   "km": 1.619,
+   "minutes": 4.4
+  },
+  "pdy_promenade__pdy_museum__driving": {
+   "km": 0.338,
+   "minutes": 1.1
+  },
+  "pdy_promenade__pdy_mission_street__driving": {
+   "km": 0.756,
+   "minutes": 2.3
+  },
+  "pdy_promenade__pdy_paradise_beach__driving": {
+   "km": 13.21,
+   "minutes": 25.0
+  },
+  "pdy_promenade__pdy_auroville__driving": {
+   "km": 15.437,
+   "minutes": 29.2
+  },
+  "pdy_promenade__pdy_serenity__driving": {
+   "km": 5.449,
+   "minutes": 11.7
+  },
+  "pdy_white_town__pdy_bus_stand__driving": {
+   "km": 3.026,
+   "minutes": 6.6
+  },
+  "pdy_white_town__pdy_station__driving": {
+   "km": 0.734,
+   "minutes": 2.0
+  },
+  "pdy_white_town__pdy_promenade__driving": {
+   "km": 0.93,
+   "minutes": 2.5
+  },
+  "pdy_white_town__pdy_ashram__driving": {
+   "km": 1.117,
+   "minutes": 2.4
+  },
+  "pdy_white_town__pdy_sacred_heart__driving": {
+   "km": 0.755,
+   "minutes": 1.8
+  },
+  "pdy_white_town__pdy_museum__driving": {
+   "km": 0.926,
+   "minutes": 2.4
+  },
+  "pdy_white_town__pdy_mission_street__driving": {
+   "km": 0.863,
+   "minutes": 1.9
+  },
+  "pdy_white_town__pdy_paradise_beach__driving": {
+   "km": 12.347,
+   "minutes": 22.4
+  },
+  "pdy_white_town__pdy_auroville__driving": {
+   "km": 15.797,
+   "minutes": 27.3
+  },
+  "pdy_white_town__pdy_serenity__driving": {
+   "km": 5.556,
+   "minutes": 11.2
+  },
+  "pdy_ashram__pdy_bus_stand__driving": {
+   "km": 2.59,
+   "minutes": 6.6
+  },
+  "pdy_ashram__pdy_station__driving": {
+   "km": 1.848,
+   "minutes": 5.0
+  },
+  "pdy_ashram__pdy_promenade__driving": {
+   "km": 0.734,
+   "minutes": 2.2
+  },
+  "pdy_ashram__pdy_white_town__driving": {
+   "km": 1.114,
+   "minutes": 3.0
+  },
+  "pdy_ashram__pdy_sacred_heart__driving": {
+   "km": 1.869,
+   "minutes": 4.8
+  },
+  "pdy_ashram__pdy_museum__driving": {
+   "km": 0.405,
+   "minutes": 1.3
+  },
+  "pdy_ashram__pdy_mission_street__driving": {
+   "km": 0.584,
+   "minutes": 1.7
+  },
+  "pdy_ashram__pdy_paradise_beach__driving": {
+   "km": 14.108,
+   "minutes": 24.8
+  },
+  "pdy_ashram__pdy_auroville__driving": {
+   "km": 13.489,
+   "minutes": 27.6
+  },
+  "pdy_ashram__pdy_serenity__driving": {
+   "km": 4.742,
+   "minutes": 9.9
+  },
+  "pdy_sacred_heart__pdy_bus_stand__driving": {
+   "km": 2.85,
+   "minutes": 6.9
+  },
+  "pdy_sacred_heart__pdy_station__driving": {
+   "km": 0.183,
+   "minutes": 0.6
+  },
+  "pdy_sacred_heart__pdy_promenade__driving": {
+   "km": 1.685,
+   "minutes": 4.3
+  },
+  "pdy_sacred_heart__pdy_white_town__driving": {
+   "km": 0.755,
+   "minutes": 1.8
+  },
+  "pdy_sacred_heart__pdy_ashram__driving": {
+   "km": 1.873,
+   "minutes": 4.2
+  },
+  "pdy_sacred_heart__pdy_museum__driving": {
+   "km": 1.681,
+   "minutes": 4.2
+  },
+  "pdy_sacred_heart__pdy_mission_street__driving": {
+   "km": 1.286,
+   "minutes": 3.3
+  },
+  "pdy_sacred_heart__pdy_paradise_beach__driving": {
+   "km": 11.652,
+   "minutes": 21.5
+  },
+  "pdy_sacred_heart__pdy_auroville__driving": {
+   "km": 15.621,
+   "minutes": 27.5
+  },
+  "pdy_sacred_heart__pdy_serenity__driving": {
+   "km": 6.312,
+   "minutes": 13.0
+  },
+  "pdy_museum__pdy_bus_stand__driving": {
+   "km": 2.678,
+   "minutes": 6.8
+  },
+  "pdy_museum__pdy_station__driving": {
+   "km": 1.667,
+   "minutes": 4.6
+  },
+  "pdy_museum__pdy_promenade__driving": {
+   "km": 0.338,
+   "minutes": 1.1
+  },
+  "pdy_museum__pdy_white_town__driving": {
+   "km": 0.933,
+   "minutes": 2.6
+  },
+  "pdy_museum__pdy_ashram__driving": {
+   "km": 0.405,
+   "minutes": 1.3
+  },
+  "pdy_museum__pdy_sacred_heart__driving": {
+   "km": 1.623,
+   "minutes": 4.4
+  },
+  "pdy_museum__pdy_mission_street__driving": {
+   "km": 0.488,
+   "minutes": 1.4
+  },
+  "pdy_museum__pdy_paradise_beach__driving": {
+   "km": 14.196,
+   "minutes": 25.0
+  },
+  "pdy_museum__pdy_auroville__driving": {
+   "km": 15.17,
+   "minutes": 28.3
+  },
+  "pdy_museum__pdy_serenity__driving": {
+   "km": 5.182,
+   "minutes": 10.8
+  },
+  "pdy_mission_street__pdy_bus_stand__driving": {
+   "km": 2.272,
+   "minutes": 5.7
+  },
+  "pdy_mission_street__pdy_station__driving": {
+   "km": 1.392,
+   "minutes": 3.5
+  },
+  "pdy_mission_street__pdy_promenade__driving": {
+   "km": 0.893,
+   "minutes": 2.8
+  },
+  "pdy_mission_street__pdy_white_town__driving": {
+   "km": 0.835,
+   "minutes": 2.1
+  },
+  "pdy_mission_street__pdy_ashram__driving": {
+   "km": 0.584,
+   "minutes": 1.6
+  },
+  "pdy_mission_street__pdy_sacred_heart__driving": {
+   "km": 1.286,
+   "minutes": 3.3
+  },
+  "pdy_mission_street__pdy_museum__driving": {
+   "km": 0.569,
+   "minutes": 1.9
+  },
+  "pdy_mission_street__pdy_paradise_beach__driving": {
+   "km": 13.79,
+   "minutes": 23.9
+  },
+  "pdy_mission_street__pdy_auroville__driving": {
+   "km": 14.763,
+   "minutes": 27.2
+  },
+  "pdy_mission_street__pdy_serenity__driving": {
+   "km": 4.902,
+   "minutes": 10.5
+  },
+  "pdy_paradise_beach__pdy_bus_stand__driving": {
+   "km": 12.23,
+   "minutes": 21.8
+  },
+  "pdy_paradise_beach__pdy_station__driving": {
+   "km": 11.645,
+   "minutes": 22.6
+  },
+  "pdy_paradise_beach__pdy_promenade__driving": {
+   "km": 12.966,
+   "minutes": 26.1
+  },
+  "pdy_paradise_beach__pdy_white_town__driving": {
+   "km": 12.072,
+   "minutes": 23.9
+  },
+  "pdy_paradise_beach__pdy_ashram__driving": {
+   "km": 13.153,
+   "minutes": 26.1
+  },
+  "pdy_paradise_beach__pdy_sacred_heart__driving": {
+   "km": 11.657,
+   "minutes": 23.0
+  },
+  "pdy_paradise_beach__pdy_museum__driving": {
+   "km": 12.962,
+   "minutes": 26.1
+  },
+  "pdy_paradise_beach__pdy_mission_street__driving": {
+   "km": 12.883,
+   "minutes": 25.5
+  },
+  "pdy_paradise_beach__pdy_auroville__driving": {
+   "km": 23.967,
+   "minutes": 40.5
+  },
+  "pdy_paradise_beach__pdy_serenity__driving": {
+   "km": 17.517,
+   "minutes": 30.8
+  },
+  "pdy_auroville__pdy_bus_stand__driving": {
+   "km": 14.412,
+   "minutes": 21.6
+  },
+  "pdy_auroville__pdy_station__driving": {
+   "km": 15.597,
+   "minutes": 24.6
+  },
+  "pdy_auroville__pdy_promenade__driving": {
+   "km": 16.689,
+   "minutes": 26.9
+  },
+  "pdy_auroville__pdy_white_town__driving": {
+   "km": 15.759,
+   "minutes": 24.4
+  },
+  "pdy_auroville__pdy_ashram__driving": {
+   "km": 15.419,
+   "minutes": 25.5
+  },
+  "pdy_auroville__pdy_sacred_heart__driving": {
+   "km": 15.785,
+   "minutes": 24.8
+  },
+  "pdy_auroville__pdy_museum__driving": {
+   "km": 15.804,
+   "minutes": 26.6
+  },
+  "pdy_auroville__pdy_mission_street__driving": {
+   "km": 15.378,
+   "minutes": 25.2
+  },
+  "pdy_auroville__pdy_paradise_beach__driving": {
+   "km": 23.98,
+   "minutes": 36.4
+  },
+  "pdy_auroville__pdy_serenity__driving": {
+   "km": 9.761,
+   "minutes": 22.1
+  },
+  "pdy_serenity__pdy_bus_stand__driving": {
+   "km": 6.993,
+   "minutes": 14.5
+  },
+  "pdy_serenity__pdy_station__driving": {
+   "km": 6.294,
+   "minutes": 14.1
+  },
+  "pdy_serenity__pdy_promenade__driving": {
+   "km": 5.438,
+   "minutes": 12.0
+  },
+  "pdy_serenity__pdy_white_town__driving": {
+   "km": 5.597,
+   "minutes": 12.2
+  },
+  "pdy_serenity__pdy_ashram__driving": {
+   "km": 4.785,
+   "minutes": 10.1
+  },
+  "pdy_serenity__pdy_sacred_heart__driving": {
+   "km": 6.189,
+   "minutes": 13.9
+  },
+  "pdy_serenity__pdy_museum__driving": {
+   "km": 5.08,
+   "minutes": 11.0
+  },
+  "pdy_serenity__pdy_mission_street__driving": {
+   "km": 4.902,
+   "minutes": 10.6
+  },
+  "pdy_serenity__pdy_paradise_beach__driving": {
+   "km": 17.511,
+   "minutes": 29.4
+  },
+  "pdy_serenity__pdy_auroville__driving": {
+   "km": 9.742,
+   "minutes": 22.1
+  }
+ }
+}

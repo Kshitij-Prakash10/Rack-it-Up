@@ -2,628 +2,1684 @@
  "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
  "routes": {
   "goi_airport__goi_mopa__driving": {
-   "km": 61.061,
-   "minutes": 71.9
+   "km": 61.91,
+   "minutes": 70.0
   },
   "goi_airport__goi_madgaon__driving": {
    "km": 33.911,
    "minutes": 37.2
   },
   "goi_airport__goi_panaji__driving": {
-   "km": 30.883,
-   "minutes": 33.7
+   "km": 31.698,
+   "minutes": 35.7
   },
   "goi_airport__goi_old_goa__driving": {
    "km": 29.332,
    "minutes": 35.1
   },
   "goi_airport__goi_calangute__driving": {
-   "km": 43.345,
-   "minutes": 48.3
+   "km": 42.294,
+   "minutes": 46.6
   },
   "goi_airport__goi_baga__driving": {
-   "km": 44.522,
-   "minutes": 50.6
+   "km": 44.556,
+   "minutes": 50.7
   },
   "goi_airport__goi_anjuna__driving": {
-   "km": 50.138,
-   "minutes": 57.4
+   "km": 49.04,
+   "minutes": 54.5
   },
   "goi_airport__goi_chapora__driving": {
-   "km": 51.072,
-   "minutes": 57.5
+   "km": 50.551,
+   "minutes": 55.9
   },
   "goi_airport__goi_aguada__driving": {
    "km": 44.107,
    "minutes": 49.8
   },
   "goi_airport__goi_mapusa__driving": {
-   "km": 41.873,
-   "minutes": 46.9
+   "km": 42.364,
+   "minutes": 47.7
   },
   "goi_airport__goi_colva__driving": {
-   "km": 33.581,
-   "minutes": 38.9
+   "km": 31.836,
+   "minutes": 41.6
   },
   "goi_airport__goi_palolem__driving": {
    "km": 68.671,
    "minutes": 68.9
   },
-  "goi_mopa__goi_airport__driving": {
-   "km": 60.659,
-   "minutes": 70.1
-  },
-  "goi_mopa__goi_madgaon__driving": {
-   "km": 64.984,
-   "minutes": 70.8
-  },
-  "goi_mopa__goi_panaji__driving": {
-   "km": 32.35,
-   "minutes": 40.7
-  },
-  "goi_mopa__goi_old_goa__driving": {
-   "km": 40.775,
-   "minutes": 49.2
-  },
-  "goi_mopa__goi_calangute__driving": {
-   "km": 27.846,
+  "goi_airport__goi_dona_paula__driving": {
+   "km": 32.327,
    "minutes": 35.4
   },
+  "goi_airport__goi_reis_magos__driving": {
+   "km": 36.182,
+   "minutes": 42.5
+  },
+  "goi_airport__goi_candolim__driving": {
+   "km": 40.643,
+   "minutes": 45.7
+  },
+  "goi_airport__goi_arambol__driving": {
+   "km": 63.366,
+   "minutes": 73.5
+  },
+  "goi_airport__goi_mangueshi__driving": {
+   "km": 34.418,
+   "minutes": 49.5
+  },
+  "goi_airport__goi_spice_farm__driving": {
+   "km": 37.638,
+   "minutes": 41.0
+  },
+  "goi_airport__goi_kadamba__driving": {
+   "km": 31.188,
+   "minutes": 34.5
+  },
+  "goi_airport__goi_thivim__driving": {
+   "km": 51.511,
+   "minutes": 56.6
+  },
+  "goi_mopa__goi_airport__driving": {
+   "km": 61.776,
+   "minutes": 68.8
+  },
+  "goi_mopa__goi_madgaon__driving": {
+   "km": 66.1,
+   "minutes": 69.5
+  },
+  "goi_mopa__goi_panaji__driving": {
+   "km": 34.203,
+   "minutes": 40.0
+  },
+  "goi_mopa__goi_old_goa__driving": {
+   "km": 41.892,
+   "minutes": 47.9
+  },
+  "goi_mopa__goi_calangute__driving": {
+   "km": 27.859,
+   "minutes": 32.4
+  },
   "goi_mopa__goi_baga__driving": {
-   "km": 28.147,
-   "minutes": 36.6
+   "km": 29.298,
+   "minutes": 35.4
   },
   "goi_mopa__goi_anjuna__driving": {
-   "km": 28.79,
-   "minutes": 37.6
+   "km": 28.808,
+   "minutes": 33.5
   },
   "goi_mopa__goi_chapora__driving": {
-   "km": 28.588,
-   "minutes": 36.8
+   "km": 29.183,
+   "minutes": 33.9
   },
   "goi_mopa__goi_aguada__driving": {
-   "km": 34.48,
-   "minutes": 42.3
+   "km": 35.597,
+   "minutes": 41.0
   },
   "goi_mopa__goi_mapusa__driving": {
-   "km": 19.765,
-   "minutes": 25.6
+   "km": 20.616,
+   "minutes": 24.2
   },
   "goi_mopa__goi_colva__driving": {
-   "km": 64.654,
-   "minutes": 72.5
+   "km": 64.026,
+   "minutes": 73.9
   },
   "goi_mopa__goi_palolem__driving": {
-   "km": 99.744,
-   "minutes": 102.4
+   "km": 100.861,
+   "minutes": 101.1
+  },
+  "goi_mopa__goi_dona_paula__driving": {
+   "km": 39.552,
+   "minutes": 44.8
+  },
+  "goi_mopa__goi_reis_magos__driving": {
+   "km": 32.733,
+   "minutes": 40.0
+  },
+  "goi_mopa__goi_candolim__driving": {
+   "km": 30.811,
+   "minutes": 35.5
+  },
+  "goi_mopa__goi_arambol__driving": {
+   "km": 30.713,
+   "minutes": 35.3
+  },
+  "goi_mopa__goi_mangueshi__driving": {
+   "km": 56.699,
+   "minutes": 60.6
+  },
+  "goi_mopa__goi_spice_farm__driving": {
+   "km": 56.8,
+   "minutes": 65.4
+  },
+  "goi_mopa__goi_kadamba__driving": {
+   "km": 33.047,
+   "minutes": 40.1
+  },
+  "goi_mopa__goi_thivim__driving": {
+   "km": 19.139,
+   "minutes": 25.5
   },
   "goi_madgaon__goi_airport__driving": {
    "km": 33.603,
    "minutes": 35.1
   },
   "goi_madgaon__goi_mopa__driving": {
-   "km": 65.196,
-   "minutes": 71.2
+   "km": 66.044,
+   "minutes": 69.3
   },
   "goi_madgaon__goi_panaji__driving": {
-   "km": 35.018,
-   "minutes": 33.0
+   "km": 35.833,
+   "minutes": 35.0
   },
   "goi_madgaon__goi_old_goa__driving": {
    "km": 33.466,
    "minutes": 34.4
   },
   "goi_madgaon__goi_calangute__driving": {
-   "km": 47.479,
-   "minutes": 47.6
+   "km": 46.428,
+   "minutes": 45.9
   },
   "goi_madgaon__goi_baga__driving": {
-   "km": 48.656,
-   "minutes": 49.9
+   "km": 48.691,
+   "minutes": 50.0
   },
   "goi_madgaon__goi_anjuna__driving": {
-   "km": 54.273,
-   "minutes": 56.7
+   "km": 53.174,
+   "minutes": 53.8
   },
   "goi_madgaon__goi_chapora__driving": {
-   "km": 55.207,
-   "minutes": 56.8
+   "km": 54.685,
+   "minutes": 55.2
   },
   "goi_madgaon__goi_aguada__driving": {
    "km": 48.241,
    "minutes": 49.1
   },
   "goi_madgaon__goi_mapusa__driving": {
-   "km": 46.007,
-   "minutes": 46.2
+   "km": 46.498,
+   "minutes": 47.0
   },
   "goi_madgaon__goi_colva__driving": {
-   "km": 6.932,
-   "minutes": 10.3
+   "km": 8.622,
+   "minutes": 13.6
   },
   "goi_madgaon__goi_palolem__driving": {
    "km": 36.118,
    "minutes": 36.8
   },
-  "goi_panaji__goi_airport__driving": {
-   "km": 31.145,
+  "goi_madgaon__goi_dona_paula__driving": {
+   "km": 36.462,
+   "minutes": 34.7
+  },
+  "goi_madgaon__goi_reis_magos__driving": {
+   "km": 40.317,
+   "minutes": 41.8
+  },
+  "goi_madgaon__goi_candolim__driving": {
+   "km": 44.778,
+   "minutes": 45.0
+  },
+  "goi_madgaon__goi_arambol__driving": {
+   "km": 67.5,
+   "minutes": 72.8
+  },
+  "goi_madgaon__goi_mangueshi__driving": {
+   "km": 27.19,
+   "minutes": 31.8
+  },
+  "goi_madgaon__goi_spice_farm__driving": {
+   "km": 20.642,
+   "minutes": 22.9
+  },
+  "goi_madgaon__goi_kadamba__driving": {
+   "km": 35.323,
    "minutes": 33.8
   },
+  "goi_madgaon__goi_thivim__driving": {
+   "km": 55.646,
+   "minutes": 55.9
+  },
+  "goi_panaji__goi_airport__driving": {
+   "km": 32.082,
+   "minutes": 35.4
+  },
   "goi_panaji__goi_mopa__driving": {
-   "km": 32.094,
-   "minutes": 39.6
+   "km": 33.962,
+   "minutes": 39.2
   },
   "goi_panaji__goi_madgaon__driving": {
-   "km": 35.47,
-   "minutes": 34.5
+   "km": 36.407,
+   "minutes": 36.0
   },
   "goi_panaji__goi_old_goa__driving": {
-   "km": 11.261,
-   "minutes": 12.9
+   "km": 12.198,
+   "minutes": 14.5
   },
   "goi_panaji__goi_calangute__driving": {
-   "km": 14.378,
-   "minutes": 16.0
+   "km": 14.347,
+   "minutes": 15.9
   },
   "goi_panaji__goi_baga__driving": {
-   "km": 15.555,
-   "minutes": 18.3
+   "km": 16.609,
+   "minutes": 19.9
   },
   "goi_panaji__goi_anjuna__driving": {
-   "km": 21.171,
-   "minutes": 25.1
+   "km": 21.092,
+   "minutes": 23.7
   },
   "goi_panaji__goi_chapora__driving": {
-   "km": 22.105,
-   "minutes": 25.2
+   "km": 22.603,
+   "minutes": 25.1
   },
   "goi_panaji__goi_aguada__driving": {
-   "km": 15.379,
-   "minutes": 17.6
+   "km": 16.399,
+   "minutes": 19.1
   },
   "goi_panaji__goi_mapusa__driving": {
-   "km": 12.905,
-   "minutes": 14.6
+   "km": 14.416,
+   "minutes": 17.0
   },
   "goi_panaji__goi_colva__driving": {
-   "km": 35.14,
-   "minutes": 36.2
+   "km": 34.332,
+   "minutes": 40.4
   },
   "goi_panaji__goi_palolem__driving": {
-   "km": 70.231,
-   "minutes": 66.2
+   "km": 71.167,
+   "minutes": 67.7
+  },
+  "goi_panaji__goi_dona_paula__driving": {
+   "km": 7.215,
+   "minutes": 7.9
+  },
+  "goi_panaji__goi_reis_magos__driving": {
+   "km": 8.474,
+   "minutes": 11.8
+  },
+  "goi_panaji__goi_candolim__driving": {
+   "km": 12.935,
+   "minutes": 15.0
+  },
+  "goi_panaji__goi_arambol__driving": {
+   "km": 35.419,
+   "minutes": 42.8
+  },
+  "goi_panaji__goi_mangueshi__driving": {
+   "km": 22.784,
+   "minutes": 30.6
+  },
+  "goi_panaji__goi_spice_farm__driving": {
+   "km": 40.134,
+   "minutes": 39.8
+  },
+  "goi_panaji__goi_kadamba__driving": {
+   "km": 2.393,
+   "minutes": 3.9
+  },
+  "goi_panaji__goi_thivim__driving": {
+   "km": 23.564,
+   "minutes": 25.8
   },
   "goi_old_goa__goi_airport__driving": {
    "km": 29.201,
    "minutes": 35.1
   },
   "goi_old_goa__goi_mopa__driving": {
-   "km": 41.195,
-   "minutes": 49.8
+   "km": 42.044,
+   "minutes": 47.9
   },
   "goi_old_goa__goi_madgaon__driving": {
    "km": 33.525,
    "minutes": 35.7
   },
   "goi_old_goa__goi_panaji__driving": {
-   "km": 11.288,
-   "minutes": 13.4
+   "km": 12.43,
+   "minutes": 14.4
   },
   "goi_old_goa__goi_calangute__driving": {
-   "km": 23.479,
-   "minutes": 26.2
+   "km": 22.428,
+   "minutes": 24.6
   },
   "goi_old_goa__goi_baga__driving": {
-   "km": 24.655,
-   "minutes": 28.5
+   "km": 24.69,
+   "minutes": 28.6
   },
   "goi_old_goa__goi_anjuna__driving": {
-   "km": 30.272,
-   "minutes": 35.3
+   "km": 29.174,
+   "minutes": 32.4
   },
   "goi_old_goa__goi_chapora__driving": {
-   "km": 31.206,
-   "minutes": 35.4
+   "km": 30.684,
+   "minutes": 33.8
   },
   "goi_old_goa__goi_aguada__driving": {
    "km": 24.241,
    "minutes": 27.7
   },
   "goi_old_goa__goi_mapusa__driving": {
-   "km": 22.006,
-   "minutes": 24.8
+   "km": 22.497,
+   "minutes": 25.7
   },
   "goi_old_goa__goi_colva__driving": {
-   "km": 33.195,
-   "minutes": 37.4
+   "km": 31.45,
+   "minutes": 40.1
   },
   "goi_old_goa__goi_palolem__driving": {
    "km": 68.285,
    "minutes": 67.4
   },
-  "goi_calangute__goi_airport__driving": {
-   "km": 43.269,
-   "minutes": 47.6
+  "goi_old_goa__goi_dona_paula__driving": {
+   "km": 17.779,
+   "minutes": 19.2
   },
-  "goi_calangute__goi_mopa__driving": {
-   "km": 27.835,
-   "minutes": 35.7
-  },
-  "goi_calangute__goi_madgaon__driving": {
-   "km": 47.594,
-   "minutes": 48.3
-  },
-  "goi_calangute__goi_panaji__driving": {
-   "km": 14.85,
-   "minutes": 17.8
-  },
-  "goi_calangute__goi_old_goa__driving": {
-   "km": 23.385,
-   "minutes": 26.7
-  },
-  "goi_calangute__goi_baga__driving": {
-   "km": 2.511,
-   "minutes": 4.8
-  },
-  "goi_calangute__goi_anjuna__driving": {
-   "km": 8.967,
-   "minutes": 12.7
-  },
-  "goi_calangute__goi_chapora__driving": {
-   "km": 9.901,
-   "minutes": 12.8
-  },
-  "goi_calangute__goi_aguada__driving": {
-   "km": 9.395,
-   "minutes": 11.7
-  },
-  "goi_calangute__goi_mapusa__driving": {
-   "km": 8.647,
-   "minutes": 10.7
-  },
-  "goi_calangute__goi_colva__driving": {
-   "km": 47.264,
-   "minutes": 50.0
-  },
-  "goi_calangute__goi_palolem__driving": {
-   "km": 82.354,
-   "minutes": 80.0
-  },
-  "goi_baga__goi_airport__driving": {
-   "km": 44.607,
-   "minutes": 49.9
-  },
-  "goi_baga__goi_mopa__driving": {
-   "km": 28.299,
-   "minutes": 37.0
-  },
-  "goi_baga__goi_madgaon__driving": {
-   "km": 48.931,
-   "minutes": 50.6
-  },
-  "goi_baga__goi_panaji__driving": {
-   "km": 16.188,
-   "minutes": 20.1
-  },
-  "goi_baga__goi_old_goa__driving": {
-   "km": 24.723,
-   "minutes": 29.0
-  },
-  "goi_baga__goi_calangute__driving": {
-   "km": 2.695,
-   "minutes": 4.8
-  },
-  "goi_baga__goi_anjuna__driving": {
-   "km": 6.879,
-   "minutes": 12.3
-  },
-  "goi_baga__goi_chapora__driving": {
-   "km": 9.255,
-   "minutes": 12.7
-  },
-  "goi_baga__goi_aguada__driving": {
-   "km": 10.732,
-   "minutes": 14.0
-  },
-  "goi_baga__goi_mapusa__driving": {
-   "km": 9.11,
-   "minutes": 12.0
-  },
-  "goi_baga__goi_colva__driving": {
-   "km": 48.602,
-   "minutes": 52.2
-  },
-  "goi_baga__goi_palolem__driving": {
-   "km": 83.692,
-   "minutes": 82.2
-  },
-  "goi_anjuna__goi_airport__driving": {
-   "km": 50.026,
-   "minutes": 56.4
-  },
-  "goi_anjuna__goi_mopa__driving": {
-   "km": 28.836,
-   "minutes": 37.4
-  },
-  "goi_anjuna__goi_madgaon__driving": {
-   "km": 54.351,
-   "minutes": 57.1
-  },
-  "goi_anjuna__goi_panaji__driving": {
-   "km": 21.607,
-   "minutes": 26.6
-  },
-  "goi_anjuna__goi_old_goa__driving": {
-   "km": 30.142,
-   "minutes": 35.5
-  },
-  "goi_anjuna__goi_calangute__driving": {
-   "km": 8.983,
-   "minutes": 12.5
-  },
-  "goi_anjuna__goi_baga__driving": {
-   "km": 6.819,
-   "minutes": 12.0
-  },
-  "goi_anjuna__goi_chapora__driving": {
-   "km": 4.3,
-   "minutes": 8.1
-  },
-  "goi_anjuna__goi_aguada__driving": {
-   "km": 16.152,
+  "goi_old_goa__goi_reis_magos__driving": {
+   "km": 16.316,
    "minutes": 20.5
   },
+  "goi_old_goa__goi_candolim__driving": {
+   "km": 20.777,
+   "minutes": 23.6
+  },
+  "goi_old_goa__goi_arambol__driving": {
+   "km": 43.5,
+   "minutes": 51.5
+  },
+  "goi_old_goa__goi_mangueshi__driving": {
+   "km": 11.238,
+   "minutes": 18.3
+  },
+  "goi_old_goa__goi_spice_farm__driving": {
+   "km": 24.84,
+   "minutes": 27.3
+  },
+  "goi_old_goa__goi_kadamba__driving": {
+   "km": 10.657,
+   "minutes": 13.1
+  },
+  "goi_old_goa__goi_thivim__driving": {
+   "km": 35.488,
+   "minutes": 32.7
+  },
+  "goi_calangute__goi_airport__driving": {
+   "km": 42.147,
+   "minutes": 45.7
+  },
+  "goi_calangute__goi_mopa__driving": {
+   "km": 27.614,
+   "minutes": 31.9
+  },
+  "goi_calangute__goi_madgaon__driving": {
+   "km": 46.471,
+   "minutes": 46.3
+  },
+  "goi_calangute__goi_panaji__driving": {
+   "km": 14.463,
+   "minutes": 16.5
+  },
+  "goi_calangute__goi_old_goa__driving": {
+   "km": 22.263,
+   "minutes": 24.8
+  },
+  "goi_calangute__goi_baga__driving": {
+   "km": 2.315,
+   "minutes": 4.1
+  },
+  "goi_calangute__goi_anjuna__driving": {
+   "km": 6.799,
+   "minutes": 7.9
+  },
+  "goi_calangute__goi_chapora__driving": {
+   "km": 8.309,
+   "minutes": 9.3
+  },
+  "goi_calangute__goi_aguada__driving": {
+   "km": 8.272,
+   "minutes": 9.7
+  },
+  "goi_calangute__goi_mapusa__driving": {
+   "km": 8.068,
+   "minutes": 9.6
+  },
+  "goi_calangute__goi_colva__driving": {
+   "km": 44.397,
+   "minutes": 50.7
+  },
+  "goi_calangute__goi_palolem__driving": {
+   "km": 81.232,
+   "minutes": 78.0
+  },
+  "goi_calangute__goi_dona_paula__driving": {
+   "km": 19.813,
+   "minutes": 21.2
+  },
+  "goi_calangute__goi_reis_magos__driving": {
+   "km": 9.757,
+   "minutes": 12.8
+  },
+  "goi_calangute__goi_candolim__driving": {
+   "km": 3.487,
+   "minutes": 4.1
+  },
+  "goi_calangute__goi_arambol__driving": {
+   "km": 22.617,
+   "minutes": 27.9
+  },
+  "goi_calangute__goi_mangueshi__driving": {
+   "km": 32.849,
+   "minutes": 40.9
+  },
+  "goi_calangute__goi_spice_farm__driving": {
+   "km": 50.198,
+   "minutes": 50.1
+  },
+  "goi_calangute__goi_kadamba__driving": {
+   "km": 13.308,
+   "minutes": 16.5
+  },
+  "goi_calangute__goi_thivim__driving": {
+   "km": 17.216,
+   "minutes": 18.5
+  },
+  "goi_baga__goi_airport__driving": {
+   "km": 44.417,
+   "minutes": 49.4
+  },
+  "goi_baga__goi_mopa__driving": {
+   "km": 28.957,
+   "minutes": 34.7
+  },
+  "goi_baga__goi_madgaon__driving": {
+   "km": 48.742,
+   "minutes": 50.1
+  },
+  "goi_baga__goi_panaji__driving": {
+   "km": 16.734,
+   "minutes": 20.2
+  },
+  "goi_baga__goi_old_goa__driving": {
+   "km": 24.533,
+   "minutes": 28.6
+  },
+  "goi_baga__goi_calangute__driving": {
+   "km": 2.27,
+   "minutes": 3.8
+  },
+  "goi_baga__goi_anjuna__driving": {
+   "km": 7.032,
+   "minutes": 9.3
+  },
+  "goi_baga__goi_chapora__driving": {
+   "km": 8.543,
+   "minutes": 10.6
+  },
+  "goi_baga__goi_aguada__driving": {
+   "km": 10.543,
+   "minutes": 13.5
+  },
+  "goi_baga__goi_mapusa__driving": {
+   "km": 9.411,
+   "minutes": 12.4
+  },
+  "goi_baga__goi_colva__driving": {
+   "km": 46.667,
+   "minutes": 54.5
+  },
+  "goi_baga__goi_palolem__driving": {
+   "km": 83.502,
+   "minutes": 81.8
+  },
+  "goi_baga__goi_dona_paula__driving": {
+   "km": 22.084,
+   "minutes": 25.0
+  },
+  "goi_baga__goi_reis_magos__driving": {
+   "km": 12.027,
+   "minutes": 16.5
+  },
+  "goi_baga__goi_candolim__driving": {
+   "km": 5.757,
+   "minutes": 7.9
+  },
+  "goi_baga__goi_arambol__driving": {
+   "km": 22.851,
+   "minutes": 29.2
+  },
+  "goi_baga__goi_mangueshi__driving": {
+   "km": 35.119,
+   "minutes": 44.7
+  },
+  "goi_baga__goi_spice_farm__driving": {
+   "km": 52.469,
+   "minutes": 53.9
+  },
+  "goi_baga__goi_kadamba__driving": {
+   "km": 15.579,
+   "minutes": 20.3
+  },
+  "goi_baga__goi_thivim__driving": {
+   "km": 18.559,
+   "minutes": 21.3
+  },
+  "goi_anjuna__goi_airport__driving": {
+   "km": 48.928,
+   "minutes": 53.5
+  },
+  "goi_anjuna__goi_mopa__driving": {
+   "km": 28.586,
+   "minutes": 32.6
+  },
+  "goi_anjuna__goi_madgaon__driving": {
+   "km": 53.252,
+   "minutes": 54.2
+  },
+  "goi_anjuna__goi_panaji__driving": {
+   "km": 21.245,
+   "minutes": 24.3
+  },
+  "goi_anjuna__goi_old_goa__driving": {
+   "km": 29.044,
+   "minutes": 32.6
+  },
+  "goi_anjuna__goi_calangute__driving": {
+   "km": 6.781,
+   "minutes": 7.8
+  },
+  "goi_anjuna__goi_baga__driving": {
+   "km": 7.082,
+   "minutes": 9.4
+  },
+  "goi_anjuna__goi_chapora__driving": {
+   "km": 2.307,
+   "minutes": 2.9
+  },
+  "goi_anjuna__goi_aguada__driving": {
+   "km": 15.053,
+   "minutes": 17.6
+  },
   "goi_anjuna__goi_mapusa__driving": {
-   "km": 9.737,
-   "minutes": 12.5
+   "km": 9.04,
+   "minutes": 10.3
   },
   "goi_anjuna__goi_colva__driving": {
-   "km": 54.021,
-   "minutes": 58.7
+   "km": 51.178,
+   "minutes": 58.6
   },
   "goi_anjuna__goi_palolem__driving": {
-   "km": 89.111,
-   "minutes": 88.7
+   "km": 88.013,
+   "minutes": 85.8
   },
-  "goi_chapora__goi_airport__driving": {
-   "km": 50.961,
-   "minutes": 56.5
+  "goi_anjuna__goi_dona_paula__driving": {
+   "km": 26.594,
+   "minutes": 29.1
   },
-  "goi_chapora__goi_mopa__driving": {
-   "km": 28.634,
-   "minutes": 36.6
-  },
-  "goi_chapora__goi_madgaon__driving": {
-   "km": 55.285,
-   "minutes": 57.2
-  },
-  "goi_chapora__goi_panaji__driving": {
-   "km": 22.541,
-   "minutes": 26.7
-  },
-  "goi_chapora__goi_old_goa__driving": {
-   "km": 31.076,
-   "minutes": 35.6
-  },
-  "goi_chapora__goi_calangute__driving": {
-   "km": 9.918,
-   "minutes": 12.6
-  },
-  "goi_chapora__goi_baga__driving": {
-   "km": 9.08,
-   "minutes": 12.3
-  },
-  "goi_chapora__goi_anjuna__driving": {
-   "km": 4.275,
-   "minutes": 8.0
-  },
-  "goi_chapora__goi_aguada__driving": {
-   "km": 17.086,
+  "goi_anjuna__goi_reis_magos__driving": {
+   "km": 16.538,
    "minutes": 20.6
   },
+  "goi_anjuna__goi_candolim__driving": {
+   "km": 10.268,
+   "minutes": 12.0
+  },
+  "goi_anjuna__goi_arambol__driving": {
+   "km": 19.68,
+   "minutes": 24.8
+  },
+  "goi_anjuna__goi_mangueshi__driving": {
+   "km": 39.63,
+   "minutes": 48.8
+  },
+  "goi_anjuna__goi_spice_farm__driving": {
+   "km": 56.98,
+   "minutes": 58.0
+  },
+  "goi_anjuna__goi_kadamba__driving": {
+   "km": 20.089,
+   "minutes": 24.3
+  },
+  "goi_anjuna__goi_thivim__driving": {
+   "km": 18.188,
+   "minutes": 19.2
+  },
+  "goi_chapora__goi_airport__driving": {
+   "km": 50.439,
+   "minutes": 55.0
+  },
+  "goi_chapora__goi_mopa__driving": {
+   "km": 28.96,
+   "minutes": 33.2
+  },
+  "goi_chapora__goi_madgaon__driving": {
+   "km": 54.763,
+   "minutes": 55.6
+  },
+  "goi_chapora__goi_panaji__driving": {
+   "km": 22.756,
+   "minutes": 25.8
+  },
+  "goi_chapora__goi_old_goa__driving": {
+   "km": 30.555,
+   "minutes": 34.1
+  },
+  "goi_chapora__goi_calangute__driving": {
+   "km": 8.292,
+   "minutes": 9.3
+  },
+  "goi_chapora__goi_baga__driving": {
+   "km": 8.593,
+   "minutes": 10.8
+  },
+  "goi_chapora__goi_anjuna__driving": {
+   "km": 2.307,
+   "minutes": 2.9
+  },
+  "goi_chapora__goi_aguada__driving": {
+   "km": 16.564,
+   "minutes": 19.0
+  },
   "goi_chapora__goi_mapusa__driving": {
-   "km": 9.534,
-   "minutes": 11.7
+   "km": 9.414,
+   "minutes": 10.9
   },
   "goi_chapora__goi_colva__driving": {
-   "km": 54.955,
-   "minutes": 58.9
+   "km": 52.689,
+   "minutes": 60.0
   },
   "goi_chapora__goi_palolem__driving": {
-   "km": 90.046,
-   "minutes": 88.8
+   "km": 89.524,
+   "minutes": 87.3
+  },
+  "goi_chapora__goi_dona_paula__driving": {
+   "km": 28.105,
+   "minutes": 30.5
+  },
+  "goi_chapora__goi_reis_magos__driving": {
+   "km": 18.049,
+   "minutes": 22.1
+  },
+  "goi_chapora__goi_candolim__driving": {
+   "km": 11.779,
+   "minutes": 13.5
+  },
+  "goi_chapora__goi_arambol__driving": {
+   "km": 19.429,
+   "minutes": 24.6
+  },
+  "goi_chapora__goi_mangueshi__driving": {
+   "km": 41.141,
+   "minutes": 50.2
+  },
+  "goi_chapora__goi_spice_farm__driving": {
+   "km": 58.49,
+   "minutes": 59.4
+  },
+  "goi_chapora__goi_kadamba__driving": {
+   "km": 21.6,
+   "minutes": 25.8
+  },
+  "goi_chapora__goi_thivim__driving": {
+   "km": 18.562,
+   "minutes": 19.7
   },
   "goi_aguada__goi_airport__driving": {
    "km": 44.036,
    "minutes": 48.2
   },
   "goi_aguada__goi_mopa__driving": {
-   "km": 34.485,
-   "minutes": 42.3
+   "km": 35.334,
+   "minutes": 40.4
   },
   "goi_aguada__goi_madgaon__driving": {
    "km": 48.36,
    "minutes": 48.8
   },
   "goi_aguada__goi_panaji__driving": {
-   "km": 15.617,
-   "minutes": 18.4
+   "km": 16.353,
+   "minutes": 19.0
   },
   "goi_aguada__goi_old_goa__driving": {
    "km": 24.152,
    "minutes": 27.3
   },
   "goi_aguada__goi_calangute__driving": {
-   "km": 9.361,
-   "minutes": 11.4
+   "km": 8.31,
+   "minutes": 9.7
   },
   "goi_aguada__goi_baga__driving": {
-   "km": 10.538,
+   "km": 10.573,
    "minutes": 13.7
   },
   "goi_aguada__goi_anjuna__driving": {
-   "km": 16.154,
-   "minutes": 20.4
+   "km": 15.056,
+   "minutes": 17.6
   },
   "goi_aguada__goi_chapora__driving": {
-   "km": 17.089,
-   "minutes": 20.6
+   "km": 16.567,
+   "minutes": 18.9
   },
   "goi_aguada__goi_mapusa__driving": {
-   "km": 15.297,
-   "minutes": 17.3
+   "km": 15.788,
+   "minutes": 18.1
   },
   "goi_aguada__goi_colva__driving": {
-   "km": 48.03,
-   "minutes": 50.5
+   "km": 46.286,
+   "minutes": 53.2
   },
   "goi_aguada__goi_palolem__driving": {
    "km": 83.121,
    "minutes": 80.5
   },
+  "goi_aguada__goi_dona_paula__driving": {
+   "km": 21.702,
+   "minutes": 23.7
+  },
+  "goi_aguada__goi_reis_magos__driving": {
+   "km": 10.553,
+   "minutes": 14.0
+  },
+  "goi_aguada__goi_candolim__driving": {
+   "km": 5.604,
+   "minutes": 6.9
+  },
+  "goi_aguada__goi_arambol__driving": {
+   "km": 30.875,
+   "minutes": 37.5
+  },
+  "goi_aguada__goi_mangueshi__driving": {
+   "km": 34.738,
+   "minutes": 43.4
+  },
+  "goi_aguada__goi_spice_farm__driving": {
+   "km": 52.087,
+   "minutes": 52.6
+  },
+  "goi_aguada__goi_kadamba__driving": {
+   "km": 15.197,
+   "minutes": 19.0
+  },
+  "goi_aguada__goi_thivim__driving": {
+   "km": 24.936,
+   "minutes": 27.0
+  },
   "goi_mapusa__goi_airport__driving": {
-   "km": 41.703,
-   "minutes": 45.6
+   "km": 41.764,
+   "minutes": 45.9
   },
   "goi_mapusa__goi_mopa__driving": {
-   "km": 19.418,
-   "minutes": 25.4
+   "km": 20.216,
+   "minutes": 24.0
   },
   "goi_mapusa__goi_madgaon__driving": {
-   "km": 46.028,
-   "minutes": 46.2
+   "km": 46.088,
+   "minutes": 46.5
   },
   "goi_mapusa__goi_panaji__driving": {
-   "km": 13.394,
-   "minutes": 16.2
+   "km": 14.191,
+   "minutes": 17.1
   },
   "goi_mapusa__goi_old_goa__driving": {
-   "km": 21.819,
-   "minutes": 24.7
+   "km": 21.88,
+   "minutes": 25.0
   },
   "goi_mapusa__goi_calangute__driving": {
-   "km": 8.89,
-   "minutes": 10.9
+   "km": 7.847,
+   "minutes": 9.5
   },
   "goi_mapusa__goi_baga__driving": {
-   "km": 9.191,
-   "minutes": 12.1
+   "km": 9.287,
+   "minutes": 12.5
   },
   "goi_mapusa__goi_anjuna__driving": {
-   "km": 9.59,
-   "minutes": 12.3
+   "km": 9.36,
+   "minutes": 10.8
   },
   "goi_mapusa__goi_chapora__driving": {
-   "km": 9.387,
-   "minutes": 11.5
+   "km": 9.735,
+   "minutes": 11.2
   },
   "goi_mapusa__goi_aguada__driving": {
-   "km": 15.524,
-   "minutes": 17.8
+   "km": 15.585,
+   "minutes": 18.1
   },
   "goi_mapusa__goi_colva__driving": {
-   "km": 45.698,
-   "minutes": 47.9
+   "km": 44.014,
+   "minutes": 51.0
   },
   "goi_mapusa__goi_palolem__driving": {
-   "km": 80.788,
-   "minutes": 77.9
+   "km": 80.849,
+   "minutes": 78.2
+  },
+  "goi_mapusa__goi_dona_paula__driving": {
+   "km": 19.541,
+   "minutes": 21.9
+  },
+  "goi_mapusa__goi_reis_magos__driving": {
+   "km": 12.722,
+   "minutes": 17.1
+  },
+  "goi_mapusa__goi_candolim__driving": {
+   "km": 10.8,
+   "minutes": 12.6
+  },
+  "goi_mapusa__goi_arambol__driving": {
+   "km": 21.672,
+   "minutes": 27.5
+  },
+  "goi_mapusa__goi_mangueshi__driving": {
+   "km": 32.466,
+   "minutes": 41.1
+  },
+  "goi_mapusa__goi_spice_farm__driving": {
+   "km": 49.815,
+   "minutes": 50.3
+  },
+  "goi_mapusa__goi_kadamba__driving": {
+   "km": 13.035,
+   "minutes": 17.2
+  },
+  "goi_mapusa__goi_thivim__driving": {
+   "km": 9.818,
+   "minutes": 10.6
   },
   "goi_colva__goi_airport__driving": {
-   "km": 33.259,
-   "minutes": 37.0
+   "km": 30.886,
+   "minutes": 39.4
   },
   "goi_colva__goi_mopa__driving": {
-   "km": 64.852,
-   "minutes": 73.1
+   "km": 63.328,
+   "minutes": 73.7
   },
   "goi_colva__goi_madgaon__driving": {
-   "km": 6.992,
-   "minutes": 10.7
+   "km": 8.698,
+   "minutes": 14.0
   },
   "goi_colva__goi_panaji__driving": {
-   "km": 34.674,
-   "minutes": 34.9
+   "km": 33.116,
+   "minutes": 39.3
   },
   "goi_colva__goi_old_goa__driving": {
-   "km": 33.123,
-   "minutes": 36.4
+   "km": 30.75,
+   "minutes": 38.8
   },
   "goi_colva__goi_calangute__driving": {
-   "km": 47.136,
-   "minutes": 49.6
+   "km": 43.712,
+   "minutes": 50.3
   },
   "goi_colva__goi_baga__driving": {
-   "km": 48.312,
-   "minutes": 51.9
+   "km": 45.974,
+   "minutes": 54.3
   },
   "goi_colva__goi_anjuna__driving": {
-   "km": 53.929,
-   "minutes": 58.6
+   "km": 50.457,
+   "minutes": 58.2
   },
   "goi_colva__goi_chapora__driving": {
-   "km": 54.863,
-   "minutes": 58.7
+   "km": 51.968,
+   "minutes": 59.5
   },
   "goi_colva__goi_aguada__driving": {
-   "km": 47.898,
-   "minutes": 51.1
+   "km": 45.525,
+   "minutes": 53.4
   },
   "goi_colva__goi_mapusa__driving": {
-   "km": 45.663,
-   "minutes": 48.1
+   "km": 43.781,
+   "minutes": 51.4
   },
   "goi_colva__goi_palolem__driving": {
-   "km": 41.725,
-   "minutes": 43.2
+   "km": 43.431,
+   "minutes": 46.4
+  },
+  "goi_colva__goi_dona_paula__driving": {
+   "km": 33.745,
+   "minutes": 39.0
+  },
+  "goi_colva__goi_reis_magos__driving": {
+   "km": 37.6,
+   "minutes": 46.2
+  },
+  "goi_colva__goi_candolim__driving": {
+   "km": 42.061,
+   "minutes": 49.3
+  },
+  "goi_colva__goi_arambol__driving": {
+   "km": 64.784,
+   "minutes": 77.2
+  },
+  "goi_colva__goi_mangueshi__driving": {
+   "km": 30.41,
+   "minutes": 39.6
+  },
+  "goi_colva__goi_spice_farm__driving": {
+   "km": 23.862,
+   "minutes": 30.6
+  },
+  "goi_colva__goi_kadamba__driving": {
+   "km": 32.606,
+   "minutes": 38.1
+  },
+  "goi_colva__goi_thivim__driving": {
+   "km": 52.929,
+   "minutes": 60.3
   },
   "goi_palolem__goi_airport__driving": {
    "km": 68.401,
    "minutes": 66.8
   },
   "goi_palolem__goi_mopa__driving": {
-   "km": 99.995,
-   "minutes": 102.9
+   "km": 100.843,
+   "minutes": 101.1
   },
   "goi_palolem__goi_madgaon__driving": {
    "km": 36.224,
    "minutes": 36.8
   },
   "goi_palolem__goi_panaji__driving": {
-   "km": 69.817,
-   "minutes": 64.7
+   "km": 70.631,
+   "minutes": 66.7
   },
   "goi_palolem__goi_old_goa__driving": {
    "km": 68.265,
    "minutes": 66.2
   },
   "goi_palolem__goi_calangute__driving": {
-   "km": 82.278,
-   "minutes": 79.4
+   "km": 81.227,
+   "minutes": 77.7
   },
   "goi_palolem__goi_baga__driving": {
-   "km": 83.455,
-   "minutes": 81.6
+   "km": 83.49,
+   "minutes": 81.7
   },
   "goi_palolem__goi_anjuna__driving": {
-   "km": 89.072,
-   "minutes": 88.4
+   "km": 87.973,
+   "minutes": 85.6
   },
   "goi_palolem__goi_chapora__driving": {
-   "km": 90.006,
-   "minutes": 88.5
+   "km": 89.484,
+   "minutes": 86.9
   },
   "goi_palolem__goi_aguada__driving": {
    "km": 83.04,
    "minutes": 80.8
   },
   "goi_palolem__goi_mapusa__driving": {
-   "km": 80.806,
-   "minutes": 77.9
+   "km": 81.297,
+   "minutes": 78.8
   },
   "goi_palolem__goi_colva__driving": {
-   "km": 41.602,
-   "minutes": 42.6
+   "km": 43.292,
+   "minutes": 45.9
+  },
+  "goi_palolem__goi_dona_paula__driving": {
+   "km": 71.26,
+   "minutes": 66.4
+  },
+  "goi_palolem__goi_reis_magos__driving": {
+   "km": 75.115,
+   "minutes": 73.6
+  },
+  "goi_palolem__goi_candolim__driving": {
+   "km": 79.576,
+   "minutes": 76.7
+  },
+  "goi_palolem__goi_arambol__driving": {
+   "km": 102.299,
+   "minutes": 104.6
+  },
+  "goi_palolem__goi_mangueshi__driving": {
+   "km": 62.644,
+   "minutes": 65.8
+  },
+  "goi_palolem__goi_spice_farm__driving": {
+   "km": 56.096,
+   "minutes": 56.9
+  },
+  "goi_palolem__goi_kadamba__driving": {
+   "km": 70.121,
+   "minutes": 65.5
+  },
+  "goi_palolem__goi_thivim__driving": {
+   "km": 90.445,
+   "minutes": 87.7
+  },
+  "goi_dona_paula__goi_airport__driving": {
+   "km": 32.042,
+   "minutes": 35.8
+  },
+  "goi_dona_paula__goi_mopa__driving": {
+   "km": 39.853,
+   "minutes": 44.4
+  },
+  "goi_dona_paula__goi_madgaon__driving": {
+   "km": 36.367,
+   "minutes": 36.4
+  },
+  "goi_dona_paula__goi_panaji__driving": {
+   "km": 7.068,
+   "minutes": 7.9
+  },
+  "goi_dona_paula__goi_old_goa__driving": {
+   "km": 17.835,
+   "minutes": 19.5
+  },
+  "goi_dona_paula__goi_calangute__driving": {
+   "km": 20.237,
+   "minutes": 21.1
+  },
+  "goi_dona_paula__goi_baga__driving": {
+   "km": 22.5,
+   "minutes": 25.1
+  },
+  "goi_dona_paula__goi_anjuna__driving": {
+   "km": 26.983,
+   "minutes": 28.9
+  },
+  "goi_dona_paula__goi_chapora__driving": {
+   "km": 28.494,
+   "minutes": 30.3
+  },
+  "goi_dona_paula__goi_aguada__driving": {
+   "km": 22.29,
+   "minutes": 24.3
+  },
+  "goi_dona_paula__goi_mapusa__driving": {
+   "km": 20.307,
+   "minutes": 22.2
+  },
+  "goi_dona_paula__goi_colva__driving": {
+   "km": 34.292,
+   "minutes": 40.8
+  },
+  "goi_dona_paula__goi_palolem__driving": {
+   "km": 71.127,
+   "minutes": 68.1
+  },
+  "goi_dona_paula__goi_reis_magos__driving": {
+   "km": 14.365,
+   "minutes": 17.0
+  },
+  "goi_dona_paula__goi_candolim__driving": {
+   "km": 18.826,
+   "minutes": 20.2
+  },
+  "goi_dona_paula__goi_arambol__driving": {
+   "km": 41.309,
+   "minutes": 48.0
+  },
+  "goi_dona_paula__goi_mangueshi__driving": {
+   "km": 28.421,
+   "minutes": 35.6
+  },
+  "goi_dona_paula__goi_spice_farm__driving": {
+   "km": 40.094,
+   "minutes": 40.2
+  },
+  "goi_dona_paula__goi_kadamba__driving": {
+   "km": 7.976,
+   "minutes": 9.5
+  },
+  "goi_dona_paula__goi_thivim__driving": {
+   "km": 29.455,
+   "minutes": 31.0
+  },
+  "goi_reis_magos__goi_airport__driving": {
+   "km": 36.111,
+   "minutes": 41.1
+  },
+  "goi_reis_magos__goi_mopa__driving": {
+   "km": 32.729,
+   "minutes": 39.8
+  },
+  "goi_reis_magos__goi_madgaon__driving": {
+   "km": 40.436,
+   "minutes": 41.7
+  },
+  "goi_reis_magos__goi_panaji__driving": {
+   "km": 8.428,
+   "minutes": 11.9
+  },
+  "goi_reis_magos__goi_old_goa__driving": {
+   "km": 16.227,
+   "minutes": 20.2
+  },
+  "goi_reis_magos__goi_calangute__driving": {
+   "km": 9.795,
+   "minutes": 12.8
+  },
+  "goi_reis_magos__goi_baga__driving": {
+   "km": 12.057,
+   "minutes": 16.8
+  },
+  "goi_reis_magos__goi_anjuna__driving": {
+   "km": 16.541,
+   "minutes": 20.7
+  },
+  "goi_reis_magos__goi_chapora__driving": {
+   "km": 18.052,
+   "minutes": 22.0
+  },
+  "goi_reis_magos__goi_aguada__driving": {
+   "km": 10.553,
+   "minutes": 14.1
+  },
+  "goi_reis_magos__goi_mapusa__driving": {
+   "km": 13.182,
+   "minutes": 17.6
+  },
+  "goi_reis_magos__goi_colva__driving": {
+   "km": 38.361,
+   "minutes": 46.1
+  },
+  "goi_reis_magos__goi_palolem__driving": {
+   "km": 75.196,
+   "minutes": 73.4
+  },
+  "goi_reis_magos__goi_dona_paula__driving": {
+   "km": 13.778,
+   "minutes": 16.6
+  },
+  "goi_reis_magos__goi_candolim__driving": {
+   "km": 7.089,
+   "minutes": 10.0
+  },
+  "goi_reis_magos__goi_arambol__driving": {
+   "km": 32.359,
+   "minutes": 40.6
+  },
+  "goi_reis_magos__goi_mangueshi__driving": {
+   "km": 26.813,
+   "minutes": 36.3
+  },
+  "goi_reis_magos__goi_spice_farm__driving": {
+   "km": 44.163,
+   "minutes": 45.5
+  },
+  "goi_reis_magos__goi_kadamba__driving": {
+   "km": 7.273,
+   "minutes": 11.9
+  },
+  "goi_reis_magos__goi_thivim__driving": {
+   "km": 22.33,
+   "minutes": 26.4
+  },
+  "goi_candolim__goi_airport__driving": {
+   "km": 40.576,
+   "minutes": 44.1
+  },
+  "goi_candolim__goi_mopa__driving": {
+   "km": 30.553,
+   "minutes": 34.9
+  },
+  "goi_candolim__goi_madgaon__driving": {
+   "km": 44.901,
+   "minutes": 44.8
+  },
+  "goi_candolim__goi_panaji__driving": {
+   "km": 12.893,
+   "minutes": 14.9
+  },
+  "goi_candolim__goi_old_goa__driving": {
+   "km": 20.692,
+   "minutes": 23.2
+  },
+  "goi_candolim__goi_calangute__driving": {
+   "km": 3.529,
+   "minutes": 4.2
+  },
+  "goi_candolim__goi_baga__driving": {
+   "km": 5.792,
+   "minutes": 8.2
+  },
+  "goi_candolim__goi_anjuna__driving": {
+   "km": 10.275,
+   "minutes": 12.1
+  },
+  "goi_candolim__goi_chapora__driving": {
+   "km": 11.786,
+   "minutes": 13.4
+  },
+  "goi_candolim__goi_aguada__driving": {
+   "km": 5.608,
+   "minutes": 6.9
+  },
+  "goi_candolim__goi_mapusa__driving": {
+   "km": 11.007,
+   "minutes": 12.6
+  },
+  "goi_candolim__goi_colva__driving": {
+   "km": 42.826,
+   "minutes": 49.2
+  },
+  "goi_candolim__goi_palolem__driving": {
+   "km": 79.661,
+   "minutes": 76.5
+  },
+  "goi_candolim__goi_dona_paula__driving": {
+   "km": 18.243,
+   "minutes": 19.7
+  },
+  "goi_candolim__goi_reis_magos__driving": {
+   "km": 7.093,
+   "minutes": 9.9
+  },
+  "goi_candolim__goi_arambol__driving": {
+   "km": 26.094,
+   "minutes": 32.0
+  },
+  "goi_candolim__goi_mangueshi__driving": {
+   "km": 31.278,
+   "minutes": 39.4
+  },
+  "goi_candolim__goi_spice_farm__driving": {
+   "km": 48.628,
+   "minutes": 48.6
+  },
+  "goi_candolim__goi_kadamba__driving": {
+   "km": 11.738,
+   "minutes": 15.0
+  },
+  "goi_candolim__goi_thivim__driving": {
+   "km": 20.155,
+   "minutes": 21.5
+  },
+  "goi_arambol__goi_airport__driving": {
+   "km": 63.137,
+   "minutes": 72.2
+  },
+  "goi_arambol__goi_mopa__driving": {
+   "km": 29.528,
+   "minutes": 33.3
+  },
+  "goi_arambol__goi_madgaon__driving": {
+   "km": 67.462,
+   "minutes": 72.8
+  },
+  "goi_arambol__goi_panaji__driving": {
+   "km": 35.564,
+   "minutes": 43.4
+  },
+  "goi_arambol__goi_old_goa__driving": {
+   "km": 43.253,
+   "minutes": 51.3
+  },
+  "goi_arambol__goi_calangute__driving": {
+   "km": 22.606,
+   "minutes": 27.9
+  },
+  "goi_arambol__goi_baga__driving": {
+   "km": 22.907,
+   "minutes": 29.5
+  },
+  "goi_arambol__goi_anjuna__driving": {
+   "km": 19.686,
+   "minutes": 24.8
+  },
+  "goi_arambol__goi_chapora__driving": {
+   "km": 19.435,
+   "minutes": 24.5
+  },
+  "goi_arambol__goi_aguada__driving": {
+   "km": 30.878,
+   "minutes": 37.6
+  },
+  "goi_arambol__goi_mapusa__driving": {
+   "km": 21.977,
+   "minutes": 27.6
+  },
+  "goi_arambol__goi_colva__driving": {
+   "km": 65.387,
+   "minutes": 77.2
+  },
+  "goi_arambol__goi_palolem__driving": {
+   "km": 102.222,
+   "minutes": 104.5
+  },
+  "goi_arambol__goi_dona_paula__driving": {
+   "km": 40.914,
+   "minutes": 48.2
+  },
+  "goi_arambol__goi_reis_magos__driving": {
+   "km": 32.363,
+   "minutes": 40.7
+  },
+  "goi_arambol__goi_candolim__driving": {
+   "km": 26.093,
+   "minutes": 32.1
+  },
+  "goi_arambol__goi_mangueshi__driving": {
+   "km": 53.839,
+   "minutes": 67.4
+  },
+  "goi_arambol__goi_spice_farm__driving": {
+   "km": 65.53,
+   "minutes": 73.1
+  },
+  "goi_arambol__goi_kadamba__driving": {
+   "km": 34.409,
+   "minutes": 43.4
+  },
+  "goi_arambol__goi_thivim__driving": {
+   "km": 27.869,
+   "minutes": 33.3
+  },
+  "goi_mangueshi__goi_airport__driving": {
+   "km": 44.134,
+   "minutes": 48.6
+  },
+  "goi_mangueshi__goi_mopa__driving": {
+   "km": 52.777,
+   "minutes": 63.3
+  },
+  "goi_mangueshi__goi_madgaon__driving": {
+   "km": 27.259,
+   "minutes": 33.5
+  },
+  "goi_mangueshi__goi_panaji__driving": {
+   "km": 23.163,
+   "minutes": 29.8
+  },
+  "goi_mangueshi__goi_old_goa__driving": {
+   "km": 11.597,
+   "minutes": 17.9
+  },
+  "goi_mangueshi__goi_calangute__driving": {
+   "km": 33.161,
+   "minutes": 39.9
+  },
+  "goi_mangueshi__goi_baga__driving": {
+   "km": 35.423,
+   "minutes": 43.9
+  },
+  "goi_mangueshi__goi_anjuna__driving": {
+   "km": 39.907,
+   "minutes": 47.8
+  },
+  "goi_mangueshi__goi_chapora__driving": {
+   "km": 41.418,
+   "minutes": 49.1
+  },
+  "goi_mangueshi__goi_aguada__driving": {
+   "km": 34.974,
+   "minutes": 43.0
+  },
+  "goi_mangueshi__goi_mapusa__driving": {
+   "km": 33.231,
+   "minutes": 41.0
+  },
+  "goi_mangueshi__goi_colva__driving": {
+   "km": 30.51,
+   "minutes": 41.2
+  },
+  "goi_mangueshi__goi_palolem__driving": {
+   "km": 62.697,
+   "minutes": 67.5
+  },
+  "goi_mangueshi__goi_dona_paula__driving": {
+   "km": 28.512,
+   "minutes": 34.5
+  },
+  "goi_mangueshi__goi_reis_magos__driving": {
+   "km": 27.049,
+   "minutes": 35.8
+  },
+  "goi_mangueshi__goi_candolim__driving": {
+   "km": 31.51,
+   "minutes": 38.9
+  },
+  "goi_mangueshi__goi_arambol__driving": {
+   "km": 54.233,
+   "minutes": 66.8
+  },
+  "goi_mangueshi__goi_spice_farm__driving": {
+   "km": 7.756,
+   "minutes": 12.3
+  },
+  "goi_mangueshi__goi_kadamba__driving": {
+   "km": 21.39,
+   "minutes": 28.5
+  },
+  "goi_mangueshi__goi_thivim__driving": {
+   "km": 40.764,
+   "minutes": 40.6
+  },
+  "goi_spice_farm__goi_airport__driving": {
+   "km": 37.418,
+   "minutes": 39.2
+  },
+  "goi_spice_farm__goi_mopa__driving": {
+   "km": 57.647,
+   "minutes": 65.4
+  },
+  "goi_spice_farm__goi_madgaon__driving": {
+   "km": 20.543,
+   "minutes": 24.2
+  },
+  "goi_spice_farm__goi_panaji__driving": {
+   "km": 39.648,
+   "minutes": 39.1
+  },
+  "goi_spice_farm__goi_old_goa__driving": {
+   "km": 24.879,
+   "minutes": 27.4
+  },
+  "goi_spice_farm__goi_calangute__driving": {
+   "km": 40.118,
+   "minutes": 49.8
+  },
+  "goi_spice_farm__goi_baga__driving": {
+   "km": 42.381,
+   "minutes": 53.8
+  },
+  "goi_spice_farm__goi_anjuna__driving": {
+   "km": 46.864,
+   "minutes": 57.6
+  },
+  "goi_spice_farm__goi_chapora__driving": {
+   "km": 48.375,
+   "minutes": 59.0
+  },
+  "goi_spice_farm__goi_aguada__driving": {
+   "km": 41.931,
+   "minutes": 52.9
+  },
+  "goi_spice_farm__goi_mapusa__driving": {
+   "km": 47.642,
+   "minutes": 50.4
+  },
+  "goi_spice_farm__goi_colva__driving": {
+   "km": 23.794,
+   "minutes": 31.9
+  },
+  "goi_spice_farm__goi_palolem__driving": {
+   "km": 55.98,
+   "minutes": 58.2
+  },
+  "goi_spice_farm__goi_dona_paula__driving": {
+   "km": 40.276,
+   "minutes": 38.8
+  },
+  "goi_spice_farm__goi_reis_magos__driving": {
+   "km": 34.006,
+   "minutes": 45.7
+  },
+  "goi_spice_farm__goi_candolim__driving": {
+   "km": 38.467,
+   "minutes": 48.8
+  },
+  "goi_spice_farm__goi_arambol__driving": {
+   "km": 64.569,
+   "minutes": 73.1
+  },
+  "goi_spice_farm__goi_mangueshi__driving": {
+   "km": 8.417,
+   "minutes": 12.4
+  },
+  "goi_spice_farm__goi_kadamba__driving": {
+   "km": 39.138,
+   "minutes": 37.9
+  },
+  "goi_spice_farm__goi_thivim__driving": {
+   "km": 38.354,
+   "minutes": 41.8
+  },
+  "goi_kadamba__goi_airport__driving": {
+   "km": 30.332,
+   "minutes": 33.5
+  },
+  "goi_kadamba__goi_mopa__driving": {
+   "km": 32.436,
+   "minutes": 37.5
+  },
+  "goi_kadamba__goi_madgaon__driving": {
+   "km": 34.657,
+   "minutes": 34.1
+  },
+  "goi_kadamba__goi_panaji__driving": {
+   "km": 2.858,
+   "minutes": 4.4
+  },
+  "goi_kadamba__goi_old_goa__driving": {
+   "km": 10.448,
+   "minutes": 12.6
+  },
+  "goi_kadamba__goi_calangute__driving": {
+   "km": 12.82,
+   "minutes": 14.1
+  },
+  "goi_kadamba__goi_baga__driving": {
+   "km": 15.083,
+   "minutes": 18.2
+  },
+  "goi_kadamba__goi_anjuna__driving": {
+   "km": 19.566,
+   "minutes": 22.0
+  },
+  "goi_kadamba__goi_chapora__driving": {
+   "km": 21.077,
+   "minutes": 23.4
+  },
+  "goi_kadamba__goi_aguada__driving": {
+   "km": 14.633,
+   "minutes": 17.3
+  },
+  "goi_kadamba__goi_mapusa__driving": {
+   "km": 12.89,
+   "minutes": 15.2
+  },
+  "goi_kadamba__goi_colva__driving": {
+   "km": 32.582,
+   "minutes": 38.5
+  },
+  "goi_kadamba__goi_palolem__driving": {
+   "km": 69.417,
+   "minutes": 65.8
+  },
+  "goi_kadamba__goi_dona_paula__driving": {
+   "km": 8.207,
+   "minutes": 9.2
+  },
+  "goi_kadamba__goi_reis_magos__driving": {
+   "km": 6.709,
+   "minutes": 10.0
+  },
+  "goi_kadamba__goi_candolim__driving": {
+   "km": 11.169,
+   "minutes": 13.2
+  },
+  "goi_kadamba__goi_arambol__driving": {
+   "km": 33.892,
+   "minutes": 41.0
+  },
+  "goi_kadamba__goi_mangueshi__driving": {
+   "km": 21.034,
+   "minutes": 28.7
+  },
+  "goi_kadamba__goi_spice_farm__driving": {
+   "km": 38.384,
+   "minutes": 37.9
+  },
+  "goi_kadamba__goi_thivim__driving": {
+   "km": 22.038,
+   "minutes": 24.1
+  },
+  "goi_thivim__goi_airport__driving": {
+   "km": 51.128,
+   "minutes": 55.1
+  },
+  "goi_thivim__goi_mopa__driving": {
+   "km": 19.973,
+   "minutes": 25.4
+  },
+  "goi_thivim__goi_madgaon__driving": {
+   "km": 55.452,
+   "minutes": 55.7
+  },
+  "goi_thivim__goi_panaji__driving": {
+   "km": 23.555,
+   "minutes": 26.3
+  },
+  "goi_thivim__goi_old_goa__driving": {
+   "km": 35.514,
+   "minutes": 32.8
+  },
+  "goi_thivim__goi_calangute__driving": {
+   "km": 17.211,
+   "minutes": 18.6
+  },
+  "goi_thivim__goi_baga__driving": {
+   "km": 18.651,
+   "minutes": 21.7
+  },
+  "goi_thivim__goi_anjuna__driving": {
+   "km": 18.16,
+   "minutes": 19.7
+  },
+  "goi_thivim__goi_chapora__driving": {
+   "km": 18.535,
+   "minutes": 20.1
+  },
+  "goi_thivim__goi_aguada__driving": {
+   "km": 24.949,
+   "minutes": 27.3
+  },
+  "goi_thivim__goi_mapusa__driving": {
+   "km": 9.968,
+   "minutes": 10.5
+  },
+  "goi_thivim__goi_colva__driving": {
+   "km": 53.378,
+   "minutes": 60.1
+  },
+  "goi_thivim__goi_palolem__driving": {
+   "km": 90.213,
+   "minutes": 87.4
+  },
+  "goi_thivim__goi_dona_paula__driving": {
+   "km": 28.905,
+   "minutes": 31.0
+  },
+  "goi_thivim__goi_reis_magos__driving": {
+   "km": 22.086,
+   "minutes": 26.3
+  },
+  "goi_thivim__goi_candolim__driving": {
+   "km": 20.164,
+   "minutes": 21.7
+  },
+  "goi_thivim__goi_arambol__driving": {
+   "km": 26.895,
+   "minutes": 33.2
+  },
+  "goi_thivim__goi_mangueshi__driving": {
+   "km": 38.241,
+   "minutes": 37.0
+  },
+  "goi_thivim__goi_spice_farm__driving": {
+   "km": 38.342,
+   "minutes": 41.8
+  },
+  "goi_thivim__goi_kadamba__driving": {
+   "km": 22.399,
+   "minutes": 26.3
   }
  }
 }

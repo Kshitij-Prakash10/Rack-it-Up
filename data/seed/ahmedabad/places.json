@@ -1,0 +1,14 @@
+[
+  {"id": "amd_sabarmati_ashram_pl", "landmarkId": "amd_sabarmati_ashram", "name": "Sabarmati (Gandhi) Ashram", "kind": "visit", "interests": ["history"], "costInr": 0, "costEstimated": false, "durationMin": 90, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "amd_riverfront_pl", "landmarkId": "amd_riverfront", "name": "Riverfront & Atal Bridge at dusk", "kind": "visit", "interests": ["nature"], "costInr": 30, "costEstimated": true, "durationMin": 75, "bestSlots": ["evening_peak"]},
+  {"id": "amd_adalaj_pl", "landmarkId": "amd_adalaj", "name": "Adalaj Stepwell", "kind": "visit", "interests": ["history"], "costInr": 25, "costEstimated": true, "durationMin": 60, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "amd_sidi_saiyyed_pl", "landmarkId": "amd_sidi_saiyyed", "name": "Sidi Saiyyed Mosque jali", "kind": "visit", "interests": ["history", "spiritual"], "costInr": 0, "costEstimated": false, "durationMin": 30, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "amd_bhadra_pl1", "landmarkId": "amd_bhadra", "name": "Bhadra Fort & Teen Darwaza market", "kind": "visit", "interests": ["history", "shopping"], "costInr": 0, "costEstimated": false, "durationMin": 75, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "amd_bhadra_pl2", "landmarkId": "amd_bhadra", "name": "Heritage walk in the pol houses", "kind": "visit", "interests": ["history", "culture"], "costInr": 200, "costEstimated": true, "durationMin": 120, "bestSlots": ["early_morning", "morning_peak"]},
+  {"id": "amd_manek_chowk_pl", "landmarkId": "amd_manek_chowk", "name": "Manek Chowk night food market", "kind": "food", "interests": ["food", "street_food", "nightlife"], "costInr": 250, "costEstimated": true, "durationMin": 60, "bestSlots": ["night"]},
+  {"id": "amd_kankaria_pl", "landmarkId": "amd_kankaria", "name": "Kankaria Lakefront", "kind": "visit", "interests": ["nature"], "costInr": 25, "costEstimated": true, "durationMin": 90, "bestSlots": ["evening_peak"]},
+  {"id": "amd_law_garden_pl1", "landmarkId": "amd_law_garden", "name": "Budget hotel near Law Garden", "kind": "stay", "interests": [], "costInr": 1100, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
+  {"id": "amd_law_garden_pl2", "landmarkId": "amd_law_garden", "name": "Law Garden night market", "kind": "visit", "interests": ["shopping", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 60, "bestSlots": ["night"]},
+  {"id": "amd_relief_road_pl", "landmarkId": "amd_relief_road", "name": "Budget lodge, Relief Road", "kind": "stay", "interests": [], "costInr": 800, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
+  {"id": "amd_calico_pl", "landmarkId": "amd_calico", "name": "Calico Museum of Textiles (book ahead)", "kind": "visit", "interests": ["culture", "history"], "costInr": 0, "costEstimated": false, "durationMin": 150, "bestSlots": ["morning_peak"]}
+]

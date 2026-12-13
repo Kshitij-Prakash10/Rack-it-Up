@@ -1,0 +1,629 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "pnq_airport__pnq_station__driving": {
+   "km": 9.143,
+   "minutes": 13.5
+  },
+  "pnq_airport__pnq_swargate__driving": {
+   "km": 14.626,
+   "minutes": 19.5
+  },
+  "pnq_airport__pnq_shaniwar_wada__driving": {
+   "km": 11.627,
+   "minutes": 15.9
+  },
+  "pnq_airport__pnq_aga_khan__driving": {
+   "km": 5.016,
+   "minutes": 9.6
+  },
+  "pnq_airport__pnq_dagdusheth__driving": {
+   "km": 11.958,
+   "minutes": 17.0
+  },
+  "pnq_airport__pnq_laxmi_road__driving": {
+   "km": 12.492,
+   "minutes": 17.8
+  },
+  "pnq_airport__pnq_kelkar__driving": {
+   "km": 13.609,
+   "minutes": 18.8
+  },
+  "pnq_airport__pnq_koregaon_park__driving": {
+   "km": 6.901,
+   "minutes": 12.8
+  },
+  "pnq_airport__pnq_fc_road__driving": {
+   "km": 13.27,
+   "minutes": 19.2
+  },
+  "pnq_airport__pnq_parvati__driving": {
+   "km": 15.12,
+   "minutes": 20.8
+  },
+  "pnq_airport__pnq_pataleshwar__driving": {
+   "km": 11.632,
+   "minutes": 16.3
+  },
+  "pnq_airport__pnq_sinhagad__driving": {
+   "km": 41.025,
+   "minutes": 47.6
+  },
+  "pnq_station__pnq_airport__driving": {
+   "km": 8.832,
+   "minutes": 12.1
+  },
+  "pnq_station__pnq_swargate__driving": {
+   "km": 6.341,
+   "minutes": 6.9
+  },
+  "pnq_station__pnq_shaniwar_wada__driving": {
+   "km": 3.343,
+   "minutes": 3.3
+  },
+  "pnq_station__pnq_aga_khan__driving": {
+   "km": 5.446,
+   "minutes": 5.4
+  },
+  "pnq_station__pnq_dagdusheth__driving": {
+   "km": 3.674,
+   "minutes": 4.4
+  },
+  "pnq_station__pnq_laxmi_road__driving": {
+   "km": 4.208,
+   "minutes": 5.2
+  },
+  "pnq_station__pnq_kelkar__driving": {
+   "km": 5.324,
+   "minutes": 6.3
+  },
+  "pnq_station__pnq_koregaon_park__driving": {
+   "km": 3.478,
+   "minutes": 5.0
+  },
+  "pnq_station__pnq_fc_road__driving": {
+   "km": 4.986,
+   "minutes": 6.7
+  },
+  "pnq_station__pnq_parvati__driving": {
+   "km": 6.836,
+   "minutes": 8.2
+  },
+  "pnq_station__pnq_pataleshwar__driving": {
+   "km": 3.348,
+   "minutes": 3.8
+  },
+  "pnq_station__pnq_sinhagad__driving": {
+   "km": 32.741,
+   "minutes": 35.0
+  },
+  "pnq_swargate__pnq_airport__driving": {
+   "km": 14.313,
+   "minutes": 17.3
+  },
+  "pnq_swargate__pnq_station__driving": {
+   "km": 5.481,
+   "minutes": 5.3
+  },
+  "pnq_swargate__pnq_shaniwar_wada__driving": {
+   "km": 3.061,
+   "minutes": 2.8
+  },
+  "pnq_swargate__pnq_aga_khan__driving": {
+   "km": 10.927,
+   "minutes": 10.7
+  },
+  "pnq_swargate__pnq_dagdusheth__driving": {
+   "km": 2.583,
+   "minutes": 2.6
+  },
+  "pnq_swargate__pnq_laxmi_road__driving": {
+   "km": 2.111,
+   "minutes": 2.2
+  },
+  "pnq_swargate__pnq_kelkar__driving": {
+   "km": 1.686,
+   "minutes": 1.7
+  },
+  "pnq_swargate__pnq_koregaon_park__driving": {
+   "km": 8.959,
+   "minutes": 10.3
+  },
+  "pnq_swargate__pnq_fc_road__driving": {
+   "km": 3.904,
+   "minutes": 5.5
+  },
+  "pnq_swargate__pnq_parvati__driving": {
+   "km": 6.561,
+   "minutes": 8.1
+  },
+  "pnq_swargate__pnq_pataleshwar__driving": {
+   "km": 4.771,
+   "minutes": 4.5
+  },
+  "pnq_swargate__pnq_sinhagad__driving": {
+   "km": 27.988,
+   "minutes": 30.1
+  },
+  "pnq_shaniwar_wada__pnq_airport__driving": {
+   "km": 12.05,
+   "minutes": 15.4
+  },
+  "pnq_shaniwar_wada__pnq_station__driving": {
+   "km": 3.218,
+   "minutes": 3.3
+  },
+  "pnq_shaniwar_wada__pnq_swargate__driving": {
+   "km": 2.916,
+   "minutes": 3.9
+  },
+  "pnq_shaniwar_wada__pnq_aga_khan__driving": {
+   "km": 8.664,
+   "minutes": 8.8
+  },
+  "pnq_shaniwar_wada__pnq_dagdusheth__driving": {
+   "km": 0.331,
+   "minutes": 1.1
+  },
+  "pnq_shaniwar_wada__pnq_laxmi_road__driving": {
+   "km": 0.865,
+   "minutes": 1.9
+  },
+  "pnq_shaniwar_wada__pnq_kelkar__driving": {
+   "km": 1.982,
+   "minutes": 2.9
+  },
+  "pnq_shaniwar_wada__pnq_koregaon_park__driving": {
+   "km": 6.696,
+   "minutes": 8.3
+  },
+  "pnq_shaniwar_wada__pnq_fc_road__driving": {
+   "km": 2.545,
+   "minutes": 4.6
+  },
+  "pnq_shaniwar_wada__pnq_parvati__driving": {
+   "km": 5.093,
+   "minutes": 6.2
+  },
+  "pnq_shaniwar_wada__pnq_pataleshwar__driving": {
+   "km": 2.507,
+   "minutes": 2.5
+  },
+  "pnq_shaniwar_wada__pnq_sinhagad__driving": {
+   "km": 29.985,
+   "minutes": 32.3
+  },
+  "pnq_aga_khan__pnq_airport__driving": {
+   "km": 5.369,
+   "minutes": 10.7
+  },
+  "pnq_aga_khan__pnq_station__driving": {
+   "km": 4.819,
+   "minutes": 5.8
+  },
+  "pnq_aga_khan__pnq_swargate__driving": {
+   "km": 10.302,
+   "minutes": 11.9
+  },
+  "pnq_aga_khan__pnq_shaniwar_wada__driving": {
+   "km": 7.303,
+   "minutes": 8.2
+  },
+  "pnq_aga_khan__pnq_dagdusheth__driving": {
+   "km": 7.634,
+   "minutes": 9.3
+  },
+  "pnq_aga_khan__pnq_laxmi_road__driving": {
+   "km": 8.168,
+   "minutes": 10.1
+  },
+  "pnq_aga_khan__pnq_kelkar__driving": {
+   "km": 9.285,
+   "minutes": 11.1
+  },
+  "pnq_aga_khan__pnq_koregaon_park__driving": {
+   "km": 4.149,
+   "minutes": 5.8
+  },
+  "pnq_aga_khan__pnq_fc_road__driving": {
+   "km": 8.946,
+   "minutes": 11.6
+  },
+  "pnq_aga_khan__pnq_parvati__driving": {
+   "km": 10.797,
+   "minutes": 13.1
+  },
+  "pnq_aga_khan__pnq_pataleshwar__driving": {
+   "km": 7.309,
+   "minutes": 8.6
+  },
+  "pnq_aga_khan__pnq_sinhagad__driving": {
+   "km": 36.701,
+   "minutes": 39.9
+  },
+  "pnq_dagdusheth__pnq_airport__driving": {
+   "km": 12.639,
+   "minutes": 16.0
+  },
+  "pnq_dagdusheth__pnq_station__driving": {
+   "km": 3.808,
+   "minutes": 4.0
+  },
+  "pnq_dagdusheth__pnq_swargate__driving": {
+   "km": 2.585,
+   "minutes": 2.8
+  },
+  "pnq_dagdusheth__pnq_shaniwar_wada__driving": {
+   "km": 1.388,
+   "minutes": 1.5
+  },
+  "pnq_dagdusheth__pnq_aga_khan__driving": {
+   "km": 9.253,
+   "minutes": 9.4
+  },
+  "pnq_dagdusheth__pnq_laxmi_road__driving": {
+   "km": 0.534,
+   "minutes": 0.8
+  },
+  "pnq_dagdusheth__pnq_kelkar__driving": {
+   "km": 1.651,
+   "minutes": 1.8
+  },
+  "pnq_dagdusheth__pnq_koregaon_park__driving": {
+   "km": 7.286,
+   "minutes": 9.0
+  },
+  "pnq_dagdusheth__pnq_fc_road__driving": {
+   "km": 2.982,
+   "minutes": 5.1
+  },
+  "pnq_dagdusheth__pnq_parvati__driving": {
+   "km": 5.683,
+   "minutes": 6.9
+  },
+  "pnq_dagdusheth__pnq_pataleshwar__driving": {
+   "km": 3.097,
+   "minutes": 3.2
+  },
+  "pnq_dagdusheth__pnq_sinhagad__driving": {
+   "km": 29.655,
+   "minutes": 31.2
+  },
+  "pnq_laxmi_road__pnq_airport__driving": {
+   "km": 12.569,
+   "minutes": 16.1
+  },
+  "pnq_laxmi_road__pnq_station__driving": {
+   "km": 3.737,
+   "minutes": 4.0
+  },
+  "pnq_laxmi_road__pnq_swargate__driving": {
+   "km": 2.419,
+   "minutes": 2.9
+  },
+  "pnq_laxmi_road__pnq_shaniwar_wada__driving": {
+   "km": 1.317,
+   "minutes": 1.5
+  },
+  "pnq_laxmi_road__pnq_aga_khan__driving": {
+   "km": 9.183,
+   "minutes": 9.4
+  },
+  "pnq_laxmi_road__pnq_dagdusheth__driving": {
+   "km": 0.838,
+   "minutes": 1.3
+  },
+  "pnq_laxmi_road__pnq_kelkar__driving": {
+   "km": 0.82,
+   "minutes": 2.0
+  },
+  "pnq_laxmi_road__pnq_koregaon_park__driving": {
+   "km": 7.215,
+   "minutes": 9.0
+  },
+  "pnq_laxmi_road__pnq_fc_road__driving": {
+   "km": 3.064,
+   "minutes": 5.3
+  },
+  "pnq_laxmi_road__pnq_parvati__driving": {
+   "km": 5.612,
+   "minutes": 6.9
+  },
+  "pnq_laxmi_road__pnq_pataleshwar__driving": {
+   "km": 3.026,
+   "minutes": 3.2
+  },
+  "pnq_laxmi_road__pnq_sinhagad__driving": {
+   "km": 29.488,
+   "minutes": 31.3
+  },
+  "pnq_kelkar__pnq_airport__driving": {
+   "km": 12.904,
+   "minutes": 16.6
+  },
+  "pnq_kelkar__pnq_station__driving": {
+   "km": 4.072,
+   "minutes": 4.6
+  },
+  "pnq_kelkar__pnq_swargate__driving": {
+   "km": 2.286,
+   "minutes": 3.3
+  },
+  "pnq_kelkar__pnq_shaniwar_wada__driving": {
+   "km": 1.653,
+   "minutes": 2.1
+  },
+  "pnq_kelkar__pnq_aga_khan__driving": {
+   "km": 9.518,
+   "minutes": 10.0
+  },
+  "pnq_kelkar__pnq_dagdusheth__driving": {
+   "km": 1.174,
+   "minutes": 1.9
+  },
+  "pnq_kelkar__pnq_laxmi_road__driving": {
+   "km": 0.434,
+   "minutes": 1.1
+  },
+  "pnq_kelkar__pnq_koregaon_park__driving": {
+   "km": 7.55,
+   "minutes": 9.6
+  },
+  "pnq_kelkar__pnq_fc_road__driving": {
+   "km": 3.4,
+   "minutes": 5.9
+  },
+  "pnq_kelkar__pnq_parvati__driving": {
+   "km": 5.948,
+   "minutes": 7.5
+  },
+  "pnq_kelkar__pnq_pataleshwar__driving": {
+   "km": 3.362,
+   "minutes": 3.8
+  },
+  "pnq_kelkar__pnq_sinhagad__driving": {
+   "km": 29.355,
+   "minutes": 31.7
+  },
+  "pnq_koregaon_park__pnq_airport__driving": {
+   "km": 7.072,
+   "minutes": 13.0
+  },
+  "pnq_koregaon_park__pnq_station__driving": {
+   "km": 3.506,
+   "minutes": 4.5
+  },
+  "pnq_koregaon_park__pnq_swargate__driving": {
+   "km": 8.989,
+   "minutes": 10.5
+  },
+  "pnq_koregaon_park__pnq_shaniwar_wada__driving": {
+   "km": 5.99,
+   "minutes": 6.9
+  },
+  "pnq_koregaon_park__pnq_aga_khan__driving": {
+   "km": 3.107,
+   "minutes": 6.0
+  },
+  "pnq_koregaon_park__pnq_dagdusheth__driving": {
+   "km": 6.321,
+   "minutes": 8.0
+  },
+  "pnq_koregaon_park__pnq_laxmi_road__driving": {
+   "km": 6.856,
+   "minutes": 8.8
+  },
+  "pnq_koregaon_park__pnq_kelkar__driving": {
+   "km": 7.972,
+   "minutes": 9.8
+  },
+  "pnq_koregaon_park__pnq_fc_road__driving": {
+   "km": 7.633,
+   "minutes": 10.2
+  },
+  "pnq_koregaon_park__pnq_parvati__driving": {
+   "km": 9.484,
+   "minutes": 11.8
+  },
+  "pnq_koregaon_park__pnq_pataleshwar__driving": {
+   "km": 5.995,
+   "minutes": 7.3
+  },
+  "pnq_koregaon_park__pnq_sinhagad__driving": {
+   "km": 35.388,
+   "minutes": 38.6
+  },
+  "pnq_fc_road__pnq_airport__driving": {
+   "km": 13.022,
+   "minutes": 16.7
+  },
+  "pnq_fc_road__pnq_station__driving": {
+   "km": 4.19,
+   "minutes": 4.6
+  },
+  "pnq_fc_road__pnq_swargate__driving": {
+   "km": 5.006,
+   "minutes": 7.6
+  },
+  "pnq_fc_road__pnq_shaniwar_wada__driving": {
+   "km": 3.351,
+   "minutes": 4.3
+  },
+  "pnq_fc_road__pnq_aga_khan__driving": {
+   "km": 9.636,
+   "minutes": 10.0
+  },
+  "pnq_fc_road__pnq_dagdusheth__driving": {
+   "km": 3.682,
+   "minutes": 5.4
+  },
+  "pnq_fc_road__pnq_laxmi_road__driving": {
+   "km": 4.216,
+   "minutes": 6.2
+  },
+  "pnq_fc_road__pnq_kelkar__driving": {
+   "km": 4.122,
+   "minutes": 6.1
+  },
+  "pnq_fc_road__pnq_koregaon_park__driving": {
+   "km": 7.668,
+   "minutes": 9.6
+  },
+  "pnq_fc_road__pnq_parvati__driving": {
+   "km": 2.711,
+   "minutes": 5.4
+  },
+  "pnq_fc_road__pnq_pataleshwar__driving": {
+   "km": 2.481,
+   "minutes": 3.6
+  },
+  "pnq_fc_road__pnq_sinhagad__driving": {
+   "km": 29.726,
+   "minutes": 33.5
+  },
+  "pnq_parvati__pnq_airport__driving": {
+   "km": 14.58,
+   "minutes": 17.4
+  },
+  "pnq_parvati__pnq_station__driving": {
+   "km": 5.748,
+   "minutes": 5.3
+  },
+  "pnq_parvati__pnq_swargate__driving": {
+   "km": 7.825,
+   "minutes": 8.9
+  },
+  "pnq_parvati__pnq_shaniwar_wada__driving": {
+   "km": 4.909,
+   "minutes": 5.0
+  },
+  "pnq_parvati__pnq_aga_khan__driving": {
+   "km": 11.194,
+   "minutes": 10.8
+  },
+  "pnq_parvati__pnq_dagdusheth__driving": {
+   "km": 5.239,
+   "minutes": 6.1
+  },
+  "pnq_parvati__pnq_laxmi_road__driving": {
+   "km": 5.774,
+   "minutes": 6.9
+  },
+  "pnq_parvati__pnq_kelkar__driving": {
+   "km": 6.89,
+   "minutes": 7.9
+  },
+  "pnq_parvati__pnq_koregaon_park__driving": {
+   "km": 9.226,
+   "minutes": 10.3
+  },
+  "pnq_parvati__pnq_fc_road__driving": {
+   "km": 2.794,
+   "minutes": 5.6
+  },
+  "pnq_parvati__pnq_pataleshwar__driving": {
+   "km": 4.039,
+   "minutes": 4.3
+  },
+  "pnq_parvati__pnq_sinhagad__driving": {
+   "km": 31.003,
+   "minutes": 34.9
+  },
+  "pnq_pataleshwar__pnq_airport__driving": {
+   "km": 11.609,
+   "minutes": 14.4
+  },
+  "pnq_pataleshwar__pnq_station__driving": {
+   "km": 2.777,
+   "minutes": 2.3
+  },
+  "pnq_pataleshwar__pnq_swargate__driving": {
+   "km": 4.854,
+   "minutes": 5.8
+  },
+  "pnq_pataleshwar__pnq_shaniwar_wada__driving": {
+   "km": 1.938,
+   "minutes": 2.0
+  },
+  "pnq_pataleshwar__pnq_aga_khan__driving": {
+   "km": 8.223,
+   "minutes": 7.7
+  },
+  "pnq_pataleshwar__pnq_dagdusheth__driving": {
+   "km": 2.269,
+   "minutes": 3.1
+  },
+  "pnq_pataleshwar__pnq_laxmi_road__driving": {
+   "km": 2.803,
+   "minutes": 3.9
+  },
+  "pnq_pataleshwar__pnq_kelkar__driving": {
+   "km": 3.92,
+   "minutes": 4.9
+  },
+  "pnq_pataleshwar__pnq_koregaon_park__driving": {
+   "km": 6.255,
+   "minutes": 7.3
+  },
+  "pnq_pataleshwar__pnq_fc_road__driving": {
+   "km": 1.927,
+   "minutes": 4.0
+  },
+  "pnq_pataleshwar__pnq_parvati__driving": {
+   "km": 3.654,
+   "minutes": 5.0
+  },
+  "pnq_pataleshwar__pnq_sinhagad__driving": {
+   "km": 29.681,
+   "minutes": 32.3
+  },
+  "pnq_sinhagad__pnq_airport__driving": {
+   "km": 41.097,
+   "minutes": 45.9
+  },
+  "pnq_sinhagad__pnq_station__driving": {
+   "km": 32.265,
+   "minutes": 33.8
+  },
+  "pnq_sinhagad__pnq_swargate__driving": {
+   "km": 28.154,
+   "minutes": 30.6
+  },
+  "pnq_sinhagad__pnq_shaniwar_wada__driving": {
+   "km": 29.845,
+   "minutes": 31.4
+  },
+  "pnq_sinhagad__pnq_aga_khan__driving": {
+   "km": 37.711,
+   "minutes": 39.3
+  },
+  "pnq_sinhagad__pnq_dagdusheth__driving": {
+   "km": 29.366,
+   "minutes": 31.2
+  },
+  "pnq_sinhagad__pnq_laxmi_road__driving": {
+   "km": 28.895,
+   "minutes": 30.8
+  },
+  "pnq_sinhagad__pnq_kelkar__driving": {
+   "km": 28.47,
+   "minutes": 30.3
+  },
+  "pnq_sinhagad__pnq_koregaon_park__driving": {
+   "km": 35.743,
+   "minutes": 38.9
+  },
+  "pnq_sinhagad__pnq_fc_road__driving": {
+   "km": 29.085,
+   "minutes": 32.4
+  },
+  "pnq_sinhagad__pnq_parvati__driving": {
+   "km": 31.742,
+   "minutes": 35.0
+  },
+  "pnq_sinhagad__pnq_pataleshwar__driving": {
+   "km": 31.555,
+   "minutes": 33.1
+  }
+ }
+}

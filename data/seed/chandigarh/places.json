@@ -1,0 +1,12 @@
+[
+  {"id": "ixc_rock_garden_pl", "landmarkId": "ixc_rock_garden", "name": "Nek Chand Rock Garden", "kind": "visit", "interests": ["culture", "nature"], "costInr": 50, "costEstimated": true, "durationMin": 90, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "ixc_sukhna_pl", "landmarkId": "ixc_sukhna", "name": "Sukhna Lake walk & boating", "kind": "visit", "interests": ["nature"], "costInr": 100, "costEstimated": true, "durationMin": 90, "bestSlots": ["early_morning", "evening_peak"]},
+  {"id": "ixc_rose_garden_pl", "landmarkId": "ixc_rose_garden", "name": "Rose Garden", "kind": "visit", "interests": ["nature"], "costInr": 0, "costEstimated": false, "durationMin": 45, "bestSlots": ["morning_peak", "evening_peak"]},
+  {"id": "ixc_sector_17_pl1", "landmarkId": "ixc_sector_17", "name": "Sector 17 plaza shopping", "kind": "visit", "interests": ["shopping"], "costInr": 0, "costEstimated": false, "durationMin": 75, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "ixc_sector_17_pl2", "landmarkId": "ixc_sector_17", "name": "Dinner in Sector 17", "kind": "food", "interests": ["food"], "costInr": 500, "costEstimated": true, "durationMin": 60, "bestSlots": ["night"]},
+  {"id": "ixc_capitol_pl", "landmarkId": "ixc_capitol", "name": "Capitol Complex guided tour (Open Hand)", "kind": "visit", "interests": ["history", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 120, "bestSlots": ["morning_peak"]},
+  {"id": "ixc_sector_22_pl1", "landmarkId": "ixc_sector_22", "name": "Budget hotel, Sector 22", "kind": "stay", "interests": [], "costInr": 1000, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
+  {"id": "ixc_sector_22_pl2", "landmarkId": "ixc_sector_22", "name": "Chole bhature in Sector 22", "kind": "food", "interests": ["food", "street_food"], "costInr": 150, "costEstimated": true, "durationMin": 45, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "ixc_elante_pl", "landmarkId": "ixc_elante", "name": "Elante Mall", "kind": "visit", "interests": ["shopping"], "costInr": 0, "costEstimated": false, "durationMin": 90, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "ixc_pinjore_pl", "landmarkId": "ixc_pinjore", "name": "Pinjore (Yadavindra) Gardens", "kind": "visit", "interests": ["history", "nature"], "costInr": 30, "costEstimated": true, "durationMin": 90, "bestSlots": ["midday", "evening_peak"]}
+]

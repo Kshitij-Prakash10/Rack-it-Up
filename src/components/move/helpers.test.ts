@@ -5,6 +5,7 @@ import { publisherNames, routingAwareFareBadge } from "./labels";
 describe("parseMoveParams", () => {
   it("reads the Plan Compare link params", () => {
     expect(parseMoveParams({ from: "majestic", to: "mg_road", at: "09:30", party: "6", pref: "cheapest", safety: "standard" })).toEqual({
+      city: "bengaluru",
       from: "majestic",
       to: "mg_road",
       at: "09:30",
@@ -21,6 +22,8 @@ describe("parseMoveParams", () => {
     expect(parseMoveParams({ party: "2.5" }).partySize).toBe(1);
     expect(parseMoveParams({ party: "-3" }).partySize).toBe(1);
     expect(parseMoveParams({ pref: "safest" }).preference).toBe("safest");
+    expect(parseMoveParams({ city: "varanasi" }).city).toBe("varanasi");
+    expect(parseMoveParams({ city: "atlantis" }).city).toBe("bengaluru");
   });
 });
 

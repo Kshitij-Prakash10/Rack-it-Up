@@ -13,6 +13,16 @@ export const CITY_INFO: Record<City, { label: string; words: string[] }> = {
   varanasi: { label: "Varanasi", words: ["varanasi", "banaras", "benaras", "benares", "kashi"] },
   goa: { label: "Goa", words: ["goa", "north goa", "south goa"] },
   mysuru: { label: "Mysuru", words: ["mysuru", "mysore"] },
+  pune: { label: "Pune", words: ["pune", "poona"] },
+  kochi: { label: "Kochi", words: ["kochi", "cochin", "ernakulam"] },
+  udaipur: { label: "Udaipur", words: ["udaipur"] },
+  amritsar: { label: "Amritsar", words: ["amritsar"] },
+  rishikesh: { label: "Rishikesh", words: ["rishikesh"] },
+  puducherry: { label: "Puducherry", words: ["puducherry", "pondicherry", "pondy"] },
+  ahmedabad: { label: "Ahmedabad", words: ["ahmedabad", "amdavad"] },
+  lucknow: { label: "Lucknow", words: ["lucknow"] },
+  chandigarh: { label: "Chandigarh", words: ["chandigarh"] },
+  ooty: { label: "Ooty", words: ["ooty", "udhagamandalam", "ootacamund"] },
 };
 
 export function cityLabel(city: City): string {

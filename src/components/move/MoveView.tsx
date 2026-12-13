@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { Preference, SafetyPref, TransportRequestInput, TransportResponse } from "@/lib/schemas";
+import { City, type Preference, type SafetyPref, type TransportRequestInput, type TransportResponse } from "@/lib/schemas";
+import { CITY_INFO } from "@/lib/seed/cities";
 import { useI18n } from "@/i18n/client";
 import { errorMessage, isAbort, postJson } from "../api";
-import { useLandmarks } from "../landmarks";
+import { defaultLeg, useLandmarks } from "../landmarks";
 import { fieldLabel, inputCls, LegPicker, Segmented, Toggle } from "../LegPicker";
 import { LegMap } from "../map/LegMap";
 import { Badge, Button, Card, ErrorState, SkeletonStack, Spinner, buttonClass } from "../ui";
@@ -20,9 +21,11 @@ const PREFS: ReadonlyArray<Preference> = ["balanced", "cheapest", "fastest", "gr
 const RAIN_WARN_PCT = 60;
 
 export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourceNames: SourceNames }) {
-  const { landmarks, byId, nameOf, offline } = useLandmarks();
+  const { all, byId, nameOf, offline } = useLandmarks();
   const { t } = useI18n();
   const m = t.move;
+  const [city, setCity] = useState<City>(initial.city);
+  const landmarks = all.filter((l) => (l.city ?? "bengaluru") === city);
   const [from, setFrom] = useState(initial.from);
   const [to, setTo] = useState(initial.to);
   const [at, setAt] = useState(initial.at);
@@ -46,7 +49,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
     setLoading(true);
     setError(null);
     const body: TransportRequestInput = {
-      city: "bengaluru",
+      city,
       fromLandmarkId: from,
       toLandmarkId: to,
       from: null,
@@ -102,6 +105,28 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
             void compare();
           }}
         >
+          <label className="block max-w-xs">
+            <span className={fieldLabel}>{m.city}</span>
+            <select
+              className={inputCls}
+              value={city}
+              onChange={(e) => {
+                const next = e.target.value as City;
+                setCity(next);
+                const leg = defaultLeg(all.filter((l) => (l.city ?? "bengaluru") === next));
+                if (leg) {
+                  setFrom(leg.from);
+                  setTo(leg.to);
+                }
+              }}
+            >
+              {City.options.map((c) => (
+                <option key={c} value={c}>
+                  {CITY_INFO[c].label}
+                </option>
+              ))}
+            </select>
+          </label>
           <LegPicker from={from} to={to} onFrom={setFrom} onTo={setTo} landmarks={landmarks} />
           {offline ? <p className="text-xs text-ink-soft">{m.fewPlaces}</p> : null}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-[140px_120px_1fr]">
@@ -203,6 +228,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
 
           <aside className="space-y-3 md:sticky md:top-20">
             <LegMap from={pt(fromL)} to={pt(toL)} />
+{city === "bengaluru" ? (
             <Card className="p-4">
               <h2 className="text-lg font-bold">{m.alone}</h2>
               <p className="mt-1 text-sm text-ink-soft">{m.aloneBody(data!.at)}</p>
@@ -210,6 +236,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
                 {m.findSplit}
               </Link>
             </Card>
+            ) : null}
           </aside>
         </div>
       ) : null}

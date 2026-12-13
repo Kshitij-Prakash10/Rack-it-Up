@@ -8,5 +8,8 @@
   {"id": "agr_pl_kinari", "landmarkId": "agr_kinari", "name": "Kinari Bazaar & petha shops", "kind": "visit", "interests": ["shopping", "food"], "costInr": 0, "costEstimated": false, "durationMin": 75, "bestSlots": ["midday", "evening_peak"]},
   {"id": "agr_pl_sadar", "landmarkId": "agr_sadar", "name": "Chaat & dinner in Sadar Bazaar", "kind": "food", "interests": ["food", "street_food"], "costInr": 250, "costEstimated": true, "durationMin": 60, "bestSlots": ["night"]},
   {"id": "agr_pl_sikandra", "landmarkId": "agr_sikandra", "name": "Akbar's Tomb, Sikandra", "kind": "visit", "interests": ["history"], "costInr": 30, "costEstimated": true, "durationMin": 75, "bestSlots": ["morning_peak", "midday"]},
-  {"id": "agr_pl_fatehpur", "landmarkId": "agr_fatehpur", "name": "Fatehpur Sikri", "kind": "visit", "interests": ["history", "culture"], "costInr": 50, "costEstimated": true, "durationMin": 180, "bestSlots": ["morning_peak", "midday"]}
+  {"id": "agr_pl_fatehpur", "landmarkId": "agr_fatehpur", "name": "Fatehpur Sikri", "kind": "visit", "interests": ["history", "culture"], "costInr": 50, "costEstimated": true, "durationMin": 180, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "agr_chini_ka_rauza_pl", "landmarkId": "agr_chini_ka_rauza", "name": "Chini Ka Rauza", "kind": "visit", "interests": ["history"], "costInr": 0, "costEstimated": false, "durationMin": 30, "bestSlots": ["midday"]},
+  {"id": "agr_ram_bagh_pl", "landmarkId": "agr_ram_bagh", "name": "Ram Bagh Mughal garden", "kind": "visit", "interests": ["history", "nature"], "costInr": 25, "costEstimated": true, "durationMin": 45, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "agr_taj_nature_walk_pl", "landmarkId": "agr_taj_nature_walk", "name": "Taj Nature Walk", "kind": "visit", "interests": ["nature"], "costInr": 50, "costEstimated": true, "durationMin": 75, "bestSlots": ["early_morning", "morning_peak"]}
 ]

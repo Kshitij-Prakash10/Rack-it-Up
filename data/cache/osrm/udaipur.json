@@ -1,0 +1,629 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "udr_airport__udr_station__driving": {
+   "km": 23.483,
+   "minutes": 22.3
+  },
+  "udr_airport__udr_bus_stand__driving": {
+   "km": 22.629,
+   "minutes": 20.9
+  },
+  "udr_airport__udr_city_palace__driving": {
+   "km": 24.117,
+   "minutes": 24.1
+  },
+  "udr_airport__udr_jagdish__driving": {
+   "km": 24.538,
+   "minutes": 22.8
+  },
+  "udr_airport__udr_lal_ghat__driving": {
+   "km": 24.523,
+   "minutes": 23.4
+  },
+  "udr_airport__udr_bagore__driving": {
+   "km": 24.709,
+   "minutes": 24.0
+  },
+  "udr_airport__udr_pichola__driving": {
+   "km": 24.119,
+   "minutes": 24.1
+  },
+  "udr_airport__udr_ambrai__driving": {
+   "km": 25.41,
+   "minutes": 25.9
+  },
+  "udr_airport__udr_fateh_sagar__driving": {
+   "km": 26.148,
+   "minutes": 25.0
+  },
+  "udr_airport__udr_saheliyon__driving": {
+   "km": 25.969,
+   "minutes": 24.4
+  },
+  "udr_airport__udr_monsoon_palace__driving": {
+   "km": 32.709,
+   "minutes": 31.8
+  },
+  "udr_airport__udr_shilpgram__driving": {
+   "km": 27.232,
+   "minutes": 27.6
+  },
+  "udr_station__udr_airport__driving": {
+   "km": 23.92,
+   "minutes": 22.8
+  },
+  "udr_station__udr_bus_stand__driving": {
+   "km": 1.335,
+   "minutes": 1.9
+  },
+  "udr_station__udr_city_palace__driving": {
+   "km": 3.594,
+   "minutes": 6.1
+  },
+  "udr_station__udr_jagdish__driving": {
+   "km": 4.206,
+   "minutes": 4.8
+  },
+  "udr_station__udr_lal_ghat__driving": {
+   "km": 4.001,
+   "minutes": 5.4
+  },
+  "udr_station__udr_bagore__driving": {
+   "km": 4.187,
+   "minutes": 6.0
+  },
+  "udr_station__udr_pichola__driving": {
+   "km": 3.597,
+   "minutes": 6.1
+  },
+  "udr_station__udr_ambrai__driving": {
+   "km": 5.079,
+   "minutes": 7.9
+  },
+  "udr_station__udr_fateh_sagar__driving": {
+   "km": 5.817,
+   "minutes": 7.0
+  },
+  "udr_station__udr_saheliyon__driving": {
+   "km": 5.638,
+   "minutes": 6.4
+  },
+  "udr_station__udr_monsoon_palace__driving": {
+   "km": 12.377,
+   "minutes": 13.9
+  },
+  "udr_station__udr_shilpgram__driving": {
+   "km": 8.648,
+   "minutes": 9.8
+  },
+  "udr_bus_stand__udr_airport__driving": {
+   "km": 21.942,
+   "minutes": 21.2
+  },
+  "udr_bus_stand__udr_station__driving": {
+   "km": 0.987,
+   "minutes": 1.8
+  },
+  "udr_bus_stand__udr_city_palace__driving": {
+   "km": 2.582,
+   "minutes": 4.8
+  },
+  "udr_bus_stand__udr_jagdish__driving": {
+   "km": 3.194,
+   "minutes": 3.5
+  },
+  "udr_bus_stand__udr_lal_ghat__driving": {
+   "km": 2.988,
+   "minutes": 4.1
+  },
+  "udr_bus_stand__udr_bagore__driving": {
+   "km": 3.174,
+   "minutes": 4.6
+  },
+  "udr_bus_stand__udr_pichola__driving": {
+   "km": 2.585,
+   "minutes": 4.8
+  },
+  "udr_bus_stand__udr_ambrai__driving": {
+   "km": 4.066,
+   "minutes": 6.6
+  },
+  "udr_bus_stand__udr_fateh_sagar__driving": {
+   "km": 4.805,
+   "minutes": 5.7
+  },
+  "udr_bus_stand__udr_saheliyon__driving": {
+   "km": 4.626,
+   "minutes": 5.1
+  },
+  "udr_bus_stand__udr_monsoon_palace__driving": {
+   "km": 11.365,
+   "minutes": 12.6
+  },
+  "udr_bus_stand__udr_shilpgram__driving": {
+   "km": 7.636,
+   "minutes": 8.5
+  },
+  "udr_city_palace__udr_airport__driving": {
+   "km": 24.255,
+   "minutes": 24.5
+  },
+  "udr_city_palace__udr_station__driving": {
+   "km": 3.423,
+   "minutes": 6.1
+  },
+  "udr_city_palace__udr_bus_stand__driving": {
+   "km": 2.569,
+   "minutes": 4.7
+  },
+  "udr_city_palace__udr_jagdish__driving": {
+   "km": 1.435,
+   "minutes": 3.4
+  },
+  "udr_city_palace__udr_lal_ghat__driving": {
+   "km": 1.511,
+   "minutes": 4.0
+  },
+  "udr_city_palace__udr_bagore__driving": {
+   "km": 1.697,
+   "minutes": 4.5
+  },
+  "udr_city_palace__udr_pichola__driving": {
+   "km": 0.003,
+   "minutes": 0.1
+  },
+  "udr_city_palace__udr_ambrai__driving": {
+   "km": 2.608,
+   "minutes": 6.8
+  },
+  "udr_city_palace__udr_fateh_sagar__driving": {
+   "km": 4.563,
+   "minutes": 8.2
+  },
+  "udr_city_palace__udr_saheliyon__driving": {
+   "km": 4.756,
+   "minutes": 7.7
+  },
+  "udr_city_palace__udr_monsoon_palace__driving": {
+   "km": 8.946,
+   "minutes": 15.1
+  },
+  "udr_city_palace__udr_shilpgram__driving": {
+   "km": 7.766,
+   "minutes": 11.1
+  },
+  "udr_jagdish__udr_airport__driving": {
+   "km": 24.528,
+   "minutes": 22.8
+  },
+  "udr_jagdish__udr_station__driving": {
+   "km": 3.988,
+   "minutes": 4.7
+  },
+  "udr_jagdish__udr_bus_stand__driving": {
+   "km": 3.135,
+   "minutes": 3.2
+  },
+  "udr_jagdish__udr_city_palace__driving": {
+   "km": 1.435,
+   "minutes": 3.4
+  },
+  "udr_jagdish__udr_lal_ghat__driving": {
+   "km": 0.329,
+   "minutes": 0.8
+  },
+  "udr_jagdish__udr_bagore__driving": {
+   "km": 0.515,
+   "minutes": 1.3
+  },
+  "udr_jagdish__udr_pichola__driving": {
+   "km": 1.438,
+   "minutes": 3.4
+  },
+  "udr_jagdish__udr_ambrai__driving": {
+   "km": 1.426,
+   "minutes": 3.6
+  },
+  "udr_jagdish__udr_fateh_sagar__driving": {
+   "km": 3.128,
+   "minutes": 4.8
+  },
+  "udr_jagdish__udr_saheliyon__driving": {
+   "km": 3.322,
+   "minutes": 4.3
+  },
+  "udr_jagdish__udr_monsoon_palace__driving": {
+   "km": 9.688,
+   "minutes": 11.7
+  },
+  "udr_jagdish__udr_shilpgram__driving": {
+   "km": 6.332,
+   "minutes": 7.7
+  },
+  "udr_lal_ghat__udr_airport__driving": {
+   "km": 24.857,
+   "minutes": 23.7
+  },
+  "udr_lal_ghat__udr_station__driving": {
+   "km": 3.829,
+   "minutes": 5.4
+  },
+  "udr_lal_ghat__udr_bus_stand__driving": {
+   "km": 2.975,
+   "minutes": 4.0
+  },
+  "udr_lal_ghat__udr_city_palace__driving": {
+   "km": 1.511,
+   "minutes": 3.8
+  },
+  "udr_lal_ghat__udr_jagdish__driving": {
+   "km": 0.329,
+   "minutes": 0.8
+  },
+  "udr_lal_ghat__udr_bagore__driving": {
+   "km": 0.229,
+   "minutes": 0.8
+  },
+  "udr_lal_ghat__udr_pichola__driving": {
+   "km": 1.514,
+   "minutes": 3.8
+  },
+  "udr_lal_ghat__udr_ambrai__driving": {
+   "km": 1.139,
+   "minutes": 3.0
+  },
+  "udr_lal_ghat__udr_fateh_sagar__driving": {
+   "km": 3.457,
+   "minutes": 5.6
+  },
+  "udr_lal_ghat__udr_saheliyon__driving": {
+   "km": 3.651,
+   "minutes": 5.1
+  },
+  "udr_lal_ghat__udr_monsoon_palace__driving": {
+   "km": 7.477,
+   "minutes": 11.3
+  },
+  "udr_lal_ghat__udr_shilpgram__driving": {
+   "km": 6.661,
+   "minutes": 8.5
+  },
+  "udr_bagore__udr_airport__driving": {
+   "km": 25.043,
+   "minutes": 24.1
+  },
+  "udr_bagore__udr_station__driving": {
+   "km": 4.015,
+   "minutes": 5.8
+  },
+  "udr_bagore__udr_bus_stand__driving": {
+   "km": 3.161,
+   "minutes": 4.4
+  },
+  "udr_bagore__udr_city_palace__driving": {
+   "km": 1.697,
+   "minutes": 4.3
+  },
+  "udr_bagore__udr_jagdish__driving": {
+   "km": 0.515,
+   "minutes": 1.3
+  },
+  "udr_bagore__udr_lal_ghat__driving": {
+   "km": 0.229,
+   "minutes": 0.6
+  },
+  "udr_bagore__udr_pichola__driving": {
+   "km": 1.7,
+   "minutes": 4.3
+  },
+  "udr_bagore__udr_ambrai__driving": {
+   "km": 1.063,
+   "minutes": 3.0
+  },
+  "udr_bagore__udr_fateh_sagar__driving": {
+   "km": 3.643,
+   "minutes": 6.1
+  },
+  "udr_bagore__udr_saheliyon__driving": {
+   "km": 3.837,
+   "minutes": 5.6
+  },
+  "udr_bagore__udr_monsoon_palace__driving": {
+   "km": 7.401,
+   "minutes": 11.3
+  },
+  "udr_bagore__udr_shilpgram__driving": {
+   "km": 6.847,
+   "minutes": 9.0
+  },
+  "udr_pichola__udr_airport__driving": {
+   "km": 24.258,
+   "minutes": 24.5
+  },
+  "udr_pichola__udr_station__driving": {
+   "km": 3.426,
+   "minutes": 6.2
+  },
+  "udr_pichola__udr_bus_stand__driving": {
+   "km": 2.572,
+   "minutes": 4.7
+  },
+  "udr_pichola__udr_city_palace__driving": {
+   "km": 0.003,
+   "minutes": 0.1
+  },
+  "udr_pichola__udr_jagdish__driving": {
+   "km": 1.438,
+   "minutes": 3.4
+  },
+  "udr_pichola__udr_lal_ghat__driving": {
+   "km": 1.514,
+   "minutes": 4.0
+  },
+  "udr_pichola__udr_bagore__driving": {
+   "km": 1.7,
+   "minutes": 4.5
+  },
+  "udr_pichola__udr_ambrai__driving": {
+   "km": 2.611,
+   "minutes": 6.8
+  },
+  "udr_pichola__udr_fateh_sagar__driving": {
+   "km": 4.566,
+   "minutes": 8.3
+  },
+  "udr_pichola__udr_saheliyon__driving": {
+   "km": 4.76,
+   "minutes": 7.7
+  },
+  "udr_pichola__udr_monsoon_palace__driving": {
+   "km": 8.949,
+   "minutes": 15.1
+  },
+  "udr_pichola__udr_shilpgram__driving": {
+   "km": 7.769,
+   "minutes": 11.1
+  },
+  "udr_ambrai__udr_airport__driving": {
+   "km": 25.36,
+   "minutes": 26.0
+  },
+  "udr_ambrai__udr_station__driving": {
+   "km": 4.821,
+   "minutes": 7.9
+  },
+  "udr_ambrai__udr_bus_stand__driving": {
+   "km": 3.967,
+   "minutes": 6.5
+  },
+  "udr_ambrai__udr_city_palace__driving": {
+   "km": 2.608,
+   "minutes": 6.6
+  },
+  "udr_ambrai__udr_jagdish__driving": {
+   "km": 1.426,
+   "minutes": 3.6
+  },
+  "udr_ambrai__udr_lal_ghat__driving": {
+   "km": 1.139,
+   "minutes": 3.0
+  },
+  "udr_ambrai__udr_bagore__driving": {
+   "km": 1.063,
+   "minutes": 2.9
+  },
+  "udr_ambrai__udr_pichola__driving": {
+   "km": 2.611,
+   "minutes": 6.6
+  },
+  "udr_ambrai__udr_fateh_sagar__driving": {
+   "km": 3.04,
+   "minutes": 6.5
+  },
+  "udr_ambrai__udr_saheliyon__driving": {
+   "km": 4.572,
+   "minutes": 7.3
+  },
+  "udr_ambrai__udr_monsoon_palace__driving": {
+   "km": 7.28,
+   "minutes": 10.8
+  },
+  "udr_ambrai__udr_shilpgram__driving": {
+   "km": 6.347,
+   "minutes": 9.6
+  },
+  "udr_fateh_sagar__udr_airport__driving": {
+   "km": 26.113,
+   "minutes": 25.1
+  },
+  "udr_fateh_sagar__udr_station__driving": {
+   "km": 5.574,
+   "minutes": 6.9
+  },
+  "udr_fateh_sagar__udr_bus_stand__driving": {
+   "km": 4.72,
+   "minutes": 5.5
+  },
+  "udr_fateh_sagar__udr_city_palace__driving": {
+   "km": 4.555,
+   "minutes": 8.2
+  },
+  "udr_fateh_sagar__udr_jagdish__driving": {
+   "km": 3.12,
+   "minutes": 4.8
+  },
+  "udr_fateh_sagar__udr_lal_ghat__driving": {
+   "km": 3.45,
+   "minutes": 5.6
+  },
+  "udr_fateh_sagar__udr_bagore__driving": {
+   "km": 3.636,
+   "minutes": 6.1
+  },
+  "udr_fateh_sagar__udr_pichola__driving": {
+   "km": 4.558,
+   "minutes": 8.2
+  },
+  "udr_fateh_sagar__udr_ambrai__driving": {
+   "km": 3.045,
+   "minutes": 6.4
+  },
+  "udr_fateh_sagar__udr_saheliyon__driving": {
+   "km": 2.222,
+   "minutes": 4.6
+  },
+  "udr_fateh_sagar__udr_monsoon_palace__driving": {
+   "km": 8.643,
+   "minutes": 11.8
+  },
+  "udr_fateh_sagar__udr_shilpgram__driving": {
+   "km": 5.232,
+   "minutes": 8.0
+  },
+  "udr_saheliyon__udr_airport__driving": {
+   "km": 25.878,
+   "minutes": 24.3
+  },
+  "udr_saheliyon__udr_station__driving": {
+   "km": 5.338,
+   "minutes": 6.1
+  },
+  "udr_saheliyon__udr_bus_stand__driving": {
+   "km": 4.484,
+   "minutes": 4.7
+  },
+  "udr_saheliyon__udr_city_palace__driving": {
+   "km": 4.762,
+   "minutes": 7.6
+  },
+  "udr_saheliyon__udr_jagdish__driving": {
+   "km": 3.328,
+   "minutes": 4.3
+  },
+  "udr_saheliyon__udr_lal_ghat__driving": {
+   "km": 3.656,
+   "minutes": 5.0
+  },
+  "udr_saheliyon__udr_bagore__driving": {
+   "km": 3.843,
+   "minutes": 5.6
+  },
+  "udr_saheliyon__udr_pichola__driving": {
+   "km": 4.765,
+   "minutes": 7.6
+  },
+  "udr_saheliyon__udr_ambrai__driving": {
+   "km": 5.112,
+   "minutes": 7.3
+  },
+  "udr_saheliyon__udr_fateh_sagar__driving": {
+   "km": 2.258,
+   "minutes": 4.5
+  },
+  "udr_saheliyon__udr_monsoon_palace__driving": {
+   "km": 10.711,
+   "minutes": 12.7
+  },
+  "udr_saheliyon__udr_shilpgram__driving": {
+   "km": 3.485,
+   "minutes": 4.8
+  },
+  "udr_monsoon_palace__udr_airport__driving": {
+   "km": 32.676,
+   "minutes": 31.9
+  },
+  "udr_monsoon_palace__udr_station__driving": {
+   "km": 12.136,
+   "minutes": 13.7
+  },
+  "udr_monsoon_palace__udr_bus_stand__driving": {
+   "km": 11.282,
+   "minutes": 12.3
+  },
+  "udr_monsoon_palace__udr_city_palace__driving": {
+   "km": 8.944,
+   "minutes": 14.9
+  },
+  "udr_monsoon_palace__udr_jagdish__driving": {
+   "km": 9.683,
+   "minutes": 11.6
+  },
+  "udr_monsoon_palace__udr_lal_ghat__driving": {
+   "km": 7.475,
+   "minutes": 11.2
+  },
+  "udr_monsoon_palace__udr_bagore__driving": {
+   "km": 7.398,
+   "minutes": 11.1
+  },
+  "udr_monsoon_palace__udr_pichola__driving": {
+   "km": 8.947,
+   "minutes": 14.9
+  },
+  "udr_monsoon_palace__udr_ambrai__driving": {
+   "km": 7.277,
+   "minutes": 10.7
+  },
+  "udr_monsoon_palace__udr_fateh_sagar__driving": {
+   "km": 8.593,
+   "minutes": 11.7
+  },
+  "udr_monsoon_palace__udr_saheliyon__driving": {
+   "km": 10.126,
+   "minutes": 12.5
+  },
+  "udr_monsoon_palace__udr_shilpgram__driving": {
+   "km": 7.34,
+   "minutes": 11.2
+  },
+  "udr_shilpgram__udr_airport__driving": {
+   "km": 27.261,
+   "minutes": 27.3
+  },
+  "udr_shilpgram__udr_station__driving": {
+   "km": 8.286,
+   "minutes": 9.3
+  },
+  "udr_shilpgram__udr_bus_stand__driving": {
+   "km": 7.433,
+   "minutes": 7.8
+  },
+  "udr_shilpgram__udr_city_palace__driving": {
+   "km": 7.71,
+   "minutes": 10.8
+  },
+  "udr_shilpgram__udr_jagdish__driving": {
+   "km": 6.276,
+   "minutes": 7.4
+  },
+  "udr_shilpgram__udr_lal_ghat__driving": {
+   "km": 6.605,
+   "minutes": 8.2
+  },
+  "udr_shilpgram__udr_bagore__driving": {
+   "km": 6.791,
+   "minutes": 8.7
+  },
+  "udr_shilpgram__udr_pichola__driving": {
+   "km": 7.713,
+   "minutes": 10.8
+  },
+  "udr_shilpgram__udr_ambrai__driving": {
+   "km": 6.336,
+   "minutes": 9.4
+  },
+  "udr_shilpgram__udr_fateh_sagar__driving": {
+   "km": 5.207,
+   "minutes": 7.6
+  },
+  "udr_shilpgram__udr_saheliyon__driving": {
+   "km": 3.424,
+   "minutes": 4.4
+  },
+  "udr_shilpgram__udr_monsoon_palace__driving": {
+   "km": 7.34,
+   "minutes": 11.2
+  }
+ }
+}

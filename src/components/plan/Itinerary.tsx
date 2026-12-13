@@ -10,6 +10,7 @@ const KIND_ICON: Record<ItineraryItem["kind"], string> = { visit: "🏛️", foo
 
 type Row = { type: "item"; item: ItineraryItem } | { type: "leg"; leg: Leg };
 type CompareConstraints = Pick<Constraints, "partySize" | "preference" | "safety">;
+type LegConstraints = CompareConstraints & Pick<Constraints, "city">;
 
 /**
  * Put each leg between the items it connects. Legs arrive in travel order, so
@@ -41,7 +42,7 @@ function rowsForDay(items: ItineraryItem[], legs: Leg[]): Row[] {
 
 function LegRow({ leg, constraints, nameOf, highlighted }: {
   leg: Leg;
-  constraints: CompareConstraints;
+  constraints: LegConstraints;
   nameOf: (id: string) => string;
   highlighted: boolean;
 }) {
@@ -64,6 +65,7 @@ function LegRow({ leg, constraints, nameOf, highlighted }: {
           href={{
             pathname: "/move",
             query: {
+              city: constraints.city,
               from: leg.fromLandmarkId,
               to: leg.toLandmarkId,
               at: leg.departAt,
@@ -137,7 +139,7 @@ export function ItineraryView({ itinerary, constraints, nameOf, changedLegIds }:
             <ol>
               {rowsForDay(items, legs).map((r) =>
                 r.type === "item" ? <ItemRow key={r.item.id} item={r.item} /> : (
-                  <LegRow key={r.leg.id} leg={r.leg} constraints={constraints} nameOf={nameOf} highlighted={changedLegIds.has(r.leg.id)} />
+                  <LegRow key={r.leg.id} leg={r.leg} constraints={{ ...constraints, city: itinerary.city }} nameOf={nameOf} highlighted={changedLegIds.has(r.leg.id)} />
                 ),
               )}
             </ol>

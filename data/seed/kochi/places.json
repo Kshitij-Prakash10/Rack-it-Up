@@ -1,0 +1,15 @@
+[
+  {"id": "cok_fort_kochi_pl1", "landmarkId": "cok_fort_kochi", "name": "Homestay dorm bed, Fort Kochi", "kind": "stay", "interests": [], "costInr": 650, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
+  {"id": "cok_fort_kochi_pl2", "landmarkId": "cok_fort_kochi", "name": "Fort Kochi heritage walk", "kind": "visit", "interests": ["history", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 90, "bestSlots": ["morning_peak", "evening_peak"]},
+  {"id": "cok_fort_kochi_pl3", "landmarkId": "cok_fort_kochi", "name": "Kerala seafood dinner in Fort Kochi", "kind": "food", "interests": ["food"], "costInr": 500, "costEstimated": true, "durationMin": 75, "bestSlots": ["night"]},
+  {"id": "cok_fishing_nets_pl", "landmarkId": "cok_fishing_nets", "name": "Chinese fishing nets at sunset", "kind": "visit", "interests": ["culture", "nature"], "costInr": 0, "costEstimated": false, "durationMin": 45, "bestSlots": ["early_morning", "evening_peak"]},
+  {"id": "cok_st_francis_pl", "landmarkId": "cok_st_francis", "name": "St. Francis Church", "kind": "visit", "interests": ["history", "spiritual"], "costInr": 0, "costEstimated": false, "durationMin": 30, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "cok_mattancherry_pl1", "landmarkId": "cok_mattancherry", "name": "Mattancherry Palace", "kind": "visit", "interests": ["history", "culture"], "costInr": 5, "costEstimated": true, "durationMin": 60, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "cok_mattancherry_pl2", "landmarkId": "cok_mattancherry", "name": "Jew Town antique & spice shops", "kind": "visit", "interests": ["shopping", "history"], "costInr": 0, "costEstimated": false, "durationMin": 60, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "cok_marine_drive_pl", "landmarkId": "cok_marine_drive", "name": "Marine Drive walkway & backwater sunset", "kind": "visit", "interests": ["nature"], "costInr": 0, "costEstimated": false, "durationMin": 60, "bestSlots": ["evening_peak"]},
+  {"id": "cok_folklore_pl", "landmarkId": "cok_folklore", "name": "Kerala Folklore Museum", "kind": "visit", "interests": ["culture", "history"], "costInr": 200, "costEstimated": true, "durationMin": 90, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "cok_kathakali_pl", "landmarkId": "cok_kathakali", "name": "Kathakali performance", "kind": "visit", "interests": ["culture"], "costInr": 400, "costEstimated": true, "durationMin": 90, "bestSlots": ["evening_peak"]},
+  {"id": "cok_lulu_pl", "landmarkId": "cok_lulu", "name": "Lulu Mall", "kind": "visit", "interests": ["shopping"], "costInr": 0, "costEstimated": false, "durationMin": 120, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "cok_hill_palace_pl", "landmarkId": "cok_hill_palace", "name": "Hill Palace Museum", "kind": "visit", "interests": ["history"], "costInr": 30, "costEstimated": true, "durationMin": 90, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "cok_cherai_pl", "landmarkId": "cok_cherai", "name": "Cherai Beach", "kind": "visit", "interests": ["nature"], "costInr": 0, "costEstimated": false, "durationMin": 120, "bestSlots": ["midday", "evening_peak"]}
+]

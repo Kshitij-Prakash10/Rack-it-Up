@@ -164,3 +164,4 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 - [ ] **T54 Finalist prep** · all · 18–19 Dec — tech check on 19 Dec; rehearse ×3; [live-demo safeguards](DEMO_AND_PITCH.md#4-live-demo-safeguards-demo-day-sun-20-dec-online). ✅ Tech check passed.
 - [ ] **T55 Demo Day** · all · Sun 20 Dec — live online demo from prod with DEMO_MODE ready. ✅ Delivered.
 - [x] T71 More cities: seed landmarks, places, fares and OSRM routes for Delhi, Mumbai, Hyderabad, Chennai, Kolkata, Jaipur, Agra, Varanasi, Goa and Mysuru; the plan's city comes from the destination (`schema:` City enum extended)
+- [x] T72 More travel data: 10 more cities (Pune, Kochi, Udaipur, Amritsar, Rishikesh, Puducherry, Ahmedabad, Lucknow, Chandigarh, Ooty), ~70 more places in the first 10, coordinates checked against OpenStreetMap (Nominatim) and Wikipedia, OSRM road tables for every city, Move works in every city, rule-based plans respect each place's time of day

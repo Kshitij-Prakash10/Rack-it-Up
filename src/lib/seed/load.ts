@@ -43,6 +43,46 @@ import mysuruLandmarks from "../../../data/seed/mysuru/landmarks.json";
 import mysuruPlaces from "../../../data/seed/mysuru/places.json";
 import mysuruTariffs from "../../../data/seed/mysuru/tariffs.json";
 import mysuruRoutes from "../../../data/cache/osrm/mysuru.json";
+import puneLandmarks from "../../../data/seed/pune/landmarks.json";
+import punePlaces from "../../../data/seed/pune/places.json";
+import puneTariffs from "../../../data/seed/pune/tariffs.json";
+import puneRoutes from "../../../data/cache/osrm/pune.json";
+import kochiLandmarks from "../../../data/seed/kochi/landmarks.json";
+import kochiPlaces from "../../../data/seed/kochi/places.json";
+import kochiTariffs from "../../../data/seed/kochi/tariffs.json";
+import kochiRoutes from "../../../data/cache/osrm/kochi.json";
+import udaipurLandmarks from "../../../data/seed/udaipur/landmarks.json";
+import udaipurPlaces from "../../../data/seed/udaipur/places.json";
+import udaipurTariffs from "../../../data/seed/udaipur/tariffs.json";
+import udaipurRoutes from "../../../data/cache/osrm/udaipur.json";
+import amritsarLandmarks from "../../../data/seed/amritsar/landmarks.json";
+import amritsarPlaces from "../../../data/seed/amritsar/places.json";
+import amritsarTariffs from "../../../data/seed/amritsar/tariffs.json";
+import amritsarRoutes from "../../../data/cache/osrm/amritsar.json";
+import rishikeshLandmarks from "../../../data/seed/rishikesh/landmarks.json";
+import rishikeshPlaces from "../../../data/seed/rishikesh/places.json";
+import rishikeshTariffs from "../../../data/seed/rishikesh/tariffs.json";
+import rishikeshRoutes from "../../../data/cache/osrm/rishikesh.json";
+import puducherryLandmarks from "../../../data/seed/puducherry/landmarks.json";
+import puducherryPlaces from "../../../data/seed/puducherry/places.json";
+import puducherryTariffs from "../../../data/seed/puducherry/tariffs.json";
+import puducherryRoutes from "../../../data/cache/osrm/puducherry.json";
+import ahmedabadLandmarks from "../../../data/seed/ahmedabad/landmarks.json";
+import ahmedabadPlaces from "../../../data/seed/ahmedabad/places.json";
+import ahmedabadTariffs from "../../../data/seed/ahmedabad/tariffs.json";
+import ahmedabadRoutes from "../../../data/cache/osrm/ahmedabad.json";
+import lucknowLandmarks from "../../../data/seed/lucknow/landmarks.json";
+import lucknowPlaces from "../../../data/seed/lucknow/places.json";
+import lucknowTariffs from "../../../data/seed/lucknow/tariffs.json";
+import lucknowRoutes from "../../../data/cache/osrm/lucknow.json";
+import chandigarhLandmarks from "../../../data/seed/chandigarh/landmarks.json";
+import chandigarhPlaces from "../../../data/seed/chandigarh/places.json";
+import chandigarhTariffs from "../../../data/seed/chandigarh/tariffs.json";
+import chandigarhRoutes from "../../../data/cache/osrm/chandigarh.json";
+import ootyLandmarks from "../../../data/seed/ooty/landmarks.json";
+import ootyPlaces from "../../../data/seed/ooty/places.json";
+import ootyTariffs from "../../../data/seed/ooty/tariffs.json";
+import ootyRoutes from "../../../data/cache/osrm/ooty.json";
 import { CITY_INFO } from "./cities";
 import { Landmark, Place, RouteCache, Tariffs } from "./schemas";
 
@@ -75,6 +115,16 @@ const RAW: Partial<Record<City, { landmarks: unknown; places: unknown; tariffs: 
   varanasi: { landmarks: varanasiLandmarks, places: varanasiPlaces, tariffs: varanasiTariffs, routeCache: varanasiRoutes },
   goa: { landmarks: goaLandmarks, places: goaPlaces, tariffs: goaTariffs, routeCache: goaRoutes },
   mysuru: { landmarks: mysuruLandmarks, places: mysuruPlaces, tariffs: mysuruTariffs, routeCache: mysuruRoutes },
+  pune: { landmarks: puneLandmarks, places: punePlaces, tariffs: puneTariffs, routeCache: puneRoutes },
+  kochi: { landmarks: kochiLandmarks, places: kochiPlaces, tariffs: kochiTariffs, routeCache: kochiRoutes },
+  udaipur: { landmarks: udaipurLandmarks, places: udaipurPlaces, tariffs: udaipurTariffs, routeCache: udaipurRoutes },
+  amritsar: { landmarks: amritsarLandmarks, places: amritsarPlaces, tariffs: amritsarTariffs, routeCache: amritsarRoutes },
+  rishikesh: { landmarks: rishikeshLandmarks, places: rishikeshPlaces, tariffs: rishikeshTariffs, routeCache: rishikeshRoutes },
+  puducherry: { landmarks: puducherryLandmarks, places: puducherryPlaces, tariffs: puducherryTariffs, routeCache: puducherryRoutes },
+  ahmedabad: { landmarks: ahmedabadLandmarks, places: ahmedabadPlaces, tariffs: ahmedabadTariffs, routeCache: ahmedabadRoutes },
+  lucknow: { landmarks: lucknowLandmarks, places: lucknowPlaces, tariffs: lucknowTariffs, routeCache: lucknowRoutes },
+  chandigarh: { landmarks: chandigarhLandmarks, places: chandigarhPlaces, tariffs: chandigarhTariffs, routeCache: chandigarhRoutes },
+  ooty: { landmarks: ootyLandmarks, places: ootyPlaces, tariffs: ootyTariffs, routeCache: ootyRoutes },
 };
 
 const loaded = new Map<City, CitySeed>();

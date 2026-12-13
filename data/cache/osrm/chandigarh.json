@@ -1,0 +1,445 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "ixc_airport__ixc_station__driving": {
+   "km": 8.959,
+   "minutes": 11.1
+  },
+  "ixc_airport__ixc_isbt__driving": {
+   "km": 11.04,
+   "minutes": 12.3
+  },
+  "ixc_airport__ixc_rock_garden__driving": {
+   "km": 12.65,
+   "minutes": 14.0
+  },
+  "ixc_airport__ixc_sukhna__driving": {
+   "km": 10.338,
+   "minutes": 12.1
+  },
+  "ixc_airport__ixc_rose_garden__driving": {
+   "km": 11.145,
+   "minutes": 11.9
+  },
+  "ixc_airport__ixc_sector_17__driving": {
+   "km": 10.445,
+   "minutes": 12.3
+  },
+  "ixc_airport__ixc_capitol__driving": {
+   "km": 13.87,
+   "minutes": 17.1
+  },
+  "ixc_airport__ixc_sector_22__driving": {
+   "km": 9.105,
+   "minutes": 10.1
+  },
+  "ixc_airport__ixc_elante__driving": {
+   "km": 6.593,
+   "minutes": 8.0
+  },
+  "ixc_airport__ixc_pinjore__driving": {
+   "km": 25.06,
+   "minutes": 30.3
+  },
+  "ixc_station__ixc_airport__driving": {
+   "km": 6.162,
+   "minutes": 8.3
+  },
+  "ixc_station__ixc_isbt__driving": {
+   "km": 8.242,
+   "minutes": 11.3
+  },
+  "ixc_station__ixc_rock_garden__driving": {
+   "km": 7.499,
+   "minutes": 10.4
+  },
+  "ixc_station__ixc_sukhna__driving": {
+   "km": 5.187,
+   "minutes": 8.6
+  },
+  "ixc_station__ixc_rose_garden__driving": {
+   "km": 7.59,
+   "minutes": 9.8
+  },
+  "ixc_station__ixc_sector_17__driving": {
+   "km": 6.795,
+   "minutes": 10.3
+  },
+  "ixc_station__ixc_capitol__driving": {
+   "km": 8.719,
+   "minutes": 13.6
+  },
+  "ixc_station__ixc_sector_22__driving": {
+   "km": 7.537,
+   "minutes": 10.4
+  },
+  "ixc_station__ixc_elante__driving": {
+   "km": 3.301,
+   "minutes": 7.0
+  },
+  "ixc_station__ixc_pinjore__driving": {
+   "km": 18.112,
+   "minutes": 24.4
+  },
+  "ixc_isbt__ixc_airport__driving": {
+   "km": 9.841,
+   "minutes": 10.1
+  },
+  "ixc_isbt__ixc_station__driving": {
+   "km": 6.595,
+   "minutes": 9.5
+  },
+  "ixc_isbt__ixc_rock_garden__driving": {
+   "km": 3.953,
+   "minutes": 5.2
+  },
+  "ixc_isbt__ixc_sukhna__driving": {
+   "km": 5.665,
+   "minutes": 8.0
+  },
+  "ixc_isbt__ixc_rose_garden__driving": {
+   "km": 2.347,
+   "minutes": 3.0
+  },
+  "ixc_isbt__ixc_sector_17__driving": {
+   "km": 1.439,
+   "minutes": 3.2
+  },
+  "ixc_isbt__ixc_capitol__driving": {
+   "km": 5.132,
+   "minutes": 8.2
+  },
+  "ixc_isbt__ixc_sector_22__driving": {
+   "km": 1.538,
+   "minutes": 2.5
+  },
+  "ixc_isbt__ixc_elante__driving": {
+   "km": 5.586,
+   "minutes": 7.9
+  },
+  "ixc_isbt__ixc_pinjore__driving": {
+   "km": 22.663,
+   "minutes": 28.6
+  },
+  "ixc_rock_garden__ixc_airport__driving": {
+   "km": 12.917,
+   "minutes": 13.5
+  },
+  "ixc_rock_garden__ixc_station__driving": {
+   "km": 7.308,
+   "minutes": 10.3
+  },
+  "ixc_rock_garden__ixc_isbt__driving": {
+   "km": 4.575,
+   "minutes": 6.2
+  },
+  "ixc_rock_garden__ixc_sukhna__driving": {
+   "km": 3.845,
+   "minutes": 5.9
+  },
+  "ixc_rock_garden__ixc_rose_garden__driving": {
+   "km": 3.525,
+   "minutes": 4.5
+  },
+  "ixc_rock_garden__ixc_sector_17__driving": {
+   "km": 3.408,
+   "minutes": 5.7
+  },
+  "ixc_rock_garden__ixc_capitol__driving": {
+   "km": 1.723,
+   "minutes": 4.4
+  },
+  "ixc_rock_garden__ixc_sector_22__driving": {
+   "km": 4.936,
+   "minutes": 6.3
+  },
+  "ixc_rock_garden__ixc_elante__driving": {
+   "km": 7.369,
+   "minutes": 10.5
+  },
+  "ixc_rock_garden__ixc_pinjore__driving": {
+   "km": 22.637,
+   "minutes": 29.1
+  },
+  "ixc_sukhna__ixc_airport__driving": {
+   "km": 10.705,
+   "minutes": 11.7
+  },
+  "ixc_sukhna__ixc_station__driving": {
+   "km": 5.096,
+   "minutes": 8.5
+  },
+  "ixc_sukhna__ixc_isbt__driving": {
+   "km": 7.031,
+   "minutes": 9.5
+  },
+  "ixc_sukhna__ixc_rock_garden__driving": {
+   "km": 3.947,
+   "minutes": 5.8
+  },
+  "ixc_sukhna__ixc_rose_garden__driving": {
+   "km": 5.981,
+   "minutes": 7.8
+  },
+  "ixc_sukhna__ixc_sector_17__driving": {
+   "km": 5.186,
+   "minutes": 8.3
+  },
+  "ixc_sukhna__ixc_capitol__driving": {
+   "km": 5.166,
+   "minutes": 9.0
+  },
+  "ixc_sukhna__ixc_sector_22__driving": {
+   "km": 6.707,
+   "minutes": 8.9
+  },
+  "ixc_sukhna__ixc_elante__driving": {
+   "km": 5.158,
+   "minutes": 8.7
+  },
+  "ixc_sukhna__ixc_pinjore__driving": {
+   "km": 20.426,
+   "minutes": 27.3
+  },
+  "ixc_rose_garden__ixc_airport__driving": {
+   "km": 11.456,
+   "minutes": 11.6
+  },
+  "ixc_rose_garden__ixc_station__driving": {
+   "km": 7.059,
+   "minutes": 9.2
+  },
+  "ixc_rose_garden__ixc_isbt__driving": {
+   "km": 1.782,
+   "minutes": 2.7
+  },
+  "ixc_rose_garden__ixc_rock_garden__driving": {
+   "km": 2.94,
+   "minutes": 3.7
+  },
+  "ixc_rose_garden__ixc_sukhna__driving": {
+   "km": 5.432,
+   "minutes": 7.3
+  },
+  "ixc_rose_garden__ixc_sector_17__driving": {
+   "km": 0.839,
+   "minutes": 2.2
+  },
+  "ixc_rose_garden__ixc_capitol__driving": {
+   "km": 3.125,
+   "minutes": 5.5
+  },
+  "ixc_rose_garden__ixc_sector_22__driving": {
+   "km": 2.24,
+   "minutes": 3.0
+  },
+  "ixc_rose_garden__ixc_elante__driving": {
+   "km": 6.691,
+   "minutes": 9.4
+  },
+  "ixc_rose_garden__ixc_pinjore__driving": {
+   "km": 22.431,
+   "minutes": 27.9
+  },
+  "ixc_sector_17__ixc_airport__driving": {
+   "km": 10.71,
+   "minutes": 11.7
+  },
+  "ixc_sector_17__ixc_station__driving": {
+   "km": 7.026,
+   "minutes": 10.2
+  },
+  "ixc_sector_17__ixc_isbt__driving": {
+   "km": 2.022,
+   "minutes": 4.2
+  },
+  "ixc_sector_17__ixc_rock_garden__driving": {
+   "km": 3.687,
+   "minutes": 5.6
+  },
+  "ixc_sector_17__ixc_sukhna__driving": {
+   "km": 5.399,
+   "minutes": 8.3
+  },
+  "ixc_sector_17__ixc_rose_garden__driving": {
+   "km": 1.164,
+   "minutes": 2.7
+  },
+  "ixc_sector_17__ixc_capitol__driving": {
+   "km": 3.864,
+   "minutes": 7.9
+  },
+  "ixc_sector_17__ixc_sector_22__driving": {
+   "km": 2.408,
+   "minutes": 4.1
+  },
+  "ixc_sector_17__ixc_elante__driving": {
+   "km": 6.456,
+   "minutes": 9.5
+  },
+  "ixc_sector_17__ixc_pinjore__driving": {
+   "km": 22.397,
+   "minutes": 29.0
+  },
+  "ixc_capitol__ixc_airport__driving": {
+   "km": 14.066,
+   "minutes": 16.4
+  },
+  "ixc_capitol__ixc_station__driving": {
+   "km": 8.458,
+   "minutes": 13.3
+  },
+  "ixc_capitol__ixc_isbt__driving": {
+   "km": 4.782,
+   "minutes": 8.0
+  },
+  "ixc_capitol__ixc_rock_garden__driving": {
+   "km": 1.653,
+   "minutes": 4.4
+  },
+  "ixc_capitol__ixc_sukhna__driving": {
+   "km": 4.995,
+   "minutes": 8.9
+  },
+  "ixc_capitol__ixc_rose_garden__driving": {
+   "km": 3.731,
+   "minutes": 6.3
+  },
+  "ixc_capitol__ixc_sector_17__driving": {
+   "km": 3.828,
+   "minutes": 7.6
+  },
+  "ixc_capitol__ixc_sector_22__driving": {
+   "km": 5.24,
+   "minutes": 8.4
+  },
+  "ixc_capitol__ixc_elante__driving": {
+   "km": 8.519,
+   "minutes": 13.5
+  },
+  "ixc_capitol__ixc_pinjore__driving": {
+   "km": 23.787,
+   "minutes": 32.1
+  },
+  "ixc_sector_22__ixc_airport__driving": {
+   "km": 9.489,
+   "minutes": 10.7
+  },
+  "ixc_sector_22__ixc_station__driving": {
+   "km": 7.534,
+   "minutes": 10.5
+  },
+  "ixc_sector_22__ixc_isbt__driving": {
+   "km": 2.182,
+   "minutes": 3.6
+  },
+  "ixc_sector_22__ixc_rock_garden__driving": {
+   "km": 4.892,
+   "minutes": 6.2
+  },
+  "ixc_sector_22__ixc_sukhna__driving": {
+   "km": 6.603,
+   "minutes": 9.0
+  },
+  "ixc_sector_22__ixc_rose_garden__driving": {
+   "km": 2.287,
+   "minutes": 3.2
+  },
+  "ixc_sector_22__ixc_sector_17__driving": {
+   "km": 2.377,
+   "minutes": 4.3
+  },
+  "ixc_sector_22__ixc_capitol__driving": {
+   "km": 5.412,
+   "minutes": 8.7
+  },
+  "ixc_sector_22__ixc_elante__driving": {
+   "km": 6.525,
+   "minutes": 8.9
+  },
+  "ixc_sector_22__ixc_pinjore__driving": {
+   "km": 23.602,
+   "minutes": 29.7
+  },
+  "ixc_elante__ixc_airport__driving": {
+   "km": 5.257,
+   "minutes": 6.3
+  },
+  "ixc_elante__ixc_station__driving": {
+   "km": 3.284,
+   "minutes": 7.1
+  },
+  "ixc_elante__ixc_isbt__driving": {
+   "km": 7.192,
+   "minutes": 9.7
+  },
+  "ixc_elante__ixc_rock_garden__driving": {
+   "km": 7.533,
+   "minutes": 10.9
+  },
+  "ixc_elante__ixc_sukhna__driving": {
+   "km": 5.221,
+   "minutes": 9.0
+  },
+  "ixc_elante__ixc_rose_garden__driving": {
+   "km": 7.297,
+   "minutes": 9.3
+  },
+  "ixc_elante__ixc_sector_17__driving": {
+   "km": 6.597,
+   "minutes": 9.8
+  },
+  "ixc_elante__ixc_capitol__driving": {
+   "km": 8.753,
+   "minutes": 14.0
+  },
+  "ixc_elante__ixc_sector_22__driving": {
+   "km": 6.488,
+   "minutes": 8.8
+  },
+  "ixc_elante__ixc_pinjore__driving": {
+   "km": 19.944,
+   "minutes": 27.2
+  },
+  "ixc_pinjore__ixc_airport__driving": {
+   "km": 23.336,
+   "minutes": 28.5
+  },
+  "ixc_pinjore__ixc_station__driving": {
+   "km": 17.999,
+   "minutes": 24.4
+  },
+  "ixc_pinjore__ixc_isbt__driving": {
+   "km": 24.021,
+   "minutes": 30.3
+  },
+  "ixc_pinjore__ixc_rock_garden__driving": {
+   "km": 22.302,
+   "minutes": 29.2
+  },
+  "ixc_pinjore__ixc_sukhna__driving": {
+   "km": 19.99,
+   "minutes": 27.4
+  },
+  "ixc_pinjore__ixc_rose_garden__driving": {
+   "km": 22.971,
+   "minutes": 28.6
+  },
+  "ixc_pinjore__ixc_sector_17__driving": {
+   "km": 22.176,
+   "minutes": 29.1
+  },
+  "ixc_pinjore__ixc_capitol__driving": {
+   "km": 23.522,
+   "minutes": 32.4
+  },
+  "ixc_pinjore__ixc_sector_22__driving": {
+   "km": 23.678,
+   "minutes": 29.7
+  },
+  "ixc_pinjore__ixc_elante__driving": {
+   "km": 19.897,
+   "minutes": 27.1
+  }
+ }
+}

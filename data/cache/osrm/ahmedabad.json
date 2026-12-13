@@ -1,0 +1,629 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "amd_airport__amd_kalupur__driving": {
+   "km": 11.815,
+   "minutes": 18.5
+  },
+  "amd_airport__amd_geeta_mandir__driving": {
+   "km": 14.037,
+   "minutes": 20.2
+  },
+  "amd_airport__amd_sabarmati_ashram__driving": {
+   "km": 13.384,
+   "minutes": 19.8
+  },
+  "amd_airport__amd_riverfront__driving": {
+   "km": 13.28,
+   "minutes": 20.7
+  },
+  "amd_airport__amd_adalaj__driving": {
+   "km": 17.683,
+   "minutes": 23.8
+  },
+  "amd_airport__amd_sidi_saiyyed__driving": {
+   "km": 10.986,
+   "minutes": 17.1
+  },
+  "amd_airport__amd_bhadra__driving": {
+   "km": 11.376,
+   "minutes": 18.3
+  },
+  "amd_airport__amd_manek_chowk__driving": {
+   "km": 11.426,
+   "minutes": 18.7
+  },
+  "amd_airport__amd_kankaria__driving": {
+   "km": 14.504,
+   "minutes": 20.9
+  },
+  "amd_airport__amd_law_garden__driving": {
+   "km": 13.662,
+   "minutes": 20.0
+  },
+  "amd_airport__amd_relief_road__driving": {
+   "km": 10.768,
+   "minutes": 17.3
+  },
+  "amd_airport__amd_calico__driving": {
+   "km": 7.743,
+   "minutes": 14.1
+  },
+  "amd_kalupur__amd_airport__driving": {
+   "km": 12.899,
+   "minutes": 19.6
+  },
+  "amd_kalupur__amd_geeta_mandir__driving": {
+   "km": 2.281,
+   "minutes": 2.7
+  },
+  "amd_kalupur__amd_sabarmati_ashram__driving": {
+   "km": 8.748,
+   "minutes": 9.5
+  },
+  "amd_kalupur__amd_riverfront__driving": {
+   "km": 4.67,
+   "minutes": 6.8
+  },
+  "amd_kalupur__amd_adalaj__driving": {
+   "km": 22.474,
+   "minutes": 22.8
+  },
+  "amd_kalupur__amd_sidi_saiyyed__driving": {
+   "km": 3.12,
+   "minutes": 4.0
+  },
+  "amd_kalupur__amd_bhadra__driving": {
+   "km": 3.199,
+   "minutes": 4.6
+  },
+  "amd_kalupur__amd_manek_chowk__driving": {
+   "km": 1.886,
+   "minutes": 3.2
+  },
+  "amd_kalupur__amd_kankaria__driving": {
+   "km": 2.748,
+   "minutes": 3.4
+  },
+  "amd_kalupur__amd_law_garden__driving": {
+   "km": 6.533,
+   "minutes": 6.8
+  },
+  "amd_kalupur__amd_relief_road__driving": {
+   "km": 2.325,
+   "minutes": 3.2
+  },
+  "amd_kalupur__amd_calico__driving": {
+   "km": 5.672,
+   "minutes": 6.7
+  },
+  "amd_geeta_mandir__amd_airport__driving": {
+   "km": 14.075,
+   "minutes": 20.7
+  },
+  "amd_geeta_mandir__amd_kalupur__driving": {
+   "km": 2.863,
+   "minutes": 4.3
+  },
+  "amd_geeta_mandir__amd_sabarmati_ashram__driving": {
+   "km": 8.428,
+   "minutes": 9.5
+  },
+  "amd_geeta_mandir__amd_riverfront__driving": {
+   "km": 4.167,
+   "minutes": 5.4
+  },
+  "amd_geeta_mandir__amd_adalaj__driving": {
+   "km": 22.153,
+   "minutes": 22.8
+  },
+  "amd_geeta_mandir__amd_sidi_saiyyed__driving": {
+   "km": 2.991,
+   "minutes": 4.2
+  },
+  "amd_geeta_mandir__amd_bhadra__driving": {
+   "km": 2.179,
+   "minutes": 3.7
+  },
+  "amd_geeta_mandir__amd_manek_chowk__driving": {
+   "km": 1.643,
+   "minutes": 2.8
+  },
+  "amd_geeta_mandir__amd_kankaria__driving": {
+   "km": 1.005,
+   "minutes": 2.2
+  },
+  "amd_geeta_mandir__amd_law_garden__driving": {
+   "km": 4.644,
+   "minutes": 5.2
+  },
+  "amd_geeta_mandir__amd_relief_road__driving": {
+   "km": 2.948,
+   "minutes": 4.1
+  },
+  "amd_geeta_mandir__amd_calico__driving": {
+   "km": 6.849,
+   "minutes": 7.8
+  },
+  "amd_sabarmati_ashram__amd_airport__driving": {
+   "km": 10.877,
+   "minutes": 17.2
+  },
+  "amd_sabarmati_ashram__amd_kalupur__driving": {
+   "km": 5.864,
+   "minutes": 7.0
+  },
+  "amd_sabarmati_ashram__amd_geeta_mandir__driving": {
+   "km": 7.407,
+   "minutes": 7.7
+  },
+  "amd_sabarmati_ashram__amd_riverfront__driving": {
+   "km": 5.372,
+   "minutes": 6.2
+  },
+  "amd_sabarmati_ashram__amd_adalaj__driving": {
+   "km": 15.546,
+   "minutes": 15.3
+  },
+  "amd_sabarmati_ashram__amd_sidi_saiyyed__driving": {
+   "km": 5.259,
+   "minutes": 5.2
+  },
+  "amd_sabarmati_ashram__amd_bhadra__driving": {
+   "km": 5.649,
+   "minutes": 6.3
+  },
+  "amd_sabarmati_ashram__amd_manek_chowk__driving": {
+   "km": 5.475,
+   "minutes": 7.1
+  },
+  "amd_sabarmati_ashram__amd_kankaria__driving": {
+   "km": 8.832,
+   "minutes": 9.3
+  },
+  "amd_sabarmati_ashram__amd_law_garden__driving": {
+   "km": 4.857,
+   "minutes": 5.1
+  },
+  "amd_sabarmati_ashram__amd_relief_road__driving": {
+   "km": 4.817,
+   "minutes": 5.7
+  },
+  "amd_sabarmati_ashram__amd_calico__driving": {
+   "km": 3.65,
+   "minutes": 4.3
+  },
+  "amd_riverfront__amd_airport__driving": {
+   "km": 13.16,
+   "minutes": 20.3
+  },
+  "amd_riverfront__amd_kalupur__driving": {
+   "km": 4.633,
+   "minutes": 6.7
+  },
+  "amd_riverfront__amd_geeta_mandir__driving": {
+   "km": 3.481,
+   "minutes": 4.9
+  },
+  "amd_riverfront__amd_sabarmati_ashram__driving": {
+   "km": 6.155,
+   "minutes": 7.0
+  },
+  "amd_riverfront__amd_adalaj__driving": {
+   "km": 19.88,
+   "minutes": 20.2
+  },
+  "amd_riverfront__amd_sidi_saiyyed__driving": {
+   "km": 2.245,
+   "minutes": 3.3
+  },
+  "amd_riverfront__amd_bhadra__driving": {
+   "km": 1.92,
+   "minutes": 3.7
+  },
+  "amd_riverfront__amd_manek_chowk__driving": {
+   "km": 2.795,
+   "minutes": 5.1
+  },
+  "amd_riverfront__amd_kankaria__driving": {
+   "km": 4.906,
+   "minutes": 6.4
+  },
+  "amd_riverfront__amd_law_garden__driving": {
+   "km": 2.088,
+   "minutes": 3.7
+  },
+  "amd_riverfront__amd_relief_road__driving": {
+   "km": 2.842,
+   "minutes": 4.0
+  },
+  "amd_riverfront__amd_calico__driving": {
+   "km": 5.934,
+   "minutes": 7.4
+  },
+  "amd_adalaj__amd_airport__driving": {
+   "km": 17.299,
+   "minutes": 23.3
+  },
+  "amd_adalaj__amd_kalupur__driving": {
+   "km": 20.506,
+   "minutes": 21.5
+  },
+  "amd_adalaj__amd_geeta_mandir__driving": {
+   "km": 22.137,
+   "minutes": 22.2
+  },
+  "amd_adalaj__amd_sabarmati_ashram__driving": {
+   "km": 14.848,
+   "minutes": 14.9
+  },
+  "amd_adalaj__amd_riverfront__driving": {
+   "km": 20.102,
+   "minutes": 20.7
+  },
+  "amd_adalaj__amd_sidi_saiyyed__driving": {
+   "km": 19.989,
+   "minutes": 19.7
+  },
+  "amd_adalaj__amd_bhadra__driving": {
+   "km": 20.379,
+   "minutes": 20.9
+  },
+  "amd_adalaj__amd_manek_chowk__driving": {
+   "km": 20.117,
+   "minutes": 21.6
+  },
+  "amd_adalaj__amd_kankaria__driving": {
+   "km": 23.562,
+   "minutes": 23.8
+  },
+  "amd_adalaj__amd_law_garden__driving": {
+   "km": 19.587,
+   "minutes": 19.6
+  },
+  "amd_adalaj__amd_relief_road__driving": {
+   "km": 19.459,
+   "minutes": 20.2
+  },
+  "amd_adalaj__amd_calico__driving": {
+   "km": 18.418,
+   "minutes": 18.1
+  },
+  "amd_sidi_saiyyed__amd_airport__driving": {
+   "km": 11.215,
+   "minutes": 17.3
+  },
+  "amd_sidi_saiyyed__amd_kalupur__driving": {
+   "km": 2.388,
+   "minutes": 3.4
+  },
+  "amd_sidi_saiyyed__amd_geeta_mandir__driving": {
+   "km": 2.564,
+   "minutes": 3.1
+  },
+  "amd_sidi_saiyyed__amd_sabarmati_ashram__driving": {
+   "km": 6.162,
+   "minutes": 6.2
+  },
+  "amd_sidi_saiyyed__amd_riverfront__driving": {
+   "km": 2.294,
+   "minutes": 3.5
+  },
+  "amd_sidi_saiyyed__amd_adalaj__driving": {
+   "km": 19.887,
+   "minutes": 19.5
+  },
+  "amd_sidi_saiyyed__amd_bhadra__driving": {
+   "km": 0.39,
+   "minutes": 1.2
+  },
+  "amd_sidi_saiyyed__amd_manek_chowk__driving": {
+   "km": 1.129,
+   "minutes": 2.3
+  },
+  "amd_sidi_saiyyed__amd_kankaria__driving": {
+   "km": 3.989,
+   "minutes": 4.7
+  },
+  "amd_sidi_saiyyed__amd_law_garden__driving": {
+   "km": 2.914,
+   "minutes": 3.7
+  },
+  "amd_sidi_saiyyed__amd_relief_road__driving": {
+   "km": 0.596,
+   "minutes": 0.7
+  },
+  "amd_sidi_saiyyed__amd_calico__driving": {
+   "km": 3.988,
+   "minutes": 4.4
+  },
+  "amd_bhadra__amd_airport__driving": {
+   "km": 11.441,
+   "minutes": 18.8
+  },
+  "amd_bhadra__amd_kalupur__driving": {
+   "km": 2.649,
+   "minutes": 4.8
+  },
+  "amd_bhadra__amd_geeta_mandir__driving": {
+   "km": 1.948,
+   "minutes": 3.0
+  },
+  "amd_bhadra__amd_sabarmati_ashram__driving": {
+   "km": 6.675,
+   "minutes": 7.5
+  },
+  "amd_bhadra__amd_riverfront__driving": {
+   "km": 1.896,
+   "minutes": 3.9
+  },
+  "amd_bhadra__amd_adalaj__driving": {
+   "km": 20.399,
+   "minutes": 20.7
+  },
+  "amd_bhadra__amd_sidi_saiyyed__driving": {
+   "km": 1.198,
+   "minutes": 2.0
+  },
+  "amd_bhadra__amd_manek_chowk__driving": {
+   "km": 0.925,
+   "minutes": 2.6
+  },
+  "amd_bhadra__amd_kankaria__driving": {
+   "km": 3.373,
+   "minutes": 4.6
+  },
+  "amd_bhadra__amd_law_garden__driving": {
+   "km": 2.634,
+   "minutes": 4.0
+  },
+  "amd_bhadra__amd_relief_road__driving": {
+   "km": 0.858,
+   "minutes": 2.1
+  },
+  "amd_bhadra__amd_calico__driving": {
+   "km": 4.215,
+   "minutes": 5.9
+  },
+  "amd_manek_chowk__amd_airport__driving": {
+   "km": 11.855,
+   "minutes": 19.3
+  },
+  "amd_manek_chowk__amd_kalupur__driving": {
+   "km": 1.829,
+   "minutes": 3.3
+  },
+  "amd_manek_chowk__amd_geeta_mandir__driving": {
+   "km": 1.411,
+   "minutes": 2.4
+  },
+  "amd_manek_chowk__amd_sabarmati_ashram__driving": {
+   "km": 7.196,
+   "minutes": 8.4
+  },
+  "amd_manek_chowk__amd_riverfront__driving": {
+   "km": 2.953,
+   "minutes": 5.7
+  },
+  "amd_manek_chowk__amd_adalaj__driving": {
+   "km": 20.921,
+   "minutes": 21.7
+  },
+  "amd_manek_chowk__amd_sidi_saiyyed__driving": {
+   "km": 1.333,
+   "minutes": 2.5
+  },
+  "amd_manek_chowk__amd_bhadra__driving": {
+   "km": 1.129,
+   "minutes": 3.4
+  },
+  "amd_manek_chowk__amd_kankaria__driving": {
+   "km": 2.657,
+   "minutes": 3.7
+  },
+  "amd_manek_chowk__amd_law_garden__driving": {
+   "km": 3.692,
+   "minutes": 5.8
+  },
+  "amd_manek_chowk__amd_relief_road__driving": {
+   "km": 0.767,
+   "minutes": 1.8
+  },
+  "amd_manek_chowk__amd_calico__driving": {
+   "km": 4.629,
+   "minutes": 6.4
+  },
+  "amd_kankaria__amd_airport__driving": {
+   "km": 14.931,
+   "minutes": 21.8
+  },
+  "amd_kankaria__amd_kalupur__driving": {
+   "km": 3.719,
+   "minutes": 5.4
+  },
+  "amd_kankaria__amd_geeta_mandir__driving": {
+   "km": 1.252,
+   "minutes": 2.4
+  },
+  "amd_kankaria__amd_sabarmati_ashram__driving": {
+   "km": 9.925,
+   "minutes": 11.2
+  },
+  "amd_kankaria__amd_riverfront__driving": {
+   "km": 5.147,
+   "minutes": 7.1
+  },
+  "amd_kankaria__amd_adalaj__driving": {
+   "km": 23.65,
+   "minutes": 24.5
+  },
+  "amd_kankaria__amd_sidi_saiyyed__driving": {
+   "km": 4.489,
+   "minutes": 5.9
+  },
+  "amd_kankaria__amd_bhadra__driving": {
+   "km": 3.676,
+   "minutes": 5.4
+  },
+  "amd_kankaria__amd_manek_chowk__driving": {
+   "km": 2.951,
+   "minutes": 4.1
+  },
+  "amd_kankaria__amd_law_garden__driving": {
+   "km": 5.625,
+   "minutes": 6.9
+  },
+  "amd_kankaria__amd_relief_road__driving": {
+   "km": 4.044,
+   "minutes": 5.3
+  },
+  "amd_kankaria__amd_calico__driving": {
+   "km": 7.704,
+   "minutes": 8.9
+  },
+  "amd_law_garden__amd_airport__driving": {
+   "km": 13.62,
+   "minutes": 19.8
+  },
+  "amd_law_garden__amd_kalupur__driving": {
+   "km": 5.386,
+   "minutes": 7.2
+  },
+  "amd_law_garden__amd_geeta_mandir__driving": {
+   "km": 4.617,
+   "minutes": 5.0
+  },
+  "amd_law_garden__amd_sabarmati_ashram__driving": {
+   "km": 5.598,
+   "minutes": 5.9
+  },
+  "amd_law_garden__amd_riverfront__driving": {
+   "km": 1.96,
+   "minutes": 3.9
+  },
+  "amd_law_garden__amd_adalaj__driving": {
+   "km": 19.323,
+   "minutes": 19.2
+  },
+  "amd_law_garden__amd_sidi_saiyyed__driving": {
+   "km": 2.998,
+   "minutes": 3.8
+  },
+  "amd_law_garden__amd_bhadra__driving": {
+   "km": 2.623,
+   "minutes": 3.9
+  },
+  "amd_law_garden__amd_manek_chowk__driving": {
+   "km": 3.499,
+   "minutes": 5.4
+  },
+  "amd_law_garden__amd_kankaria__driving": {
+   "km": 5.383,
+   "minutes": 6.4
+  },
+  "amd_law_garden__amd_relief_road__driving": {
+   "km": 3.594,
+   "minutes": 4.4
+  },
+  "amd_law_garden__amd_calico__driving": {
+   "km": 6.394,
+   "minutes": 6.9
+  },
+  "amd_relief_road__amd_airport__driving": {
+   "km": 11.317,
+   "minutes": 17.6
+  },
+  "amd_relief_road__amd_kalupur__driving": {
+   "km": 1.791,
+   "minutes": 2.7
+  },
+  "amd_relief_road__amd_geeta_mandir__driving": {
+   "km": 3.059,
+   "minutes": 3.6
+  },
+  "amd_relief_road__amd_sabarmati_ashram__driving": {
+   "km": 6.657,
+   "minutes": 6.8
+  },
+  "amd_relief_road__amd_riverfront__driving": {
+   "km": 2.788,
+   "minutes": 4.0
+  },
+  "amd_relief_road__amd_adalaj__driving": {
+   "km": 20.382,
+   "minutes": 20.0
+  },
+  "amd_relief_road__amd_sidi_saiyyed__driving": {
+   "km": 0.795,
+   "minutes": 0.9
+  },
+  "amd_relief_road__amd_bhadra__driving": {
+   "km": 0.865,
+   "minutes": 1.8
+  },
+  "amd_relief_road__amd_manek_chowk__driving": {
+   "km": 0.728,
+   "minutes": 1.6
+  },
+  "amd_relief_road__amd_kankaria__driving": {
+   "km": 3.76,
+   "minutes": 5.0
+  },
+  "amd_relief_road__amd_law_garden__driving": {
+   "km": 3.409,
+   "minutes": 4.2
+  },
+  "amd_relief_road__amd_calico__driving": {
+   "km": 4.09,
+   "minutes": 4.7
+  },
+  "amd_calico__amd_airport__driving": {
+   "km": 7.784,
+   "minutes": 14.5
+  },
+  "amd_calico__amd_kalupur__driving": {
+   "km": 3.731,
+   "minutes": 5.2
+  },
+  "amd_calico__amd_geeta_mandir__driving": {
+   "km": 5.953,
+   "minutes": 6.9
+  },
+  "amd_calico__amd_sabarmati_ashram__driving": {
+   "km": 6.185,
+   "minutes": 7.0
+  },
+  "amd_calico__amd_riverfront__driving": {
+   "km": 6.081,
+   "minutes": 7.8
+  },
+  "amd_calico__amd_adalaj__driving": {
+   "km": 18.701,
+   "minutes": 18.8
+  },
+  "amd_calico__amd_sidi_saiyyed__driving": {
+   "km": 3.788,
+   "minutes": 4.3
+  },
+  "amd_calico__amd_bhadra__driving": {
+   "km": 4.178,
+   "minutes": 5.4
+  },
+  "amd_calico__amd_manek_chowk__driving": {
+   "km": 4.228,
+   "minutes": 5.8
+  },
+  "amd_calico__amd_kankaria__driving": {
+   "km": 6.42,
+   "minutes": 7.6
+  },
+  "amd_calico__amd_law_garden__driving": {
+   "km": 6.463,
+   "minutes": 7.2
+  },
+  "amd_calico__amd_relief_road__driving": {
+   "km": 3.569,
+   "minutes": 4.4
+  }
+ }
+}
