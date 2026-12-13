@@ -113,7 +113,7 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
   - Women-only toggle, companion cards (first name + college only), per-head split vs solo, masked "Request to connect", public pickup point, Share trip, Report/Block, "Demo data — fictional" label.
   - ✅ Hero step 4 on prod. *(Local only, not verified on prod.)*
 - [x] **T65 Audit fix: Move + Match UI** · B · #15 — Move reads party/pref/safety from the Compare link, night-rules copy, "Safety first" chip, "tariff · est. distance" badge and publisher names, rain warning above 60%, Match "Top N fit" rider note and demo copy, AA contrast for leaf/signal text, visible focus rings, live region on results. Verified locally, not on prod.
-- [~] **T66 Audit fix: matcher split, demo script, docs reconciliation** · D (@claude, 14:25) · `cheaperThanSolo` = per-head high end < solo; rename blr_p24; demo script with re-captured numbers; README; task IDs renumbered (audit fixes were T50–T56, which clashed with T50–T55 below).
+- [x] **T66 Audit fix: matcher split, demo script, docs reconciliation** · D · #17 · `cheaperThanSolo` = per-head high end < solo; rename blr_p24; demo script with re-captured numbers; README; task IDs renumbered (audit fixes were T50–T56, which clashed with T50–T55 below).
 - [x] **T30 CO2 badge** · C (calc) + B (UI) · deps: T22 · 1h
   - Trip CO2 vs all-cab baseline (kg and %).
   - ✅ Hero step 5 on prod. **= M3 exit.** *(Local only, not verified on prod.)*
