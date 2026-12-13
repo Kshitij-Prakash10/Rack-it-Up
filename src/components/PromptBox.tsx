@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useI18n } from "@/i18n/client";
 import { Button, Spinner } from "./ui";
 
 export const HERO_PROMPTS = [
@@ -12,7 +13,7 @@ export function PromptBox({
   initial = "",
   onSubmit,
   busy = false,
-  submitLabel = "Plan my trip",
+  submitLabel,
   autoFocus = false,
 }: {
   initial?: string;
@@ -21,6 +22,7 @@ export function PromptBox({
   submitLabel?: string;
   autoFocus?: boolean;
 }) {
+  const { t } = useI18n();
   const [text, setText] = useState(initial);
   const trimmed = text.trim();
 
@@ -33,7 +35,7 @@ export function PromptBox({
       className="rounded-[22px] border-2 border-ink bg-card p-2 shadow-[5px_5px_0_0_var(--color-metro)]"
     >
       <label htmlFor="trip-prompt" className="sr-only">
-        Describe your trip
+        {t.prompt.label}
       </label>
       <textarea
         id="trip-prompt"
@@ -48,7 +50,7 @@ export function PromptBox({
         rows={2}
         maxLength={500}
         autoFocus={autoFocus}
-        placeholder="Where, when, how much? Hinglish ya English — dono chalega."
+        placeholder={t.prompt.placeholder}
         className="block w-full resize-none rounded-2xl bg-transparent px-3 py-2.5 text-[17px] leading-snug text-ink placeholder:text-ink-soft/70 focus:outline-none"
       />
       <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1">
@@ -67,7 +69,7 @@ export function PromptBox({
         </div>
         <Button type="submit" disabled={!trimmed || busy} className="ml-auto">
           {busy ? <Spinner /> : null}
-          {submitLabel}
+          {submitLabel ?? t.prompt.submit}
         </Button>
       </div>
     </form>

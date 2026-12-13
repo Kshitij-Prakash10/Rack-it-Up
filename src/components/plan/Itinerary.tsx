@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import type { Constraints, Itinerary, ItineraryItem, Leg } from "@/lib/schemas";
+import { useI18n } from "@/i18n/client";
 import { EstBadge } from "../ui";
-import { formatCo2, formatInr, formatMinutes, MODE_META, SLOT_LABEL } from "../format";
+import { formatCo2, formatInr, formatMinutes, MODE_META } from "../format";
 
 const KIND_ICON: Record<ItineraryItem["kind"], string> = { visit: "🏛️", food: "🍛", stay: "🛏️", transit: "🚉" };
 
@@ -44,6 +45,7 @@ function LegRow({ leg, constraints, nameOf, highlighted }: {
   nameOf: (id: string) => string;
   highlighted: boolean;
 }) {
+  const { t } = useI18n();
   const meta = MODE_META[leg.chosenMode];
   return (
     <li className="relative pl-11">
@@ -71,9 +73,9 @@ function LegRow({ leg, constraints, nameOf, highlighted }: {
             },
           }}
           className="ml-auto text-sm font-semibold text-metro underline-offset-4 hover:underline"
-          aria-label={`Compare rides from ${nameOf(leg.fromLandmarkId)} to ${nameOf(leg.toLandmarkId)}`}
+          aria-label={t.plan.compareAria(nameOf(leg.fromLandmarkId), nameOf(leg.toLandmarkId))}
         >
-          Compare
+          {t.plan.compare}
         </Link>
       </div>
     </li>
@@ -81,12 +83,13 @@ function LegRow({ leg, constraints, nameOf, highlighted }: {
 }
 
 function ItemRow({ item }: { item: ItineraryItem }) {
+  const { t } = useI18n();
   return (
     <li className="relative pl-11">
       <span aria-hidden className="absolute bottom-0 left-[18px] top-0 w-[3px] bg-metro/20" />
       <span aria-hidden className="absolute left-[9px] top-4 z-10 grid h-[21px] w-[21px] place-items-center rounded-full border-[3px] border-ink bg-card" />
       <div className="py-2.5">
-        <p className="text-xs font-medium text-ink-soft">{SLOT_LABEL[item.timeSlot] ?? item.timeSlot}</p>
+        <p className="text-xs font-medium text-ink-soft">{t.slots[item.timeSlot] ?? item.timeSlot}</p>
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <h4 className="text-[16px] font-semibold leading-snug">
             <span aria-hidden className="mr-1">{KIND_ICON[item.kind]}</span>
@@ -94,7 +97,7 @@ function ItemRow({ item }: { item: ItineraryItem }) {
           </h4>
           {item.estCostInr !== null ? (
             <span className="inline-flex items-center gap-1.5 text-sm">
-              <span className="font-semibold">{item.estCostInr === 0 ? "Free" : formatInr(item.estCostInr)}</span>
+              <span className="font-semibold">{item.estCostInr === 0 ? t.plan.free : formatInr(item.estCostInr)}</span>
               {item.costEstimated && item.estCostInr !== 0 ? <EstBadge /> : null}
             </span>
           ) : null}
@@ -111,8 +114,9 @@ export function ItineraryView({ itinerary, constraints, nameOf, changedLegIds }:
   nameOf: (id: string) => string;
   changedLegIds: Set<string>;
 }) {
+  const { t } = useI18n();
   const days = Array.from(new Set([...itinerary.items.map((i) => i.day), ...itinerary.legs.map((l) => l.day)])).sort((a, b) => a - b);
-  if (days.length === 0) return <p className="text-ink-soft">The plan came back empty. Try adding a place or interest to your request.</p>;
+  if (days.length === 0) return <p className="text-ink-soft">{t.plan.emptyPlan}</p>;
 
   return (
     <div className="space-y-6">
@@ -124,10 +128,10 @@ export function ItineraryView({ itinerary, constraints, nameOf, changedLegIds }:
           <section key={day} aria-labelledby={`day-${day}`}>
             <div className="mb-1 flex items-baseline justify-between gap-2">
               <h3 id={`day-${day}`} className="text-xl font-extrabold">
-                Day {day}
+                {t.plan.day(day)}
               </h3>
               <span className="text-sm text-ink-soft">
-                {items.length} {items.length === 1 ? "stop" : "stops"} · {legs.length} {legs.length === 1 ? "ride" : "rides"} · {formatInr(dayTransport)} on transport
+                {t.plan.daySummary(items.length, legs.length, formatInr(dayTransport))}
               </span>
             </div>
             <ol>

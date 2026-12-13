@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Baloo_Tamma_2, Bricolage_Grotesque, Instrument_Sans, Mukta } from "next/font/google";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { I18nProvider } from "@/i18n/client";
+import { getMessages, getTheme } from "@/i18n/server";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -15,26 +17,54 @@ const body = Instrument_Sans({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "SmartJourney AI — Plan → Move → Match",
-    template: "%s · SmartJourney AI",
-  },
-  description:
-    "A neutral, budget-first travel co-pilot for India. Plan a trip from one Hinglish or English sentence, compare metro, bus, auto, cab and walking on ₹, time, traffic and CO2 — with a reason — and find students on the same leg to split the ride.",
-};
+// Indic scripts: Latin glyphs still come from the faces above; these fill in Devanagari and Kannada,
+// and the browser only downloads them when those characters appear on the page.
+const devanagari = Mukta({
+  variable: "--font-mukta",
+  subsets: ["devanagari"],
+  weight: ["400", "600", "800"],
+  preload: false,
+});
+
+const kannada = Baloo_Tamma_2({
+  variable: "--font-baloo-tamma",
+  subsets: ["kannada"],
+  weight: ["400", "600", "800"],
+  preload: false,
+});
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getMessages();
+  return {
+    title: {
+      default: "SmartJourney AI — Plan → Move → Match",
+      template: "%s · SmartJourney AI",
+    },
+    description: t.meta.description,
+  };
+}
 
 export const viewport: Viewport = {
-  themeColor: "#f6f4fa",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f4fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#130e24" },
+  ],
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const [{ locale }, theme] = await Promise.all([getMessages(), getTheme()]);
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased`}>
+    <html
+      lang={locale}
+      data-theme={theme ?? undefined}
+      className={`${display.variable} ${body.variable} ${devanagari.variable} ${kannada.variable} h-full antialiased`}
+    >
       <body className="flex min-h-full flex-col">
-        <Header />
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-6 pt-6 sm:pt-10">{children}</main>
-        <Footer />
+        <I18nProvider locale={locale}>
+          <Header theme={theme} />
+          <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-6 pt-6 sm:pt-10">{children}</main>
+          <Footer />
+        </I18nProvider>
       </body>
     </html>
   );

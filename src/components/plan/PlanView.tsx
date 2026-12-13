@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Constraints, ParseResponse, PlanResponse, RebudgetResponse, Source } from "@/lib/schemas";
+import { useI18n } from "@/i18n/client";
 import { errorMessage, isAbort, postJson } from "../api";
 import { formatInr, prettifyId } from "../format";
 import { useLandmarks } from "../landmarks";
@@ -25,6 +26,7 @@ interface ShownPlan {
 
 export function PlanView({ initialQuery }: { initialQuery: string }) {
   const { nameOf } = useLandmarks();
+  const { t } = useI18n();
   const [phase, setPhase] = useState<Phase>(initialQuery ? "parsing" : "idle");
   const [error, setError] = useState<{ stage: Stage; message: string; budget?: number } | null>(null);
   const [parseSource, setParseSource] = useState<Source | null>(null);
@@ -187,16 +189,16 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl font-extrabold sm:text-5xl">Plan</h1>
-        <p className="mt-2 max-w-xl text-ink-soft">Describe the trip in one line — city, days, budget, preferences for night travel, and interests.</p>
+        <h1 className="text-4xl font-extrabold sm:text-5xl">{t.plan.title}</h1>
+        <p className="mt-2 max-w-xl text-ink-soft">{t.plan.lede}</p>
       </div>
 
-      <PromptBox initial={initialQuery} busy={phase === "parsing" || phase === "planning"} onSubmit={run} submitLabel="Plan my trip" />
+      <PromptBox initial={initialQuery} busy={phase === "parsing" || phase === "planning"} onSubmit={run} />
 
-      {error?.stage === "parse" ? <ErrorState title="Couldn't read that request" message={error.message} onRetry={() => run(lastQuery.current)} /> : null}
+      {error?.stage === "parse" ? <ErrorState title={t.plan.parseError} message={error.message} onRetry={() => run(lastQuery.current)} /> : null}
 
       {phase === "parsing" ? (
-        <div className="flex flex-wrap gap-2" role="status" aria-label="Understanding your request">
+        <div className="flex flex-wrap gap-2" role="status" aria-label={t.plan.understanding}>
           {[80, 110, 96, 130, 90].map((w) => (
             <Skeleton key={w} className="h-8 rounded-full!" style={{ width: w }} />
           ))}
@@ -206,9 +208,9 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
       {constraints && phase !== "parsing" ? (
         <Card className="p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg font-bold">What we understood</h2>
+            <h2 className="text-lg font-bold">{t.plan.understood}</h2>
             <div className="flex items-center gap-1.5">
-              {offlineParse ? <OfflineBadge source={parseSource} /> : <Badge tone="metro">Read by AI</Badge>}
+              {offlineParse ? <OfflineBadge source={parseSource} /> : <Badge tone="metro">{t.plan.readByAi}</Badge>}
             </div>
           </div>
           <ConstraintChips value={constraints} onChange={setConstraints} nameOf={nameOf} />
@@ -222,21 +224,21 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
                 }}
               >
                 {phase === "planning" ? <Spinner /> : null}
-                {plan ? "Update plan" : "Build plan"}
+                {plan ? t.plan.update : t.plan.build}
               </Button>
-              {dirty ? <span className="text-sm text-ink-soft">You changed some details.</span> : null}
+              {dirty ? <span className="text-sm text-ink-soft">{t.plan.changed}</span> : null}
             </div>
           ) : null}
         </Card>
       ) : null}
 
       {error?.stage === "plan" ? (
-        <ErrorState title="Couldn't build the plan" message={error.message} onRetry={() => constraints && buildPlan(constraints, begin())} />
+        <ErrorState title={t.plan.planError} message={error.message} onRetry={() => constraints && buildPlan(constraints, begin())} />
       ) : null}
 
       {phase === "planning" ? (
         <div className="grid gap-4 md:grid-cols-[1fr_320px]">
-          <SkeletonStack rows={5} label="Building your plan" />
+          <SkeletonStack rows={5} label={t.plan.building} />
           <div className="space-y-3">
             <Skeleton className="h-40" />
             <Skeleton className="h-24" />
@@ -250,15 +252,15 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
             {showDiff && diff ? <DiffBanner result={diff.result} budget={diff.budget} onDismiss={() => setShowDiff(false)} /> : null}
             {error?.stage === "rebudget" ? (
               <ErrorState
-                title={`Couldn't re-plan for ${formatInr(error.budget ?? slider)}`}
-                message={`${error.message} The plan below is unchanged.`}
+                title={t.plan.rebudgetError(formatInr(error.budget ?? slider))}
+                message={`${error.message} ${t.plan.unchanged}`}
                 onRetry={error.budget !== undefined ? () => void applyBudget(error.budget as number) : undefined}
               />
             ) : null}
             <Card className="p-4 sm:p-5">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg font-bold">
-                  {plan.itinerary.days}-day plan for {prettifyId(plan.itinerary.city)}
+                  {t.plan.heading(plan.itinerary.days, prettifyId(plan.itinerary.city))}
                 </h2>
                 <OfflineBadge source={plan.source} />
               </div>
@@ -277,7 +279,7 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
 
       {!plan && !constraints && phase === "idle" && !error ? (
         <p className="rounded-[20px] border border-dashed border-line px-4 py-6 text-center text-ink-soft">
-          Pick an example above or type your own. You&apos;ll get a day-by-day plan with every ride priced.
+          {t.plan.empty}
         </p>
       ) : null}
     </div>

@@ -2,11 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import type { Itinerary, RebudgetResponse } from "@/lib/schemas";
+import { useI18n } from "@/i18n/client";
 import { Badge, Card } from "../ui";
 import { formatCo2, formatInr, formatMinutes } from "../format";
-import { budgetSliderRange, budgetStatus, budgetUsedPct, groupLabel, type BudgetStatus } from "./budget";
+import { budgetSliderRange, budgetStatus, budgetUsedPct, type BudgetStatus } from "./budget";
 
 export function TotalsCard({ itinerary, budget, partySize }: { itinerary: Itinerary; budget: number | null; partySize: number }) {
+  const { t } = useI18n();
   const { totals } = itinerary;
   const status = budgetStatus(totals.totalInr, budget);
   const warnings = status.kind === "none"
@@ -17,7 +19,7 @@ export function TotalsCard({ itinerary, budget, partySize }: { itinerary: Itiner
   return (
     <Card className="p-4">
       <div className="flex items-start justify-between gap-2">
-        <h2 className="text-lg font-bold">Trip total</h2>
+        <h2 className="text-lg font-bold">{t.totals.title}</h2>
         <StatusBadge status={status} />
       </div>
       <p className="font-display mt-1 text-4xl font-extrabold">
@@ -31,19 +33,16 @@ export function TotalsCard({ itinerary, budget, partySize }: { itinerary: Itiner
       ) : null}
       <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
         <div className="rounded-xl bg-paper px-3 py-2">
-          <dt className="text-ink-soft">Activities & food</dt>
+          <dt className="text-ink-soft">{t.totals.activities}</dt>
           <dd className="font-semibold">{formatInr(totals.activitiesInr)}</dd>
         </div>
         <div className="rounded-xl bg-paper px-3 py-2">
-          <dt className="text-ink-soft">Getting around</dt>
+          <dt className="text-ink-soft">{t.totals.transport}</dt>
           <dd className="font-semibold">{formatInr(totals.transportInr)}</dd>
         </div>
       </dl>
       <p className="mt-2 text-xs text-ink-soft">
-        {partySize > 1
-          ? `Total for ${groupLabel(partySize)}: entry and food for each person, plus each ride's full fare.`
-          : `Total for ${groupLabel(partySize)}.`}{" "}
-        Includes estimates (marked ~₹ est.); totals are computed in code.
+        {t.totals.group(Math.max(1, Math.round(partySize)))} {t.totals.estimates}
       </p>
       {warnings.length > 0 ? (
         <ul className="mt-3 space-y-1.5">
@@ -60,19 +59,21 @@ export function TotalsCard({ itinerary, budget, partySize }: { itinerary: Itiner
 }
 
 function StatusBadge({ status }: { status: BudgetStatus }) {
+  const { t } = useI18n();
   switch (status.kind) {
     case "none":
-      return <Badge>No budget set</Badge>;
+      return <Badge>{t.totals.noBudget}</Badge>;
     case "exact":
-      return <Badge tone="leaf">Exactly on budget</Badge>;
+      return <Badge tone="leaf">{t.totals.exact}</Badge>;
     case "under":
-      return <Badge tone="leaf">{formatInr(status.leftInr)} under budget</Badge>;
+      return <Badge tone="leaf">{t.totals.under(formatInr(status.leftInr))}</Badge>;
     case "over":
-      return <Badge tone="signal">{formatInr(status.overInr)} over budget</Badge>;
+      return <Badge tone="signal">{t.totals.over(formatInr(status.overInr))}</Badge>;
   }
 }
 
 export function Co2Badge({ co2g, co2AllCabG }: { co2g: number; co2AllCabG: number }) {
+  const { t } = useI18n();
   const saved = co2AllCabG - co2g;
   if (co2AllCabG <= 0) return null;
   const pct = Math.round((saved / co2AllCabG) * 100);
@@ -82,13 +83,14 @@ export function Co2Badge({ co2g, co2AllCabG }: { co2g: number; co2AllCabG: numbe
       <p className="text-sm leading-snug">
         {saved > 0 ? (
           <>
-            <span className="font-display text-lg font-extrabold text-leaf">{formatCo2(saved)} less CO2</span> than going everywhere by cab ({pct}%).
+            <span className="font-display text-lg font-extrabold text-leaf">{t.totals.co2Less(formatCo2(saved))}</span>
+            {t.totals.co2Than(pct)}
           </>
         ) : (
-          <>This plan emits about the same CO2 as going everywhere by cab.</>
+          <>{t.totals.co2Same}</>
         )}
         <span className="block text-xs text-ink-soft">
-          {formatCo2(co2g)} vs {formatCo2(co2AllCabG)} all-cab · estimated
+          {t.totals.co2Vs(formatCo2(co2g), formatCo2(co2AllCabG))}
         </span>
       </p>
     </div>
@@ -108,6 +110,7 @@ export function BudgetSlider({
   onCommit: (v: number) => void;
   busy: boolean;
 }) {
+  const { t } = useI18n();
   const { min, max, step } = budgetSliderRange(base);
   const keyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => clearTimeout(keyTimer.current ?? undefined), []);
@@ -119,7 +122,7 @@ export function BudgetSlider({
     <Card className="p-4">
       <div className="flex items-baseline justify-between gap-2">
         <label htmlFor="budget-range" className="text-lg font-bold">
-          What if my budget was…
+          {t.slider.label}
         </label>
         <output htmlFor="budget-range" className="font-display text-2xl font-extrabold">
           {formatInr(value)}
@@ -147,7 +150,7 @@ export function BudgetSlider({
       />
       <div className="mt-1 flex justify-between text-xs text-ink-soft">
         <span>{formatInr(min)}</span>
-        <span>{busy ? "Re-planning rides…" : "Release to re-plan rides"}</span>
+        <span>{busy ? t.slider.busy : t.slider.idle}</span>
         <span>{formatInr(max)}</span>
       </div>
     </Card>
@@ -155,26 +158,27 @@ export function BudgetSlider({
 }
 
 export function DiffBanner({ result, budget, onDismiss }: { result: RebudgetResponse; budget: number; onDismiss: () => void }) {
+  const { t } = useI18n();
   const { diff, savedInr, feasible, itinerary } = result;
   const total = itinerary.totals.totalInr;
   const status = budgetStatus(total, budget);
   const over = status.kind === "over";
-  const rides = (n: number) => `${n} ${n === 1 ? "ride" : "rides"}`;
+  const d = t.diff;
 
   let headline: string;
-  if (diff.length === 0) headline = over ? `Couldn't bring this plan down to ${formatInr(budget)}.` : `No ride changes needed for ${formatInr(budget)}.`;
-  else if (savedInr > 0) headline = `Saved ${formatInr(savedInr)} on your original plan by switching ${rides(diff.length)}.`;
-  else if (savedInr < 0) headline = `Upgraded ${rides(diff.length)} for ${formatInr(-savedInr)} more than your original plan.`;
-  else headline = `Switched ${rides(diff.length)}.`;
+  if (diff.length === 0) headline = over ? d.cantLower(formatInr(budget)) : d.noChange(formatInr(budget));
+  else if (savedInr > 0) headline = d.saved(formatInr(savedInr), diff.length);
+  else if (savedInr < 0) headline = d.upgraded(formatInr(-savedInr), diff.length);
+  else headline = d.switched(diff.length);
 
   const fit =
     status.kind === "over"
-      ? `New total ${formatInr(total)}, ${formatInr(status.overInr)} over your ${formatInr(budget)} budget.`
+      ? d.fitOver(formatInr(total), formatInr(status.overInr), formatInr(budget))
       : status.kind === "exact"
-        ? `New total ${formatInr(total)}, exactly your ${formatInr(budget)} budget.`
+        ? d.fitExact(formatInr(total), formatInr(budget))
         : status.kind === "under"
-          ? `New total ${formatInr(total)}, ${formatInr(status.leftInr)} under your ${formatInr(budget)} budget.`
-          : `New total ${formatInr(total)}.`;
+          ? d.fitUnder(formatInr(total), formatInr(status.leftInr), formatInr(budget))
+          : d.fitNone(formatInr(total));
 
   return (
     <div role="status" className={`diff-in rounded-[20px] border-2 p-4 ${over ? "border-signal bg-signal-soft" : "border-leaf bg-leaf-soft"}`}>
@@ -182,30 +186,30 @@ export function DiffBanner({ result, budget, onDismiss }: { result: RebudgetResp
         <div>
           <p className="font-display text-lg font-extrabold leading-tight">{headline}</p>
           <p className="mt-1 text-sm">{fit}</p>
-          {over && !feasible ? <p className="mt-1 text-sm">These are already the cheapest sensible rides. To go lower, drop a paid activity or a day.</p> : null}
+          {over && !feasible ? <p className="mt-1 text-sm">{d.floor}</p> : null}
         </div>
-        <button type="button" onClick={onDismiss} className="rounded-full px-2 text-lg text-ink-soft hover:text-ink" aria-label="Hide changes summary">
+        <button type="button" onClick={onDismiss} className="rounded-full px-2 text-lg text-ink-soft hover:text-ink" aria-label={d.hide}>
           ×
         </button>
       </div>
       {diff.length > 0 ? (
         <ul className="mt-2 space-y-1 text-sm">
-          {diff.map((d) => (
-            <li key={d.legId} className="flex flex-wrap gap-x-2">
-              <span className="font-semibold">Day {d.day}:</span>
+          {diff.map((e) => (
+            <li key={e.legId} className="flex flex-wrap gap-x-2">
+              <span className="font-semibold">{d.day(e.day)}</span>
               <span>
-                {d.fromLabel} → {d.toLabel}
+                {e.fromLabel} → {e.toLabel}
               </span>
-              <span className={d.deltaInr <= 0 ? "font-semibold text-leaf" : "font-semibold text-signal"}>
-                {d.deltaInr <= 0 ? `saved ${formatInr(-d.deltaInr)}` : `+${formatInr(d.deltaInr)}`}
+              <span className={e.deltaInr <= 0 ? "font-semibold text-leaf" : "font-semibold text-signal"}>
+                {e.deltaInr <= 0 ? d.savedLeg(formatInr(-e.deltaInr)) : `+${formatInr(e.deltaInr)}`}
               </span>
-              {d.deltaMinutes !== 0 ? (
+              {e.deltaMinutes !== 0 ? (
                 <span className="text-ink-soft">
-                  ({d.deltaMinutes > 0 ? "+" : "−"}
-                  {formatMinutes(Math.abs(d.deltaMinutes))})
+                  ({e.deltaMinutes > 0 ? "+" : "−"}
+                  {formatMinutes(Math.abs(e.deltaMinutes))})
                 </span>
               ) : null}
-              {d.reason ? <span className="w-full text-ink-soft">{d.reason}</span> : null}
+              {e.reason ? <span className="w-full text-ink-soft">{e.reason}</span> : null}
             </li>
           ))}
         </ul>
