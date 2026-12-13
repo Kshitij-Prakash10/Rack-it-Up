@@ -19,7 +19,7 @@ function FitBounds({ a, b, c, d }: { a: number; b: number; c: number; d: number 
         [a, b],
         [c, d],
       ],
-      { padding: [36, 36] },
+      { padding: [36, 36], animate: false },
     );
   }, [map, a, b, c, d]);
   return null;
@@ -31,7 +31,8 @@ export default function LegMapInner({ from, to }: { from: MapPoint; to: MapPoint
     [to.lat, to.lon],
   ];
   return (
-    <MapContainer bounds={bounds} scrollWheelZoom={false} className="h-full w-full" attributionControl>
+    // Leaflet's zoom transition timer can outlive the map when navigating to Match.
+    <MapContainer bounds={bounds} zoomAnimation={false} scrollWheelZoom={false} className="h-full w-full" attributionControl>
       <TileLayer
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

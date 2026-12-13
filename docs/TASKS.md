@@ -16,6 +16,7 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
   - ✅ `pnpm build && pnpm lint && pnpm typecheck && pnpm test` pass locally.
 - [ ] **T02 Vercel deploy** · A · deps: T01 · 30m
   - Project linked, prod = `main`, preview per PR, env vars set for Production + Preview.
+  - Node.js 22 is pinned for Vercel. The README describes the demo and live environment settings and the post-deploy smoke check.
   - ✅ Production URL loads; a PR gets a preview URL.
 - [x] **T03 `/api/health`** · A · deps: T02 · 20m
   - Returns `{ok, provider, fallbackProvider, demoMode, commit, envPresent, time}`; no LLM/external calls; Node runtime.

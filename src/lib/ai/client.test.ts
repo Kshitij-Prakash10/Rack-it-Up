@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { generateReason, generateStructured } from "./client";
-import { AI_KEY_ENVS } from "./providers";
+import { AI_KEY_ENVS, providerSummary } from "./providers";
 
 vi.mock("server-only", () => ({}));
 const fetchMock = vi.fn<typeof fetch>();
@@ -37,6 +37,19 @@ it("skips both client paths without keys", async () => {
   expect(await generateStructured({ ...opts, schema })).toBeNull();
   expect(await generateReason(opts)).toBeNull();
   expect(fetchMock).not.toHaveBeenCalled();
+});
+
+it("applies model overrides to an inferred primary and a configured fallback", () => {
+  vi.stubEnv("AI_PROVIDER", "");
+  vi.stubEnv("AI_MODEL", "pinned-primary");
+  vi.stubEnv("AI_FALLBACK_PROVIDER", "google");
+  vi.stubEnv("AI_FALLBACK_MODEL", "pinned-fallback");
+  vi.stubEnv("GOOGLE_GENERATIVE_AI_API_KEY", "mock");
+
+  expect(providerSummary()).toEqual({
+    provider: "groq:pinned-primary",
+    fallbackProvider: "google:pinned-fallback",
+  });
 });
 
 it("calls a real provider adapter with mocked fetch, then bypasses its warm cache in demo mode", async () => {

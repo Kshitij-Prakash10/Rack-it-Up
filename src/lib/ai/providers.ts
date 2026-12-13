@@ -20,6 +20,8 @@ const KEY_ENV: Record<ProviderName, string> = {
   openrouter: "OPENROUTER_API_KEY",
 };
 
+const PROVIDER_ORDER = ["google", "groq", "openai", "openrouter"] as const;
+
 export interface ResolvedModel {
   name: string; // "google:gemini-2.5-flash-lite"
   model: LanguageModel;
@@ -59,8 +61,11 @@ export function demoMode(): boolean {
 export function providerChain(): ResolvedModel[] {
   if (demoMode()) return [];
   const chain: ResolvedModel[] = [];
-  const primary = process.env.AI_PROVIDER;
+  const configuredPrimary = process.env.AI_PROVIDER;
   const fallback = process.env.AI_FALLBACK_PROVIDER;
+  const primary = isProvider(configuredPrimary)
+    ? configuredPrimary
+    : PROVIDER_ORDER.find((provider) => provider !== fallback && process.env[KEY_ENV[provider]]);
   if (isProvider(primary)) {
     const m = build(primary, process.env.AI_MODEL);
     if (m) chain.push(m);
@@ -70,7 +75,7 @@ export function providerChain(): ResolvedModel[] {
     if (m) chain.push(m);
   }
   if (chain.length === 0) {
-    for (const p of ["google", "groq", "openai", "openrouter"] as const) {
+    for (const p of PROVIDER_ORDER) {
       const m = build(p, undefined);
       if (m) {
         chain.push(m);

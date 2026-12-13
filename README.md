@@ -6,7 +6,7 @@
 
 Built for **Rack It Up 2026** (48-hour online hackathon by Rack'Em / Karma Enterprises) · Theme: **AI for Everyday India**
 
-> **Status: MVP built (13 Dec 2026).** Plan, Move and Match work end to end, with or without an LLM key (rule-based fallbacks). Deploys to Vercel with zero config. The live link, video and deck will be added here.
+> **Status: MVP built (13 Dec 2026).** Plan, Move and Match work end to end, with or without an LLM key. See the Vercel setup below. The live link, video and deck will be added here.
 >
 > **No login or accounts.** Nothing is stored server-side; companion profiles are fictional demo data. Verified sign-in (college email OTP, DigiLocker) is on the roadmap.
 
@@ -86,7 +86,7 @@ docs/                    plan, architecture, data, demo, tasks, verify
 ## Getting started
 
 ```bash
-# prerequisites: Node.js 20+ (22 recommended), pnpm 10
+# prerequisites: Node.js 22, pnpm 10
 pnpm install
 cp .env.example .env.local   # optional: add ONE LLM key; the app works without any
 pnpm dev                     # http://localhost:3000
@@ -98,9 +98,9 @@ API: `GET /api/health`, `GET /api/landmarks`, `POST /api/parse`, `/api/plan`, `/
 
 ### Deploy to Vercel
 
-1. vercel.com → **Add New… → Project** → import `Rack-it-Up` from GitHub. Framework: Next.js (auto-detected); no build settings to change.
-2. Optional env vars (Production + Preview): one of `GOOGLE_GENERATIVE_AI_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY` (plus `AI_PROVIDER` / `AI_MODEL` to pin one). Without a key the app runs in rule-based mode and says so in the UI.
-3. Deploy. Every push to `main` redeploys; every PR gets a preview URL. Check `/api/health`.
+1. Import `Rack-it-Up` in Vercel with the Next.js preset, repository root, and `main` as the production branch. The app pins Node.js 22 and uses the committed pnpm lockfile.
+2. For a deterministic demo, set `DEMO_MODE=true`. Plan, Move, and Match use the committed routing cache or straight-line estimates. For live AI, set `DEMO_MODE=false` and configure one server-side key (`GOOGLE_GENERATIVE_AI_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY`, or `OPENROUTER_API_KEY`). Set `AI_PROVIDER` and `AI_MODEL` to select a specific deployed model. With no key the app uses rule-based planning and can still query routing and weather when `DEMO_MODE=false`.
+3. After deployment, open `/api/health`, confirm `ok`, `demoMode`, and the deployed commit, then run the airport Plan → Move → Match flow on the Vercel URL. Check the fare labels, the budget slider, and map tiles on a phone-sized viewport.
 
 - Live demo: _TBD_
 - Health check: _TBD_/api/health
