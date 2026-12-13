@@ -1,10 +1,11 @@
+import { cityIn } from "@/lib/seed/cities";
+
 /**
- * Service coverage. Only Bengaluru has seed data, so a trip that names another
- * city must be refused honestly instead of silently planned as Bengaluru.
- * Pure: no I/O.
+ * Service coverage. A trip that names a city we have no seed data for must be
+ * refused honestly instead of silently planned somewhere else. Pure: no I/O.
  */
 
-// Major Indian cities and states other than Bengaluru (lowercase, common spellings).
+// Major Indian cities and states (supported ones are skipped by otherCityIn) (lowercase, common spellings).
 const OTHER_PLACES = [
   "mumbai", "bombay", "delhi", "new delhi", "noida", "gurgaon", "gurugram", "faridabad", "ghaziabad",
   "hyderabad", "secunderabad", "chennai", "madras", "kolkata", "calcutta", "pune", "ahmedabad", "surat",
@@ -25,16 +26,10 @@ function normalise(text: string): string {
   return ` ${text.toLowerCase().replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim()} `;
 }
 
-/** True when the text names Bengaluru itself (not a place in it). */
-export function namesBengaluru(text: string | null | undefined): boolean {
-  return Boolean(text) && / (bengaluru|bangalore|blr) /.test(normalise(text as string));
-}
-
-/** The first non-Bengaluru city/state named in the text, title-cased, or null. */
+/** The first unsupported city/state named in the text, title-cased, or null (also null when a supported city is named). */
 export function otherCityIn(text: string | null | undefined): string | null {
-  if (!text) return null;
+  if (!text || cityIn(text)) return null;
   const t = normalise(text);
-  if (/ (bengaluru|bangalore|blr) /.test(t)) return null;
   const hit = [...OTHER_PLACES].sort((a, b) => b.length - a.length).find((p) => t.includes(` ${p} `));
   return hit ? hit.replace(/\b\w/g, (ch) => ch.toUpperCase()) : null;
 }

@@ -10,21 +10,43 @@ import { ensureMustVisit, PlannerLocationError, seedFor } from "./plan";
 const base = async (text: string) => (await parseRequest({ text, city: null })).constraints;
 
 describe("coverage", () => {
-  it("names other cities and states but not Bengaluru or local places", () => {
-    expect(otherCityIn("Hyderabad")).toBe("Hyderabad");
-    expect(otherCityIn("trip to new delhi!")).toBe("New Delhi");
-    expect(otherCityIn("Varanasi ghats")).toBe("Varanasi");
+  it("names unsupported cities and states but not supported cities or local places", () => {
+    expect(otherCityIn("Surat")).toBe("Surat");
+    expect(otherCityIn("trip to Pune!")).toBe("Pune");
+    expect(otherCityIn("Varanasi ghats")).toBeNull();
+    expect(otherCityIn("Hyderabad")).toBeNull();
     expect(otherCityIn("Bengaluru")).toBeNull();
     expect(otherCityIn("Koramangala")).toBeNull();
-    expect(otherCityIn("Indiranagar hostel")).toBeNull();
     expect(otherCityIn(null)).toBeNull();
   });
 
-  it("refuses a trip whose destination is another city instead of planning Bengaluru", async () => {
+  it("plans the destination city for an intercity trip and says the intercity leg isn't included", async () => {
     const c: Constraints = { ...(await base("2 days, ₹5000")), originText: "Hyderabad", destinationText: "Varanasi", originLandmarkId: null, destinationLandmarkId: null };
+    const { itinerary } = await buildPlan(c);
+    expect(itinerary.city).toBe("varanasi");
+    expect(itinerary.warnings.join(" ")).toMatch(/Travel from Hyderabad to Varanasi isn't included/);
+    const stops = itinerary.items.map((i) => i.placeLandmarkId).filter(Boolean);
+    expect(stops.length).toBeGreaterThan(3);
+    for (const id of stops) expect(id).toMatch(/^vns_/);
+  });
+
+  it("refuses a destination city we have no data for", async () => {
+    const c: Constraints = { ...(await base("2 days, ₹5000")), originText: "Hyderabad", destinationText: "Surat", originLandmarkId: null, destinationLandmarkId: null };
     const err = await buildPlan(c).catch((e: unknown) => e);
     expect(err).toBeInstanceOf(PlannerLocationError);
-    expect((err as Error).message).toMatch(/can't plan Hyderabad → Varanasi/);
+    expect((err as Error).message).toMatch(/can't plan Hyderabad → Surat yet/);
+  });
+
+  it.each([
+    ["Charminar to Golconda Fort, 1 day, ₹1500", "hyderabad", "hyd_golconda"],
+    ["2 days in Jaipur, history, ₹4000", "jaipur", null],
+    ["Agra Cantt to Taj Mahal, 1 day, ₹2000", "agra", "agr_taj"],
+  ])("finds the city from the text: %s", async (text, city, mustVisit) => {
+    const c = await base(text);
+    expect(c.city).toBe(city);
+    const { itinerary } = await buildPlan(c);
+    expect(itinerary.city).toBe(city);
+    if (mustVisit) expect(itinerary.items.some((i) => i.placeLandmarkId === mustVisit)).toBe(true);
   });
 
   it("plans Bengaluru when only the origin is another city, and says the inbound trip isn't included", async () => {

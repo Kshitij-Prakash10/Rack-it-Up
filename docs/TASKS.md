@@ -163,3 +163,4 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 - [ ] **T53 Semi-final resubmission** · D · by Thu 17 Dec 20:00 (deadline 22:00) — updated link, repo, video, deck, **change note**. ✅ Submitted; screenshot.
 - [ ] **T54 Finalist prep** · all · 18–19 Dec — tech check on 19 Dec; rehearse ×3; [live-demo safeguards](DEMO_AND_PITCH.md#4-live-demo-safeguards-demo-day-sun-20-dec-online). ✅ Tech check passed.
 - [ ] **T55 Demo Day** · all · Sun 20 Dec — live online demo from prod with DEMO_MODE ready. ✅ Delivered.
+- [x] T71 More cities: seed landmarks, places, fares and OSRM routes for Delhi, Mumbai, Hyderabad, Chennai, Kolkata, Jaipur, Agra, Varanasi, Goa and Mysuru; the plan's city comes from the destination (`schema:` City enum extended)

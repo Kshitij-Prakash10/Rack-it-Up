@@ -1,0 +1,629 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "maa_airport__maa_central__driving": {
+   "km": 18.309,
+   "minutes": 19.1
+  },
+  "maa_airport__maa_egmore__driving": {
+   "km": 17.078,
+   "minutes": 18.8
+  },
+  "maa_airport__maa_cmbt__driving": {
+   "km": 12.454,
+   "minutes": 13.1
+  },
+  "maa_airport__maa_marina__driving": {
+   "km": 17.696,
+   "minutes": 19.1
+  },
+  "maa_airport__maa_kapaleeshwarar__driving": {
+   "km": 15.446,
+   "minutes": 18.0
+  },
+  "maa_airport__maa_san_thome__driving": {
+   "km": 16.029,
+   "minutes": 18.0
+  },
+  "maa_airport__maa_fort__driving": {
+   "km": 19.409,
+   "minutes": 20.7
+  },
+  "maa_airport__maa_museum__driving": {
+   "km": 15.75,
+   "minutes": 17.1
+  },
+  "maa_airport__maa_t_nagar__driving": {
+   "km": 11.222,
+   "minutes": 11.3
+  },
+  "maa_airport__maa_triplicane__driving": {
+   "km": 17.109,
+   "minutes": 18.4
+  },
+  "maa_airport__maa_besant_nagar__driving": {
+   "km": 14.319,
+   "minutes": 16.4
+  },
+  "maa_airport__maa_mahabalipuram__driving": {
+   "km": 56.565,
+   "minutes": 58.0
+  },
+  "maa_central__maa_airport__driving": {
+   "km": 22.549,
+   "minutes": 23.2
+  },
+  "maa_central__maa_egmore__driving": {
+   "km": 4.514,
+   "minutes": 5.1
+  },
+  "maa_central__maa_cmbt__driving": {
+   "km": 11.56,
+   "minutes": 13.0
+  },
+  "maa_central__maa_marina__driving": {
+   "km": 5.767,
+   "minutes": 6.0
+  },
+  "maa_central__maa_kapaleeshwarar__driving": {
+   "km": 8.732,
+   "minutes": 9.3
+  },
+  "maa_central__maa_san_thome__driving": {
+   "km": 7.661,
+   "minutes": 7.5
+  },
+  "maa_central__maa_fort__driving": {
+   "km": 3.729,
+   "minutes": 4.2
+  },
+  "maa_central__maa_museum__driving": {
+   "km": 5.317,
+   "minutes": 6.1
+  },
+  "maa_central__maa_t_nagar__driving": {
+   "km": 9.84,
+   "minutes": 10.7
+  },
+  "maa_central__maa_triplicane__driving": {
+   "km": 5.519,
+   "minutes": 6.6
+  },
+  "maa_central__maa_besant_nagar__driving": {
+   "km": 14.167,
+   "minutes": 15.1
+  },
+  "maa_central__maa_mahabalipuram__driving": {
+   "km": 59.117,
+   "minutes": 58.9
+  },
+  "maa_egmore__maa_airport__driving": {
+   "km": 20.989,
+   "minutes": 21.7
+  },
+  "maa_egmore__maa_central__driving": {
+   "km": 2.042,
+   "minutes": 2.5
+  },
+  "maa_egmore__maa_cmbt__driving": {
+   "km": 9.055,
+   "minutes": 11.1
+  },
+  "maa_egmore__maa_marina__driving": {
+   "km": 5.011,
+   "minutes": 6.7
+  },
+  "maa_egmore__maa_kapaleeshwarar__driving": {
+   "km": 6.62,
+   "minutes": 9.3
+  },
+  "maa_egmore__maa_san_thome__driving": {
+   "km": 6.665,
+   "minutes": 8.2
+  },
+  "maa_egmore__maa_fort__driving": {
+   "km": 4.418,
+   "minutes": 5.5
+  },
+  "maa_egmore__maa_museum__driving": {
+   "km": 2.312,
+   "minutes": 3.3
+  },
+  "maa_egmore__maa_t_nagar__driving": {
+   "km": 7.76,
+   "minutes": 9.0
+  },
+  "maa_egmore__maa_triplicane__driving": {
+   "km": 3.96,
+   "minutes": 6.0
+  },
+  "maa_egmore__maa_besant_nagar__driving": {
+   "km": 13.171,
+   "minutes": 15.8
+  },
+  "maa_egmore__maa_mahabalipuram__driving": {
+   "km": 58.121,
+   "minutes": 59.6
+  },
+  "maa_cmbt__maa_airport__driving": {
+   "km": 14.414,
+   "minutes": 13.7
+  },
+  "maa_cmbt__maa_central__driving": {
+   "km": 9.99,
+   "minutes": 10.4
+  },
+  "maa_cmbt__maa_egmore__driving": {
+   "km": 8.618,
+   "minutes": 9.4
+  },
+  "maa_cmbt__maa_marina__driving": {
+   "km": 12.725,
+   "minutes": 14.7
+  },
+  "maa_cmbt__maa_kapaleeshwarar__driving": {
+   "km": 12.41,
+   "minutes": 15.6
+  },
+  "maa_cmbt__maa_san_thome__driving": {
+   "km": 13.16,
+   "minutes": 14.6
+  },
+  "maa_cmbt__maa_fort__driving": {
+   "km": 12.366,
+   "minutes": 13.4
+  },
+  "maa_cmbt__maa_museum__driving": {
+   "km": 8.62,
+   "minutes": 9.9
+  },
+  "maa_cmbt__maa_t_nagar__driving": {
+   "km": 6.252,
+   "minutes": 6.9
+  },
+  "maa_cmbt__maa_triplicane__driving": {
+   "km": 12.138,
+   "minutes": 14.0
+  },
+  "maa_cmbt__maa_besant_nagar__driving": {
+   "km": 15.687,
+   "minutes": 18.9
+  },
+  "maa_cmbt__maa_mahabalipuram__driving": {
+   "km": 57.932,
+   "minutes": 60.5
+  },
+  "maa_marina__maa_airport__driving": {
+   "km": 18.818,
+   "minutes": 19.9
+  },
+  "maa_marina__maa_central__driving": {
+   "km": 4.867,
+   "minutes": 6.1
+  },
+  "maa_marina__maa_egmore__driving": {
+   "km": 6.023,
+   "minutes": 7.9
+  },
+  "maa_marina__maa_cmbt__driving": {
+   "km": 13.15,
+   "minutes": 16.1
+  },
+  "maa_marina__maa_kapaleeshwarar__driving": {
+   "km": 3.058,
+   "minutes": 4.4
+  },
+  "maa_marina__maa_san_thome__driving": {
+   "km": 1.988,
+   "minutes": 2.6
+  },
+  "maa_marina__maa_fort__driving": {
+   "km": 3.749,
+   "minutes": 5.0
+  },
+  "maa_marina__maa_museum__driving": {
+   "km": 4.755,
+   "minutes": 7.0
+  },
+  "maa_marina__maa_t_nagar__driving": {
+   "km": 7.744,
+   "minutes": 8.6
+  },
+  "maa_marina__maa_triplicane__driving": {
+   "km": 1.198,
+   "minutes": 2.5
+  },
+  "maa_marina__maa_besant_nagar__driving": {
+   "km": 8.494,
+   "minutes": 10.2
+  },
+  "maa_marina__maa_mahabalipuram__driving": {
+   "km": 53.444,
+   "minutes": 54.0
+  },
+  "maa_kapaleeshwarar__maa_airport__driving": {
+   "km": 16.279,
+   "minutes": 17.2
+  },
+  "maa_kapaleeshwarar__maa_central__driving": {
+   "km": 6.462,
+   "minutes": 8.1
+  },
+  "maa_kapaleeshwarar__maa_egmore__driving": {
+   "km": 7.618,
+   "minutes": 10.0
+  },
+  "maa_kapaleeshwarar__maa_cmbt__driving": {
+   "km": 12.454,
+   "minutes": 16.3
+  },
+  "maa_kapaleeshwarar__maa_marina__driving": {
+   "km": 3.235,
+   "minutes": 4.5
+  },
+  "maa_kapaleeshwarar__maa_san_thome__driving": {
+   "km": 1.032,
+   "minutes": 1.6
+  },
+  "maa_kapaleeshwarar__maa_fort__driving": {
+   "km": 6.368,
+   "minutes": 7.5
+  },
+  "maa_kapaleeshwarar__maa_museum__driving": {
+   "km": 5.339,
+   "minutes": 8.2
+  },
+  "maa_kapaleeshwarar__maa_t_nagar__driving": {
+   "km": 7.048,
+   "minutes": 8.8
+  },
+  "maa_kapaleeshwarar__maa_triplicane__driving": {
+   "km": 2.925,
+   "minutes": 4.8
+  },
+  "maa_kapaleeshwarar__maa_besant_nagar__driving": {
+   "km": 5.955,
+   "minutes": 7.6
+  },
+  "maa_kapaleeshwarar__maa_mahabalipuram__driving": {
+   "km": 50.905,
+   "minutes": 51.4
+  },
+  "maa_san_thome__maa_airport__driving": {
+   "km": 16.901,
+   "minutes": 17.8
+  },
+  "maa_san_thome__maa_central__driving": {
+   "km": 6.525,
+   "minutes": 7.2
+  },
+  "maa_san_thome__maa_egmore__driving": {
+   "km": 7.68,
+   "minutes": 9.0
+  },
+  "maa_san_thome__maa_cmbt__driving": {
+   "km": 13.453,
+   "minutes": 16.0
+  },
+  "maa_san_thome__maa_marina__driving": {
+   "km": 2.273,
+   "minutes": 3.1
+  },
+  "maa_san_thome__maa_kapaleeshwarar__driving": {
+   "km": 1.141,
+   "minutes": 2.1
+  },
+  "maa_san_thome__maa_fort__driving": {
+   "km": 5.406,
+   "minutes": 6.0
+  },
+  "maa_san_thome__maa_museum__driving": {
+   "km": 6.413,
+   "minutes": 8.1
+  },
+  "maa_san_thome__maa_t_nagar__driving": {
+   "km": 8.047,
+   "minutes": 8.5
+  },
+  "maa_san_thome__maa_triplicane__driving": {
+   "km": 2.855,
+   "minutes": 3.5
+  },
+  "maa_san_thome__maa_besant_nagar__driving": {
+   "km": 6.577,
+   "minutes": 8.1
+  },
+  "maa_san_thome__maa_mahabalipuram__driving": {
+   "km": 51.527,
+   "minutes": 51.9
+  },
+  "maa_fort__maa_airport__driving": {
+   "km": 22.217,
+   "minutes": 22.9
+  },
+  "maa_fort__maa_central__driving": {
+   "km": 3.713,
+   "minutes": 4.2
+  },
+  "maa_fort__maa_egmore__driving": {
+   "km": 5.42,
+   "minutes": 6.3
+  },
+  "maa_fort__maa_cmbt__driving": {
+   "km": 12.466,
+   "minutes": 14.2
+  },
+  "maa_fort__maa_marina__driving": {
+   "km": 3.493,
+   "minutes": 4.1
+  },
+  "maa_fort__maa_kapaleeshwarar__driving": {
+   "km": 6.457,
+   "minutes": 7.4
+  },
+  "maa_fort__maa_san_thome__driving": {
+   "km": 5.387,
+   "minutes": 5.6
+  },
+  "maa_fort__maa_museum__driving": {
+   "km": 5.931,
+   "minutes": 6.8
+  },
+  "maa_fort__maa_t_nagar__driving": {
+   "km": 9.553,
+   "minutes": 10.7
+  },
+  "maa_fort__maa_triplicane__driving": {
+   "km": 3.735,
+   "minutes": 4.8
+  },
+  "maa_fort__maa_besant_nagar__driving": {
+   "km": 11.893,
+   "minutes": 13.2
+  },
+  "maa_fort__maa_mahabalipuram__driving": {
+   "km": 56.843,
+   "minutes": 57.0
+  },
+  "maa_museum__maa_airport__driving": {
+   "km": 20.081,
+   "minutes": 21.1
+  },
+  "maa_museum__maa_central__driving": {
+   "km": 3.459,
+   "minutes": 4.3
+  },
+  "maa_museum__maa_egmore__driving": {
+   "km": 1.769,
+   "minutes": 3.0
+  },
+  "maa_museum__maa_cmbt__driving": {
+   "km": 8.745,
+   "minutes": 11.2
+  },
+  "maa_museum__maa_marina__driving": {
+   "km": 5.465,
+   "minutes": 6.9
+  },
+  "maa_museum__maa_kapaleeshwarar__driving": {
+   "km": 6.036,
+   "minutes": 9.7
+  },
+  "maa_museum__maa_san_thome__driving": {
+   "km": 7.119,
+   "minutes": 8.4
+  },
+  "maa_museum__maa_fort__driving": {
+   "km": 5.599,
+   "minutes": 7.3
+  },
+  "maa_museum__maa_t_nagar__driving": {
+   "km": 6.459,
+   "minutes": 8.4
+  },
+  "maa_museum__maa_triplicane__driving": {
+   "km": 4.414,
+   "minutes": 6.2
+  },
+  "maa_museum__maa_besant_nagar__driving": {
+   "km": 11.67,
+   "minutes": 15.6
+  },
+  "maa_museum__maa_mahabalipuram__driving": {
+   "km": 56.619,
+   "minutes": 59.4
+  },
+  "maa_t_nagar__maa_airport__driving": {
+   "km": 14.888,
+   "minutes": 15.1
+  },
+  "maa_t_nagar__maa_central__driving": {
+   "km": 7.086,
+   "minutes": 7.8
+  },
+  "maa_t_nagar__maa_egmore__driving": {
+   "km": 5.856,
+   "minutes": 7.5
+  },
+  "maa_t_nagar__maa_cmbt__driving": {
+   "km": 7.253,
+   "minutes": 9.9
+  },
+  "maa_t_nagar__maa_marina__driving": {
+   "km": 6.473,
+   "minutes": 7.8
+  },
+  "maa_t_nagar__maa_kapaleeshwarar__driving": {
+   "km": 6.158,
+   "minutes": 8.7
+  },
+  "maa_t_nagar__maa_san_thome__driving": {
+   "km": 6.908,
+   "minutes": 7.7
+  },
+  "maa_t_nagar__maa_fort__driving": {
+   "km": 8.186,
+   "minutes": 9.4
+  },
+  "maa_t_nagar__maa_museum__driving": {
+   "km": 4.528,
+   "minutes": 5.8
+  },
+  "maa_t_nagar__maa_triplicane__driving": {
+   "km": 5.886,
+   "minutes": 7.1
+  },
+  "maa_t_nagar__maa_besant_nagar__driving": {
+   "km": 10.985,
+   "minutes": 14.0
+  },
+  "maa_t_nagar__maa_mahabalipuram__driving": {
+   "km": 53.82,
+   "minutes": 56.5
+  },
+  "maa_triplicane__maa_airport__driving": {
+   "km": 19.131,
+   "minutes": 20.7
+  },
+  "maa_triplicane__maa_central__driving": {
+   "km": 3.912,
+   "minutes": 5.2
+  },
+  "maa_triplicane__maa_egmore__driving": {
+   "km": 5.067,
+   "minutes": 7.0
+  },
+  "maa_triplicane__maa_cmbt__driving": {
+   "km": 12.713,
+   "minutes": 15.6
+  },
+  "maa_triplicane__maa_marina__driving": {
+   "km": 0.941,
+   "minutes": 2.4
+  },
+  "maa_triplicane__maa_kapaleeshwarar__driving": {
+   "km": 3.034,
+   "minutes": 5.2
+  },
+  "maa_triplicane__maa_san_thome__driving": {
+   "km": 2.827,
+   "minutes": 3.8
+  },
+  "maa_triplicane__maa_fort__driving": {
+   "km": 3.739,
+   "minutes": 5.3
+  },
+  "maa_triplicane__maa_museum__driving": {
+   "km": 4.555,
+   "minutes": 6.2
+  },
+  "maa_triplicane__maa_t_nagar__driving": {
+   "km": 6.423,
+   "minutes": 8.2
+  },
+  "maa_triplicane__maa_besant_nagar__driving": {
+   "km": 9.334,
+   "minutes": 11.5
+  },
+  "maa_triplicane__maa_mahabalipuram__driving": {
+   "km": 54.283,
+   "minutes": 55.2
+  },
+  "maa_besant_nagar__maa_airport__driving": {
+   "km": 15.413,
+   "minutes": 16.2
+  },
+  "maa_besant_nagar__maa_central__driving": {
+   "km": 13.478,
+   "minutes": 15.3
+  },
+  "maa_besant_nagar__maa_egmore__driving": {
+   "km": 14.633,
+   "minutes": 17.1
+  },
+  "maa_besant_nagar__maa_cmbt__driving": {
+   "km": 16.997,
+   "minutes": 19.6
+  },
+  "maa_besant_nagar__maa_marina__driving": {
+   "km": 9.225,
+   "minutes": 11.1
+  },
+  "maa_besant_nagar__maa_kapaleeshwarar__driving": {
+   "km": 6.608,
+   "minutes": 8.7
+  },
+  "maa_besant_nagar__maa_san_thome__driving": {
+   "km": 7.023,
+   "minutes": 8.5
+  },
+  "maa_besant_nagar__maa_fort__driving": {
+   "km": 12.359,
+   "minutes": 14.1
+  },
+  "maa_besant_nagar__maa_museum__driving": {
+   "km": 11.877,
+   "minutes": 15.5
+  },
+  "maa_besant_nagar__maa_t_nagar__driving": {
+   "km": 11.388,
+   "minutes": 13.8
+  },
+  "maa_besant_nagar__maa_triplicane__driving": {
+   "km": 9.808,
+   "minutes": 11.6
+  },
+  "maa_besant_nagar__maa_mahabalipuram__driving": {
+   "km": 46.575,
+   "minutes": 47.0
+  },
+  "maa_mahabalipuram__maa_airport__driving": {
+   "km": 58.032,
+   "minutes": 55.1
+  },
+  "maa_mahabalipuram__maa_central__driving": {
+   "km": 57.166,
+   "minutes": 56.6
+  },
+  "maa_mahabalipuram__maa_egmore__driving": {
+   "km": 58.322,
+   "minutes": 58.4
+  },
+  "maa_mahabalipuram__maa_cmbt__driving": {
+   "km": 59.616,
+   "minutes": 58.5
+  },
+  "maa_mahabalipuram__maa_marina__driving": {
+   "km": 52.914,
+   "minutes": 52.5
+  },
+  "maa_mahabalipuram__maa_kapaleeshwarar__driving": {
+   "km": 50.297,
+   "minutes": 50.0
+  },
+  "maa_mahabalipuram__maa_san_thome__driving": {
+   "km": 50.712,
+   "minutes": 49.8
+  },
+  "maa_mahabalipuram__maa_fort__driving": {
+   "km": 56.048,
+   "minutes": 55.4
+  },
+  "maa_mahabalipuram__maa_museum__driving": {
+   "km": 55.566,
+   "minutes": 56.8
+  },
+  "maa_mahabalipuram__maa_t_nagar__driving": {
+   "km": 54.007,
+   "minutes": 52.7
+  },
+  "maa_mahabalipuram__maa_triplicane__driving": {
+   "km": 53.497,
+   "minutes": 52.9
+  },
+  "maa_mahabalipuram__maa_besant_nagar__driving": {
+   "km": 47.279,
+   "minutes": 45.3
+  }
+ }
+}

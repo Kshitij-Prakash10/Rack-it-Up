@@ -1,0 +1,733 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "ccu_airport__ccu_howrah__driving": {
+   "km": 18.066,
+   "minutes": 26.4
+  },
+  "ccu_airport__ccu_sealdah__driving": {
+   "km": 16.377,
+   "minutes": 23.0
+  },
+  "ccu_airport__ccu_victoria__driving": {
+   "km": 20.302,
+   "minutes": 28.8
+  },
+  "ccu_airport__ccu_park_street__driving": {
+   "km": 19.339,
+   "minutes": 27.3
+  },
+  "ccu_airport__ccu_sudder__driving": {
+   "km": 18.414,
+   "minutes": 25.5
+  },
+  "ccu_airport__ccu_new_market__driving": {
+   "km": 18.116,
+   "minutes": 25.5
+  },
+  "ccu_airport__ccu_indian_museum__driving": {
+   "km": 18.506,
+   "minutes": 25.6
+  },
+  "ccu_airport__ccu_howrah_bridge__driving": {
+   "km": 17.362,
+   "minutes": 24.8
+  },
+  "ccu_airport__ccu_college_street__driving": {
+   "km": 16.59,
+   "minutes": 23.1
+  },
+  "ccu_airport__ccu_kalighat__driving": {
+   "km": 23.036,
+   "minutes": 33.3
+  },
+  "ccu_airport__ccu_dakshineswar__driving": {
+   "km": 16.564,
+   "minutes": 18.1
+  },
+  "ccu_airport__ccu_belur__driving": {
+   "km": 20.102,
+   "minutes": 23.5
+  },
+  "ccu_airport__ccu_kumartuli__driving": {
+   "km": 15.315,
+   "minutes": 21.4
+  },
+  "ccu_howrah__ccu_airport__driving": {
+   "km": 18.85,
+   "minutes": 25.4
+  },
+  "ccu_howrah__ccu_sealdah__driving": {
+   "km": 5.402,
+   "minutes": 10.6
+  },
+  "ccu_howrah__ccu_victoria__driving": {
+   "km": 6.634,
+   "minutes": 11.2
+  },
+  "ccu_howrah__ccu_park_street__driving": {
+   "km": 6.196,
+   "minutes": 10.9
+  },
+  "ccu_howrah__ccu_sudder__driving": {
+   "km": 5.271,
+   "minutes": 9.0
+  },
+  "ccu_howrah__ccu_new_market__driving": {
+   "km": 5.225,
+   "minutes": 9.1
+  },
+  "ccu_howrah__ccu_indian_museum__driving": {
+   "km": 5.362,
+   "minutes": 9.1
+  },
+  "ccu_howrah__ccu_howrah_bridge__driving": {
+   "km": 1.282,
+   "minutes": 2.9
+  },
+  "ccu_howrah__ccu_college_street__driving": {
+   "km": 3.757,
+   "minutes": 7.6
+  },
+  "ccu_howrah__ccu_kalighat__driving": {
+   "km": 10.231,
+   "minutes": 16.3
+  },
+  "ccu_howrah__ccu_dakshineswar__driving": {
+   "km": 13.098,
+   "minutes": 18.8
+  },
+  "ccu_howrah__ccu_belur__driving": {
+   "km": 6.949,
+   "minutes": 13.7
+  },
+  "ccu_howrah__ccu_kumartuli__driving": {
+   "km": 4.094,
+   "minutes": 6.8
+  },
+  "ccu_sealdah__ccu_airport__driving": {
+   "km": 16.434,
+   "minutes": 23.2
+  },
+  "ccu_sealdah__ccu_howrah__driving": {
+   "km": 4.54,
+   "minutes": 9.1
+  },
+  "ccu_sealdah__ccu_victoria__driving": {
+   "km": 5.135,
+   "minutes": 9.7
+  },
+  "ccu_sealdah__ccu_park_street__driving": {
+   "km": 4.173,
+   "minutes": 8.3
+  },
+  "ccu_sealdah__ccu_sudder__driving": {
+   "km": 3.258,
+   "minutes": 6.4
+  },
+  "ccu_sealdah__ccu_new_market__driving": {
+   "km": 3.146,
+   "minutes": 6.2
+  },
+  "ccu_sealdah__ccu_indian_museum__driving": {
+   "km": 3.339,
+   "minutes": 6.5
+  },
+  "ccu_sealdah__ccu_howrah_bridge__driving": {
+   "km": 3.836,
+   "minutes": 7.5
+  },
+  "ccu_sealdah__ccu_college_street__driving": {
+   "km": 1.927,
+   "minutes": 4.4
+  },
+  "ccu_sealdah__ccu_kalighat__driving": {
+   "km": 7.23,
+   "minutes": 13.6
+  },
+  "ccu_sealdah__ccu_dakshineswar__driving": {
+   "km": 12.774,
+   "minutes": 18.3
+  },
+  "ccu_sealdah__ccu_belur__driving": {
+   "km": 10.932,
+   "minutes": 20.7
+  },
+  "ccu_sealdah__ccu_kumartuli__driving": {
+   "km": 5.452,
+   "minutes": 8.1
+  },
+  "ccu_victoria__ccu_airport__driving": {
+   "km": 22.401,
+   "minutes": 28.9
+  },
+  "ccu_victoria__ccu_howrah__driving": {
+   "km": 7.033,
+   "minutes": 11.3
+  },
+  "ccu_victoria__ccu_sealdah__driving": {
+   "km": 6.567,
+   "minutes": 10.7
+  },
+  "ccu_victoria__ccu_park_street__driving": {
+   "km": 3.589,
+   "minutes": 5.8
+  },
+  "ccu_victoria__ccu_sudder__driving": {
+   "km": 3.952,
+   "minutes": 6.4
+  },
+  "ccu_victoria__ccu_new_market__driving": {
+   "km": 3.84,
+   "minutes": 6.1
+  },
+  "ccu_victoria__ccu_indian_museum__driving": {
+   "km": 3.84,
+   "minutes": 6.3
+  },
+  "ccu_victoria__ccu_howrah_bridge__driving": {
+   "km": 6.329,
+   "minutes": 9.8
+  },
+  "ccu_victoria__ccu_college_street__driving": {
+   "km": 6.042,
+   "minutes": 8.8
+  },
+  "ccu_victoria__ccu_kalighat__driving": {
+   "km": 3.597,
+   "minutes": 5.0
+  },
+  "ccu_victoria__ccu_dakshineswar__driving": {
+   "km": 16.649,
+   "minutes": 22.4
+  },
+  "ccu_victoria__ccu_belur__driving": {
+   "km": 17.046,
+   "minutes": 22.8
+  },
+  "ccu_victoria__ccu_kumartuli__driving": {
+   "km": 8.325,
+   "minutes": 12.0
+  },
+  "ccu_park_street__ccu_airport__driving": {
+   "km": 19.438,
+   "minutes": 27.8
+  },
+  "ccu_park_street__ccu_howrah__driving": {
+   "km": 6.402,
+   "minutes": 11.7
+  },
+  "ccu_park_street__ccu_sealdah__driving": {
+   "km": 4.43,
+   "minutes": 8.5
+  },
+  "ccu_park_street__ccu_victoria__driving": {
+   "km": 2.031,
+   "minutes": 3.9
+  },
+  "ccu_park_street__ccu_sudder__driving": {
+   "km": 2.107,
+   "minutes": 4.6
+  },
+  "ccu_park_street__ccu_new_market__driving": {
+   "km": 2.156,
+   "minutes": 4.8
+  },
+  "ccu_park_street__ccu_indian_museum__driving": {
+   "km": 2.031,
+   "minutes": 4.6
+  },
+  "ccu_park_street__ccu_howrah_bridge__driving": {
+   "km": 5.698,
+   "minutes": 10.1
+  },
+  "ccu_park_street__ccu_college_street__driving": {
+   "km": 3.805,
+   "minutes": 6.8
+  },
+  "ccu_park_street__ccu_kalighat__driving": {
+   "km": 5.416,
+   "minutes": 9.9
+  },
+  "ccu_park_street__ccu_dakshineswar__driving": {
+   "km": 15.073,
+   "minutes": 21.5
+  },
+  "ccu_park_street__ccu_belur__driving": {
+   "km": 12.794,
+   "minutes": 23.4
+  },
+  "ccu_park_street__ccu_kumartuli__driving": {
+   "km": 7.751,
+   "minutes": 11.3
+  },
+  "ccu_sudder__ccu_airport__driving": {
+   "km": 19.105,
+   "minutes": 24.1
+  },
+  "ccu_sudder__ccu_howrah__driving": {
+   "km": 4.674,
+   "minutes": 7.9
+  },
+  "ccu_sudder__ccu_sealdah__driving": {
+   "km": 3.272,
+   "minutes": 5.8
+  },
+  "ccu_sudder__ccu_victoria__driving": {
+   "km": 2.947,
+   "minutes": 5.0
+  },
+  "ccu_sudder__ccu_park_street__driving": {
+   "km": 1.141,
+   "minutes": 2.4
+  },
+  "ccu_sudder__ccu_new_market__driving": {
+   "km": 0.112,
+   "minutes": 0.3
+  },
+  "ccu_sudder__ccu_indian_museum__driving": {
+   "km": 0.307,
+   "minutes": 0.7
+  },
+  "ccu_sudder__ccu_howrah_bridge__driving": {
+   "km": 3.969,
+   "minutes": 6.3
+  },
+  "ccu_sudder__ccu_college_street__driving": {
+   "km": 2.746,
+   "minutes": 4.0
+  },
+  "ccu_sudder__ccu_kalighat__driving": {
+   "km": 4.94,
+   "minutes": 8.1
+  },
+  "ccu_sudder__ccu_dakshineswar__driving": {
+   "km": 13.354,
+   "minutes": 17.5
+  },
+  "ccu_sudder__ccu_belur__driving": {
+   "km": 11.066,
+   "minutes": 19.6
+  },
+  "ccu_sudder__ccu_kumartuli__driving": {
+   "km": 6.031,
+   "minutes": 7.4
+  },
+  "ccu_new_market__ccu_airport__driving": {
+   "km": 18.993,
+   "minutes": 23.8
+  },
+  "ccu_new_market__ccu_howrah__driving": {
+   "km": 4.561,
+   "minutes": 7.6
+  },
+  "ccu_new_market__ccu_sealdah__driving": {
+   "km": 3.159,
+   "minutes": 5.5
+  },
+  "ccu_new_market__ccu_victoria__driving": {
+   "km": 2.884,
+   "minutes": 5.0
+  },
+  "ccu_new_market__ccu_park_street__driving": {
+   "km": 1.253,
+   "minutes": 2.7
+  },
+  "ccu_new_market__ccu_sudder__driving": {
+   "km": 0.112,
+   "minutes": 0.3
+  },
+  "ccu_new_market__ccu_indian_museum__driving": {
+   "km": 0.42,
+   "minutes": 0.9
+  },
+  "ccu_new_market__ccu_howrah_bridge__driving": {
+   "km": 3.857,
+   "minutes": 6.0
+  },
+  "ccu_new_market__ccu_college_street__driving": {
+   "km": 2.634,
+   "minutes": 3.7
+  },
+  "ccu_new_market__ccu_kalighat__driving": {
+   "km": 6.481,
+   "minutes": 10.1
+  },
+  "ccu_new_market__ccu_dakshineswar__driving": {
+   "km": 13.241,
+   "minutes": 17.2
+  },
+  "ccu_new_market__ccu_belur__driving": {
+   "km": 10.953,
+   "minutes": 19.2
+  },
+  "ccu_new_market__ccu_kumartuli__driving": {
+   "km": 5.919,
+   "minutes": 7.0
+  },
+  "ccu_indian_museum__ccu_airport__driving": {
+   "km": 19.407,
+   "minutes": 24.8
+  },
+  "ccu_indian_museum__ccu_howrah__driving": {
+   "km": 4.916,
+   "minutes": 8.5
+  },
+  "ccu_indian_museum__ccu_sealdah__driving": {
+   "km": 3.332,
+   "minutes": 6.6
+  },
+  "ccu_indian_museum__ccu_victoria__driving": {
+   "km": 2.777,
+   "minutes": 4.8
+  },
+  "ccu_indian_museum__ccu_park_street__driving": {
+   "km": 0.971,
+   "minutes": 2.2
+  },
+  "ccu_indian_museum__ccu_sudder__driving": {
+   "km": 0.365,
+   "minutes": 0.9
+  },
+  "ccu_indian_museum__ccu_new_market__driving": {
+   "km": 0.414,
+   "minutes": 1.1
+  },
+  "ccu_indian_museum__ccu_howrah_bridge__driving": {
+   "km": 4.212,
+   "minutes": 6.9
+  },
+  "ccu_indian_museum__ccu_college_street__driving": {
+   "km": 3.049,
+   "minutes": 4.7
+  },
+  "ccu_indian_museum__ccu_kalighat__driving": {
+   "km": 6.375,
+   "minutes": 9.8
+  },
+  "ccu_indian_museum__ccu_dakshineswar__driving": {
+   "km": 13.656,
+   "minutes": 18.3
+  },
+  "ccu_indian_museum__ccu_belur__driving": {
+   "km": 11.308,
+   "minutes": 20.2
+  },
+  "ccu_indian_museum__ccu_kumartuli__driving": {
+   "km": 6.333,
+   "minutes": 8.1
+  },
+  "ccu_howrah_bridge__ccu_airport__driving": {
+   "km": 17.568,
+   "minutes": 22.5
+  },
+  "ccu_howrah_bridge__ccu_howrah__driving": {
+   "km": 0.704,
+   "minutes": 1.6
+  },
+  "ccu_howrah_bridge__ccu_sealdah__driving": {
+   "km": 4.121,
+   "minutes": 7.7
+  },
+  "ccu_howrah_bridge__ccu_victoria__driving": {
+   "km": 5.352,
+   "minutes": 8.3
+  },
+  "ccu_howrah_bridge__ccu_park_street__driving": {
+   "km": 4.914,
+   "minutes": 8.0
+  },
+  "ccu_howrah_bridge__ccu_sudder__driving": {
+   "km": 3.989,
+   "minutes": 6.1
+  },
+  "ccu_howrah_bridge__ccu_new_market__driving": {
+   "km": 3.944,
+   "minutes": 6.2
+  },
+  "ccu_howrah_bridge__ccu_indian_museum__driving": {
+   "km": 4.08,
+   "minutes": 6.2
+  },
+  "ccu_howrah_bridge__ccu_college_street__driving": {
+   "km": 2.475,
+   "minutes": 4.7
+  },
+  "ccu_howrah_bridge__ccu_kalighat__driving": {
+   "km": 8.949,
+   "minutes": 13.4
+  },
+  "ccu_howrah_bridge__ccu_dakshineswar__driving": {
+   "km": 11.816,
+   "minutes": 16.0
+  },
+  "ccu_howrah_bridge__ccu_belur__driving": {
+   "km": 7.096,
+   "minutes": 13.2
+  },
+  "ccu_howrah_bridge__ccu_kumartuli__driving": {
+   "km": 2.812,
+   "minutes": 3.9
+  },
+  "ccu_college_street__ccu_airport__driving": {
+   "km": 15.902,
+   "minutes": 21.9
+  },
+  "ccu_college_street__ccu_howrah__driving": {
+   "km": 3.35,
+   "minutes": 6.6
+  },
+  "ccu_college_street__ccu_sealdah__driving": {
+   "km": 1.621,
+   "minutes": 3.6
+  },
+  "ccu_college_street__ccu_victoria__driving": {
+   "km": 5.425,
+   "minutes": 8.9
+  },
+  "ccu_college_street__ccu_park_street__driving": {
+   "km": 4.462,
+   "minutes": 7.5
+  },
+  "ccu_college_street__ccu_sudder__driving": {
+   "km": 3.537,
+   "minutes": 5.6
+  },
+  "ccu_college_street__ccu_new_market__driving": {
+   "km": 3.247,
+   "minutes": 5.6
+  },
+  "ccu_college_street__ccu_indian_museum__driving": {
+   "km": 3.628,
+   "minutes": 5.7
+  },
+  "ccu_college_street__ccu_howrah_bridge__driving": {
+   "km": 2.646,
+   "minutes": 5.0
+  },
+  "ccu_college_street__ccu_kalighat__driving": {
+   "km": 8.087,
+   "minutes": 13.9
+  },
+  "ccu_college_street__ccu_dakshineswar__driving": {
+   "km": 11.584,
+   "minutes": 15.8
+  },
+  "ccu_college_street__ccu_belur__driving": {
+   "km": 9.742,
+   "minutes": 18.2
+  },
+  "ccu_college_street__ccu_kumartuli__driving": {
+   "km": 4.262,
+   "minutes": 5.6
+  },
+  "ccu_kalighat__ccu_airport__driving": {
+   "km": 23.361,
+   "minutes": 33.7
+  },
+  "ccu_kalighat__ccu_howrah__driving": {
+   "km": 9.264,
+   "minutes": 16.1
+  },
+  "ccu_kalighat__ccu_sealdah__driving": {
+   "km": 7.134,
+   "minutes": 13.2
+  },
+  "ccu_kalighat__ccu_victoria__driving": {
+   "km": 5.635,
+   "minutes": 9.6
+  },
+  "ccu_kalighat__ccu_park_street__driving": {
+   "km": 5.819,
+   "minutes": 10.5
+  },
+  "ccu_kalighat__ccu_sudder__driving": {
+   "km": 6.183,
+   "minutes": 11.1
+  },
+  "ccu_kalighat__ccu_new_market__driving": {
+   "km": 6.07,
+   "minutes": 10.8
+  },
+  "ccu_kalighat__ccu_indian_museum__driving": {
+   "km": 6.07,
+   "minutes": 11.0
+  },
+  "ccu_kalighat__ccu_howrah_bridge__driving": {
+   "km": 8.56,
+   "minutes": 14.5
+  },
+  "ccu_kalighat__ccu_college_street__driving": {
+   "km": 7.825,
+   "minutes": 13.3
+  },
+  "ccu_kalighat__ccu_dakshineswar__driving": {
+   "km": 18.88,
+   "minutes": 27.2
+  },
+  "ccu_kalighat__ccu_belur__driving": {
+   "km": 19.413,
+   "minutes": 25.8
+  },
+  "ccu_kalighat__ccu_kumartuli__driving": {
+   "km": 10.556,
+   "minutes": 16.8
+  },
+  "ccu_dakshineswar__ccu_airport__driving": {
+   "km": 16.621,
+   "minutes": 19.1
+  },
+  "ccu_dakshineswar__ccu_howrah__driving": {
+   "km": 12.726,
+   "minutes": 19.8
+  },
+  "ccu_dakshineswar__ccu_sealdah__driving": {
+   "km": 12.892,
+   "minutes": 19.4
+  },
+  "ccu_dakshineswar__ccu_victoria__driving": {
+   "km": 15.174,
+   "minutes": 22.3
+  },
+  "ccu_dakshineswar__ccu_park_street__driving": {
+   "km": 14.211,
+   "minutes": 20.8
+  },
+  "ccu_dakshineswar__ccu_sudder__driving": {
+   "km": 13.286,
+   "minutes": 19.0
+  },
+  "ccu_dakshineswar__ccu_new_market__driving": {
+   "km": 12.989,
+   "minutes": 19.0
+  },
+  "ccu_dakshineswar__ccu_indian_museum__driving": {
+   "km": 13.378,
+   "minutes": 19.1
+  },
+  "ccu_dakshineswar__ccu_howrah_bridge__driving": {
+   "km": 12.022,
+   "minutes": 18.2
+  },
+  "ccu_dakshineswar__ccu_college_street__driving": {
+   "km": 11.462,
+   "minutes": 16.6
+  },
+  "ccu_dakshineswar__ccu_kalighat__driving": {
+   "km": 18.772,
+   "minutes": 27.3
+  },
+  "ccu_dakshineswar__ccu_belur__driving": {
+   "km": 5.309,
+   "minutes": 9.3
+  },
+  "ccu_dakshineswar__ccu_kumartuli__driving": {
+   "km": 9.178,
+   "minutes": 14.3
+  },
+  "ccu_belur__ccu_airport__driving": {
+   "km": 20.286,
+   "minutes": 24.0
+  },
+  "ccu_belur__ccu_howrah__driving": {
+   "km": 6.402,
+   "minutes": 11.9
+  },
+  "ccu_belur__ccu_sealdah__driving": {
+   "km": 10.526,
+   "minutes": 18.9
+  },
+  "ccu_belur__ccu_victoria__driving": {
+   "km": 11.757,
+   "minutes": 19.6
+  },
+  "ccu_belur__ccu_park_street__driving": {
+   "km": 11.319,
+   "minutes": 19.2
+  },
+  "ccu_belur__ccu_sudder__driving": {
+   "km": 10.394,
+   "minutes": 17.4
+  },
+  "ccu_belur__ccu_new_market__driving": {
+   "km": 10.349,
+   "minutes": 17.4
+  },
+  "ccu_belur__ccu_indian_museum__driving": {
+   "km": 10.485,
+   "minutes": 17.4
+  },
+  "ccu_belur__ccu_howrah_bridge__driving": {
+   "km": 6.405,
+   "minutes": 11.2
+  },
+  "ccu_belur__ccu_college_street__driving": {
+   "km": 8.881,
+   "minutes": 15.9
+  },
+  "ccu_belur__ccu_kalighat__driving": {
+   "km": 15.354,
+   "minutes": 24.6
+  },
+  "ccu_belur__ccu_dakshineswar__driving": {
+   "km": 4.892,
+   "minutes": 8.1
+  },
+  "ccu_belur__ccu_kumartuli__driving": {
+   "km": 9.218,
+   "minutes": 15.1
+  },
+  "ccu_kumartuli__ccu_airport__driving": {
+   "km": 14.899,
+   "minutes": 19.6
+  },
+  "ccu_kumartuli__ccu_howrah__driving": {
+   "km": 4.036,
+   "minutes": 6.4
+  },
+  "ccu_kumartuli__ccu_sealdah__driving": {
+   "km": 5.55,
+   "minutes": 8.0
+  },
+  "ccu_kumartuli__ccu_victoria__driving": {
+   "km": 7.341,
+   "minutes": 10.8
+  },
+  "ccu_kumartuli__ccu_park_street__driving": {
+   "km": 6.869,
+   "minutes": 9.4
+  },
+  "ccu_kumartuli__ccu_sudder__driving": {
+   "km": 5.944,
+   "minutes": 7.5
+  },
+  "ccu_kumartuli__ccu_new_market__driving": {
+   "km": 5.647,
+   "minutes": 7.5
+  },
+  "ccu_kumartuli__ccu_indian_museum__driving": {
+   "km": 6.036,
+   "minutes": 7.6
+  },
+  "ccu_kumartuli__ccu_howrah_bridge__driving": {
+   "km": 3.332,
+   "minutes": 4.8
+  },
+  "ccu_kumartuli__ccu_college_street__driving": {
+   "km": 4.12,
+   "minutes": 5.1
+  },
+  "ccu_kumartuli__ccu_kalighat__driving": {
+   "km": 10.938,
+   "minutes": 15.8
+  },
+  "ccu_kumartuli__ccu_dakshineswar__driving": {
+   "km": 9.147,
+   "minutes": 13.0
+  },
+  "ccu_kumartuli__ccu_belur__driving": {
+   "km": 10.428,
+   "minutes": 18.0
+  }
+ }
+}

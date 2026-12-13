@@ -1,0 +1,533 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "vns_airport__vns_junction__driving": {
+   "km": 24.921,
+   "minutes": 31.8
+  },
+  "vns_airport__vns_dashashwamedh__driving": {
+   "km": 28.675,
+   "minutes": 34.9
+  },
+  "vns_airport__vns_vishwanath__driving": {
+   "km": 28.692,
+   "minutes": 35.5
+  },
+  "vns_airport__vns_manikarnika__driving": {
+   "km": 28.683,
+   "minutes": 35.9
+  },
+  "vns_airport__vns_assi__driving": {
+   "km": 30.953,
+   "minutes": 37.4
+  },
+  "vns_airport__vns_bengali_tola__driving": {
+   "km": 29.156,
+   "minutes": 35.7
+  },
+  "vns_airport__vns_godowlia__driving": {
+   "km": 28.064,
+   "minutes": 33.9
+  },
+  "vns_airport__vns_sarnath__driving": {
+   "km": 29.831,
+   "minutes": 35.3
+  },
+  "vns_airport__vns_bhu__driving": {
+   "km": 33.761,
+   "minutes": 43.3
+  },
+  "vns_airport__vns_durga_kund__driving": {
+   "km": 30.332,
+   "minutes": 35.5
+  },
+  "vns_airport__vns_ramnagar__driving": {
+   "km": 34.46,
+   "minutes": 40.1
+  },
+  "vns_junction__vns_airport__driving": {
+   "km": 24.901,
+   "minutes": 31.9
+  },
+  "vns_junction__vns_dashashwamedh__driving": {
+   "km": 5.497,
+   "minutes": 7.6
+  },
+  "vns_junction__vns_vishwanath__driving": {
+   "km": 5.515,
+   "minutes": 8.2
+  },
+  "vns_junction__vns_manikarnika__driving": {
+   "km": 5.505,
+   "minutes": 8.6
+  },
+  "vns_junction__vns_assi__driving": {
+   "km": 7.776,
+   "minutes": 10.1
+  },
+  "vns_junction__vns_bengali_tola__driving": {
+   "km": 5.979,
+   "minutes": 8.4
+  },
+  "vns_junction__vns_godowlia__driving": {
+   "km": 4.887,
+   "minutes": 6.6
+  },
+  "vns_junction__vns_sarnath__driving": {
+   "km": 9.467,
+   "minutes": 10.8
+  },
+  "vns_junction__vns_bhu__driving": {
+   "km": 10.584,
+   "minutes": 16.0
+  },
+  "vns_junction__vns_durga_kund__driving": {
+   "km": 7.155,
+   "minutes": 8.2
+  },
+  "vns_junction__vns_ramnagar__driving": {
+   "km": 11.283,
+   "minutes": 12.8
+  },
+  "vns_dashashwamedh__vns_airport__driving": {
+   "km": 29.137,
+   "minutes": 35.0
+  },
+  "vns_dashashwamedh__vns_junction__driving": {
+   "km": 4.994,
+   "minutes": 7.2
+  },
+  "vns_dashashwamedh__vns_vishwanath__driving": {
+   "km": 0.596,
+   "minutes": 1.6
+  },
+  "vns_dashashwamedh__vns_manikarnika__driving": {
+   "km": 1.799,
+   "minutes": 4.2
+  },
+  "vns_dashashwamedh__vns_assi__driving": {
+   "km": 2.929,
+   "minutes": 5.7
+  },
+  "vns_dashashwamedh__vns_bengali_tola__driving": {
+   "km": 0.758,
+   "minutes": 1.8
+  },
+  "vns_dashashwamedh__vns_godowlia__driving": {
+   "km": 0.614,
+   "minutes": 1.5
+  },
+  "vns_dashashwamedh__vns_sarnath__driving": {
+   "km": 10.368,
+   "minutes": 13.1
+  },
+  "vns_dashashwamedh__vns_bhu__driving": {
+   "km": 6.392,
+   "minutes": 11.9
+  },
+  "vns_dashashwamedh__vns_durga_kund__driving": {
+   "km": 2.963,
+   "minutes": 4.1
+  },
+  "vns_dashashwamedh__vns_ramnagar__driving": {
+   "km": 7.091,
+   "minutes": 8.8
+  },
+  "vns_vishwanath__vns_airport__driving": {
+   "km": 29.236,
+   "minutes": 35.7
+  },
+  "vns_vishwanath__vns_junction__driving": {
+   "km": 5.093,
+   "minutes": 7.9
+  },
+  "vns_vishwanath__vns_dashashwamedh__driving": {
+   "km": 0.596,
+   "minutes": 1.6
+  },
+  "vns_vishwanath__vns_manikarnika__driving": {
+   "km": 1.897,
+   "minutes": 4.4
+  },
+  "vns_vishwanath__vns_assi__driving": {
+   "km": 3.457,
+   "minutes": 6.4
+  },
+  "vns_vishwanath__vns_bengali_tola__driving": {
+   "km": 1.299,
+   "minutes": 3.2
+  },
+  "vns_vishwanath__vns_godowlia__driving": {
+   "km": 0.712,
+   "minutes": 1.7
+  },
+  "vns_vishwanath__vns_sarnath__driving": {
+   "km": 10.466,
+   "minutes": 13.3
+  },
+  "vns_vishwanath__vns_bhu__driving": {
+   "km": 6.798,
+   "minutes": 12.7
+  },
+  "vns_vishwanath__vns_durga_kund__driving": {
+   "km": 3.369,
+   "minutes": 4.9
+  },
+  "vns_vishwanath__vns_ramnagar__driving": {
+   "km": 7.497,
+   "minutes": 9.5
+  },
+  "vns_manikarnika__vns_airport__driving": {
+   "km": 29.1,
+   "minutes": 35.9
+  },
+  "vns_manikarnika__vns_junction__driving": {
+   "km": 4.957,
+   "minutes": 8.1
+  },
+  "vns_manikarnika__vns_dashashwamedh__driving": {
+   "km": 1.929,
+   "minutes": 4.4
+  },
+  "vns_manikarnika__vns_vishwanath__driving": {
+   "km": 2.028,
+   "minutes": 4.7
+  },
+  "vns_manikarnika__vns_assi__driving": {
+   "km": 4.149,
+   "minutes": 7.7
+  },
+  "vns_manikarnika__vns_bengali_tola__driving": {
+   "km": 2.606,
+   "minutes": 5.5
+  },
+  "vns_manikarnika__vns_godowlia__driving": {
+   "km": 1.4,
+   "minutes": 3.0
+  },
+  "vns_manikarnika__vns_sarnath__driving": {
+   "km": 9.265,
+   "minutes": 11.9
+  },
+  "vns_manikarnika__vns_bhu__driving": {
+   "km": 7.491,
+   "minutes": 14.0
+  },
+  "vns_manikarnika__vns_durga_kund__driving": {
+   "km": 4.061,
+   "minutes": 6.1
+  },
+  "vns_manikarnika__vns_ramnagar__driving": {
+   "km": 8.19,
+   "minutes": 10.8
+  },
+  "vns_assi__vns_airport__driving": {
+   "km": 31.472,
+   "minutes": 37.6
+  },
+  "vns_assi__vns_junction__driving": {
+   "km": 7.329,
+   "minutes": 9.8
+  },
+  "vns_assi__vns_dashashwamedh__driving": {
+   "km": 3.051,
+   "minutes": 5.7
+  },
+  "vns_assi__vns_vishwanath__driving": {
+   "km": 3.457,
+   "minutes": 6.4
+  },
+  "vns_assi__vns_manikarnika__driving": {
+   "km": 4.149,
+   "minutes": 7.5
+  },
+  "vns_assi__vns_bengali_tola__driving": {
+   "km": 2.083,
+   "minutes": 4.2
+  },
+  "vns_assi__vns_godowlia__driving": {
+   "km": 2.834,
+   "minutes": 4.8
+  },
+  "vns_assi__vns_sarnath__driving": {
+   "km": 14.761,
+   "minutes": 16.0
+  },
+  "vns_assi__vns_bhu__driving": {
+   "km": 3.798,
+   "minutes": 9.3
+  },
+  "vns_assi__vns_durga_kund__driving": {
+   "km": 0.785,
+   "minutes": 2.1
+  },
+  "vns_assi__vns_ramnagar__driving": {
+   "km": 3.654,
+   "minutes": 5.5
+  },
+  "vns_bengali_tola__vns_airport__driving": {
+   "km": 29.619,
+   "minutes": 35.8
+  },
+  "vns_bengali_tola__vns_junction__driving": {
+   "km": 5.476,
+   "minutes": 8.0
+  },
+  "vns_bengali_tola__vns_dashashwamedh__driving": {
+   "km": 0.758,
+   "minutes": 1.8
+  },
+  "vns_bengali_tola__vns_vishwanath__driving": {
+   "km": 1.299,
+   "minutes": 3.2
+  },
+  "vns_bengali_tola__vns_manikarnika__driving": {
+   "km": 2.606,
+   "minutes": 5.3
+  },
+  "vns_bengali_tola__vns_assi__driving": {
+   "km": 2.083,
+   "minutes": 4.2
+  },
+  "vns_bengali_tola__vns_godowlia__driving": {
+   "km": 1.29,
+   "minutes": 2.6
+  },
+  "vns_bengali_tola__vns_sarnath__driving": {
+   "km": 12.908,
+   "minutes": 14.2
+  },
+  "vns_bengali_tola__vns_bhu__driving": {
+   "km": 5.023,
+   "minutes": 11.1
+  },
+  "vns_bengali_tola__vns_durga_kund__driving": {
+   "km": 1.826,
+   "minutes": 3.3
+  },
+  "vns_bengali_tola__vns_ramnagar__driving": {
+   "km": 5.722,
+   "minutes": 7.9
+  },
+  "vns_godowlia__vns_airport__driving": {
+   "km": 28.92,
+   "minutes": 34.1
+  },
+  "vns_godowlia__vns_junction__driving": {
+   "km": 4.777,
+   "minutes": 6.3
+  },
+  "vns_godowlia__vns_dashashwamedh__driving": {
+   "km": 0.614,
+   "minutes": 1.5
+  },
+  "vns_godowlia__vns_vishwanath__driving": {
+   "km": 0.712,
+   "minutes": 1.8
+  },
+  "vns_godowlia__vns_manikarnika__driving": {
+   "km": 1.4,
+   "minutes": 3.0
+  },
+  "vns_godowlia__vns_assi__driving": {
+   "km": 2.834,
+   "minutes": 4.8
+  },
+  "vns_godowlia__vns_bengali_tola__driving": {
+   "km": 1.29,
+   "minutes": 2.6
+  },
+  "vns_godowlia__vns_sarnath__driving": {
+   "km": 9.969,
+   "minutes": 11.9
+  },
+  "vns_godowlia__vns_bhu__driving": {
+   "km": 6.175,
+   "minutes": 11.0
+  },
+  "vns_godowlia__vns_durga_kund__driving": {
+   "km": 2.746,
+   "minutes": 3.2
+  },
+  "vns_godowlia__vns_ramnagar__driving": {
+   "km": 6.874,
+   "minutes": 7.9
+  },
+  "vns_sarnath__vns_airport__driving": {
+   "km": 29.922,
+   "minutes": 35.3
+  },
+  "vns_sarnath__vns_junction__driving": {
+   "km": 9.43,
+   "minutes": 10.6
+  },
+  "vns_sarnath__vns_dashashwamedh__driving": {
+   "km": 10.731,
+   "minutes": 12.6
+  },
+  "vns_sarnath__vns_vishwanath__driving": {
+   "km": 10.829,
+   "minutes": 12.9
+  },
+  "vns_sarnath__vns_manikarnika__driving": {
+   "km": 9.726,
+   "minutes": 11.8
+  },
+  "vns_sarnath__vns_assi__driving": {
+   "km": 14.057,
+   "minutes": 15.4
+  },
+  "vns_sarnath__vns_bengali_tola__driving": {
+   "km": 11.407,
+   "minutes": 13.7
+  },
+  "vns_sarnath__vns_godowlia__driving": {
+   "km": 10.202,
+   "minutes": 11.3
+  },
+  "vns_sarnath__vns_bhu__driving": {
+   "km": 16.866,
+   "minutes": 21.3
+  },
+  "vns_sarnath__vns_durga_kund__driving": {
+   "km": 13.436,
+   "minutes": 13.5
+  },
+  "vns_sarnath__vns_ramnagar__driving": {
+   "km": 17.564,
+   "minutes": 18.2
+  },
+  "vns_bhu__vns_airport__driving": {
+   "km": 34.27,
+   "minutes": 43.8
+  },
+  "vns_bhu__vns_junction__driving": {
+   "km": 10.127,
+   "minutes": 16.0
+  },
+  "vns_bhu__vns_dashashwamedh__driving": {
+   "km": 6.438,
+   "minutes": 12.3
+  },
+  "vns_bhu__vns_vishwanath__driving": {
+   "km": 6.844,
+   "minutes": 13.1
+  },
+  "vns_bhu__vns_manikarnika__driving": {
+   "km": 7.536,
+   "minutes": 14.2
+  },
+  "vns_bhu__vns_assi__driving": {
+   "km": 3.64,
+   "minutes": 9.6
+  },
+  "vns_bhu__vns_bengali_tola__driving": {
+   "km": 5.277,
+   "minutes": 11.5
+  },
+  "vns_bhu__vns_godowlia__driving": {
+   "km": 6.221,
+   "minutes": 11.4
+  },
+  "vns_bhu__vns_sarnath__driving": {
+   "km": 17.559,
+   "minutes": 22.2
+  },
+  "vns_bhu__vns_durga_kund__driving": {
+   "km": 3.451,
+   "minutes": 8.1
+  },
+  "vns_bhu__vns_ramnagar__driving": {
+   "km": 5.045,
+   "minutes": 10.0
+  },
+  "vns_durga_kund__vns_airport__driving": {
+   "km": 30.949,
+   "minutes": 36.0
+  },
+  "vns_durga_kund__vns_junction__driving": {
+   "km": 6.806,
+   "minutes": 8.2
+  },
+  "vns_durga_kund__vns_dashashwamedh__driving": {
+   "km": 3.118,
+   "minutes": 4.5
+  },
+  "vns_durga_kund__vns_vishwanath__driving": {
+   "km": 3.524,
+   "minutes": 5.3
+  },
+  "vns_durga_kund__vns_manikarnika__driving": {
+   "km": 4.216,
+   "minutes": 6.4
+  },
+  "vns_durga_kund__vns_assi__driving": {
+   "km": 0.907,
+   "minutes": 2.3
+  },
+  "vns_durga_kund__vns_bengali_tola__driving": {
+   "km": 1.956,
+   "minutes": 3.7
+  },
+  "vns_durga_kund__vns_godowlia__driving": {
+   "km": 2.901,
+   "minutes": 3.7
+  },
+  "vns_durga_kund__vns_sarnath__driving": {
+   "km": 14.238,
+   "minutes": 14.4
+  },
+  "vns_durga_kund__vns_bhu__driving": {
+   "km": 3.43,
+   "minutes": 7.8
+  },
+  "vns_durga_kund__vns_ramnagar__driving": {
+   "km": 4.128,
+   "minutes": 4.7
+  },
+  "vns_ramnagar__vns_airport__driving": {
+   "km": 35.011,
+   "minutes": 40.7
+  },
+  "vns_ramnagar__vns_junction__driving": {
+   "km": 10.868,
+   "minutes": 12.9
+  },
+  "vns_ramnagar__vns_dashashwamedh__driving": {
+   "km": 7.18,
+   "minutes": 9.2
+  },
+  "vns_ramnagar__vns_vishwanath__driving": {
+   "km": 7.586,
+   "minutes": 10.0
+  },
+  "vns_ramnagar__vns_manikarnika__driving": {
+   "km": 8.278,
+   "minutes": 11.1
+  },
+  "vns_ramnagar__vns_assi__driving": {
+   "km": 3.651,
+   "minutes": 5.6
+  },
+  "vns_ramnagar__vns_bengali_tola__driving": {
+   "km": 6.018,
+   "minutes": 8.3
+  },
+  "vns_ramnagar__vns_godowlia__driving": {
+   "km": 6.963,
+   "minutes": 8.3
+  },
+  "vns_ramnagar__vns_sarnath__driving": {
+   "km": 18.3,
+   "minutes": 19.1
+  },
+  "vns_ramnagar__vns_bhu__driving": {
+   "km": 4.99,
+   "minutes": 10.0
+  },
+  "vns_ramnagar__vns_durga_kund__driving": {
+   "km": 4.192,
+   "minutes": 5.0
+  }
+ }
+}

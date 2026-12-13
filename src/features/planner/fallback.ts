@@ -1,4 +1,5 @@
 import type { City, Constraints, Language, Preference, SafetyPref, TimeSlot } from "@/lib/schemas";
+import { cityIn } from "@/lib/seed/cities";
 
 /**
  * Rule-based parser used when no LLM is available (or it fails).
@@ -212,10 +213,9 @@ export function parseWomenOnly(t: string): boolean {
   return new RegExp(String.raw`\b(?:(?:only|sirf|with)\s+${group}|${group}(?:[- ]only|\s+ke saath))\b`).test(t);
 }
 
-export function parseCity(t: string, hint: City | null): City {
-  if (/\b(delhi|dilli|new delhi|ncr)\b/.test(t)) return "delhi";
-  if (/\b(bangalore|bengaluru|bangaluru|blr|banglore)\b/.test(t)) return "bengaluru";
-  return hint ?? "bengaluru";
+/** The destination's city wins ("Hyderabad to Varanasi" → varanasi), then any city named, then the app's hint. */
+export function parseCity(t: string, hint: City | null, destinationText: string | null = null): City {
+  return cityIn(destinationText) ?? cityIn(t) ?? hint ?? "bengaluru";
 }
 
 function cleanPlace(words: string[]): string | null {
@@ -265,7 +265,7 @@ export function fallbackParse(text: string, cityHint: City | null = null): Const
   const partySize = parsePartySize(t);
   const isRoute = originText !== null && route.destinationText !== null;
   return {
-    city: parseCity(t, cityHint),
+    city: parseCity(t, cityHint, route.destinationText),
     originText,
     destinationText: route.destinationText,
     originLandmarkId: null,

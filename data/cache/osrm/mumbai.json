@@ -1,0 +1,733 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "bom_airport__bom_cst__driving": {
+   "km": 22.569,
+   "minutes": 23.4
+  },
+  "bom_airport__bom_gateway__driving": {
+   "km": 24.741,
+   "minutes": 25.1
+  },
+  "bom_airport__bom_colaba__driving": {
+   "km": 25.727,
+   "minutes": 26.9
+  },
+  "bom_airport__bom_marine_drive__driving": {
+   "km": 22.857,
+   "minutes": 22.8
+  },
+  "bom_airport__bom_kala_ghoda__driving": {
+   "km": 24.065,
+   "minutes": 24.7
+  },
+  "bom_airport__bom_chowpatty__driving": {
+   "km": 22.972,
+   "minutes": 22.9
+  },
+  "bom_airport__bom_haji_ali__driving": {
+   "km": 23.705,
+   "minutes": 23.2
+  },
+  "bom_airport__bom_dhobi_ghat__driving": {
+   "km": 18.346,
+   "minutes": 18.5
+  },
+  "bom_airport__bom_siddhivinayak__driving": {
+   "km": 13.74,
+   "minutes": 13.8
+  },
+  "bom_airport__bom_dadar__driving": {
+   "km": 13.397,
+   "minutes": 13.6
+  },
+  "bom_airport__bom_bandra__driving": {
+   "km": 13.409,
+   "minutes": 18.4
+  },
+  "bom_airport__bom_juhu__driving": {
+   "km": 8.414,
+   "minutes": 10.3
+  },
+  "bom_airport__bom_crawford__driving": {
+   "km": 21.805,
+   "minutes": 22.9
+  },
+  "bom_cst__bom_airport__driving": {
+   "km": 21.997,
+   "minutes": 23.7
+  },
+  "bom_cst__bom_gateway__driving": {
+   "km": 2.201,
+   "minutes": 2.7
+  },
+  "bom_cst__bom_colaba__driving": {
+   "km": 3.187,
+   "minutes": 4.5
+  },
+  "bom_cst__bom_marine_drive__driving": {
+   "km": 2.069,
+   "minutes": 3.1
+  },
+  "bom_cst__bom_kala_ghoda__driving": {
+   "km": 1.526,
+   "minutes": 2.3
+  },
+  "bom_cst__bom_chowpatty__driving": {
+   "km": 3.374,
+   "minutes": 4.3
+  },
+  "bom_cst__bom_haji_ali__driving": {
+   "km": 8.061,
+   "minutes": 9.7
+  },
+  "bom_cst__bom_dhobi_ghat__driving": {
+   "km": 5.767,
+   "minutes": 8.1
+  },
+  "bom_cst__bom_siddhivinayak__driving": {
+   "km": 10.627,
+   "minutes": 12.2
+  },
+  "bom_cst__bom_dadar__driving": {
+   "km": 10.782,
+   "minutes": 11.5
+  },
+  "bom_cst__bom_bandra__driving": {
+   "km": 16.539,
+   "minutes": 22.6
+  },
+  "bom_cst__bom_juhu__driving": {
+   "km": 20.247,
+   "minutes": 21.8
+  },
+  "bom_cst__bom_crawford__driving": {
+   "km": 1.422,
+   "minutes": 2.2
+  },
+  "bom_gateway__bom_airport__driving": {
+   "km": 24.475,
+   "minutes": 26.8
+  },
+  "bom_gateway__bom_cst__driving": {
+   "km": 4.463,
+   "minutes": 5.9
+  },
+  "bom_gateway__bom_colaba__driving": {
+   "km": 1.379,
+   "minutes": 2.4
+  },
+  "bom_gateway__bom_marine_drive__driving": {
+   "km": 3.455,
+   "minutes": 4.7
+  },
+  "bom_gateway__bom_kala_ghoda__driving": {
+   "km": 1.378,
+   "minutes": 2.7
+  },
+  "bom_gateway__bom_chowpatty__driving": {
+   "km": 5.058,
+   "minutes": 6.6
+  },
+  "bom_gateway__bom_haji_ali__driving": {
+   "km": 9.745,
+   "minutes": 12.0
+  },
+  "bom_gateway__bom_dhobi_ghat__driving": {
+   "km": 8.246,
+   "minutes": 11.2
+  },
+  "bom_gateway__bom_siddhivinayak__driving": {
+   "km": 13.105,
+   "minutes": 15.3
+  },
+  "bom_gateway__bom_dadar__driving": {
+   "km": 13.26,
+   "minutes": 14.6
+  },
+  "bom_gateway__bom_bandra__driving": {
+   "km": 19.018,
+   "minutes": 25.7
+  },
+  "bom_gateway__bom_juhu__driving": {
+   "km": 22.726,
+   "minutes": 24.9
+  },
+  "bom_gateway__bom_crawford__driving": {
+   "km": 3.901,
+   "minutes": 5.3
+  },
+  "bom_colaba__bom_airport__driving": {
+   "km": 25.104,
+   "minutes": 28.0
+  },
+  "bom_colaba__bom_cst__driving": {
+   "km": 5.091,
+   "minutes": 7.1
+  },
+  "bom_colaba__bom_gateway__driving": {
+   "km": 1.91,
+   "minutes": 3.3
+  },
+  "bom_colaba__bom_marine_drive__driving": {
+   "km": 4.056,
+   "minutes": 5.9
+  },
+  "bom_colaba__bom_kala_ghoda__driving": {
+   "km": 2.006,
+   "minutes": 3.9
+  },
+  "bom_colaba__bom_chowpatty__driving": {
+   "km": 5.659,
+   "minutes": 7.8
+  },
+  "bom_colaba__bom_haji_ali__driving": {
+   "km": 10.345,
+   "minutes": 13.2
+  },
+  "bom_colaba__bom_dhobi_ghat__driving": {
+   "km": 8.874,
+   "minutes": 12.4
+  },
+  "bom_colaba__bom_siddhivinayak__driving": {
+   "km": 13.734,
+   "minutes": 16.5
+  },
+  "bom_colaba__bom_dadar__driving": {
+   "km": 13.889,
+   "minutes": 15.8
+  },
+  "bom_colaba__bom_bandra__driving": {
+   "km": 19.646,
+   "minutes": 26.9
+  },
+  "bom_colaba__bom_juhu__driving": {
+   "km": 23.354,
+   "minutes": 26.1
+  },
+  "bom_colaba__bom_crawford__driving": {
+   "km": 4.529,
+   "minutes": 6.5
+  },
+  "bom_marine_drive__bom_airport__driving": {
+   "km": 25.415,
+   "minutes": 25.4
+  },
+  "bom_marine_drive__bom_cst__driving": {
+   "km": 11.289,
+   "minutes": 14.6
+  },
+  "bom_marine_drive__bom_gateway__driving": {
+   "km": 11.734,
+   "minutes": 15.3
+  },
+  "bom_marine_drive__bom_colaba__driving": {
+   "km": 12.624,
+   "minutes": 16.5
+  },
+  "bom_marine_drive__bom_kala_ghoda__driving": {
+   "km": 11.058,
+   "minutes": 14.9
+  },
+  "bom_marine_drive__bom_chowpatty__driving": {
+   "km": 7.876,
+   "minutes": 10.2
+  },
+  "bom_marine_drive__bom_haji_ali__driving": {
+   "km": 6.288,
+   "minutes": 7.3
+  },
+  "bom_marine_drive__bom_dhobi_ghat__driving": {
+   "km": 8.671,
+   "minutes": 11.8
+  },
+  "bom_marine_drive__bom_siddhivinayak__driving": {
+   "km": 12.047,
+   "minutes": 13.6
+  },
+  "bom_marine_drive__bom_dadar__driving": {
+   "km": 12.4,
+   "minutes": 13.8
+  },
+  "bom_marine_drive__bom_bandra__driving": {
+   "km": 16.954,
+   "minutes": 22.2
+  },
+  "bom_marine_drive__bom_juhu__driving": {
+   "km": 22.243,
+   "minutes": 23.1
+  },
+  "bom_marine_drive__bom_crawford__driving": {
+   "km": 10.392,
+   "minutes": 13.8
+  },
+  "bom_kala_ghoda__bom_airport__driving": {
+   "km": 23.556,
+   "minutes": 26.1
+  },
+  "bom_kala_ghoda__bom_cst__driving": {
+   "km": 3.544,
+   "minutes": 5.2
+  },
+  "bom_kala_ghoda__bom_gateway__driving": {
+   "km": 1.094,
+   "minutes": 1.8
+  },
+  "bom_kala_ghoda__bom_colaba__driving": {
+   "km": 2.08,
+   "minutes": 3.6
+  },
+  "bom_kala_ghoda__bom_marine_drive__driving": {
+   "km": 2.701,
+   "minutes": 4.1
+  },
+  "bom_kala_ghoda__bom_chowpatty__driving": {
+   "km": 4.303,
+   "minutes": 6.0
+  },
+  "bom_kala_ghoda__bom_haji_ali__driving": {
+   "km": 8.99,
+   "minutes": 11.5
+  },
+  "bom_kala_ghoda__bom_dhobi_ghat__driving": {
+   "km": 7.327,
+   "minutes": 10.4
+  },
+  "bom_kala_ghoda__bom_siddhivinayak__driving": {
+   "km": 12.186,
+   "minutes": 14.5
+  },
+  "bom_kala_ghoda__bom_dadar__driving": {
+   "km": 12.341,
+   "minutes": 13.8
+  },
+  "bom_kala_ghoda__bom_bandra__driving": {
+   "km": 18.099,
+   "minutes": 24.9
+  },
+  "bom_kala_ghoda__bom_juhu__driving": {
+   "km": 21.806,
+   "minutes": 24.1
+  },
+  "bom_kala_ghoda__bom_crawford__driving": {
+   "km": 2.981,
+   "minutes": 4.5
+  },
+  "bom_chowpatty__bom_airport__driving": {
+   "km": 21.819,
+   "minutes": 23.0
+  },
+  "bom_chowpatty__bom_cst__driving": {
+   "km": 4.453,
+   "minutes": 5.9
+  },
+  "bom_chowpatty__bom_gateway__driving": {
+   "km": 5.218,
+   "minutes": 6.7
+  },
+  "bom_chowpatty__bom_colaba__driving": {
+   "km": 5.789,
+   "minutes": 7.9
+  },
+  "bom_chowpatty__bom_marine_drive__driving": {
+   "km": 2.896,
+   "minutes": 4.0
+  },
+  "bom_chowpatty__bom_kala_ghoda__driving": {
+   "km": 4.542,
+   "minutes": 6.3
+  },
+  "bom_chowpatty__bom_haji_ali__driving": {
+   "km": 4.83,
+   "minutes": 6.4
+  },
+  "bom_chowpatty__bom_dhobi_ghat__driving": {
+   "km": 3.802,
+   "minutes": 5.3
+  },
+  "bom_chowpatty__bom_siddhivinayak__driving": {
+   "km": 9.276,
+   "minutes": 10.0
+  },
+  "bom_chowpatty__bom_dadar__driving": {
+   "km": 8.698,
+   "minutes": 9.8
+  },
+  "bom_chowpatty__bom_bandra__driving": {
+   "km": 14.857,
+   "minutes": 20.3
+  },
+  "bom_chowpatty__bom_juhu__driving": {
+   "km": 20.069,
+   "minutes": 21.0
+  },
+  "bom_chowpatty__bom_crawford__driving": {
+   "km": 3.556,
+   "minutes": 5.2
+  },
+  "bom_haji_ali__bom_airport__driving": {
+   "km": 19.224,
+   "minutes": 20.2
+  },
+  "bom_haji_ali__bom_cst__driving": {
+   "km": 7.984,
+   "minutes": 10.2
+  },
+  "bom_haji_ali__bom_gateway__driving": {
+   "km": 9.582,
+   "minutes": 11.6
+  },
+  "bom_haji_ali__bom_colaba__driving": {
+   "km": 10.638,
+   "minutes": 13.3
+  },
+  "bom_haji_ali__bom_marine_drive__driving": {
+   "km": 7.699,
+   "minutes": 9.3
+  },
+  "bom_haji_ali__bom_kala_ghoda__driving": {
+   "km": 8.907,
+   "minutes": 11.2
+  },
+  "bom_haji_ali__bom_chowpatty__driving": {
+   "km": 5.889,
+   "minutes": 7.0
+  },
+  "bom_haji_ali__bom_dhobi_ghat__driving": {
+   "km": 4.717,
+   "minutes": 5.6
+  },
+  "bom_haji_ali__bom_siddhivinayak__driving": {
+   "km": 5.759,
+   "minutes": 6.2
+  },
+  "bom_haji_ali__bom_dadar__driving": {
+   "km": 6.112,
+   "minutes": 6.5
+  },
+  "bom_haji_ali__bom_bandra__driving": {
+   "km": 11.501,
+   "minutes": 17.3
+  },
+  "bom_haji_ali__bom_juhu__driving": {
+   "km": 16.043,
+   "minutes": 17.5
+  },
+  "bom_haji_ali__bom_crawford__driving": {
+   "km": 7.627,
+   "minutes": 9.6
+  },
+  "bom_dhobi_ghat__bom_airport__driving": {
+   "km": 17.373,
+   "minutes": 18.8
+  },
+  "bom_dhobi_ghat__bom_cst__driving": {
+   "km": 5.342,
+   "minutes": 7.8
+  },
+  "bom_dhobi_ghat__bom_gateway__driving": {
+   "km": 7.514,
+   "minutes": 9.6
+  },
+  "bom_dhobi_ghat__bom_colaba__driving": {
+   "km": 8.501,
+   "minutes": 11.4
+  },
+  "bom_dhobi_ghat__bom_marine_drive__driving": {
+   "km": 5.631,
+   "minutes": 7.3
+  },
+  "bom_dhobi_ghat__bom_kala_ghoda__driving": {
+   "km": 6.839,
+   "minutes": 9.2
+  },
+  "bom_dhobi_ghat__bom_chowpatty__driving": {
+   "km": 4.419,
+   "minutes": 6.1
+  },
+  "bom_dhobi_ghat__bom_haji_ali__driving": {
+   "km": 6.51,
+   "minutes": 9.3
+  },
+  "bom_dhobi_ghat__bom_siddhivinayak__driving": {
+   "km": 5.194,
+   "minutes": 6.3
+  },
+  "bom_dhobi_ghat__bom_dadar__driving": {
+   "km": 4.942,
+   "minutes": 6.0
+  },
+  "bom_dhobi_ghat__bom_bandra__driving": {
+   "km": 11.916,
+   "minutes": 17.7
+  },
+  "bom_dhobi_ghat__bom_juhu__driving": {
+   "km": 15.623,
+   "minutes": 16.8
+  },
+  "bom_dhobi_ghat__bom_crawford__driving": {
+   "km": 4.579,
+   "minutes": 7.4
+  },
+  "bom_siddhivinayak__bom_airport__driving": {
+   "km": 14.734,
+   "minutes": 15.5
+  },
+  "bom_siddhivinayak__bom_cst__driving": {
+   "km": 9.556,
+   "minutes": 11.4
+  },
+  "bom_siddhivinayak__bom_gateway__driving": {
+   "km": 11.728,
+   "minutes": 13.1
+  },
+  "bom_siddhivinayak__bom_colaba__driving": {
+   "km": 12.714,
+   "minutes": 14.9
+  },
+  "bom_siddhivinayak__bom_marine_drive__driving": {
+   "km": 9.844,
+   "minutes": 10.9
+  },
+  "bom_siddhivinayak__bom_kala_ghoda__driving": {
+   "km": 11.052,
+   "minutes": 12.7
+  },
+  "bom_siddhivinayak__bom_chowpatty__driving": {
+   "km": 9.4,
+   "minutes": 10.4
+  },
+  "bom_siddhivinayak__bom_haji_ali__driving": {
+   "km": 9.926,
+   "minutes": 11.3
+  },
+  "bom_siddhivinayak__bom_dhobi_ghat__driving": {
+   "km": 4.496,
+   "minutes": 5.6
+  },
+  "bom_siddhivinayak__bom_dadar__driving": {
+   "km": 2.115,
+   "minutes": 2.6
+  },
+  "bom_siddhivinayak__bom_bandra__driving": {
+   "km": 7.845,
+   "minutes": 13.5
+  },
+  "bom_siddhivinayak__bom_juhu__driving": {
+   "km": 11.553,
+   "minutes": 12.7
+  },
+  "bom_siddhivinayak__bom_crawford__driving": {
+   "km": 8.792,
+   "minutes": 10.9
+  },
+  "bom_dadar__bom_airport__driving": {
+   "km": 13.854,
+   "minutes": 14.7
+  },
+  "bom_dadar__bom_cst__driving": {
+   "km": 9.936,
+   "minutes": 11.4
+  },
+  "bom_dadar__bom_gateway__driving": {
+   "km": 12.108,
+   "minutes": 13.2
+  },
+  "bom_dadar__bom_colaba__driving": {
+   "km": 13.094,
+   "minutes": 15.0
+  },
+  "bom_dadar__bom_marine_drive__driving": {
+   "km": 10.224,
+   "minutes": 10.9
+  },
+  "bom_dadar__bom_kala_ghoda__driving": {
+   "km": 11.432,
+   "minutes": 12.8
+  },
+  "bom_dadar__bom_chowpatty__driving": {
+   "km": 9.297,
+   "minutes": 10.6
+  },
+  "bom_dadar__bom_haji_ali__driving": {
+   "km": 10.704,
+   "minutes": 12.0
+  },
+  "bom_dadar__bom_dhobi_ghat__driving": {
+   "km": 5.214,
+   "minutes": 5.5
+  },
+  "bom_dadar__bom_siddhivinayak__driving": {
+   "km": 1.581,
+   "minutes": 1.9
+  },
+  "bom_dadar__bom_bandra__driving": {
+   "km": 6.966,
+   "minutes": 12.8
+  },
+  "bom_dadar__bom_juhu__driving": {
+   "km": 10.674,
+   "minutes": 12.0
+  },
+  "bom_dadar__bom_crawford__driving": {
+   "km": 9.172,
+   "minutes": 11.0
+  },
+  "bom_bandra__bom_airport__driving": {
+   "km": 13.04,
+   "minutes": 23.7
+  },
+  "bom_bandra__bom_cst__driving": {
+   "km": 16.507,
+   "minutes": 27.5
+  },
+  "bom_bandra__bom_gateway__driving": {
+   "km": 18.679,
+   "minutes": 29.2
+  },
+  "bom_bandra__bom_colaba__driving": {
+   "km": 19.665,
+   "minutes": 31.1
+  },
+  "bom_bandra__bom_marine_drive__driving": {
+   "km": 16.796,
+   "minutes": 27.0
+  },
+  "bom_bandra__bom_kala_ghoda__driving": {
+   "km": 18.004,
+   "minutes": 28.9
+  },
+  "bom_bandra__bom_chowpatty__driving": {
+   "km": 15.387,
+   "minutes": 26.4
+  },
+  "bom_bandra__bom_haji_ali__driving": {
+   "km": 16.12,
+   "minutes": 26.8
+  },
+  "bom_bandra__bom_dhobi_ghat__driving": {
+   "km": 12.285,
+   "minutes": 22.7
+  },
+  "bom_bandra__bom_siddhivinayak__driving": {
+   "km": 7.679,
+   "minutes": 18.0
+  },
+  "bom_bandra__bom_dadar__driving": {
+   "km": 7.335,
+   "minutes": 17.8
+  },
+  "bom_bandra__bom_juhu__driving": {
+   "km": 8.163,
+   "minutes": 19.5
+  },
+  "bom_bandra__bom_crawford__driving": {
+   "km": 15.743,
+   "minutes": 27.1
+  },
+  "bom_juhu__bom_airport__driving": {
+   "km": 7.914,
+   "minutes": 10.5
+  },
+  "bom_juhu__bom_cst__driving": {
+   "km": 20.457,
+   "minutes": 22.3
+  },
+  "bom_juhu__bom_gateway__driving": {
+   "km": 22.629,
+   "minutes": 24.0
+  },
+  "bom_juhu__bom_colaba__driving": {
+   "km": 23.615,
+   "minutes": 25.9
+  },
+  "bom_juhu__bom_marine_drive__driving": {
+   "km": 20.745,
+   "minutes": 21.8
+  },
+  "bom_juhu__bom_kala_ghoda__driving": {
+   "km": 21.954,
+   "minutes": 23.7
+  },
+  "bom_juhu__bom_chowpatty__driving": {
+   "km": 20.763,
+   "minutes": 22.2
+  },
+  "bom_juhu__bom_haji_ali__driving": {
+   "km": 21.892,
+   "minutes": 22.8
+  },
+  "bom_juhu__bom_dhobi_ghat__driving": {
+   "km": 16.234,
+   "minutes": 17.5
+  },
+  "bom_juhu__bom_siddhivinayak__driving": {
+   "km": 11.629,
+   "minutes": 12.8
+  },
+  "bom_juhu__bom_dadar__driving": {
+   "km": 11.285,
+   "minutes": 12.6
+  },
+  "bom_juhu__bom_bandra__driving": {
+   "km": 9.456,
+   "minutes": 16.3
+  },
+  "bom_juhu__bom_crawford__driving": {
+   "km": 19.693,
+   "minutes": 21.9
+  },
+  "bom_crawford__bom_airport__driving": {
+   "km": 20.829,
+   "minutes": 23.1
+  },
+  "bom_crawford__bom_cst__driving": {
+   "km": 1.016,
+   "minutes": 1.7
+  },
+  "bom_crawford__bom_gateway__driving": {
+   "km": 3.218,
+   "minutes": 4.4
+  },
+  "bom_crawford__bom_colaba__driving": {
+   "km": 4.204,
+   "minutes": 6.2
+  },
+  "bom_crawford__bom_marine_drive__driving": {
+   "km": 2.174,
+   "minutes": 3.8
+  },
+  "bom_crawford__bom_kala_ghoda__driving": {
+   "km": 2.542,
+   "minutes": 4.0
+  },
+  "bom_crawford__bom_chowpatty__driving": {
+   "km": 3.479,
+   "minutes": 5.0
+  },
+  "bom_crawford__bom_haji_ali__driving": {
+   "km": 8.166,
+   "minutes": 10.4
+  },
+  "bom_crawford__bom_dhobi_ghat__driving": {
+   "km": 4.6,
+   "minutes": 7.5
+  },
+  "bom_crawford__bom_siddhivinayak__driving": {
+   "km": 9.459,
+   "minutes": 11.6
+  },
+  "bom_crawford__bom_dadar__driving": {
+   "km": 9.614,
+   "minutes": 10.9
+  },
+  "bom_crawford__bom_bandra__driving": {
+   "km": 15.371,
+   "minutes": 22.0
+  },
+  "bom_crawford__bom_juhu__driving": {
+   "km": 19.079,
+   "minutes": 21.2
+  }
+ }
+}
