@@ -99,3 +99,26 @@ describe("grounded reason", () => {
     expect(Date.now() - t0).toBeLessThan(3000);
   });
 });
+
+describe("two-sentence reason format (night airport leg)", () => {
+  const facts = [
+    "preference: balanced, departing 22:00",
+    "recommended: Airport bus + auto, ₹338 est., 95 min, 0 m walking, 693 g CO2",
+    "option 2: Cab (app), ₹795–₹2,151 est., 50 min, 0 m walking",
+    "runner-up: Cab (app) is 45 min faster and ₹1,135 more than Airport bus + auto",
+    "night: Airport bus + auto runs less often late, so waits are longer",
+    "est. traffic: road trips take 1.2x free-flow time at 22:00",
+    "rain: 0% chance of rain",
+    "fares marked est. are estimates; cab fares vary with surge",
+  ];
+  const valid = makeValidator(facts);
+
+  it("accepts the format the prompt asks for", () => {
+    expect(valid("Airport bus + auto wins at ₹338 est. and 95 min, despite running less often late at night. Cab (app) is 45 min faster and ₹1,135 more than Airport bus + auto.")).toBe(true);
+  });
+
+  it("rejects mixing both options' numbers in one sentence, or flipping the comparison", () => {
+    expect(valid("Airport bus + auto wins because it costs ₹338 est., which is ₹1,135 less than the Cab (app).")).toBe(false);
+    expect(valid("Airport bus + auto wins at ₹338 est. Cab (app) lost because it takes 45 min longer than Airport bus + auto.")).toBe(false);
+  });
+});
