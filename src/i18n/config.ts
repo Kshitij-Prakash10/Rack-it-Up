@@ -1,10 +1,10 @@
 /** Supported UI languages and the cookies that remember the user's choices. Safe to import anywhere. */
-export const LOCALES = ["en", "hi", "kn"] as const;
+export const LOCALES = ["en", "hi", "kn", "ta", "te", "mr"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 
 /** Names shown in the language picker, each in its own script. */
-export const LOCALE_NAMES: Record<Locale, string> = { en: "English", hi: "हिन्दी", kn: "ಕನ್ನಡ" };
+export const LOCALE_NAMES: Record<Locale, string> = { en: "English", hi: "हिन्दी", kn: "ಕನ್ನಡ", ta: "தமிழ்", te: "తెలుగు", mr: "मराठी" };
 
 export const LOCALE_COOKIE = "sj-lang";
 export const THEME_COOKIE = "sj-theme";

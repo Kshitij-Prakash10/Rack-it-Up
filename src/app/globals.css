@@ -115,7 +115,7 @@ html {
 body {
   background: var(--color-paper);
   color: var(--color-ink);
-  font-family: var(--font-instrument), var(--font-mukta), var(--font-baloo-tamma), system-ui, sans-serif;
+  font-family: var(--font-instrument), var(--font-mukta), var(--font-baloo-tamma), var(--font-mukta-malar), var(--font-baloo-tammudu), system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
@@ -123,18 +123,24 @@ h1,
 h2,
 h3,
 .font-display {
-  font-family: var(--font-bricolage), var(--font-instrument), var(--font-mukta), var(--font-baloo-tamma), system-ui, sans-serif;
+  font-family: var(--font-bricolage), var(--font-instrument), var(--font-mukta), var(--font-baloo-tamma), var(--font-mukta-malar), var(--font-baloo-tammudu), system-ui, sans-serif;
   letter-spacing: -0.02em;
 }
 
 /* Devanagari and Kannada need room above and below the line, and no negative tracking. */
 :lang(hi) :is(h1, h2, h3, .font-display),
-:lang(kn) :is(h1, h2, h3, .font-display) {
+:lang(kn) :is(h1, h2, h3, .font-display),
+:lang(ta) :is(h1, h2, h3, .font-display),
+:lang(te) :is(h1, h2, h3, .font-display),
+:lang(mr) :is(h1, h2, h3, .font-display) {
   letter-spacing: 0;
   line-height: 1.25;
 }
 :lang(hi) body,
-:lang(kn) body {
+:lang(kn) body,
+:lang(ta) body,
+:lang(te) body,
+:lang(mr) body {
   line-height: 1.6;
 }
 
@@ -201,7 +207,7 @@ input[type="range"].budget-range::-moz-range-thumb {
 
 /* Leaflet sits inside rounded cards */
 .leaflet-container {
-  font-family: var(--font-instrument), var(--font-mukta), var(--font-baloo-tamma), system-ui, sans-serif;
+  font-family: var(--font-instrument), var(--font-mukta), var(--font-baloo-tamma), var(--font-mukta-malar), var(--font-baloo-tammudu), system-ui, sans-serif;
   background: var(--sj-map);
 }
 

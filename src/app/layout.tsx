@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_Tamma_2, Bricolage_Grotesque, Instrument_Sans, Mukta } from "next/font/google";
+import { Baloo_Tamma_2, Baloo_Tammudu_2, Bricolage_Grotesque, Instrument_Sans, Mukta, Mukta_Malar } from "next/font/google";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { I18nProvider } from "@/i18n/client";
@@ -17,7 +17,7 @@ const body = Instrument_Sans({
   subsets: ["latin"],
 });
 
-// Indic scripts: Latin glyphs still come from the faces above; these fill in Devanagari and Kannada,
+// Indic scripts: Latin glyphs still come from the faces above; these fill in Devanagari (Hindi, Marathi), Kannada, Tamil and Telugu,
 // and the browser only downloads them when those characters appear on the page.
 const devanagari = Mukta({
   variable: "--font-mukta",
@@ -29,6 +29,20 @@ const devanagari = Mukta({
 const kannada = Baloo_Tamma_2({
   variable: "--font-baloo-tamma",
   subsets: ["kannada"],
+  weight: ["400", "600", "800"],
+  preload: false,
+});
+
+const tamil = Mukta_Malar({
+  variable: "--font-mukta-malar",
+  subsets: ["tamil"],
+  weight: ["400", "600", "800"],
+  preload: false,
+});
+
+const telugu = Baloo_Tammudu_2({
+  variable: "--font-baloo-tammudu",
+  subsets: ["telugu"],
   weight: ["400", "600", "800"],
   preload: false,
 });
@@ -57,7 +71,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={locale}
       data-theme={theme ?? undefined}
-      className={`${display.variable} ${body.variable} ${devanagari.variable} ${kannada.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} ${devanagari.variable} ${kannada.variable} ${tamil.variable} ${telugu.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <I18nProvider locale={locale}>
