@@ -9,7 +9,8 @@ export const runtime = "nodejs";
 export const maxDuration = 30;
 
 export async function POST(req: Request) {
-  if (rateLimited(req, "transport")) return errorResponse(429, "rate_limited", "Too many requests — please wait a few minutes and try again.");
+  const limited = rateLimited(req, "transport");
+  if (limited) return limited;
   const body = await parseBody(req, TransportRequest);
   if (!body.ok) return body.response;
   try {
