@@ -75,14 +75,36 @@ function wantedTags(interests: string[]): Set<string> {
   return out;
 }
 
+/** A destination with things to do but nowhere to sleep (a park, temple, market…) is a stop, not the stay. */
+function isAttraction(seed: PlannerSeed, landmarkId: string): boolean {
+  const here = seed.places.filter((p) => p.landmarkId === landmarkId);
+  return here.some((p) => p.kind !== "stay") && !here.some((p) => p.kind === "stay");
+}
+
 /** Where the traveller sleeps / starts each day. */
 export function chooseStayLandmark(c: Constraints, seed: PlannerSeed): string {
   const ok = (id: string | null) => (id && seed.landmark(id) ? id : null);
   const dest = ok(c.destinationLandmarkId);
-  if (dest && !TRANSIT_KINDS.has(seed.landmark(dest)!.kind)) return dest;
+  if (dest && !TRANSIT_KINDS.has(seed.landmark(dest)!.kind) && !isAttraction(seed, dest)) return dest;
   const origin = ok(c.originLandmarkId);
   if (origin && !TRANSIT_KINDS.has(seed.landmark(origin)!.kind)) return origin;
   return seed.landmark(DEFAULT_STAY_LANDMARK) ? DEFAULT_STAY_LANDMARK : (seed.places.find((p) => p.kind === "stay")?.landmarkId ?? DEFAULT_STAY_LANDMARK);
+}
+
+/** The destination's main activity when the destination is an attraction; it must appear on day 1. */
+export function mustVisitPlace(c: Constraints, seed: PlannerSeed): PlannerPlace | null {
+  const dest = c.destinationLandmarkId;
+  if (!dest || !seed.landmark(dest) || !isAttraction(seed, dest)) return null;
+  const tags = wantedTags(c.interests);
+  const here = seed.places.filter((p) => p.landmarkId === dest && p.kind !== "stay");
+  const score = (p: PlannerPlace) => (p.kind === "visit" ? 2 : 0) + p.interests.filter((t) => tags.has(t)).length;
+  return [...here].sort((a, b) => score(b) - score(a) || a.costInr - b.costInr || a.id.localeCompare(b.id))[0] ?? null;
+}
+
+/** Activity slot that suits a place: its first best slot that we schedule, else the default for its kind. */
+export function slotFor(place: PlannerPlace): TimeSlot {
+  const scheduled: TimeSlot[] = ["morning_peak", "midday", "evening_peak", "night"];
+  return place.bestSlots.find((s) => scheduled.includes(s)) ?? (place.kind === "food" ? "midday" : "morning_peak");
 }
 
 export function findStayPlace(seed: PlannerSeed, landmarkId: string): PlannerPlace | null {
@@ -176,32 +198,46 @@ export function assembleDays(c: Constraints, seed: PlannerSeed, activitiesByDay:
   return items;
 }
 
+/** Per-person ₹ available for activities over the whole trip after stay and a ride allowance; null = no budget. */
+export function activityCapPerPerson(c: Constraints, seed: PlannerSeed): number | null {
+  if (c.budgetInr === null) return null;
+  const days = Math.min(7, Math.max(1, c.days));
+  const party = Math.max(1, c.partySize);
+  const stayCost = findStayPlace(seed, chooseStayLandmark(c, seed))?.costInr ?? 0;
+  const pool = c.budgetInr * 0.9 - stayCost * days * party - LEG_ALLOWANCE_INR * 5 * days;
+  return Math.max(0, pool / party);
+}
+
 /** Deterministic interest/budget-aware selection; returns the full item list. */
 export function templateItems(c: Constraints, seed: PlannerSeed): ItineraryItem[] {
   const days = Math.min(7, Math.max(1, c.days));
-  const party = Math.max(1, c.partySize);
   const stayLm = chooseStayLandmark(c, seed);
   const stayLandmark = seed.landmark(stayLm);
-  const stayCost = findStayPlace(seed, stayLm)?.costInr ?? 0;
   const tags = wantedTags(c.interests);
 
   // activity budget per person per day (null = unconstrained)
-  let perDayCap: number | null = null;
-  if (c.budgetInr !== null) {
-    const pool = c.budgetInr * 0.9 - stayCost * days * party - LEG_ALLOWANCE_INR * 5 * days;
-    perDayCap = Math.max(0, pool / days / party);
-  }
+  const tripCap = activityCapPerPerson(c, seed);
+  const perDayCap = tripCap === null ? null : tripCap / days;
   const plan = perDayCap !== null && perDayCap < 350 ? TIGHT_DAY : FULL_DAY;
 
   const used = new Set<string>();
+  const must = mustVisitPlace(c, seed);
+  const mustSlot = must ? slotFor(must) : null;
+  if (must) used.add(must.id);
   const byDay: ActivityDraft[][] = [];
   for (let day = 1; day <= days; day++) {
     const acts: ActivityDraft[] = [];
     let prev = stayLandmark;
     let remaining = perDayCap;
     const dayTags = new Set<string>();
-    for (const sp of plan) {
-      const pick = pickPlace(seed, sp, { used, tags, dayTags, prev, remaining });
+    const dayPlan = day === 1 && must && mustSlot
+      ? [...plan.filter((sp) => sp.slot !== mustSlot), { slot: mustSlot, kind: must.kind as "visit" | "food" }]
+          .sort((a, b) => FULL_DAY.findIndex((x) => x.slot === a.slot) - FULL_DAY.findIndex((x) => x.slot === b.slot))
+      : plan;
+    for (const sp of dayPlan) {
+      const pick = day === 1 && must && sp.slot === mustSlot
+        ? must
+        : pickPlace(seed, sp, { used, tags, dayTags, prev, remaining, stay: stayLandmark });
       if (!pick) continue;
       used.add(pick.id);
       pick.interests.forEach((t) => dayTags.add(t));
@@ -226,7 +262,7 @@ export function templateItems(c: Constraints, seed: PlannerSeed): ItineraryItem[
 function pickPlace(
   seed: PlannerSeed,
   sp: SlotPlan,
-  ctx: { used: Set<string>; tags: Set<string>; dayTags: Set<string>; prev: PlannerLandmark | undefined; remaining: number | null },
+  ctx: { used: Set<string>; tags: Set<string>; dayTags: Set<string>; prev: PlannerLandmark | undefined; remaining: number | null; stay: PlannerLandmark | undefined },
 ): PlannerPlace | null {
   const pool = seed.places.filter((p) => p.kind !== "stay" && !ctx.used.has(p.id));
   if (pool.length === 0) return null;
@@ -240,7 +276,9 @@ function pickPlace(
     s += Math.min(matches, 2) * 15;
     s -= p.interests.filter((t) => ctx.dayTags.has(t)).length * 4; // variety within a day
     const lm = seed.landmark(p.landmarkId);
+    // Stay near the previous stop and near the stay, so a day doesn't cross the city.
     if (lm && ctx.prev) s -= Math.min(haversineKm(ctx.prev, lm), 25) * 1.5;
+    if (lm && ctx.stay) s -= Math.min(haversineKm(ctx.stay, lm), 25) * 1.5;
     if (ctx.remaining !== null) {
       s -= Math.max(0, p.costInr - ctx.remaining) / 10 + p.costInr / 50;
     } else {

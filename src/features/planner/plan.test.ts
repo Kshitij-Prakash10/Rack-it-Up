@@ -59,10 +59,10 @@ describe("buildPlan (template fallback)", () => {
 
   it("auto-fits an over-budget airport plan and reports the changed rides", async () => {
     const { constraints } = await parseRequest({ text: AIRPORT_HERO, city: null });
-    const { itinerary } = await buildPlan({ ...constraints, budgetInr: 2900 });
-    expect(itinerary.totals.totalInr).toBeLessThanOrEqual(2900);
+    const { itinerary } = await buildPlan({ ...constraints, budgetInr: 2700 });
+    expect(itinerary.totals.totalInr).toBeLessThanOrEqual(2700);
     expect(itinerary.withinBudget).toBe(true);
-    expect(itinerary.warnings).toContainEqual(expect.stringMatching(/Adjusted \d+ rides? to fit your ₹2,900 budget\./));
+    expect(itinerary.warnings).toContainEqual(expect.stringMatching(/Adjusted \d+ rides? to fit your ₹2,700 budget\./));
   });
 
   it("reports the floor when cheaper legs still cannot fit the budget", async () => {
