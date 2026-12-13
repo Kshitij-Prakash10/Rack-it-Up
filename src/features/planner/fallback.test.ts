@@ -61,6 +61,17 @@ describe("fallback pieces", () => {
     expect(parseBudget("at 10 pm for 3 days")).toBeNull();
     expect(fallbackParse("3,000 rs ka budget").budgetInr).toBe(3000);
     expect(fallbackParse("₹1,800 max").budgetInr).toBe(1800);
+    expect(fallbackParse("2000 mein").budgetInr).toBe(2000);
+    expect(fallbackParse("3 friends, 3k each")).toMatchObject({ budgetInr: 12000, partySize: 4 });
+    expect(fallbackParse("बजट 3000, रात को सुरक्षित यात्रा")).toMatchObject({ budgetInr: 3000, safety: "high", language: "hi" });
+    expect(fallbackParse("बजट ३,०००").budgetInr).toBe(3000);
+  });
+
+  it("requires explicit women-only context", () => {
+    expect(fallbackParse("hum 3 ladkiyan weekend pe jayenge").womenOnlyCompanions).toBe(false);
+    expect(fallbackParse("I'm a girl and need a ride").womenOnlyCompanions).toBe(false);
+    expect(fallbackParse("I prefer riding with women").womenOnlyCompanions).toBe(true);
+    expect(fallbackParse("sirf ladkiyan, please").womenOnlyCompanions).toBe(true);
   });
 
   it("time", () => {

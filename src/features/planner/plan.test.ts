@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { PlanResponse, RebudgetResponse } from "@/lib/schemas";
+import { PlanResponse, RebudgetResponse, type LlmItineraryDraft } from "@/lib/schemas";
 
 const generateStructured = vi.fn();
 vi.mock("@/lib/ai/client", () => ({
@@ -7,9 +7,11 @@ vi.mock("@/lib/ai/client", () => ({
   generateReason: async () => null,
 }));
 
-const { buildPlan } = await import("./plan");
+const { buildPlan, finalizeDraft, seedFor } = await import("./plan");
 const { parseRequest } = await import("./parse");
 const { rebudget } = await import("./rebudget");
+const { defaultAlternatives } = await import("./alternatives");
+const AIRPORT_HERO = "Airport se Indiranagar hostel raat 10 baje, 2 din Bangalore ghoomna hai, budget 3000, safe travel chahiye";
 
 async function priyaPlan() {
   const { constraints } = await parseRequest({ text: "Kal Bangalore ghoomna hai, budget 3000, raat ko safe travel chahiye", city: null });
@@ -33,10 +35,49 @@ describe("buildPlan (template fallback)", () => {
     expect(it.totals.totalInr).toBe(acts + transport);
     expect(it.totals.co2g).toBe(it.legs.reduce((s, l) => s + l.co2g, 0));
     expect(it.totals.co2AllCabG).toBeGreaterThanOrEqual(it.totals.co2g);
-    expect(it.withinBudget).toBe(it.totals.totalInr <= 3300);
+    expect(it.withinBudget).toBe(it.totals.totalInr <= 3000);
     expect(it.legs.length).toBeGreaterThan(0);
     // night legs with safety high: no bus, no >500 m walk segment
     for (const l of it.legs.filter((x) => x.departAt >= "21:00")) expect(l.chosenMode).not.toBe("bus");
+  });
+
+  it("opens the airport hero at or below ₹3,000 with consistent alternative prices", async () => {
+    const { constraints } = await parseRequest({ text: AIRPORT_HERO, city: null });
+    const { itinerary, source } = await buildPlan(constraints);
+    expect(source).toBe("fallback");
+    expect(itinerary.legs[0]).toMatchObject({ day: 1, fromLandmarkId: "blr_airport", toLandmarkId: "indiranagar", departAt: "22:00" });
+    expect(itinerary.totals.totalInr).toBeLessThanOrEqual(3000);
+    expect(itinerary.withinBudget).toBe(true);
+    for (const leg of itinerary.legs) {
+      const options = defaultAlternatives(leg, { city: itinerary.city, partySize: constraints.partySize });
+      expect(options.find((option) => option.optionId === leg.chosenOptionId)?.costInr).toBe(leg.costInr);
+    }
+    expect(rebudget({ itinerary, newBudgetInr: 3000, preference: constraints.preference })).toEqual({
+      itinerary, diff: [], savedInr: 0, feasible: true,
+    });
+  });
+
+  it("auto-fits an over-budget airport plan and reports the changed rides", async () => {
+    const { constraints } = await parseRequest({ text: AIRPORT_HERO, city: null });
+    const { itinerary } = await buildPlan({ ...constraints, budgetInr: 2900 });
+    expect(itinerary.totals.totalInr).toBeLessThanOrEqual(2900);
+    expect(itinerary.withinBudget).toBe(true);
+    expect(itinerary.warnings).toContainEqual(expect.stringMatching(/Adjusted \d+ rides? to fit your ₹2,900 budget\./));
+  });
+
+  it("reports the floor when cheaper legs still cannot fit the budget", async () => {
+    const { constraints } = await parseRequest({ text: AIRPORT_HERO, city: null });
+    const { itinerary } = await buildPlan({ ...constraints, budgetInr: 1800 });
+    expect(itinerary.withinBudget).toBe(false);
+    expect(itinerary.warnings).toContainEqual(expect.stringMatching(/over your ₹1800 budget/));
+  });
+
+  it("normalises a zero budget and warns when the start landmark is missing", async () => {
+    const { constraints } = await parseRequest({ text: "1 day in Bangalore", city: null });
+    const { itinerary } = await buildPlan({ ...constraints, budgetInr: 0, originLandmarkId: "nowhere" });
+    expect(itinerary.budgetInr).toBeNull();
+    expect(itinerary.withinBudget).toBe(true);
+    expect(itinerary.warnings).toContain("Couldn't find that start point; planned from your stay");
   });
 
   it("party size multiplies activities; legs connect consecutive landmarks", async () => {
@@ -61,7 +102,7 @@ describe("buildPlan (template fallback)", () => {
     expect(performance.now() - t0).toBeLessThan(50);
     expect(RebudgetResponse.safeParse(r).success).toBe(true);
     expect(r.itinerary.totals.totalInr).toBeLessThanOrEqual(itinerary.totals.totalInr);
-    expect(r.savedInr).toBe(-r.diff.reduce((s, d) => s + d.deltaInr, 0));
+    expect(r.savedInr).toBe(r.diff.reduce((s, d) => s - d.deltaInr, 0));
     expect(r.savedInr).toBe(itinerary.totals.totalInr - r.itinerary.totals.totalInr);
   });
 });
@@ -90,6 +131,15 @@ describe("buildPlan (LLM draft)", () => {
     expect(r.itinerary.items.at(-1)!.kind).toBe("stay");
     const lalbagh = r.itinerary.items.find((i) => i.placeLandmarkId === "lalbagh")!;
     expect(lalbagh.estCostInr).toBe(30);
+    expect(lalbagh.note).toBe("Go early");
+  });
+
+  it.each(["Costs 50 rupees", "Costs ₹ fifty", "Walk for ५ minutes", "This route is SaFe", "Safest pick", "Verified hours", "Guaranteed entry", "See live prices"])("drops unsupported notes: %s", async (note) => {
+    generateStructured.mockReset().mockResolvedValue(null);
+    const { constraints } = await parseRequest({ text: "1 day in Bangalore", city: null });
+    const draft: LlmItineraryDraft = { items: [{ day: 1, order: 1, timeSlot: "morning_peak", title: "Lalbagh", placeLandmarkId: "lalbagh", kind: "visit", estCostInr: 0, note }] };
+    const days = finalizeDraft(draft, constraints, seedFor(constraints.city));
+    expect(days?.[0][0].note).toBeNull();
   });
 
   it("falls back to the template when a day is empty after validation", async () => {

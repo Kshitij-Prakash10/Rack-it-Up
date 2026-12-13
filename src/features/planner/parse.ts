@@ -19,12 +19,12 @@ Rules:
 - womenOnlyCompanions: true only if the user asks for women/girls-only companions.
 
 Examples:
-Message: "Kal Bangalore ghoomna hai, budget 3000, raat ko safe travel chahiye"
-JSON: {"city":"bengaluru","originText":null,"destinationText":null,"originLandmarkId":null,"destinationLandmarkId":null,"days":2,"budgetInr":3000,"partySize":1,"departAt":null,"timeSlot":"night","preference":"balanced","safety":"high","language":"hinglish","interests":[],"womenOnlyCompanions":false}
+Message: "Airport se Indiranagar hostel raat 10 baje, 2 din Bangalore ghoomna hai, budget 3000, safe travel chahiye"
+JSON: {"city":"bengaluru","originText":"airport","destinationText":"indiranagar hostel","originLandmarkId":null,"destinationLandmarkId":null,"days":2,"budgetInr":3000,"partySize":1,"departAt":"22:00","timeSlot":"night","preference":"balanced","safety":"high","language":"hinglish","interests":[],"womenOnlyCompanions":false}
 Message: "Airport to Indiranagar hostel at 10 pm, cheapest safe option"
 JSON: {"city":"bengaluru","originText":"airport","destinationText":"indiranagar hostel","originLandmarkId":null,"destinationLandmarkId":null,"days":1,"budgetInr":null,"partySize":1,"departAt":"22:00","timeSlot":"night","preference":"cheapest","safety":"high","language":"en","interests":[],"womenOnlyCompanions":false}
 Message: "hum 3 ladkiyan weekend pe jayenge, ₹5k, khana aur shopping, majestic se shuru"
-JSON: {"city":"bengaluru","originText":"majestic","destinationText":null,"originLandmarkId":null,"destinationLandmarkId":null,"days":2,"budgetInr":5000,"partySize":3,"departAt":null,"timeSlot":null,"preference":"balanced","safety":"standard","language":"hinglish","interests":["food","shopping"],"womenOnlyCompanions":true}`;
+JSON: {"city":"bengaluru","originText":"majestic","destinationText":null,"originLandmarkId":null,"destinationLandmarkId":null,"days":2,"budgetInr":5000,"partySize":3,"departAt":null,"timeSlot":null,"preference":"balanced","safety":"standard","language":"hinglish","interests":["food","shopping"],"womenOnlyCompanions":false}`;
 
 const GENERIC_WORDS = new Set(["the", "a", "my", "near", "area", "hostel", "hotel", "pg", "side", "wala", "wali", "stop"]);
 
