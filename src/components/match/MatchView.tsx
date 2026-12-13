@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { CAPACITY, computeSplit } from "@/features/matcher/split";
 import type { AgeBand, Gender, MatchRequestInput, MatchResponse, Split, TravelStyle, Vehicle } from "@/lib/schemas";
+import { useI18n } from "@/i18n/client";
+import type { Messages } from "@/i18n/messages";
 import { errorMessage, isAbort, postJson } from "../api";
 import { useLandmarks } from "../landmarks";
 import { fieldLabel, inputCls, LegPicker, Segmented, Toggle } from "../LegPicker";
@@ -17,26 +19,21 @@ const AGE_BANDS: ReadonlyArray<{ value: AgeBand; label: string }> = [
   { value: "26-30", label: "26–30" },
   { value: "31+", label: "31+" },
 ];
-const GENDERS: ReadonlyArray<{ value: Gender; label: string }> = [
-  { value: "woman", label: "Woman" },
-  { value: "man", label: "Man" },
-  { value: "nonbinary", label: "Non-binary" },
-];
-const VEHICLES: ReadonlyArray<{ value: Vehicle; label: string }> = [
-  { value: "cab", label: "🚕 Cab" },
-  { value: "auto", label: "🛺 Auto" },
-];
+const GENDERS: ReadonlyArray<Gender> = ["woman", "man", "nonbinary"];
+const VEHICLES: ReadonlyArray<Vehicle> = ["cab", "auto"];
 const STYLES: TravelStyle[] = ["budget", "explorer", "relaxed", "foodie", "culture"];
 
-function compareToSolo({ perHeadMinInr, perHeadMaxInr, bestSoloInr }: Split) {
-  if (perHeadMaxInr < bestSoloInr) return "Splitting costs less across the estimated range.";
-  if (perHeadMinInr > bestSoloInr) return "The solo estimate is lower.";
-  if (perHeadMinInr === perHeadMaxInr) return "Both estimates are equal.";
-  return "The range includes the solo estimate. Savings depend on the final fare.";
+function compareToSolo({ perHeadMinInr, perHeadMaxInr, bestSoloInr }: Split, m: Messages["match"]) {
+  if (perHeadMaxInr < bestSoloInr) return m.cheaper;
+  if (perHeadMinInr > bestSoloInr) return m.soloLower;
+  if (perHeadMinInr === perHeadMaxInr) return m.equal;
+  return m.straddle;
 }
 
 export function MatchView({ initial }: { initial: { from: string; to: string; at: string } }) {
   const { landmarks, nameOf, byId } = useLandmarks();
+  const { t } = useI18n();
+  const m = t.match;
   const [from, setFrom] = useState(initial.from);
   const [to, setTo] = useState(initial.to);
   const [at, setAt] = useState(initial.at);
@@ -79,7 +76,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
   async function find() {
     clearResults();
     if (from === to) {
-      setError("Pick two different places.");
+      setError(t.common.samePlace);
       setLoading(false);
       return;
     }
@@ -142,13 +139,13 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
   // The split seats you plus as many top companions as the vehicle holds.
   const seatsForOthers = split ? split.riders - 1 : 0;
   const fitNote = split && companions.length > seatsForOthers
-    ? `Top ${seatsForOthers} fit ${split.vehicle === "auto" ? "an auto" : "a cab"} with you (${CAPACITY[split.vehicle]} seats), so the split is for ${split.riders} riders.`
+    ? m.fit(seatsForOthers, split.vehicle, CAPACITY[split.vehicle], split.riders)
     : null;
   const fromL = data ? byId(data.from) : undefined;
   const meetingPoint = fromL?.publicPickup
-    ? `the official pickup point at ${fromL.name}`
+    ? m.pickupOfficial(fromL.name)
     : data
-        ? `a busy, well-lit public spot at ${nameOf(data.from)} — a metro entrance, mall gate or official pickup bay`
+        ? m.pickupPublic(nameOf(data.from))
         : "";
 
   async function share() {
@@ -156,11 +153,11 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
     clearShare();
     const version = shareVersion.current;
     const fare = formatInrRange(split.perHeadMinInr, split.perHeadMaxInr);
-    const text = `SmartJourney AI demo estimate with fictional profiles. ${nameOf(data.from)} → ${nameOf(data.to)} at ${data.at}. If ${split.riders} riders split the ${split.vehicle} fare, each would pay about ${fare}.`;
+    const text = m.shareText(nameOf(data.from), nameOf(data.to), data.at, split.riders, t.modes[split.vehicle], fare);
     if (typeof navigator.share === "function") {
       try {
-        await navigator.share({ title: "Demo fare estimate", text });
-        if (version === shareVersion.current) setShareNote("Demo estimate shared.");
+        await navigator.share({ title: m.shareTitle, text });
+        if (version === shareVersion.current) setShareNote(m.shared);
         return;
       } catch (e) {
         if (version !== shareVersion.current || isAbort(e)) return;
@@ -168,7 +165,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
     }
     try {
       await navigator.clipboard.writeText(text);
-      if (version === shareVersion.current) setShareNote("Demo estimate copied.");
+      if (version === shareVersion.current) setShareNote(m.copied);
     } catch {
       if (version === shareVersion.current) setShareNote(text);
     }
@@ -185,11 +182,11 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-4xl font-extrabold sm:text-5xl">Match</h1>
-          <p className="mt-2 max-w-xl text-ink-soft">Find students on the same route around the same time and split an auto or cab.</p>
+          <h1 className="text-4xl font-extrabold sm:text-5xl">{m.title}</h1>
+          <p className="mt-2 max-w-xl text-ink-soft">{m.lede}</p>
         </div>
         <Badge tone="auto" className="text-sm">
-          Demo data — fictional profiles
+          {m.demo}
         </Badge>
       </div>
 
@@ -202,7 +199,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
         }}
       >
         <Card className="space-y-4 p-4">
-          <h2 className="text-lg font-bold">Your ride</h2>
+          <h2 className="text-lg font-bold">{m.yourRide}</h2>
           <LegPicker
             from={from}
             to={to}
@@ -216,36 +213,36 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
           />
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
-              <span className={fieldLabel}>Leave at</span>
+              <span className={fieldLabel}>{t.common.leaveAt}</span>
               <input type="time" className={inputCls} value={at} required onChange={(e) => setAt(e.target.value)} />
             </label>
             <label className="block">
-              <span className={fieldLabel}>Within ± minutes</span>
+              <span className={fieldLabel}>{m.within}</span>
               <select className={inputCls} value={windowMinutes} onChange={(e) => setWindowMinutes(Number(e.target.value))}>
                 {[10, 15, 20, 30, 45, 60].map((n) => (
                   <option key={n} value={n}>
-                    {n} min
+                    {m.minutes(n)}
                   </option>
                 ))}
               </select>
             </label>
           </div>
-          <Segmented label="Share a" value={vehicle} options={VEHICLES} onChange={setVehicle} />
+          <Segmented label={m.shareA} value={vehicle} options={VEHICLES.map((value) => ({ value, label: m.vehicles[value] }))} onChange={setVehicle} />
         </Card>
 
         <Card className="space-y-4 p-4">
-          <h2 className="text-lg font-bold">About you</h2>
-          <p className="-mt-3 text-sm text-ink-soft">Used only to rank matches. In the real app, others would see only your first name and college.</p>
-          <Segmented label="Age" value={ageBand} options={AGE_BANDS} onChange={setAgeBand} />
-          <Segmented label="Gender" value={gender} options={GENDERS} onChange={setGender} />
+          <h2 className="text-lg font-bold">{m.aboutYou}</h2>
+          <p className="-mt-3 text-sm text-ink-soft">{m.aboutNote}</p>
+          <Segmented label={m.age} value={ageBand} options={AGE_BANDS} onChange={setAgeBand} />
+          <Segmented label={m.gender} value={gender} options={GENDERS.map((value) => ({ value, label: m.genders[value] }))} onChange={setGender} />
           <Toggle
-            label={gender === "woman" ? "Women only" : "Same gender only"}
-            hint="Only show people of your gender who also opted in"
+            label={gender === "woman" ? m.womenOnly : m.sameGender}
+            hint={m.genderHint}
             checked={sameGenderOnly}
             onChange={setSameGenderOnly}
           />
           <fieldset>
-            <legend className={fieldLabel}>Interests</legend>
+            <legend className={fieldLabel}>{m.interests}</legend>
             <div className="flex flex-wrap gap-1.5">
               {INTERESTS.map((i) => {
                 const on = interests.includes(i);
@@ -255,9 +252,9 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
                     type="button"
                     aria-pressed={on}
                     onClick={() => toggleInterest(i)}
-                    className={`rounded-full border px-3 py-1 text-sm font-medium capitalize transition-colors ${on ? "border-metro bg-metro text-white" : "border-line bg-card text-ink-soft hover:border-metro hover:text-metro"}`}
+                    className={`rounded-full border px-3 py-1 text-sm font-medium capitalize transition-colors ${on ? "border-metro bg-metro text-paper" : "border-line bg-card text-ink-soft hover:border-metro hover:text-metro"}`}
                   >
-                    {i}
+                    {m.interestNames[i] ?? i}
                   </button>
                 );
               })}
@@ -265,16 +262,16 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
           </fieldset>
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
-              <span className={fieldLabel}>Daily budget ₹</span>
-              <input type="number" inputMode="numeric" min={0} step={100} className={inputCls} value={budget} onChange={(e) => setBudget(e.target.value)} placeholder="Optional" />
+              <span className={fieldLabel}>{m.dailyBudget}</span>
+              <input type="number" inputMode="numeric" min={0} step={100} className={inputCls} value={budget} onChange={(e) => setBudget(e.target.value)} placeholder={m.optional} />
             </label>
             <label className="block">
-              <span className={fieldLabel}>Travel style</span>
+              <span className={fieldLabel}>{m.style}</span>
               <select className={`${inputCls} capitalize`} value={style} onChange={(e) => setStyle(e.target.value as TravelStyle | "")}>
-                <option value="">No preference</option>
+                <option value="">{m.noPreference}</option>
                 {STYLES.map((s) => (
                   <option key={s} value={s}>
-                    {s}
+                    {m.styles[s] ?? s}
                   </option>
                 ))}
               </select>
@@ -285,42 +282,40 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
         <div className="md:col-span-2">
           <Button type="submit" size="lg" disabled={loading} className="w-full sm:w-auto">
             {loading ? <Spinner /> : null}
-            Find ride partners
+            {m.find}
           </Button>
         </div>
       </form>
 
-      {error ? <ErrorState title="Couldn't find matches" message={error} onRetry={find} /> : null}
-      {loading && !res ? <SkeletonStack rows={3} label="Finding ride partners" /> : null}
+      {error ? <ErrorState title={m.error} message={error} onRetry={find} /> : null}
+      {loading && !res ? <SkeletonStack rows={3} label={m.finding} /> : null}
 
       {res && data ? (
         <div className="space-y-4">
           {split ? (
             <>
               <section className={`rounded-[22px] border-2 p-4 sm:p-5 ${cheaper ? "border-leaf bg-leaf-soft" : "border-line bg-card"}`} aria-labelledby="split-heading">
-                <p className="text-sm text-ink-soft">
-                  {nameOf(data.from)} → {nameOf(data.to)} at {data.at}
-                </p>
+                <p className="text-sm text-ink-soft">{t.common.at(nameOf(data.from), nameOf(data.to), data.at)}</p>
                 <div className="mt-1 flex flex-wrap items-end justify-between gap-3">
                   <div>
                     <h2 id="split-heading" className="text-lg font-bold">
-                      Estimated {split.vehicle} fare for {split.riders} riders
+                      {m.fare(t.modes[split.vehicle], split.riders)}
                     </h2>
                     <p className="font-display text-4xl font-extrabold leading-tight">
                       {formatInrRange(split.perHeadMinInr, split.perHeadMaxInr)}
-                      <span className="text-lg font-semibold text-ink-soft"> each</span>
+                      <span className="text-lg font-semibold text-ink-soft">{m.each}</span>
                     </p>
                     <p className="text-sm text-ink-soft">
-                      Total fare {formatInrRange(split.totalFareMinInr, split.totalFareMaxInr)} <span className="rounded bg-auto/40 px-1 text-ink">~₹ est.</span>
+                      {m.totalFare(formatInrRange(split.totalFareMinInr, split.totalFareMaxInr))} <span className="rounded bg-auto/40 px-1 text-ink">{t.common.est}</span>
                     </p>
                   </div>
                   <div className="rounded-2xl bg-card/80 px-3 py-2 text-sm">
-                    <p className="text-ink-soft">Solo estimate</p>
+                    <p className="text-ink-soft">{m.solo}</p>
                     <p className="font-semibold">
                       {split.bestSoloOptionLabel}: {formatInr(split.bestSoloInr)}
                     </p>
                     <p className={`mt-0.5 font-semibold ${cheaper ? "text-leaf" : "text-ink-soft"}`}>
-                      {compareToSolo(split)}
+                      {compareToSolo(split, m)}
                     </p>
                   </div>
                 </div>
@@ -328,7 +323,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
 
               <div role="status">
                 <h2 className="text-xl font-extrabold">
-                  {companions.length} {companions.length === 1 ? "student" : "students"} on your route
+                  {m.onRoute(companions.length)}
                 </h2>
                 {fitNote ? <p className="text-sm text-ink-soft">{fitNote}</p> : null}
               </div>
@@ -340,8 +335,8 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
             </>
           ) : (
             <Card className="p-5 text-center">
-              <p role="status" className="font-semibold">No available demo profiles on this route within ±{windowMinutes} min.</p>
-              <p className="mt-1 text-sm text-ink-soft">Widen the time window, try a nearby landmark, or turn off the same-gender filter.</p>
+              <p role="status" className="font-semibold">{m.nobody(windowMinutes)}</p>
+              <p className="mt-1 text-sm text-ink-soft">{m.nobodyHint}</p>
             </Card>
           )}
 
@@ -352,12 +347,11 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
           ) : null}
 
           <div className="rounded-[18px] border border-line bg-card px-4 py-3 text-sm leading-relaxed text-ink-soft">
-            <p className="font-semibold text-ink">Before you share a ride</p>
+            <p className="font-semibold text-ink">{m.before}</p>
             <ul className="mt-1 list-disc space-y-0.5 pl-5">
-              <li>Meet only at public pickup points, never at a home or hostel room.</li>
-              <li>Demo requests stay on this screen. Contact details stay hidden.</li>
-              <li>Profiles are not ID-checked. Share your trip with someone you trust and use your own judgement.</li>
-              <li>These profiles are demo data — fictional people.</li>
+              {m.rules.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
             </ul>
           </div>
         </div>
