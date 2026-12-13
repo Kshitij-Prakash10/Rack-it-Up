@@ -3,8 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createClient } from "@libsql/client";
-import { expect, it, vi } from "vitest";
-import { createAccount, findAccountForSession, initializeAccounts, loginAccount, revokeAccountSession } from "./store";
+import { afterEach, expect, it, vi } from "vitest";
+import { accountsEnabled, createAccount, findAccountForSession, initializeAccounts, loginAccount, revokeAccountSession } from "./store";
 
 vi.mock("server-only", () => ({}));
 
@@ -43,4 +43,23 @@ it("persists accounts and uses revocable, expiring sessions", async () => {
     db.close();
     await rm(directory, { recursive: true, force: true });
   }
+});
+
+afterEach(() => vi.unstubAllEnvs());
+
+function stubDbEnv(env: Record<string, string>) {
+  for (const k of ["AUTH_DATABASE_URL", "AUTH_DATABASE_TOKEN", "TURSO_DATABASE_URL", "TURSO_AUTH_TOKEN", "VERCEL"]) vi.stubEnv(k, env[k] ?? "");
+}
+
+it("enables accounts from AUTH_* or Turso integration TURSO_* env names", () => {
+  stubDbEnv({});
+  expect(accountsEnabled()).toBe(false);
+  stubDbEnv({ TURSO_DATABASE_URL: "libsql://sample.turso.io", TURSO_AUTH_TOKEN: "sample" });
+  expect(accountsEnabled()).toBe(true);
+  stubDbEnv({ TURSO_DATABASE_URL: "libsql://sample.turso.io" });
+  expect(accountsEnabled()).toBe(false);
+  stubDbEnv({ AUTH_DATABASE_URL: "libsql://sample.turso.io", TURSO_AUTH_TOKEN: "sample" });
+  expect(accountsEnabled()).toBe(true);
+  stubDbEnv({ AUTH_DATABASE_URL: "file:./sample.db", TURSO_DATABASE_URL: "libsql://sample.turso.io", TURSO_AUTH_TOKEN: "sample", VERCEL: "1" });
+  expect(accountsEnabled()).toBe(false);
 });
