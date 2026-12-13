@@ -145,6 +145,8 @@ Sources: [docs/DATA.md](docs/DATA.md).
 | C: Data/maps | _TBD_ |
 | D: Pitch/demo | _TBD_ |
 
+**AI contributor** · OpenAI Codex assisted with the Wave 1 audit fixes and verification.
+
 Data and services: © OpenStreetMap contributors (OSRM, openrouteservice, Nominatim, Photon, Overpass, map tiles) · Weather by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) · Map tiles: OpenFreeMap / OSM · Fare and emission sources are listed in [docs/DATA.md](docs/DATA.md).
 
 License: _TBD_
