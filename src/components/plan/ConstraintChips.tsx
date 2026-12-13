@@ -60,11 +60,12 @@ export function ConstraintChips({
         type="button"
         role="switch"
         aria-checked={value.safety === "high"}
+        aria-describedby="plan-night-rules"
         onClick={() => set("safety", value.safety === "high" ? "standard" : "high")}
         className={`${chip} font-semibold ${value.safety === "high" ? "border-leaf bg-leaf-soft text-leaf" : "text-ink-soft"}`}
       >
         <span aria-hidden>{value.safety === "high" ? "🌙" : "○"}</span>
-        Night-safety {value.safety === "high" ? "on" : "off"}
+        Night rules {value.safety === "high" ? "on" : "off"}
       </button>
 
       <label className={chip}>
@@ -83,7 +84,7 @@ export function ConstraintChips({
         <select className="rounded-md bg-paper px-1 py-0.5 font-semibold capitalize" value={value.preference} onChange={(e) => set("preference", e.target.value as Preference)}>
           {PREFS.map((p) => (
             <option key={p} value={p}>
-              {p}
+              {p === "safest" ? "Safety first" : p}
             </option>
           ))}
         </select>
@@ -107,6 +108,9 @@ export function ConstraintChips({
           {i}
         </span>
       ))}
+      <p id="plan-night-rules" className="basis-full text-xs text-ink-soft">
+        Night rules after 21:00: long walks and late buses rank lower
+      </p>
       {value.budgetInr !== null ? <span className="sr-only">Budget {formatInr(value.budgetInr)}</span> : null}
     </div>
   );

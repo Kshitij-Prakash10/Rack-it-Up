@@ -4,11 +4,14 @@ import { useEffect, useRef } from "react";
 import type { Itinerary, RebudgetResponse } from "@/lib/schemas";
 import { Badge, Card } from "../ui";
 import { formatCo2, formatInr, formatMinutes } from "../format";
-import { budgetStatus, budgetUsedPct, groupLabel, type BudgetStatus } from "./budget";
+import { budgetSliderRange, budgetStatus, budgetUsedPct, groupLabel, type BudgetStatus } from "./budget";
 
 export function TotalsCard({ itinerary, budget, partySize }: { itinerary: Itinerary; budget: number | null; partySize: number }) {
-  const { totals, warnings } = itinerary;
+  const { totals } = itinerary;
   const status = budgetStatus(totals.totalInr, budget);
+  const warnings = status.kind === "none"
+    ? itinerary.warnings.filter((warning) => !warning.includes("lower the budget slider"))
+    : itinerary.warnings;
   const pct = budgetUsedPct(totals.totalInr, budget);
   const over = status.kind === "over";
   return (
@@ -105,9 +108,7 @@ export function BudgetSlider({
   onCommit: (v: number) => void;
   busy: boolean;
 }) {
-  const step = base >= 2000 ? 100 : 50;
-  const min = Math.max(step, Math.round((base * 0.3) / step) * step);
-  const max = Math.max(min + step, Math.round((base * 1.5) / step) * step);
+  const { min, max, step } = budgetSliderRange(base);
   const keyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => clearTimeout(keyTimer.current ?? undefined), []);
   const commit = (e: { currentTarget: HTMLInputElement }) => {
@@ -127,12 +128,13 @@ export function BudgetSlider({
       <input
         id="budget-range"
         type="range"
-        className="budget-range mt-3 w-full"
+        className="budget-range mt-3 w-full focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-metro"
         min={min}
         max={max}
         step={step}
         value={value}
         aria-busy={busy}
+        aria-valuetext={formatInr(value)}
         onChange={(e) => onInput(Number(e.target.value))}
         onPointerUp={commit}
         onKeyUp={(e) => {
