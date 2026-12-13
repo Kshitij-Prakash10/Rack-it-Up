@@ -33,6 +33,16 @@ async function heroItinerary(ip: string) {
   return PlanResponse.parse(await response.json()).itinerary;
 }
 
+it.each([
+  { city: "delhi", originText: null },
+  { city: "bengaluru", originText: "Yelahanka railway station" },
+])("rejects unsupported locations without substituting another route", async (location) => {
+  const constraints = { ...fixtures[2].constraints, ...location, originLandmarkId: null };
+  const response = await post(plan, { constraints }, "192.0.2.40");
+  expect(response.status).toBe(400);
+  expect(await response.json()).toMatchObject({ error: { code: "unsupported_location" } });
+});
+
 it("validates rebudget limits in the standard error shape", async () => {
   const ip = "192.0.2.1";
   const itinerary = await heroItinerary(ip);

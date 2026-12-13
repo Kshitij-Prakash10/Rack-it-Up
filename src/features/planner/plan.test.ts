@@ -88,11 +88,29 @@ describe("buildPlan (template fallback)", () => {
     for (const l of r.itinerary.legs) expect(l.fromLandmarkId).not.toBe(l.toLandmarkId);
   });
 
-  it("delhi (no seed) falls back to a Bengaluru plan with a warning", async () => {
+  it("rejects an unsupported city before drafting an itinerary", async () => {
     const { constraints } = await parseRequest({ text: "Delhi 1 day trip", city: null });
-    const r = await buildPlan(constraints);
-    expect(r.itinerary.city).toBe("bengaluru");
-    expect(r.itinerary.warnings.join(" ")).toMatch(/delhi/i);
+    generateStructured.mockClear();
+    await expect(buildPlan(constraints)).rejects.toThrow(/don't have route and place data for Delhi/);
+    expect(generateStructured).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["Whitefield to Bengaluru Airport at 8 am", "whitefield", "blr_airport", "08:00"],
+    ["Indiranagar to Cubbon Park at 9 am", "indiranagar", "cubbon_park", "09:00"],
+  ])("plans the requested direct leg for %s", async (text, fromLandmarkId, toLandmarkId, departAt) => {
+    const { constraints } = await parseRequest({ text, city: null });
+    const { itinerary } = PlanResponse.parse(await buildPlan(constraints));
+    expect(itinerary.items.map((item) => item.placeLandmarkId)).toEqual([fromLandmarkId, toLandmarkId]);
+    expect(itinerary.legs).toHaveLength(1);
+    expect(itinerary.legs[0]).toMatchObject({ fromLandmarkId, toLandmarkId, departAt });
+  });
+
+  it("preserves the explicit start and the airport destination in a sightseeing itinerary", async () => {
+    const { constraints } = await parseRequest({ text: "Whitefield to Bengaluru Airport, 2 days, food and history", city: null });
+    const { itinerary } = await buildPlan(constraints);
+    expect(itinerary.legs[0].fromLandmarkId).toBe("whitefield");
+    expect(itinerary.legs.at(-1)?.toLandmarkId).toBe("blr_airport");
   });
 
   it("rebudget on the real plan: lowering never increases cost, < 50 ms", async () => {
