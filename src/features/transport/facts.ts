@@ -15,6 +15,7 @@ export interface FactsContext {
 }
 
 export const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+export const walkKm = (o: Pick<TransportOption, "walkMeters">) => `${(o.walkMeters / 1000).toFixed(1)} km`;
 
 export function formatCost(o: Pick<TransportOption, "costMinInr" | "costMaxInr" | "costEstimated">): string {
   const range = o.costMinInr === o.costMaxInr ? inr(o.costMinInr) : `${inr(o.costMinInr)}–${inr(o.costMaxInr)}`;
@@ -52,9 +53,9 @@ export function buildFacts(options: TransportOption[], ctx: FactsContext): strin
     facts.push(`runner-up: ${runner.label} is ${time} and ${cost} than ${best.label}`);
   }
   if (ctx.night) {
-    const longWalks = options.filter((o) => o.penalties.nightWalk > 0 && o.id !== best.id);
-    for (const o of longWalks) facts.push(`night: ${o.label} needs ${o.walkMeters} m of walking after dark, so it ranks lower`);
-    const nightBus = options.filter((o) => o.penalties.nightBus > 0);
+    const longWalks = options.filter((o) => !o.excluded && o.penalties.nightWalk > 0 && o.id !== best.id);
+    for (const o of longWalks) facts.push(`night: ${o.label} needs ${walkKm(o)} of walking after dark, so it ranks lower`);
+    const nightBus = options.filter((o) => !o.excluded && o.penalties.nightBus > 0);
     for (const o of nightBus) facts.push(`night: ${o.label} runs less often late, so waits are longer`);
   }
   const road = options.find((o) => o.trafficMultiplier > 1);

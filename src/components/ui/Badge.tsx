@@ -34,10 +34,14 @@ export function EstBadge({ title = "Estimated — not an official fare" }: { tit
 /** Shown when the server answered from rules / fixtures instead of the AI model. */
 export function OfflineBadge({ source }: { source?: string | null }) {
   if (source && source !== "fallback" && source !== "fixture") return null;
+  const fixture = source === "fixture";
   return (
-    <Badge tone="neutral" title="The AI model didn't answer, so rule-based logic produced this. All numbers are still computed in code.">
+    <Badge
+      tone="neutral"
+      title={fixture ? "Answered from a saved example; no AI call" : "Answered using rules. All numbers are computed in code."}
+    >
       <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-ink-soft" />
-      AI offline — rule-based mode
+      {fixture ? "Demo mode — cached answer" : "AI offline — rule-based mode"}
     </Badge>
   );
 }

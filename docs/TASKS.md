@@ -53,12 +53,14 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 - [ ] **T13 Warm routing cache** · C · deps: T10, T12 · 45m
   - `scripts/warm-cache.ts` stores car + foot routes for 10–20 demo OD pairs in `data/cache/osrm/bengaluru/`.
   - ✅ Files committed; app uses cache with network disabled.
+- [~] **T54 (audit) Deterministic offline routes and Bengaluru seed** · C · Warm-cache CLI, OSRM recovery, landmark and meal slot fixes.
 - [x] **T14 Fare functions** · C · deps: T08 · 1h
   - Pure `fares.ts`: auto (night multiplier), metro slab, bus estimate, cab band with surge ≤ 2.0.
   - ✅ Tests 1–4 from ARCHITECTURE §4.5 pass.
 - [x] **T15 Transport scorer** · C · deps: T09, T12, T14 · 3h
   - Pure `scorer.ts` + `facts.ts`: options incl. combos (bus + last-mile auto, metro + walk), min-max normalization, preference weights, night/rain penalties, exclusions, tie-break.
   - ✅ ≥8 Vitest tests (ARCHITECTURE §4.5 #5–8) green; ranks 5 modes for Airport → Indiranagar. **= M1 exit.**
+- [x] **T53 (audit) Transport night rules and reason accuracy** · C · #12 — scorer, fares, grounded explanations and input bounds, verified locally.
 - [x] **T16 AI client** · A · deps: T04 · 2.5h
   - `lib/ai/client.ts`: AI SDK `generateText` + `Output.object`; timeout; 1 retry (429/5xx/validation); fallback provider; fixture; `source` field; in-memory LRU.
   - ✅ With no keys set, returns fixture + `source: "fixture"`; with key, live result validated.
@@ -86,6 +88,7 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 - [x] **T23 Planner UI** · B · deps: T05, T22 · 3h
   - Constraint chips, day-by-day list, legs clickable → comparison card, totals, offline badge.
   - ✅ Hero steps 1–2 work end-to-end on prod. **= M2 exit.**
+- [x] **T50 Hero landing and Plan UI audit fixes** · B · #10 — Airport example, Compare context, estimate labels, demo badge, and budget slider.
 - [ ] **T24 Hero fixtures v1** · A · deps: T18, T19, T22 · 45m
   - Save schema-valid live responses for hero prompts to `data/fixtures/`.
   - ✅ Fixture validation test passes.
@@ -95,6 +98,8 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 - [x] **T25 Re-budget algorithm + route** · C (algo) + A (route) · deps: T15, T22 · 2.5h
   - Greedy downgrade/upgrade per ARCHITECTURE §3.4; diff entries; `/api/plan/rebudget` (no LLM).
   - ✅ Test: lower budget never raises cost; diff sums to `savedInr`; < 50 ms.
+- [~] **T52 audit · API guards and provider reliability** · A (@codex, 11:26 IST) · Harden rebudget and prompt inputs, add provider cool-down, and set response security headers.
+- [~] **Audit T51 Planner auto-fit and price consistency** · A · deps: Audit T54 · strict budget fit, shared offline pricing, and fallback parsing checks.
 - [x] **T26 Budget slider + diff UI** · B · deps: T23, T25 · 2h
   - Slider (debounced on release), animated leg swaps, diff banner "swapped cab → metro on day 2, saved ₹X".
   - ✅ ₹3,000 → ₹1,800 shows diff on prod.

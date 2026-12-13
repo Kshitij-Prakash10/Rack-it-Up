@@ -18,6 +18,15 @@ export function budgetStatus(totalInr: number, budgetInr: number | null): Budget
   return { kind: "over", overInr: total - budget };
 }
 
+/** Set the original slider value to the same step grid as the native range input. */
+export function budgetSliderRange(budget: number) {
+  const step = budget >= 2000 ? 100 : 50;
+  const min = Math.max(step, Math.round((budget * 0.3) / step) * step);
+  const max = Math.max(min + step, Math.round((budget * 1.5) / step) * step);
+  const initialValue = Math.max(min, Math.min(max, Math.round(budget / step) * step));
+  return { min, max, step, initialValue };
+}
+
 /** Share of the budget used, clamped to 0–100 for the progress bar; null without a budget. */
 export function budgetUsedPct(totalInr: number, budgetInr: number | null): number | null {
   if (budgetInr === null || budgetInr <= 0) return null;
