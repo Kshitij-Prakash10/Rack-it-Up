@@ -12,6 +12,8 @@ export interface LandmarkLite {
   lat: number | null;
   lon: number | null;
   publicPickup: boolean;
+  /** Missing in the offline fallback list (all Bengaluru). */
+  city?: string;
 }
 
 /** Hero landmark IDs (docs/INTERFACES.md) — used only if /api/landmarks is unavailable. */
@@ -35,7 +37,7 @@ let inflight: Promise<LandmarkLite[]> | null = null;
 
 function load(): Promise<LandmarkLite[]> {
   if (cache) return Promise.resolve(cache);
-  inflight ??= getJson<{ landmarks: LandmarkLite[] }>("/api/landmarks?city=bengaluru", { timeoutMs: 10_000 })
+  inflight ??= getJson<{ landmarks: LandmarkLite[] }>("/api/landmarks?city=all", { timeoutMs: 10_000 })
     .then((r) => {
       if (!Array.isArray(r.landmarks) || r.landmarks.length === 0) throw new Error("empty");
       cache = r.landmarks;
@@ -65,5 +67,7 @@ export function useLandmarks(): { landmarks: LandmarkLite[]; loading: boolean; o
 
   const byId = (id: string) => state.list.find((l) => l.id === id);
   const nameOf = (id: string) => byId(id)?.name ?? prettifyId(id);
-  return { landmarks: state.list, loading: state.loading, offline: state.offline, nameOf, byId };
+  // Pickers (Move, Match) work in Bengaluru; names resolve for every city's plan.
+  const pickable = state.list.filter((l) => (l.city ?? "bengaluru") === "bengaluru");
+  return { landmarks: pickable, loading: state.loading, offline: state.offline, nameOf, byId };
 }

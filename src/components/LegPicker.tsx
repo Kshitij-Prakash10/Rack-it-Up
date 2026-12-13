@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/i18n/client";
 import type { LandmarkLite } from "./landmarks";
 
 const selectCls =
@@ -41,9 +42,10 @@ export function LegPicker({
   onTo: (v: string) => void;
   landmarks: LandmarkLite[];
 }) {
+  const { t } = useI18n();
   return (
     <div className="grid grid-cols-[1fr_auto] items-end gap-2 sm:grid-cols-[1fr_auto_1fr]">
-      <LandmarkSelect id="leg-from" label="From" value={from} onChange={onFrom} landmarks={landmarks} className="col-span-2 sm:col-span-1" />
+      <LandmarkSelect id="leg-from" label={t.common.from} value={from} onChange={onFrom} landmarks={landmarks} className="col-span-2 sm:col-span-1" />
       <button
         type="button"
         onClick={() => {
@@ -51,12 +53,12 @@ export function LegPicker({
           onTo(from);
         }}
         className="col-start-2 row-start-2 mb-1 grid h-9 w-9 sm:col-start-auto sm:row-start-auto place-items-center rounded-full border border-line bg-card text-ink-soft hover:border-metro hover:text-metro"
-        aria-label="Swap from and to"
-        title="Swap"
+        aria-label={t.common.swap}
+        title={t.common.swapShort}
       >
         ⇄
       </button>
-      <LandmarkSelect id="leg-to" label="To" value={to} onChange={onTo} landmarks={landmarks} className="col-start-1 row-start-2 sm:col-start-auto sm:row-start-auto" />
+      <LandmarkSelect id="leg-to" label={t.common.to} value={to} onChange={onTo} landmarks={landmarks} className="col-start-1 row-start-2 sm:col-start-auto sm:row-start-auto" />
     </div>
   );
 }
@@ -86,7 +88,7 @@ export function Segmented<T extends string>({
             <label
               key={o.value}
               className={`cursor-pointer rounded-xl px-3 py-1.5 text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-metro ${
-                active ? "bg-ink text-white" : "text-ink-soft hover:bg-metro-soft hover:text-metro"
+                active ? "bg-ink text-paper" : "text-ink-soft hover:bg-metro-soft hover:text-metro"
               }`}
             >
               <input type="radio" className="sr-only" name={label} value={o.value} checked={active} onChange={() => onChange(o.value)} />

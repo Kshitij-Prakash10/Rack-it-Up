@@ -3,6 +3,47 @@ import blrLandmarksJson from "../../../data/seed/bengaluru/landmarks.json";
 import blrPlacesJson from "../../../data/seed/bengaluru/places.json";
 import blrTariffsJson from "../../../data/seed/bengaluru/tariffs.json";
 import blrRouteCacheJson from "../../../data/cache/osrm/bengaluru.json";
+import delhiLandmarks from "../../../data/seed/delhi/landmarks.json";
+import delhiPlaces from "../../../data/seed/delhi/places.json";
+import delhiTariffs from "../../../data/seed/delhi/tariffs.json";
+import delhiRoutes from "../../../data/cache/osrm/delhi.json";
+import mumbaiLandmarks from "../../../data/seed/mumbai/landmarks.json";
+import mumbaiPlaces from "../../../data/seed/mumbai/places.json";
+import mumbaiTariffs from "../../../data/seed/mumbai/tariffs.json";
+import mumbaiRoutes from "../../../data/cache/osrm/mumbai.json";
+import hyderabadLandmarks from "../../../data/seed/hyderabad/landmarks.json";
+import hyderabadPlaces from "../../../data/seed/hyderabad/places.json";
+import hyderabadTariffs from "../../../data/seed/hyderabad/tariffs.json";
+import hyderabadRoutes from "../../../data/cache/osrm/hyderabad.json";
+import chennaiLandmarks from "../../../data/seed/chennai/landmarks.json";
+import chennaiPlaces from "../../../data/seed/chennai/places.json";
+import chennaiTariffs from "../../../data/seed/chennai/tariffs.json";
+import chennaiRoutes from "../../../data/cache/osrm/chennai.json";
+import kolkataLandmarks from "../../../data/seed/kolkata/landmarks.json";
+import kolkataPlaces from "../../../data/seed/kolkata/places.json";
+import kolkataTariffs from "../../../data/seed/kolkata/tariffs.json";
+import kolkataRoutes from "../../../data/cache/osrm/kolkata.json";
+import jaipurLandmarks from "../../../data/seed/jaipur/landmarks.json";
+import jaipurPlaces from "../../../data/seed/jaipur/places.json";
+import jaipurTariffs from "../../../data/seed/jaipur/tariffs.json";
+import jaipurRoutes from "../../../data/cache/osrm/jaipur.json";
+import agraLandmarks from "../../../data/seed/agra/landmarks.json";
+import agraPlaces from "../../../data/seed/agra/places.json";
+import agraTariffs from "../../../data/seed/agra/tariffs.json";
+import agraRoutes from "../../../data/cache/osrm/agra.json";
+import varanasiLandmarks from "../../../data/seed/varanasi/landmarks.json";
+import varanasiPlaces from "../../../data/seed/varanasi/places.json";
+import varanasiTariffs from "../../../data/seed/varanasi/tariffs.json";
+import varanasiRoutes from "../../../data/cache/osrm/varanasi.json";
+import goaLandmarks from "../../../data/seed/goa/landmarks.json";
+import goaPlaces from "../../../data/seed/goa/places.json";
+import goaTariffs from "../../../data/seed/goa/tariffs.json";
+import goaRoutes from "../../../data/cache/osrm/goa.json";
+import mysuruLandmarks from "../../../data/seed/mysuru/landmarks.json";
+import mysuruPlaces from "../../../data/seed/mysuru/places.json";
+import mysuruTariffs from "../../../data/seed/mysuru/tariffs.json";
+import mysuruRoutes from "../../../data/cache/osrm/mysuru.json";
+import { CITY_INFO } from "./cities";
 import { Landmark, Place, RouteCache, Tariffs } from "./schemas";
 
 export type { Landmark, LandmarkKind, Place, Tariffs, RouteCache } from "./schemas";
@@ -24,6 +65,16 @@ interface CitySeed {
 
 const RAW: Partial<Record<City, { landmarks: unknown; places: unknown; tariffs: unknown; routeCache: unknown }>> = {
   bengaluru: { landmarks: blrLandmarksJson, places: blrPlacesJson, tariffs: blrTariffsJson, routeCache: blrRouteCacheJson },
+  delhi: { landmarks: delhiLandmarks, places: delhiPlaces, tariffs: delhiTariffs, routeCache: delhiRoutes },
+  mumbai: { landmarks: mumbaiLandmarks, places: mumbaiPlaces, tariffs: mumbaiTariffs, routeCache: mumbaiRoutes },
+  hyderabad: { landmarks: hyderabadLandmarks, places: hyderabadPlaces, tariffs: hyderabadTariffs, routeCache: hyderabadRoutes },
+  chennai: { landmarks: chennaiLandmarks, places: chennaiPlaces, tariffs: chennaiTariffs, routeCache: chennaiRoutes },
+  kolkata: { landmarks: kolkataLandmarks, places: kolkataPlaces, tariffs: kolkataTariffs, routeCache: kolkataRoutes },
+  jaipur: { landmarks: jaipurLandmarks, places: jaipurPlaces, tariffs: jaipurTariffs, routeCache: jaipurRoutes },
+  agra: { landmarks: agraLandmarks, places: agraPlaces, tariffs: agraTariffs, routeCache: agraRoutes },
+  varanasi: { landmarks: varanasiLandmarks, places: varanasiPlaces, tariffs: varanasiTariffs, routeCache: varanasiRoutes },
+  goa: { landmarks: goaLandmarks, places: goaPlaces, tariffs: goaTariffs, routeCache: goaRoutes },
+  mysuru: { landmarks: mysuruLandmarks, places: mysuruPlaces, tariffs: mysuruTariffs, routeCache: mysuruRoutes },
 };
 
 const loaded = new Map<City, CitySeed>();
@@ -63,7 +114,7 @@ export function hasTariffs(city: City): boolean {
 }
 
 /**
- * Tariffs for a city. Cities without their own seed (Delhi, for now) fall back
+ * Tariffs for a city. A city without its own seed falls back
  * to Bengaluru's table — callers must then mark every fare as estimated
  * (see `hasTariffs`).
  */
@@ -75,7 +126,7 @@ export function getTariffs(city: City): Tariffs {
 export function getCachedRoute(city: City, fromId: string, toId: string, profile: "driving" | "foot"): { km: number; minutes: number } | undefined {
   const routes = seed(city)?.routeCache.routes;
   if (!routes) return undefined;
-  return routes[`${fromId}__${toId}__${profile}`] ?? routes[`${toId}__${fromId}__${profile}`];
+  return routes[`${fromId}__${toId}__${profile}`];
 }
 
 // ---------- landmark resolution (code-only, no LLM) ----------
@@ -84,8 +135,9 @@ export function getCachedRoute(city: City, fromId: string, toId: string, profile
 const STOPWORDS = new Set([
   "the", "a", "an", "to", "from", "at", "in", "near", "nearby", "my", "our", "go", "going", "reach", "via",
   "se", "tak", "ko", "ke", "ka", "ki", "jana", "jaana", "hai", "hain", "pe", "par", "paas", "wala", "wali", "mein", "me",
-  "bengaluru", "bangalore",
+  "area", "hostel", "hotel", "pg",
 ]);
+const GENERIC_LANDMARKS = new Set(["airport", "station", "railway station", "bus stand", "airport terminal", "palace", "food street", "zoo", "safari"]);
 
 export function normalizeText(text: string): string {
   return text
@@ -139,33 +191,37 @@ export function resolveLandmark(city: City, text: string): Landmark | null {
   // 1. exact phrase
   for (const { l, phrases } of candidates) if (phrases.includes(norm)) return l;
 
-  // 2. longest alias appearing as whole words inside the text
+  // Generic aliases work on their own, but "Yelahanka railway station" is not KSR.
+  // Only this city's own name is filler: "Mysuru airport" must not become "airport" in Bengaluru.
+  const ownName = new Set(CITY_INFO[city].words.filter((w) => !w.includes(" ")));
+  const cleaned = norm.split(" ").filter((w) => !STOPWORDS.has(w) && !ownName.has(w)).join(" ");
+  for (const { l, phrases } of candidates) if (phrases.includes(cleaned)) return l;
+
+  // 2. longest specific alias appearing as whole words inside the text
   let best: { l: Landmark; len: number } | null = null;
   for (const { l, phrases } of candidates) {
     for (const p of phrases) {
-      if (p.length >= 3 && containsPhrase(norm, p) && (!best || p.length > best.len)) best = { l, len: p.length };
+      if (p.length >= 3 && !GENERIC_LANDMARKS.has(p) && containsPhrase(norm, p) && (!best || p.length > best.len)) best = { l, len: p.length };
     }
   }
   if (best) return best.l;
 
-  // 3. fuzzy: compare the cleaned query (and its word n-grams) against every phrase
-  const words = norm.split(" ").filter((w) => !STOPWORDS.has(w));
-  const cleaned = words.join(" ");
-  if (cleaned.length < 3) return null;
-  const grams = new Set<string>([cleaned]);
-  for (let n = 1; n <= Math.min(3, words.length); n++) {
-    for (let i = 0; i + n <= words.length; i++) grams.add(words.slice(i, i + n).join(" "));
-  }
+  // 3. Only compare full phrases. A fragment can be a different neighbourhood.
+  if (cleaned.length < 4) return null;
   let fuzzy: { l: Landmark; score: number } | null = null;
+  let tied = false;
   for (const { l, phrases } of candidates) {
     for (const p of phrases) {
-      if (p.length < 4) continue;
-      for (const g of grams) {
-        if (g.length < 4) continue;
-        const s = similarity(g, p);
-        if (s >= 0.8 && (!fuzzy || s > fuzzy.score)) fuzzy = { l, score: s };
+      if (p.length < 4 || GENERIC_LANDMARKS.has(p)) continue;
+      const score = similarity(cleaned, p);
+      if (score < 0.8) continue;
+      if (!fuzzy || score > fuzzy.score) {
+        fuzzy = { l, score };
+        tied = false;
+      } else if (score === fuzzy.score && fuzzy.l.id !== l.id) {
+        tied = true;
       }
     }
   }
-  return fuzzy?.l ?? null;
+  return tied ? null : fuzzy?.l ?? null;
 }

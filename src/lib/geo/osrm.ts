@@ -70,3 +70,39 @@ export async function osrmRoute(from: LatLon, to: LatLon, profile: OsrmProfile =
     return null;
   }
 }
+
+export interface OsrmTable {
+  /** km[i][j] and minutes[i][j] from point i to point j; null where OSRM found no route. */
+  km: Array<Array<number | null>>;
+  minutes: Array<Array<number | null>>;
+}
+
+/**
+ * Distance/duration matrix for up to 100 points in ONE request (OSRM table service).
+ * Used offline by the warm-cache CLI, never per user request. Null on any failure.
+ */
+export async function osrmTable(points: LatLon[], profile: OsrmProfile = "driving", timeoutMs = 20_000): Promise<OsrmTable | null> {
+  if (points.length < 2 || points.length > 100) return null;
+  const coords = points.map((p) => `${p.lon.toFixed(6)},${p.lat.toFixed(6)}`).join(";");
+  try {
+    const res = await fetch(`${baseUrl()}/table/v1/${profile}/${coords}?annotations=distance,duration`, {
+      signal: AbortSignal.timeout(timeoutMs),
+      headers: { "User-Agent": process.env.GEOCODER_USER_AGENT || "SmartJourneyHackathon/0.1" },
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    const json = (await res.json()) as { code?: string; distances?: Array<Array<number | null>>; durations?: Array<Array<number | null>> };
+    const { distances, durations } = json;
+    const square = (m: unknown): m is Array<Array<number | null>> =>
+      Array.isArray(m) && m.length === points.length && m.every((row) => Array.isArray(row) && row.length === points.length);
+    if (json.code !== "Ok" || !square(distances) || !square(durations)) return null;
+    const ok = (v: number | null) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null);
+    return {
+      km: distances.map((row) => row.map((v) => (ok(v) === null ? null : (v as number) / 1000))),
+      minutes: durations.map((row) => row.map((v) => (ok(v) === null ? null : (v as number) / 60))),
+    };
+  } catch (err) {
+    console.warn("[geo] OSRM table failed:", (err as Error).message?.slice(0, 120));
+    return null;
+  }
+}

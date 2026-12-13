@@ -3,7 +3,8 @@ import landmarksJson from "../../../data/seed/bengaluru/landmarks.json";
 import placesJson from "../../../data/seed/bengaluru/places.json";
 import tariffsJson from "../../../data/seed/bengaluru/tariffs.json";
 import routeCacheJson from "../../../data/cache/osrm/bengaluru.json";
-import { getLandmark, getLandmarks, getPlaces, getTariffs, resolveLandmark } from "./load";
+import { getCachedRoute, getLandmark, getLandmarks, getPlaces, getTariffs, resolveLandmark } from "./load";
+import { City } from "@/lib/schemas";
 import { Landmark, Place, RouteCache, Tariffs } from "./schemas";
 
 const HERO_IDS = [
@@ -42,6 +43,20 @@ describe("bengaluru seed files", () => {
     for (const p of places) expect(getLandmark("bengaluru", p.landmarkId), p.id).toBeDefined();
   });
 
+  it.each([
+    ["pl_planetarium", "planetarium"],
+    ["pl_vidyarthi_bhavan", "vidyarthi_bhavan"],
+    ["pl_ranga_shankara", "ranga_shankara"],
+    ["pl_someshwara", "someshwara_temple"],
+  ])("routes %s to its own venue in both directions", (placeId, landmarkId) => {
+    expect(getPlaces("bengaluru").find((p) => p.id === placeId)?.landmarkId).toBe(landmarkId);
+    for (const { id } of getLandmarks("bengaluru")) {
+      if (id === landmarkId) continue;
+      expect(getCachedRoute("bengaluru", id, landmarkId, "driving")?.km).toBeGreaterThan(0);
+      expect(getCachedRoute("bengaluru", landmarkId, id, "driving")?.km).toBeGreaterThan(0);
+    }
+  });
+
   it("tariff sources referenced by sourceIds exist; bike taxi disallowed; metro CO2 estimated", () => {
     const t = getTariffs("bengaluru");
     const ids = new Set(t.sources.map((s) => s.id));
@@ -53,9 +68,22 @@ describe("bengaluru seed files", () => {
     for (const id of Object.keys(t.airportBus.dropPoints)) expect(getLandmark("bengaluru", id), id).toBeDefined();
   });
 
-  it("cities without seed return empty lists", () => {
-    expect(getLandmarks("delhi")).toEqual([]);
-    expect(getPlaces("delhi")).toEqual([]);
+  it("every supported city has landmarks, places, a stay and routes between its own landmarks", () => {
+    const seen = new Set<string>();
+    for (const city of City.options) {
+      const ids = new Set(getLandmarks(city).map((l) => l.id));
+      expect(ids.size, city).toBeGreaterThan(8);
+      for (const id of ids) {
+        expect(seen.has(id), `${id} is reused across cities`).toBe(false);
+        seen.add(id);
+      }
+      const places = getPlaces(city);
+      expect(places.some((p) => p.kind === "stay"), city).toBe(true);
+      for (const p of places) expect(ids.has(p.landmarkId), `${city}: ${p.id}`).toBe(true);
+      expect(getTariffs(city).city).toBe(city);
+      const [from, to] = [...ids];
+      expect(getCachedRoute(city, from, to, "driving"), city).toBeDefined();
+    }
   });
 });
 
@@ -86,6 +114,12 @@ describe("resolveLandmark", () => {
     expect(resolveLandmark("bengaluru", "eiffel tower")).toBeNull();
     expect(resolveLandmark("bengaluru", "Kempegowda")).toBeNull();
     expect(resolveLandmark("bengaluru", "")).toBeNull();
-    expect(resolveLandmark("delhi", "airport")).toBeNull();
+  });
+
+  it("resolves landmarks in the trip's own city only", () => {
+    expect(resolveLandmark("delhi", "airport")?.id).toBe("del_airport");
+    expect(resolveLandmark("varanasi", "Assi Ghat")?.id).toBe("vns_assi");
+    expect(resolveLandmark("hyderabad", "Charminar Hyderabad")?.id).toBe("hyd_charminar");
+    expect(resolveLandmark("bengaluru", "Charminar")).toBeNull();
   });
 });

@@ -13,14 +13,17 @@ export interface SplitInput {
   bestSoloInr: number;
 }
 
-/** Pure fare split (ARCHITECTURE §5.3). Per-head rounds up; comparison uses the per-head midpoint. */
+/**
+ * Pure fare split (ARCHITECTURE §5.3). riders = min(1 + companions, vehicle capacity); per-head rounds up.
+ * cheaperThanSolo is true only when the per-head HIGH end is below the best solo fare, so a range that
+ * straddles the solo fare is never called cheaper.
+ */
 export function computeSplit(i: SplitInput): Split {
   const riders = Math.max(1, Math.min(1 + Math.max(0, Math.floor(i.companions)), CAPACITY[i.vehicle]));
   const totalFareMinInr = Math.round(i.fareMinInr);
   const totalFareMaxInr = Math.round(i.fareMaxInr);
   const perHeadMinInr = Math.ceil(totalFareMinInr / riders);
   const perHeadMaxInr = Math.ceil(totalFareMaxInr / riders);
-  const perHeadMid = Math.ceil((perHeadMinInr + perHeadMaxInr) / 2);
   const bestSoloInr = Math.round(i.bestSoloInr);
   return {
     vehicle: i.vehicle,
@@ -31,6 +34,6 @@ export function computeSplit(i: SplitInput): Split {
     perHeadMaxInr,
     bestSoloOptionLabel: i.bestSoloOptionLabel,
     bestSoloInr,
-    cheaperThanSolo: perHeadMid < bestSoloInr,
+    cheaperThanSolo: perHeadMaxInr < bestSoloInr,
   };
 }

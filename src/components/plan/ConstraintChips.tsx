@@ -1,6 +1,7 @@
 "use client";
 
 import type { Constraints, Preference } from "@/lib/schemas";
+import { useI18n } from "@/i18n/client";
 import { formatInr, prettifyId } from "../format";
 
 const PREFS: Preference[] = ["balanced", "cheapest", "fastest", "greenest", "safest"];
@@ -17,30 +18,32 @@ export function ConstraintChips({
   onChange: (c: Constraints) => void;
   nameOf: (id: string) => string;
 }) {
+  const { t } = useI18n();
+  const c = t.chips;
   const set = <K extends keyof Constraints>(k: K, v: Constraints[K]) => onChange({ ...value, [k]: v });
   const from = value.originLandmarkId ? nameOf(value.originLandmarkId) : value.originText;
   const to = value.destinationLandmarkId ? nameOf(value.destinationLandmarkId) : value.destinationText;
 
   return (
-    <div className="flex flex-wrap gap-2" aria-label="What we understood">
+    <div className="flex flex-wrap gap-2" aria-label={t.plan.understood}>
       <span className={chip}>
         <span aria-hidden>📍</span>
         <span className="font-semibold">{prettifyId(value.city)}</span>
       </span>
 
       <span className={chip}>
-        <span className="text-ink-soft">Days</span>
-        <button type="button" aria-label="Fewer days" className="grid h-6 w-6 place-items-center rounded-full bg-paper font-bold hover:bg-metro-soft disabled:opacity-40" disabled={value.days <= 1} onClick={() => set("days", value.days - 1)}>
+        <span className="text-ink-soft">{c.days}</span>
+        <button type="button" aria-label={c.fewerDays} className="grid h-6 w-6 place-items-center rounded-full bg-paper font-bold hover:bg-metro-soft disabled:opacity-40" disabled={value.days <= 1} onClick={() => set("days", value.days - 1)}>
           −
         </button>
         <span className="w-4 text-center font-semibold">{value.days}</span>
-        <button type="button" aria-label="More days" className="grid h-6 w-6 place-items-center rounded-full bg-paper font-bold hover:bg-metro-soft disabled:opacity-40" disabled={value.days >= 7} onClick={() => set("days", value.days + 1)}>
+        <button type="button" aria-label={c.moreDays} className="grid h-6 w-6 place-items-center rounded-full bg-paper font-bold hover:bg-metro-soft disabled:opacity-40" disabled={value.days >= 7} onClick={() => set("days", value.days + 1)}>
           +
         </button>
       </span>
 
       <label className={chip}>
-        <span className="text-ink-soft">Budget ₹</span>
+        <span className="text-ink-soft">{c.budget}</span>
         <input
           type="number"
           inputMode="numeric"
@@ -48,7 +51,7 @@ export function ConstraintChips({
           step={100}
           className={chipInput}
           value={value.budgetInr ?? ""}
-          placeholder="none"
+          placeholder={c.none}
           onChange={(e) => {
             const n = e.target.value === "" ? null : Math.max(0, Math.round(Number(e.target.value)));
             set("budgetInr", n === null || Number.isFinite(n) ? n : value.budgetInr);
@@ -65,11 +68,11 @@ export function ConstraintChips({
         className={`${chip} font-semibold ${value.safety === "high" ? "border-leaf bg-leaf-soft text-leaf" : "text-ink-soft"}`}
       >
         <span aria-hidden>{value.safety === "high" ? "🌙" : "○"}</span>
-        Night rules {value.safety === "high" ? "on" : "off"}
+        {c.nightRules(value.safety === "high")}
       </button>
 
       <label className={chip}>
-        <span className="text-ink-soft">People</span>
+        <span className="text-ink-soft">{t.common.people}</span>
         <select className="rounded-md bg-paper px-1 py-0.5 font-semibold" value={value.partySize} onChange={(e) => set("partySize", Number(e.target.value))}>
           {[1, 2, 3, 4, 5, 6].map((n) => (
             <option key={n} value={n}>
@@ -80,11 +83,11 @@ export function ConstraintChips({
       </label>
 
       <label className={chip}>
-        <span className="text-ink-soft">Prefer</span>
-        <select className="rounded-md bg-paper px-1 py-0.5 font-semibold capitalize" value={value.preference} onChange={(e) => set("preference", e.target.value as Preference)}>
+        <span className="text-ink-soft">{c.prefer}</span>
+        <select className="rounded-md bg-paper px-1 py-0.5 font-semibold" value={value.preference} onChange={(e) => set("preference", e.target.value as Preference)}>
           {PREFS.map((p) => (
             <option key={p} value={p}>
-              {p === "safest" ? "Safety first" : p}
+              {t.prefsLabel[p]}
             </option>
           ))}
         </select>
@@ -92,7 +95,7 @@ export function ConstraintChips({
 
       {value.departAt ? (
         <span className={chip}>
-          <span className="text-ink-soft">Start</span>
+          <span className="text-ink-soft">{c.start}</span>
           <span className="font-semibold">{value.departAt}</span>
         </span>
       ) : null}
@@ -109,9 +112,9 @@ export function ConstraintChips({
         </span>
       ))}
       <p id="plan-night-rules" className="basis-full text-xs text-ink-soft">
-        Night rules after 21:00: long walks and late buses rank lower
+        {c.nightRulesNote}
       </p>
-      {value.budgetInr !== null ? <span className="sr-only">Budget {formatInr(value.budgetInr)}</span> : null}
+      {value.budgetInr !== null ? <span className="sr-only">{c.budgetSr(formatInr(value.budgetInr))}</span> : null}
     </div>
   );
 }

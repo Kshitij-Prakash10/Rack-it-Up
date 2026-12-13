@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const City = z.enum(["bengaluru", "delhi"]);
+export const City = z.enum(["bengaluru", "delhi", "mumbai", "hyderabad", "chennai", "kolkata", "jaipur", "agra", "varanasi", "goa", "mysuru"]);
 export const Mode = z.enum(["walk", "metro", "bus", "auto", "cab"]);
 export const TimeSlot = z.enum(["early_morning", "morning_peak", "midday", "evening_peak", "night", "late_night"]);
 export const Preference = z.enum(["balanced", "cheapest", "fastest", "greenest", "safest"]);

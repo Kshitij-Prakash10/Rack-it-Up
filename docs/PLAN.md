@@ -153,12 +153,12 @@ Sleep rule: everyone gets ≥5 h across the window; never two of {A, C} asleep d
 
 ## 9. Hero demo journey (shared by video, deck and live demo)
 
-*Priya, 20, a student from Indore, lands at Bengaluru airport at 9:40 pm with ₹3,000 for two days.* Full script in [DEMO_AND_PITCH.md](DEMO_AND_PITCH.md).
+*Priya, 20, a student from Indore, lands at Bengaluru airport at 10 pm with ₹3,000 for two days.* Full script in [DEMO_AND_PITCH.md](DEMO_AND_PITCH.md).
 
-1. Types *"Kal Bangalore ghoomna hai, budget 3000, raat ko safe travel chahiye"* → 2-day plan within budget.
-2. Taps "Airport → Indiranagar hostel" → ranked metro / airport bus / auto / cab / walk with reason.
-3. Drags budget to ₹1,800 → legs swap, savings diff.
-4. Two women students on the same leg within 20 min → per-head cab fare beats the bus combo.
+1. Pastes *"Airport se Indiranagar hostel raat 10 baje, 2 din Bangalore ghoomna hai, budget 3000, safe travel chahiye"* → 2-day plan within budget.
+2. Taps "Airport → Indiranagar" → ranked options (airport bus + auto, cab) with a reason.
+3. Drags budget up to ₹4,500 → legs upgrade, ₹ diff (the floor is shown honestly when going lower).
+4. Three women students on the same leg within 20 min → per-head cab range compared with the bus combo.
 5. Trip CO2 badge vs all-cab baseline.
 
 All on-screen numbers must come from the scorer at demo time — never hard-coded in slides that contradict the app.

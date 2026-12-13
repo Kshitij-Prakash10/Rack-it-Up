@@ -12,4 +12,4 @@ Raw research notes gathered on 11 Dec 2026, before the build window opened, for 
 | [hackathon_rules_and_sponsors.md](SmartJourney%20AI%20hackathon%20plan/hackathon_rules_and_sponsors.md) | Dates, rules, submission, judging, prizes, Adaption, OxCode |
 | [free_apis_and_india_transport_data.md](SmartJourney%20AI%20hackathon%20plan/free_apis_and_india_transport_data.md) | OSRM/ORS, Nominatim/Photon/Overpass, Open-Meteo, metro/bus/auto/cab fares, speeds, CO2, maps, rail |
 | [architecture_llm_deployment.md](SmartJourney%20AI%20hackathon%20plan/architecture_llm_deployment.md) | LLM structured output and quotas, embeddings, Vercel vs Render, DB, map, reliability, repo layout, matcher safety |
-| [competitors_and_demo_strategy.md](SmartJourney%20AI%20hackathon%20plan/competitors_and_demo_strategy.md) | Competitors, multimodal apps, buddy apps, problem stats, judging, video and deck strategy, differentiators |
+| [competitors_and_demo_strategy.md](SmartJourney%20AI%20hackathon%20plan/competitors_and_demo_strategy.md) | Competitors, multimodal apps, buddy apps, problem stats, judging |

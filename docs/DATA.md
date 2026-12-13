@@ -252,6 +252,8 @@ Provenance = {
 ```
 Coordinates: fill from OSM/Nominatim **once, offline**, and commit (≤ 1 req/s, custom User-Agent). `aliases` lets code (not the LLM) resolve "airport" → `blr-airport`.
 
+The planetarium, Vidyarthi Bhavan, Ranga Shankara and Someshwara Temple have dedicated venue coordinates. OpenStreetMap supplies the venue points and OSRM supplies the directional road estimates. [Planetarium](https://www.openstreetmap.org/way/38871248) · [Vidyarthi Bhavan](https://www.openstreetmap.org/node/4447135317) · [Ranga Shankara](https://www.openstreetmap.org/node/1732931230) · [Someshwara Temple](https://www.openstreetmap.org/way/169709282)
+
 `bengaluru/profiles.json` (shape — **fictional, labelled demo data**)
 ```json
 [{ "id": "p-017", "firstName": "Ananya", "college": "Demo College of Engineering",

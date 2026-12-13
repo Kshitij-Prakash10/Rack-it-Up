@@ -1,0 +1,16 @@
+[
+  {"id": "goi_pl_anjuna_hostel", "landmarkId": "goi_anjuna", "name": "Hostel dorm bed, Anjuna", "kind": "stay", "interests": [], "costInr": 600, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
+  {"id": "goi_pl_calangute_stay", "landmarkId": "goi_calangute", "name": "Budget guesthouse, Calangute", "kind": "stay", "interests": [], "costInr": 1200, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
+  {"id": "goi_pl_palolem_hut", "landmarkId": "goi_palolem", "name": "Beach hut, Palolem", "kind": "stay", "interests": [], "costInr": 1500, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
+  {"id": "goi_pl_fontainhas", "landmarkId": "goi_panaji", "name": "Fontainhas Latin Quarter walk", "kind": "visit", "interests": ["history", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 90, "bestSlots": ["morning_peak", "evening_peak"]},
+  {"id": "goi_pl_panaji_lunch", "landmarkId": "goi_panaji", "name": "Goan fish-curry rice in Panaji", "kind": "food", "interests": ["food"], "costInr": 350, "costEstimated": true, "durationMin": 60, "bestSlots": ["midday"]},
+  {"id": "goi_pl_old_goa", "landmarkId": "goi_old_goa", "name": "Basilica of Bom Jesus & Se Cathedral", "kind": "visit", "interests": ["history", "spiritual"], "costInr": 0, "costEstimated": false, "durationMin": 90, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "goi_pl_calangute", "landmarkId": "goi_calangute", "name": "Calangute beach time", "kind": "visit", "interests": ["nature"], "costInr": 0, "costEstimated": false, "durationMin": 120, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "goi_pl_baga_dinner", "landmarkId": "goi_baga", "name": "Beach-shack dinner at Baga", "kind": "food", "interests": ["food", "nightlife"], "costInr": 600, "costEstimated": true, "durationMin": 90, "bestSlots": ["night"]},
+  {"id": "goi_pl_anjuna", "landmarkId": "goi_anjuna", "name": "Anjuna beach & Wednesday flea market", "kind": "visit", "interests": ["shopping", "nature"], "costInr": 0, "costEstimated": false, "durationMin": 120, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "goi_pl_chapora", "landmarkId": "goi_chapora", "name": "Sunset at Chapora Fort", "kind": "visit", "interests": ["history", "nature"], "costInr": 0, "costEstimated": false, "durationMin": 60, "bestSlots": ["evening_peak"]},
+  {"id": "goi_pl_aguada", "landmarkId": "goi_aguada", "name": "Fort Aguada & lighthouse", "kind": "visit", "interests": ["history"], "costInr": 50, "costEstimated": true, "durationMin": 75, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "goi_pl_mapusa", "landmarkId": "goi_mapusa", "name": "Mapusa Friday market", "kind": "visit", "interests": ["shopping", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 75, "bestSlots": ["morning_peak"]},
+  {"id": "goi_pl_colva", "landmarkId": "goi_colva", "name": "Colva beach evening", "kind": "visit", "interests": ["nature"], "costInr": 0, "costEstimated": false, "durationMin": 90, "bestSlots": ["evening_peak"]},
+  {"id": "goi_pl_palolem", "landmarkId": "goi_palolem", "name": "Palolem beach & kayaking", "kind": "visit", "interests": ["nature"], "costInr": 400, "costEstimated": true, "durationMin": 120, "bestSlots": ["morning_peak", "midday"]}
+]

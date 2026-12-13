@@ -5,9 +5,9 @@ const hits = new Map<string, number[]>();
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_KEYS = 5000;
 
-export function rateLimited(req: Request, bucket: string) {
+export function rateLimited(req: Pick<Request, "headers">, bucket: string, max = Infinity) {
   const configured = Number(process.env.RATE_LIMIT_PER_10MIN ?? 60);
-  const limit = Number.isFinite(configured) ? Math.max(0, Math.floor(configured)) : 60;
+  const limit = Math.min(max, Number.isFinite(configured) ? Math.max(0, Math.floor(configured)) : 60);
   // Trust the forwarded address only behind the Vercel proxy.
   const ip = (process.env.VERCEL === "1" && req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()) || "local";
   const key = `${bucket}:${ip}`;

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { buildPlan } from "@/features/planner";
+import { buildPlan, PlannerLocationError } from "@/features/planner";
 import { errorResponse, parseBody } from "@/lib/http/respond";
 import { rateLimited } from "@/lib/http/ratelimit";
 import { PlanRequest } from "@/lib/schemas";
@@ -38,6 +38,7 @@ export async function POST(req: Request) {
   try {
     return NextResponse.json(await buildPlan(body.data.constraints));
   } catch (err) {
+    if (err instanceof PlannerLocationError) return errorResponse(400, "unsupported_location", err.message);
     console.error("[api/plan] failed:", (err as Error).message?.slice(0, 200));
     return errorResponse(500, "plan_failed", "Could not build a plan.");
   }

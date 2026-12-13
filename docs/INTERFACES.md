@@ -49,11 +49,32 @@ fareFor(city: City, mode: Mode, km: number, departAt: string): { minInr: number;
 
 Planner and matcher call `compareLeg(..., { network: false, withReason: false })` so a multi-leg plan stays fast and never depends on external APIs.
 
+## `@/lib/geo/route` (owner C)
+
+```ts
+// Committed cache (data/cache/osrm/bengaluru.json), else haversine × detour. No network, no in-memory OSRM memo.
+offlineRoute(q: RouteQuery): RouteResult
+// Cache → OSRM (only when network: true) → haversine.
+getRoute(q: RouteQuery & { network?: boolean }): Promise<RouteResult>
+```
+
+The planner prices plan legs offline and its rebudget alternatives with `offlineRoute`, so Plan and rebudget always agree (#11, #14). `/move` calls `/api/transport`, which may use live OSRM on prod; until the routing cache is warmed, Move's km can differ from the Plan row there.
+
+## Budget rule (owner A)
+
+`withinBudget` (plan) and `feasible` (rebudget) both mean **`totalInr ≤ budgetInr`** (no tolerance). An over-budget plan is auto-fitted with one rebudget pass. Rebudget's night rule never swaps into a > 500 m walk or any bus (incl. the 24 h airport bus) on a night leg; see ARCHITECTURE §3.4.
+
+## `/move` query params (owner B)
+
+`/move?from=<landmarkId>&to=<landmarkId>&at=HH:MM&party=1..6&pref=balanced|cheapest|fastest|greenest|safest&safety=high|standard`. The Plan's Compare link sets all six from the trip (e.g. `/move?from=blr_airport&to=indiranagar&at=22%3A00&party=1&pref=balanced&safety=high`); `/move` reads them (#15) and falls back to defaults for missing or invalid values.
+
 ## `@/features/matcher` (owner D)
 
 ```ts
 findCompanions(req: MatchRequest, opts?: { withWhy?: boolean }): Promise<MatchResponse>
+computeSplit(i: SplitInput): Split   // pure; riders = min(1 + companions, CAPACITY[vehicle]) (auto 3, cab 4)
 ```
+`split.riders` is the rider count used. `split.cheaperThanSolo` is true only if `perHeadMaxInr < bestSoloInr`.
 Profiles live in `data/seed/bengaluru/profiles.json` (validated with `Profile` schema), loaded by the matcher itself.
 
 ## `@/features/planner` (owner A)
@@ -64,9 +85,11 @@ buildPlan(constraints: Constraints): Promise<PlanResponse>        // LLM draft �
 rebudget(req: RebudgetRequest): RebudgetResponse                  // deterministic, no LLM, no I/O beyond seed
 ```
 
+`POST /api/plan` returns `400 unsupported_location` for a city with no itinerary data or an explicit starting point or destination that cannot be resolved. A one-day request with two named endpoints and no sightseeing interests or lodging destination produces a direct transfer. Sightseeing itineraries keep the named starting point and route to a named transport hub as the final stop.
+
 ## Route handlers (thin)
 
-`/api/health` (done), `/api/landmarks` (C), `/api/transport` (C), `/api/match` (D), `/api/parse`, `/api/plan`, `/api/plan/rebudget` (A). Each: `export const runtime = "nodejs"`, `maxDuration = 30`, `parseBody` from `@/lib/http/respond`, `rateLimited` from `@/lib/http/ratelimit` on LLM routes, error shape via `errorResponse`.
+`/api/health` (done), `/api/landmarks` (C), `/api/transport` (C), `/api/match` (D), `/api/parse`, `/api/plan`, `/api/plan/rebudget` (A). Each: `export const runtime = "nodejs"`, `maxDuration = 30` (`/api/plan`: 60), `parseBody` from `@/lib/http/respond`, `rateLimited` from `@/lib/http/ratelimit` on LLM routes, error shape via `errorResponse`.
 
 ## Working in one tree
 
