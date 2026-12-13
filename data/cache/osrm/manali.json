@@ -1,0 +1,733 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "mnl_airport__mnl_rail_jgn__driving": {
+   "km": 105.822,
+   "minutes": 134.4
+  },
+  "mnl_airport__mnl_bus_stand__driving": {
+   "km": 48.551,
+   "minutes": 45.4
+  },
+  "mnl_airport__mnl_mall__driving": {
+   "km": 49.863,
+   "minutes": 46.4
+  },
+  "mnl_airport__mnl_monastery__driving": {
+   "km": 49.604,
+   "minutes": 46.7
+  },
+  "mnl_airport__mnl_van_vihar__driving": {
+   "km": 49.549,
+   "minutes": 46.4
+  },
+  "mnl_airport__mnl_hadimba__driving": {
+   "km": 51.861,
+   "minutes": 49.7
+  },
+  "mnl_airport__mnl_club_house__driving": {
+   "km": 51.735,
+   "minutes": 49.2
+  },
+  "mnl_airport__mnl_old_manali__driving": {
+   "km": 52.096,
+   "minutes": 49.8
+  },
+  "mnl_airport__mnl_manu__driving": {
+   "km": 52.433,
+   "minutes": 50.9
+  },
+  "mnl_airport__mnl_vashisht__driving": {
+   "km": 52.734,
+   "minutes": 50.9
+  },
+  "mnl_airport__mnl_jogini__driving": {
+   "km": 54.167,
+   "minutes": 51.1
+  },
+  "mnl_airport__mnl_solang__driving": {
+   "km": 61.84,
+   "minutes": 55.4
+  },
+  "mnl_airport__mnl_atal__driving": {
+   "km": 77.968,
+   "minutes": 67.1
+  },
+  "mnl_rail_jgn__mnl_airport__driving": {
+   "km": 106.147,
+   "minutes": 135.4
+  },
+  "mnl_rail_jgn__mnl_bus_stand__driving": {
+   "km": 156.508,
+   "minutes": 176.2
+  },
+  "mnl_rail_jgn__mnl_mall__driving": {
+   "km": 157.82,
+   "minutes": 177.2
+  },
+  "mnl_rail_jgn__mnl_monastery__driving": {
+   "km": 157.561,
+   "minutes": 177.5
+  },
+  "mnl_rail_jgn__mnl_van_vihar__driving": {
+   "km": 157.506,
+   "minutes": 177.2
+  },
+  "mnl_rail_jgn__mnl_hadimba__driving": {
+   "km": 159.818,
+   "minutes": 180.4
+  },
+  "mnl_rail_jgn__mnl_club_house__driving": {
+   "km": 159.692,
+   "minutes": 180.0
+  },
+  "mnl_rail_jgn__mnl_old_manali__driving": {
+   "km": 160.053,
+   "minutes": 180.6
+  },
+  "mnl_rail_jgn__mnl_manu__driving": {
+   "km": 160.39,
+   "minutes": 181.7
+  },
+  "mnl_rail_jgn__mnl_vashisht__driving": {
+   "km": 160.691,
+   "minutes": 181.7
+  },
+  "mnl_rail_jgn__mnl_jogini__driving": {
+   "km": 162.124,
+   "minutes": 181.9
+  },
+  "mnl_rail_jgn__mnl_solang__driving": {
+   "km": 169.797,
+   "minutes": 186.2
+  },
+  "mnl_rail_jgn__mnl_atal__driving": {
+   "km": 185.924,
+   "minutes": 197.9
+  },
+  "mnl_bus_stand__mnl_airport__driving": {
+   "km": 49.494,
+   "minutes": 48.0
+  },
+  "mnl_bus_stand__mnl_rail_jgn__driving": {
+   "km": 154.737,
+   "minutes": 179.8
+  },
+  "mnl_bus_stand__mnl_mall__driving": {
+   "km": 3.378,
+   "minutes": 2.7
+  },
+  "mnl_bus_stand__mnl_monastery__driving": {
+   "km": 3.12,
+   "minutes": 3.0
+  },
+  "mnl_bus_stand__mnl_van_vihar__driving": {
+   "km": 3.065,
+   "minutes": 2.7
+  },
+  "mnl_bus_stand__mnl_hadimba__driving": {
+   "km": 5.377,
+   "minutes": 5.9
+  },
+  "mnl_bus_stand__mnl_club_house__driving": {
+   "km": 5.25,
+   "minutes": 5.5
+  },
+  "mnl_bus_stand__mnl_old_manali__driving": {
+   "km": 5.611,
+   "minutes": 6.1
+  },
+  "mnl_bus_stand__mnl_manu__driving": {
+   "km": 5.949,
+   "minutes": 7.2
+  },
+  "mnl_bus_stand__mnl_vashisht__driving": {
+   "km": 6.249,
+   "minutes": 7.2
+  },
+  "mnl_bus_stand__mnl_jogini__driving": {
+   "km": 7.682,
+   "minutes": 7.3
+  },
+  "mnl_bus_stand__mnl_solang__driving": {
+   "km": 15.356,
+   "minutes": 11.7
+  },
+  "mnl_bus_stand__mnl_atal__driving": {
+   "km": 31.483,
+   "minutes": 23.4
+  },
+  "mnl_mall__mnl_airport__driving": {
+   "km": 51.002,
+   "minutes": 49.2
+  },
+  "mnl_mall__mnl_rail_jgn__driving": {
+   "km": 156.245,
+   "minutes": 181.1
+  },
+  "mnl_mall__mnl_bus_stand__driving": {
+   "km": 1.508,
+   "minutes": 1.3
+  },
+  "mnl_mall__mnl_monastery__driving": {
+   "km": 0.328,
+   "minutes": 0.7
+  },
+  "mnl_mall__mnl_van_vihar__driving": {
+   "km": 0.273,
+   "minutes": 0.4
+  },
+  "mnl_mall__mnl_hadimba__driving": {
+   "km": 2.237,
+   "minutes": 3.9
+  },
+  "mnl_mall__mnl_club_house__driving": {
+   "km": 2.111,
+   "minutes": 3.4
+  },
+  "mnl_mall__mnl_old_manali__driving": {
+   "km": 2.471,
+   "minutes": 4.0
+  },
+  "mnl_mall__mnl_manu__driving": {
+   "km": 2.809,
+   "minutes": 5.1
+  },
+  "mnl_mall__mnl_vashisht__driving": {
+   "km": 3.11,
+   "minutes": 5.1
+  },
+  "mnl_mall__mnl_jogini__driving": {
+   "km": 4.542,
+   "minutes": 5.3
+  },
+  "mnl_mall__mnl_solang__driving": {
+   "km": 12.216,
+   "minutes": 9.6
+  },
+  "mnl_mall__mnl_atal__driving": {
+   "km": 28.343,
+   "minutes": 21.4
+  },
+  "mnl_monastery__mnl_airport__driving": {
+   "km": 50.812,
+   "minutes": 50.6
+  },
+  "mnl_monastery__mnl_rail_jgn__driving": {
+   "km": 156.055,
+   "minutes": 182.5
+  },
+  "mnl_monastery__mnl_bus_stand__driving": {
+   "km": 1.319,
+   "minutes": 2.7
+  },
+  "mnl_monastery__mnl_mall__driving": {
+   "km": 1.169,
+   "minutes": 2.4
+  },
+  "mnl_monastery__mnl_van_vihar__driving": {
+   "km": 1.096,
+   "minutes": 2.4
+  },
+  "mnl_monastery__mnl_hadimba__driving": {
+   "km": 2.265,
+   "minutes": 4.6
+  },
+  "mnl_monastery__mnl_club_house__driving": {
+   "km": 2.139,
+   "minutes": 4.2
+  },
+  "mnl_monastery__mnl_old_manali__driving": {
+   "km": 2.499,
+   "minutes": 4.8
+  },
+  "mnl_monastery__mnl_manu__driving": {
+   "km": 2.837,
+   "minutes": 5.9
+  },
+  "mnl_monastery__mnl_vashisht__driving": {
+   "km": 3.437,
+   "minutes": 6.5
+  },
+  "mnl_monastery__mnl_jogini__driving": {
+   "km": 4.87,
+   "minutes": 6.6
+  },
+  "mnl_monastery__mnl_solang__driving": {
+   "km": 12.544,
+   "minutes": 11.0
+  },
+  "mnl_monastery__mnl_atal__driving": {
+   "km": 28.671,
+   "minutes": 22.7
+  },
+  "mnl_van_vihar__mnl_airport__driving": {
+   "km": 50.684,
+   "minutes": 49.2
+  },
+  "mnl_van_vihar__mnl_rail_jgn__driving": {
+   "km": 155.927,
+   "minutes": 181.1
+  },
+  "mnl_van_vihar__mnl_bus_stand__driving": {
+   "km": 1.19,
+   "minutes": 1.3
+  },
+  "mnl_van_vihar__mnl_mall__driving": {
+   "km": 0.273,
+   "minutes": 0.5
+  },
+  "mnl_van_vihar__mnl_monastery__driving": {
+   "km": 0.055,
+   "minutes": 0.2
+  },
+  "mnl_van_vihar__mnl_hadimba__driving": {
+   "km": 2.391,
+   "minutes": 3.9
+  },
+  "mnl_van_vihar__mnl_club_house__driving": {
+   "km": 2.264,
+   "minutes": 3.4
+  },
+  "mnl_van_vihar__mnl_old_manali__driving": {
+   "km": 2.625,
+   "minutes": 4.1
+  },
+  "mnl_van_vihar__mnl_manu__driving": {
+   "km": 2.963,
+   "minutes": 5.2
+  },
+  "mnl_van_vihar__mnl_vashisht__driving": {
+   "km": 3.263,
+   "minutes": 5.2
+  },
+  "mnl_van_vihar__mnl_jogini__driving": {
+   "km": 4.696,
+   "minutes": 5.3
+  },
+  "mnl_van_vihar__mnl_solang__driving": {
+   "km": 12.37,
+   "minutes": 9.7
+  },
+  "mnl_van_vihar__mnl_atal__driving": {
+   "km": 28.497,
+   "minutes": 21.4
+  },
+  "mnl_hadimba__mnl_airport__driving": {
+   "km": 53.003,
+   "minutes": 52.4
+  },
+  "mnl_hadimba__mnl_rail_jgn__driving": {
+   "km": 158.246,
+   "minutes": 184.2
+  },
+  "mnl_hadimba__mnl_bus_stand__driving": {
+   "km": 3.51,
+   "minutes": 4.4
+  },
+  "mnl_hadimba__mnl_mall__driving": {
+   "km": 2.256,
+   "minutes": 3.7
+  },
+  "mnl_hadimba__mnl_monastery__driving": {
+   "km": 2.465,
+   "minutes": 4.1
+  },
+  "mnl_hadimba__mnl_van_vihar__driving": {
+   "km": 2.41,
+   "minutes": 3.8
+  },
+  "mnl_hadimba__mnl_club_house__driving": {
+   "km": 0.941,
+   "minutes": 2.2
+  },
+  "mnl_hadimba__mnl_old_manali__driving": {
+   "km": 1.302,
+   "minutes": 2.8
+  },
+  "mnl_hadimba__mnl_manu__driving": {
+   "km": 1.64,
+   "minutes": 3.9
+  },
+  "mnl_hadimba__mnl_vashisht__driving": {
+   "km": 4.524,
+   "minutes": 7.9
+  },
+  "mnl_hadimba__mnl_jogini__driving": {
+   "km": 5.957,
+   "minutes": 8.0
+  },
+  "mnl_hadimba__mnl_solang__driving": {
+   "km": 13.631,
+   "minutes": 12.3
+  },
+  "mnl_hadimba__mnl_atal__driving": {
+   "km": 29.758,
+   "minutes": 24.1
+  },
+  "mnl_club_house__mnl_airport__driving": {
+   "km": 52.877,
+   "minutes": 52.0
+  },
+  "mnl_club_house__mnl_rail_jgn__driving": {
+   "km": 158.12,
+   "minutes": 183.8
+  },
+  "mnl_club_house__mnl_bus_stand__driving": {
+   "km": 3.383,
+   "minutes": 4.0
+  },
+  "mnl_club_house__mnl_mall__driving": {
+   "km": 2.13,
+   "minutes": 3.3
+  },
+  "mnl_club_house__mnl_monastery__driving": {
+   "km": 2.339,
+   "minutes": 3.7
+  },
+  "mnl_club_house__mnl_van_vihar__driving": {
+   "km": 2.284,
+   "minutes": 3.4
+  },
+  "mnl_club_house__mnl_hadimba__driving": {
+   "km": 0.941,
+   "minutes": 2.3
+  },
+  "mnl_club_house__mnl_old_manali__driving": {
+   "km": 0.793,
+   "minutes": 1.6
+  },
+  "mnl_club_house__mnl_manu__driving": {
+   "km": 1.131,
+   "minutes": 2.7
+  },
+  "mnl_club_house__mnl_vashisht__driving": {
+   "km": 4.398,
+   "minutes": 7.5
+  },
+  "mnl_club_house__mnl_jogini__driving": {
+   "km": 5.831,
+   "minutes": 7.6
+  },
+  "mnl_club_house__mnl_solang__driving": {
+   "km": 13.505,
+   "minutes": 11.9
+  },
+  "mnl_club_house__mnl_atal__driving": {
+   "km": 29.632,
+   "minutes": 23.7
+  },
+  "mnl_old_manali__mnl_airport__driving": {
+   "km": 53.237,
+   "minutes": 52.5
+  },
+  "mnl_old_manali__mnl_rail_jgn__driving": {
+   "km": 158.481,
+   "minutes": 184.4
+  },
+  "mnl_old_manali__mnl_bus_stand__driving": {
+   "km": 3.744,
+   "minutes": 4.5
+  },
+  "mnl_old_manali__mnl_mall__driving": {
+   "km": 2.49,
+   "minutes": 3.8
+  },
+  "mnl_old_manali__mnl_monastery__driving": {
+   "km": 2.699,
+   "minutes": 4.2
+  },
+  "mnl_old_manali__mnl_van_vihar__driving": {
+   "km": 2.644,
+   "minutes": 3.9
+  },
+  "mnl_old_manali__mnl_hadimba__driving": {
+   "km": 1.302,
+   "minutes": 2.8
+  },
+  "mnl_old_manali__mnl_club_house__driving": {
+   "km": 0.793,
+   "minutes": 1.6
+  },
+  "mnl_old_manali__mnl_manu__driving": {
+   "km": 0.338,
+   "minutes": 1.1
+  },
+  "mnl_old_manali__mnl_vashisht__driving": {
+   "km": 4.759,
+   "minutes": 8.0
+  },
+  "mnl_old_manali__mnl_jogini__driving": {
+   "km": 6.191,
+   "minutes": 8.1
+  },
+  "mnl_old_manali__mnl_solang__driving": {
+   "km": 13.865,
+   "minutes": 12.4
+  },
+  "mnl_old_manali__mnl_atal__driving": {
+   "km": 29.992,
+   "minutes": 24.2
+  },
+  "mnl_manu__mnl_airport__driving": {
+   "km": 53.575,
+   "minutes": 53.6
+  },
+  "mnl_manu__mnl_rail_jgn__driving": {
+   "km": 158.818,
+   "minutes": 185.5
+  },
+  "mnl_manu__mnl_bus_stand__driving": {
+   "km": 4.082,
+   "minutes": 5.7
+  },
+  "mnl_manu__mnl_mall__driving": {
+   "km": 2.828,
+   "minutes": 5.0
+  },
+  "mnl_manu__mnl_monastery__driving": {
+   "km": 3.037,
+   "minutes": 5.3
+  },
+  "mnl_manu__mnl_van_vihar__driving": {
+   "km": 2.982,
+   "minutes": 5.1
+  },
+  "mnl_manu__mnl_hadimba__driving": {
+   "km": 1.64,
+   "minutes": 3.9
+  },
+  "mnl_manu__mnl_club_house__driving": {
+   "km": 1.131,
+   "minutes": 2.7
+  },
+  "mnl_manu__mnl_old_manali__driving": {
+   "km": 0.338,
+   "minutes": 1.1
+  },
+  "mnl_manu__mnl_vashisht__driving": {
+   "km": 5.096,
+   "minutes": 9.1
+  },
+  "mnl_manu__mnl_jogini__driving": {
+   "km": 6.529,
+   "minutes": 9.3
+  },
+  "mnl_manu__mnl_solang__driving": {
+   "km": 14.203,
+   "minutes": 13.6
+  },
+  "mnl_manu__mnl_atal__driving": {
+   "km": 30.33,
+   "minutes": 25.3
+  },
+  "mnl_vashisht__mnl_airport__driving": {
+   "km": 53.87,
+   "minutes": 53.7
+  },
+  "mnl_vashisht__mnl_rail_jgn__driving": {
+   "km": 159.113,
+   "minutes": 185.6
+  },
+  "mnl_vashisht__mnl_bus_stand__driving": {
+   "km": 4.377,
+   "minutes": 5.8
+  },
+  "mnl_vashisht__mnl_mall__driving": {
+   "km": 3.123,
+   "minutes": 5.1
+  },
+  "mnl_vashisht__mnl_monastery__driving": {
+   "km": 3.332,
+   "minutes": 5.4
+  },
+  "mnl_vashisht__mnl_van_vihar__driving": {
+   "km": 3.277,
+   "minutes": 5.2
+  },
+  "mnl_vashisht__mnl_hadimba__driving": {
+   "km": 4.537,
+   "minutes": 7.8
+  },
+  "mnl_vashisht__mnl_club_house__driving": {
+   "km": 4.41,
+   "minutes": 7.4
+  },
+  "mnl_vashisht__mnl_old_manali__driving": {
+   "km": 4.771,
+   "minutes": 8.0
+  },
+  "mnl_vashisht__mnl_manu__driving": {
+   "km": 5.109,
+   "minutes": 9.1
+  },
+  "mnl_vashisht__mnl_jogini__driving": {
+   "km": 4.588,
+   "minutes": 7.8
+  },
+  "mnl_vashisht__mnl_solang__driving": {
+   "km": 12.262,
+   "minutes": 12.2
+  },
+  "mnl_vashisht__mnl_atal__driving": {
+   "km": 28.39,
+   "minutes": 23.9
+  },
+  "mnl_jogini__mnl_airport__driving": {
+   "km": 55.303,
+   "minutes": 53.9
+  },
+  "mnl_jogini__mnl_rail_jgn__driving": {
+   "km": 160.546,
+   "minutes": 185.8
+  },
+  "mnl_jogini__mnl_bus_stand__driving": {
+   "km": 5.809,
+   "minutes": 6.0
+  },
+  "mnl_jogini__mnl_mall__driving": {
+   "km": 4.556,
+   "minutes": 5.3
+  },
+  "mnl_jogini__mnl_monastery__driving": {
+   "km": 4.765,
+   "minutes": 5.6
+  },
+  "mnl_jogini__mnl_van_vihar__driving": {
+   "km": 4.71,
+   "minutes": 5.4
+  },
+  "mnl_jogini__mnl_hadimba__driving": {
+   "km": 5.969,
+   "minutes": 8.1
+  },
+  "mnl_jogini__mnl_club_house__driving": {
+   "km": 5.843,
+   "minutes": 7.6
+  },
+  "mnl_jogini__mnl_old_manali__driving": {
+   "km": 6.204,
+   "minutes": 8.2
+  },
+  "mnl_jogini__mnl_manu__driving": {
+   "km": 6.542,
+   "minutes": 9.3
+  },
+  "mnl_jogini__mnl_vashisht__driving": {
+   "km": 4.588,
+   "minutes": 7.9
+  },
+  "mnl_jogini__mnl_solang__driving": {
+   "km": 9.148,
+   "minutes": 9.1
+  },
+  "mnl_jogini__mnl_atal__driving": {
+   "km": 25.275,
+   "minutes": 20.8
+  },
+  "mnl_solang__mnl_airport__driving": {
+   "km": 62.977,
+   "minutes": 58.3
+  },
+  "mnl_solang__mnl_rail_jgn__driving": {
+   "km": 168.22,
+   "minutes": 190.1
+  },
+  "mnl_solang__mnl_bus_stand__driving": {
+   "km": 13.483,
+   "minutes": 10.3
+  },
+  "mnl_solang__mnl_mall__driving": {
+   "km": 12.23,
+   "minutes": 9.6
+  },
+  "mnl_solang__mnl_monastery__driving": {
+   "km": 12.438,
+   "minutes": 9.9
+  },
+  "mnl_solang__mnl_van_vihar__driving": {
+   "km": 12.383,
+   "minutes": 9.7
+  },
+  "mnl_solang__mnl_hadimba__driving": {
+   "km": 13.643,
+   "minutes": 12.4
+  },
+  "mnl_solang__mnl_club_house__driving": {
+   "km": 13.517,
+   "minutes": 11.9
+  },
+  "mnl_solang__mnl_old_manali__driving": {
+   "km": 13.878,
+   "minutes": 12.5
+  },
+  "mnl_solang__mnl_manu__driving": {
+   "km": 14.215,
+   "minutes": 13.6
+  },
+  "mnl_solang__mnl_vashisht__driving": {
+   "km": 12.262,
+   "minutes": 12.3
+  },
+  "mnl_solang__mnl_jogini__driving": {
+   "km": 9.148,
+   "minutes": 9.2
+  },
+  "mnl_solang__mnl_atal__driving": {
+   "km": 16.439,
+   "minutes": 13.3
+  },
+  "mnl_atal__mnl_airport__driving": {
+   "km": 79.104,
+   "minutes": 70.0
+  },
+  "mnl_atal__mnl_rail_jgn__driving": {
+   "km": 184.347,
+   "minutes": 201.8
+  },
+  "mnl_atal__mnl_bus_stand__driving": {
+   "km": 29.61,
+   "minutes": 22.0
+  },
+  "mnl_atal__mnl_mall__driving": {
+   "km": 28.357,
+   "minutes": 21.3
+  },
+  "mnl_atal__mnl_monastery__driving": {
+   "km": 28.566,
+   "minutes": 21.6
+  },
+  "mnl_atal__mnl_van_vihar__driving": {
+   "km": 28.51,
+   "minutes": 21.4
+  },
+  "mnl_atal__mnl_hadimba__driving": {
+   "km": 29.77,
+   "minutes": 24.1
+  },
+  "mnl_atal__mnl_club_house__driving": {
+   "km": 29.644,
+   "minutes": 23.6
+  },
+  "mnl_atal__mnl_old_manali__driving": {
+   "km": 30.005,
+   "minutes": 24.3
+  },
+  "mnl_atal__mnl_manu__driving": {
+   "km": 30.342,
+   "minutes": 25.3
+  },
+  "mnl_atal__mnl_vashisht__driving": {
+   "km": 28.389,
+   "minutes": 24.0
+  },
+  "mnl_atal__mnl_jogini__driving": {
+   "km": 25.275,
+   "minutes": 20.9
+  },
+  "mnl_atal__mnl_solang__driving": {
+   "km": 16.438,
+   "minutes": 13.3
+  }
+ }
+}

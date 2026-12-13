@@ -83,6 +83,46 @@ import ootyLandmarks from "../../../data/seed/ooty/landmarks.json";
 import ootyPlaces from "../../../data/seed/ooty/places.json";
 import ootyTariffs from "../../../data/seed/ooty/tariffs.json";
 import ootyRoutes from "../../../data/cache/osrm/ooty.json";
+import shimlaLandmarks from "../../../data/seed/shimla/landmarks.json";
+import shimlaPlaces from "../../../data/seed/shimla/places.json";
+import shimlaTariffs from "../../../data/seed/shimla/tariffs.json";
+import shimlaRoutes from "../../../data/cache/osrm/shimla.json";
+import manaliLandmarks from "../../../data/seed/manali/landmarks.json";
+import manaliPlaces from "../../../data/seed/manali/places.json";
+import manaliTariffs from "../../../data/seed/manali/tariffs.json";
+import manaliRoutes from "../../../data/cache/osrm/manali.json";
+import darjeelingLandmarks from "../../../data/seed/darjeeling/landmarks.json";
+import darjeelingPlaces from "../../../data/seed/darjeeling/places.json";
+import darjeelingTariffs from "../../../data/seed/darjeeling/tariffs.json";
+import darjeelingRoutes from "../../../data/cache/osrm/darjeeling.json";
+import jodhpurLandmarks from "../../../data/seed/jodhpur/landmarks.json";
+import jodhpurPlaces from "../../../data/seed/jodhpur/places.json";
+import jodhpurTariffs from "../../../data/seed/jodhpur/tariffs.json";
+import jodhpurRoutes from "../../../data/cache/osrm/jodhpur.json";
+import jaisalmerLandmarks from "../../../data/seed/jaisalmer/landmarks.json";
+import jaisalmerPlaces from "../../../data/seed/jaisalmer/places.json";
+import jaisalmerTariffs from "../../../data/seed/jaisalmer/tariffs.json";
+import jaisalmerRoutes from "../../../data/cache/osrm/jaisalmer.json";
+import hampiLandmarks from "../../../data/seed/hampi/landmarks.json";
+import hampiPlaces from "../../../data/seed/hampi/places.json";
+import hampiTariffs from "../../../data/seed/hampi/tariffs.json";
+import hampiRoutes from "../../../data/cache/osrm/hampi.json";
+import maduraiLandmarks from "../../../data/seed/madurai/landmarks.json";
+import maduraiPlaces from "../../../data/seed/madurai/places.json";
+import maduraiTariffs from "../../../data/seed/madurai/tariffs.json";
+import maduraiRoutes from "../../../data/cache/osrm/madurai.json";
+import thiruvananthapuramLandmarks from "../../../data/seed/thiruvananthapuram/landmarks.json";
+import thiruvananthapuramPlaces from "../../../data/seed/thiruvananthapuram/places.json";
+import thiruvananthapuramTariffs from "../../../data/seed/thiruvananthapuram/tariffs.json";
+import thiruvananthapuramRoutes from "../../../data/cache/osrm/thiruvananthapuram.json";
+import bhubaneswarLandmarks from "../../../data/seed/bhubaneswar/landmarks.json";
+import bhubaneswarPlaces from "../../../data/seed/bhubaneswar/places.json";
+import bhubaneswarTariffs from "../../../data/seed/bhubaneswar/tariffs.json";
+import bhubaneswarRoutes from "../../../data/cache/osrm/bhubaneswar.json";
+import guwahatiLandmarks from "../../../data/seed/guwahati/landmarks.json";
+import guwahatiPlaces from "../../../data/seed/guwahati/places.json";
+import guwahatiTariffs from "../../../data/seed/guwahati/tariffs.json";
+import guwahatiRoutes from "../../../data/cache/osrm/guwahati.json";
 import { CITY_INFO } from "./cities";
 import { Landmark, Place, RouteCache, Tariffs } from "./schemas";
 
@@ -125,6 +165,16 @@ const RAW: Partial<Record<City, { landmarks: unknown; places: unknown; tariffs: 
   lucknow: { landmarks: lucknowLandmarks, places: lucknowPlaces, tariffs: lucknowTariffs, routeCache: lucknowRoutes },
   chandigarh: { landmarks: chandigarhLandmarks, places: chandigarhPlaces, tariffs: chandigarhTariffs, routeCache: chandigarhRoutes },
   ooty: { landmarks: ootyLandmarks, places: ootyPlaces, tariffs: ootyTariffs, routeCache: ootyRoutes },
+  shimla: { landmarks: shimlaLandmarks, places: shimlaPlaces, tariffs: shimlaTariffs, routeCache: shimlaRoutes },
+  manali: { landmarks: manaliLandmarks, places: manaliPlaces, tariffs: manaliTariffs, routeCache: manaliRoutes },
+  darjeeling: { landmarks: darjeelingLandmarks, places: darjeelingPlaces, tariffs: darjeelingTariffs, routeCache: darjeelingRoutes },
+  jodhpur: { landmarks: jodhpurLandmarks, places: jodhpurPlaces, tariffs: jodhpurTariffs, routeCache: jodhpurRoutes },
+  jaisalmer: { landmarks: jaisalmerLandmarks, places: jaisalmerPlaces, tariffs: jaisalmerTariffs, routeCache: jaisalmerRoutes },
+  hampi: { landmarks: hampiLandmarks, places: hampiPlaces, tariffs: hampiTariffs, routeCache: hampiRoutes },
+  madurai: { landmarks: maduraiLandmarks, places: maduraiPlaces, tariffs: maduraiTariffs, routeCache: maduraiRoutes },
+  thiruvananthapuram: { landmarks: thiruvananthapuramLandmarks, places: thiruvananthapuramPlaces, tariffs: thiruvananthapuramTariffs, routeCache: thiruvananthapuramRoutes },
+  bhubaneswar: { landmarks: bhubaneswarLandmarks, places: bhubaneswarPlaces, tariffs: bhubaneswarTariffs, routeCache: bhubaneswarRoutes },
+  guwahati: { landmarks: guwahatiLandmarks, places: guwahatiPlaces, tariffs: guwahatiTariffs, routeCache: guwahatiRoutes },
 };
 
 const loaded = new Map<City, CitySeed>();

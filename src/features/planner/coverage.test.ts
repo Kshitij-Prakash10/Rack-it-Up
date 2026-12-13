@@ -45,6 +45,9 @@ describe("coverage", () => {
     ["Golden Temple to Wagah border, 1 day, ₹1500", "amritsar", "atq_wagah"],
     ["2 days in Udaipur, culture, ₹5000", "udaipur", null],
     ["Fort Kochi to Mattancherry, 1 day, history", "kochi", "cok_mattancherry"],
+    ["Mehrangarh Fort to Jaswant Thada, 1 day", "jodhpur", "jdh_jaswant_thada"],
+    ["2 days in Hampi, history, ₹3000", "hampi", null],
+    ["Shimla 2 days nature ₹4000", "shimla", null],
   ])("finds the city from the text: %s", async (text, city, mustVisit) => {
     const c = await base(text);
     expect(c.city).toBe(city);

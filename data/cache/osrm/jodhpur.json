@@ -1,0 +1,733 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "jdh_airport__jdh_station__driving": {
+   "km": 7.585,
+   "minutes": 8.3
+  },
+  "jdh_airport__jdh_bus_stand__driving": {
+   "km": 5.63,
+   "minutes": 6.3
+  },
+  "jdh_airport__jdh_clock_tower__driving": {
+   "km": 6.987,
+   "minutes": 8.3
+  },
+  "jdh_airport__jdh_mishrilal__driving": {
+   "km": 7.121,
+   "minutes": 8.6
+  },
+  "jdh_airport__jdh_janta__driving": {
+   "km": 6.903,
+   "minutes": 7.2
+  },
+  "jdh_airport__jdh_toorji__driving": {
+   "km": 7.274,
+   "minutes": 9.1
+  },
+  "jdh_airport__jdh_mehrangarh__driving": {
+   "km": 7.605,
+   "minutes": 10.1
+  },
+  "jdh_airport__jdh_rao_jodha__driving": {
+   "km": 9.564,
+   "minutes": 10.7
+  },
+  "jdh_airport__jdh_jaswant_thada__driving": {
+   "km": 8.638,
+   "minutes": 9.7
+  },
+  "jdh_airport__jdh_umaid__driving": {
+   "km": 4.674,
+   "minutes": 7.2
+  },
+  "jdh_airport__jdh_gypsy__driving": {
+   "km": 5.845,
+   "minutes": 7.3
+  },
+  "jdh_airport__jdh_mandore__driving": {
+   "km": 12.115,
+   "minutes": 11.0
+  },
+  "jdh_airport__jdh_kaylana__driving": {
+   "km": 13.359,
+   "minutes": 16.8
+  },
+  "jdh_station__jdh_airport__driving": {
+   "km": 5.921,
+   "minutes": 8.1
+  },
+  "jdh_station__jdh_bus_stand__driving": {
+   "km": 2.733,
+   "minutes": 3.6
+  },
+  "jdh_station__jdh_clock_tower__driving": {
+   "km": 1.636,
+   "minutes": 3.5
+  },
+  "jdh_station__jdh_mishrilal__driving": {
+   "km": 1.77,
+   "minutes": 3.8
+  },
+  "jdh_station__jdh_janta__driving": {
+   "km": 0.899,
+   "minutes": 1.6
+  },
+  "jdh_station__jdh_toorji__driving": {
+   "km": 1.799,
+   "minutes": 4.2
+  },
+  "jdh_station__jdh_mehrangarh__driving": {
+   "km": 2.069,
+   "minutes": 5.0
+  },
+  "jdh_station__jdh_rao_jodha__driving": {
+   "km": 3.691,
+   "minutes": 6.3
+  },
+  "jdh_station__jdh_jaswant_thada__driving": {
+   "km": 5.741,
+   "minutes": 7.1
+  },
+  "jdh_station__jdh_umaid__driving": {
+   "km": 5.356,
+   "minutes": 6.7
+  },
+  "jdh_station__jdh_gypsy__driving": {
+   "km": 2.215,
+   "minutes": 3.7
+  },
+  "jdh_station__jdh_mandore__driving": {
+   "km": 9.219,
+   "minutes": 8.4
+  },
+  "jdh_station__jdh_kaylana__driving": {
+   "km": 9.601,
+   "minutes": 12.6
+  },
+  "jdh_bus_stand__jdh_airport__driving": {
+   "km": 5.449,
+   "minutes": 5.8
+  },
+  "jdh_bus_stand__jdh_station__driving": {
+   "km": 2.562,
+   "minutes": 3.3
+  },
+  "jdh_bus_stand__jdh_clock_tower__driving": {
+   "km": 1.807,
+   "minutes": 3.2
+  },
+  "jdh_bus_stand__jdh_mishrilal__driving": {
+   "km": 1.941,
+   "minutes": 3.5
+  },
+  "jdh_bus_stand__jdh_janta__driving": {
+   "km": 1.879,
+   "minutes": 2.2
+  },
+  "jdh_bus_stand__jdh_toorji__driving": {
+   "km": 2.094,
+   "minutes": 4.1
+  },
+  "jdh_bus_stand__jdh_mehrangarh__driving": {
+   "km": 2.425,
+   "minutes": 5.1
+  },
+  "jdh_bus_stand__jdh_rao_jodha__driving": {
+   "km": 4.384,
+   "minutes": 5.6
+  },
+  "jdh_bus_stand__jdh_jaswant_thada__driving": {
+   "km": 3.458,
+   "minutes": 4.6
+  },
+  "jdh_bus_stand__jdh_umaid__driving": {
+   "km": 2.958,
+   "minutes": 4.2
+  },
+  "jdh_bus_stand__jdh_gypsy__driving": {
+   "km": 4.962,
+   "minutes": 5.8
+  },
+  "jdh_bus_stand__jdh_mandore__driving": {
+   "km": 6.935,
+   "minutes": 6.0
+  },
+  "jdh_bus_stand__jdh_kaylana__driving": {
+   "km": 11.759,
+   "minutes": 14.2
+  },
+  "jdh_clock_tower__jdh_airport__driving": {
+   "km": 6.937,
+   "minutes": 8.0
+  },
+  "jdh_clock_tower__jdh_station__driving": {
+   "km": 1.552,
+   "minutes": 3.3
+  },
+  "jdh_clock_tower__jdh_bus_stand__driving": {
+   "km": 1.824,
+   "minutes": 3.3
+  },
+  "jdh_clock_tower__jdh_mishrilal__driving": {
+   "km": 0.133,
+   "minutes": 0.4
+  },
+  "jdh_clock_tower__jdh_janta__driving": {
+   "km": 0.87,
+   "minutes": 2.2
+  },
+  "jdh_clock_tower__jdh_toorji__driving": {
+   "km": 0.859,
+   "minutes": 2.1
+  },
+  "jdh_clock_tower__jdh_mehrangarh__driving": {
+   "km": 1.13,
+   "minutes": 2.9
+  },
+  "jdh_clock_tower__jdh_rao_jodha__driving": {
+   "km": 4.044,
+   "minutes": 6.0
+  },
+  "jdh_clock_tower__jdh_jaswant_thada__driving": {
+   "km": 3.118,
+   "minutes": 5.0
+  },
+  "jdh_clock_tower__jdh_umaid__driving": {
+   "km": 4.447,
+   "minutes": 6.4
+  },
+  "jdh_clock_tower__jdh_gypsy__driving": {
+   "km": 3.953,
+   "minutes": 5.8
+  },
+  "jdh_clock_tower__jdh_mandore__driving": {
+   "km": 8.31,
+   "minutes": 8.1
+  },
+  "jdh_clock_tower__jdh_kaylana__driving": {
+   "km": 10.75,
+   "minutes": 14.2
+  },
+  "jdh_mishrilal__jdh_airport__driving": {
+   "km": 6.804,
+   "minutes": 7.6
+  },
+  "jdh_mishrilal__jdh_station__driving": {
+   "km": 1.419,
+   "minutes": 2.9
+  },
+  "jdh_mishrilal__jdh_bus_stand__driving": {
+   "km": 1.691,
+   "minutes": 3.0
+  },
+  "jdh_mishrilal__jdh_clock_tower__driving": {
+   "km": 0.194,
+   "minutes": 0.6
+  },
+  "jdh_mishrilal__jdh_janta__driving": {
+   "km": 0.736,
+   "minutes": 1.8
+  },
+  "jdh_mishrilal__jdh_toorji__driving": {
+   "km": 0.726,
+   "minutes": 1.7
+  },
+  "jdh_mishrilal__jdh_mehrangarh__driving": {
+   "km": 0.997,
+   "minutes": 2.5
+  },
+  "jdh_mishrilal__jdh_rao_jodha__driving": {
+   "km": 3.91,
+   "minutes": 5.6
+  },
+  "jdh_mishrilal__jdh_jaswant_thada__driving": {
+   "km": 2.984,
+   "minutes": 4.6
+  },
+  "jdh_mishrilal__jdh_umaid__driving": {
+   "km": 4.314,
+   "minutes": 6.1
+  },
+  "jdh_mishrilal__jdh_gypsy__driving": {
+   "km": 3.82,
+   "minutes": 5.4
+  },
+  "jdh_mishrilal__jdh_mandore__driving": {
+   "km": 8.176,
+   "minutes": 7.7
+  },
+  "jdh_mishrilal__jdh_kaylana__driving": {
+   "km": 10.616,
+   "minutes": 13.8
+  },
+  "jdh_janta__jdh_airport__driving": {
+   "km": 4.975,
+   "minutes": 7.3
+  },
+  "jdh_janta__jdh_station__driving": {
+   "km": 0.936,
+   "minutes": 1.8
+  },
+  "jdh_janta__jdh_bus_stand__driving": {
+   "km": 2.047,
+   "minutes": 2.8
+  },
+  "jdh_janta__jdh_clock_tower__driving": {
+   "km": 0.737,
+   "minutes": 1.8
+  },
+  "jdh_janta__jdh_mishrilal__driving": {
+   "km": 0.871,
+   "minutes": 2.2
+  },
+  "jdh_janta__jdh_toorji__driving": {
+   "km": 1.27,
+   "minutes": 3.0
+  },
+  "jdh_janta__jdh_mehrangarh__driving": {
+   "km": 1.54,
+   "minutes": 3.9
+  },
+  "jdh_janta__jdh_rao_jodha__driving": {
+   "km": 4.225,
+   "minutes": 6.4
+  },
+  "jdh_janta__jdh_jaswant_thada__driving": {
+   "km": 3.551,
+   "minutes": 5.9
+  },
+  "jdh_janta__jdh_umaid__driving": {
+   "km": 4.67,
+   "minutes": 5.9
+  },
+  "jdh_janta__jdh_gypsy__driving": {
+   "km": 3.337,
+   "minutes": 4.3
+  },
+  "jdh_janta__jdh_mandore__driving": {
+   "km": 8.532,
+   "minutes": 7.5
+  },
+  "jdh_janta__jdh_kaylana__driving": {
+   "km": 10.134,
+   "minutes": 12.7
+  },
+  "jdh_toorji__jdh_airport__driving": {
+   "km": 7.207,
+   "minutes": 8.8
+  },
+  "jdh_toorji__jdh_station__driving": {
+   "km": 1.673,
+   "minutes": 3.9
+  },
+  "jdh_toorji__jdh_bus_stand__driving": {
+   "km": 2.095,
+   "minutes": 4.1
+  },
+  "jdh_toorji__jdh_clock_tower__driving": {
+   "km": 0.819,
+   "minutes": 2.1
+  },
+  "jdh_toorji__jdh_mishrilal__driving": {
+   "km": 0.952,
+   "minutes": 2.5
+  },
+  "jdh_toorji__jdh_janta__driving": {
+   "km": 1.316,
+   "minutes": 3.2
+  },
+  "jdh_toorji__jdh_mehrangarh__driving": {
+   "km": 0.505,
+   "minutes": 1.6
+  },
+  "jdh_toorji__jdh_rao_jodha__driving": {
+   "km": 3.046,
+   "minutes": 5.7
+  },
+  "jdh_toorji__jdh_jaswant_thada__driving": {
+   "km": 2.12,
+   "minutes": 4.7
+  },
+  "jdh_toorji__jdh_umaid__driving": {
+   "km": 4.717,
+   "minutes": 7.3
+  },
+  "jdh_toorji__jdh_gypsy__driving": {
+   "km": 4.074,
+   "minutes": 6.4
+  },
+  "jdh_toorji__jdh_mandore__driving": {
+   "km": 7.491,
+   "minutes": 8.4
+  },
+  "jdh_toorji__jdh_kaylana__driving": {
+   "km": 10.871,
+   "minutes": 14.8
+  },
+  "jdh_mehrangarh__jdh_airport__driving": {
+   "km": 7.538,
+   "minutes": 9.8
+  },
+  "jdh_mehrangarh__jdh_station__driving": {
+   "km": 1.944,
+   "minutes": 4.8
+  },
+  "jdh_mehrangarh__jdh_bus_stand__driving": {
+   "km": 2.425,
+   "minutes": 5.2
+  },
+  "jdh_mehrangarh__jdh_clock_tower__driving": {
+   "km": 1.089,
+   "minutes": 3.0
+  },
+  "jdh_mehrangarh__jdh_mishrilal__driving": {
+   "km": 1.223,
+   "minutes": 3.3
+  },
+  "jdh_mehrangarh__jdh_janta__driving": {
+   "km": 1.587,
+   "minutes": 4.0
+  },
+  "jdh_mehrangarh__jdh_toorji__driving": {
+   "km": 0.505,
+   "minutes": 1.7
+  },
+  "jdh_mehrangarh__jdh_rao_jodha__driving": {
+   "km": 2.665,
+   "minutes": 5.3
+  },
+  "jdh_mehrangarh__jdh_jaswant_thada__driving": {
+   "km": 1.739,
+   "minutes": 4.3
+  },
+  "jdh_mehrangarh__jdh_umaid__driving": {
+   "km": 5.047,
+   "minutes": 8.3
+  },
+  "jdh_mehrangarh__jdh_gypsy__driving": {
+   "km": 4.345,
+   "minutes": 7.3
+  },
+  "jdh_mehrangarh__jdh_mandore__driving": {
+   "km": 7.544,
+   "minutes": 9.2
+  },
+  "jdh_mehrangarh__jdh_kaylana__driving": {
+   "km": 11.141,
+   "minutes": 15.7
+  },
+  "jdh_rao_jodha__jdh_airport__driving": {
+   "km": 9.523,
+   "minutes": 10.4
+  },
+  "jdh_rao_jodha__jdh_station__driving": {
+   "km": 3.643,
+   "minutes": 6.1
+  },
+  "jdh_rao_jodha__jdh_bus_stand__driving": {
+   "km": 4.41,
+   "minutes": 5.8
+  },
+  "jdh_rao_jodha__jdh_clock_tower__driving": {
+   "km": 4.027,
+   "minutes": 5.8
+  },
+  "jdh_rao_jodha__jdh_mishrilal__driving": {
+   "km": 4.16,
+   "minutes": 6.1
+  },
+  "jdh_rao_jodha__jdh_janta__driving": {
+   "km": 4.005,
+   "minutes": 5.8
+  },
+  "jdh_rao_jodha__jdh_toorji__driving": {
+   "km": 3.046,
+   "minutes": 5.5
+  },
+  "jdh_rao_jodha__jdh_mehrangarh__driving": {
+   "km": 2.665,
+   "minutes": 5.1
+  },
+  "jdh_rao_jodha__jdh_jaswant_thada__driving": {
+   "km": 1.834,
+   "minutes": 3.2
+  },
+  "jdh_rao_jodha__jdh_umaid__driving": {
+   "km": 7.033,
+   "minutes": 8.9
+  },
+  "jdh_rao_jodha__jdh_gypsy__driving": {
+   "km": 4.414,
+   "minutes": 6.4
+  },
+  "jdh_rao_jodha__jdh_mandore__driving": {
+   "km": 7.842,
+   "minutes": 9.1
+  },
+  "jdh_rao_jodha__jdh_kaylana__driving": {
+   "km": 11.211,
+   "minutes": 14.8
+  },
+  "jdh_jaswant_thada__jdh_airport__driving": {
+   "km": 8.597,
+   "minutes": 9.6
+  },
+  "jdh_jaswant_thada__jdh_station__driving": {
+   "km": 5.71,
+   "minutes": 7.2
+  },
+  "jdh_jaswant_thada__jdh_bus_stand__driving": {
+   "km": 3.484,
+   "minutes": 4.9
+  },
+  "jdh_jaswant_thada__jdh_clock_tower__driving": {
+   "km": 3.101,
+   "minutes": 4.9
+  },
+  "jdh_jaswant_thada__jdh_mishrilal__driving": {
+   "km": 3.234,
+   "minutes": 5.3
+  },
+  "jdh_jaswant_thada__jdh_janta__driving": {
+   "km": 5.028,
+   "minutes": 6.1
+  },
+  "jdh_jaswant_thada__jdh_toorji__driving": {
+   "km": 2.12,
+   "minutes": 4.7
+  },
+  "jdh_jaswant_thada__jdh_mehrangarh__driving": {
+   "km": 1.739,
+   "minutes": 4.3
+  },
+  "jdh_jaswant_thada__jdh_rao_jodha__driving": {
+   "km": 1.834,
+   "minutes": 3.3
+  },
+  "jdh_jaswant_thada__jdh_umaid__driving": {
+   "km": 6.107,
+   "minutes": 8.1
+  },
+  "jdh_jaswant_thada__jdh_gypsy__driving": {
+   "km": 5.547,
+   "minutes": 7.7
+  },
+  "jdh_jaswant_thada__jdh_mandore__driving": {
+   "km": 7.852,
+   "minutes": 8.4
+  },
+  "jdh_jaswant_thada__jdh_kaylana__driving": {
+   "km": 12.344,
+   "minutes": 16.2
+  },
+  "jdh_umaid__jdh_airport__driving": {
+   "km": 3.327,
+   "minutes": 6.1
+  },
+  "jdh_umaid__jdh_station__driving": {
+   "km": 5.037,
+   "minutes": 6.5
+  },
+  "jdh_umaid__jdh_bus_stand__driving": {
+   "km": 3.082,
+   "minutes": 4.5
+  },
+  "jdh_umaid__jdh_clock_tower__driving": {
+   "km": 4.44,
+   "minutes": 6.5
+  },
+  "jdh_umaid__jdh_mishrilal__driving": {
+   "km": 4.573,
+   "minutes": 6.9
+  },
+  "jdh_umaid__jdh_janta__driving": {
+   "km": 4.355,
+   "minutes": 5.4
+  },
+  "jdh_umaid__jdh_toorji__driving": {
+   "km": 4.727,
+   "minutes": 7.4
+  },
+  "jdh_umaid__jdh_mehrangarh__driving": {
+   "km": 5.057,
+   "minutes": 8.4
+  },
+  "jdh_umaid__jdh_rao_jodha__driving": {
+   "km": 7.016,
+   "minutes": 9.0
+  },
+  "jdh_umaid__jdh_jaswant_thada__driving": {
+   "km": 6.09,
+   "minutes": 8.0
+  },
+  "jdh_umaid__jdh_gypsy__driving": {
+   "km": 6.818,
+   "minutes": 8.1
+  },
+  "jdh_umaid__jdh_mandore__driving": {
+   "km": 9.568,
+   "minutes": 9.3
+  },
+  "jdh_umaid__jdh_kaylana__driving": {
+   "km": 14.235,
+   "minutes": 17.4
+  },
+  "jdh_gypsy__jdh_airport__driving": {
+   "km": 5.87,
+   "minutes": 7.1
+  },
+  "jdh_gypsy__jdh_station__driving": {
+   "km": 2.124,
+   "minutes": 3.5
+  },
+  "jdh_gypsy__jdh_bus_stand__driving": {
+   "km": 4.899,
+   "minutes": 5.6
+  },
+  "jdh_gypsy__jdh_clock_tower__driving": {
+   "km": 3.803,
+   "minutes": 5.5
+  },
+  "jdh_gypsy__jdh_mishrilal__driving": {
+   "km": 3.936,
+   "minutes": 5.8
+  },
+  "jdh_gypsy__jdh_janta__driving": {
+   "km": 3.065,
+   "minutes": 3.6
+  },
+  "jdh_gypsy__jdh_toorji__driving": {
+   "km": 3.965,
+   "minutes": 6.2
+  },
+  "jdh_gypsy__jdh_mehrangarh__driving": {
+   "km": 4.236,
+   "minutes": 7.0
+  },
+  "jdh_gypsy__jdh_rao_jodha__driving": {
+   "km": 4.307,
+   "minutes": 6.1
+  },
+  "jdh_gypsy__jdh_jaswant_thada__driving": {
+   "km": 5.439,
+   "minutes": 7.4
+  },
+  "jdh_gypsy__jdh_umaid__driving": {
+   "km": 6.3,
+   "minutes": 7.9
+  },
+  "jdh_gypsy__jdh_mandore__driving": {
+   "km": 11.385,
+   "minutes": 10.4
+  },
+  "jdh_gypsy__jdh_kaylana__driving": {
+   "km": 8.264,
+   "minutes": 10.8
+  },
+  "jdh_mandore__jdh_airport__driving": {
+   "km": 12.01,
+   "minutes": 10.6
+  },
+  "jdh_mandore__jdh_station__driving": {
+   "km": 9.123,
+   "minutes": 8.2
+  },
+  "jdh_mandore__jdh_bus_stand__driving": {
+   "km": 6.897,
+   "minutes": 6.0
+  },
+  "jdh_mandore__jdh_clock_tower__driving": {
+   "km": 8.369,
+   "minutes": 8.0
+  },
+  "jdh_mandore__jdh_mishrilal__driving": {
+   "km": 8.502,
+   "minutes": 8.4
+  },
+  "jdh_mandore__jdh_janta__driving": {
+   "km": 8.441,
+   "minutes": 7.1
+  },
+  "jdh_mandore__jdh_toorji__driving": {
+   "km": 7.517,
+   "minutes": 8.4
+  },
+  "jdh_mandore__jdh_mehrangarh__driving": {
+   "km": 7.57,
+   "minutes": 9.2
+  },
+  "jdh_mandore__jdh_rao_jodha__driving": {
+   "km": 8.804,
+   "minutes": 9.3
+  },
+  "jdh_mandore__jdh_jaswant_thada__driving": {
+   "km": 7.878,
+   "minutes": 8.3
+  },
+  "jdh_mandore__jdh_umaid__driving": {
+   "km": 9.52,
+   "minutes": 9.1
+  },
+  "jdh_mandore__jdh_gypsy__driving": {
+   "km": 11.524,
+   "minutes": 10.7
+  },
+  "jdh_mandore__jdh_kaylana__driving": {
+   "km": 15.239,
+   "minutes": 17.2
+  },
+  "jdh_kaylana__jdh_airport__driving": {
+   "km": 12.753,
+   "minutes": 15.8
+  },
+  "jdh_kaylana__jdh_station__driving": {
+   "km": 9.006,
+   "minutes": 11.8
+  },
+  "jdh_kaylana__jdh_bus_stand__driving": {
+   "km": 11.202,
+   "minutes": 13.5
+  },
+  "jdh_kaylana__jdh_clock_tower__driving": {
+   "km": 10.105,
+   "minutes": 13.3
+  },
+  "jdh_kaylana__jdh_mishrilal__driving": {
+   "km": 10.238,
+   "minutes": 13.7
+  },
+  "jdh_kaylana__jdh_janta__driving": {
+   "km": 9.368,
+   "minutes": 11.5
+  },
+  "jdh_kaylana__jdh_toorji__driving": {
+   "km": 10.268,
+   "minutes": 14.1
+  },
+  "jdh_kaylana__jdh_mehrangarh__driving": {
+   "km": 10.538,
+   "minutes": 14.9
+  },
+  "jdh_kaylana__jdh_rao_jodha__driving": {
+   "km": 10.609,
+   "minutes": 13.9
+  },
+  "jdh_kaylana__jdh_jaswant_thada__driving": {
+   "km": 11.742,
+   "minutes": 15.3
+  },
+  "jdh_kaylana__jdh_umaid__driving": {
+   "km": 13.825,
+   "minutes": 16.6
+  },
+  "jdh_kaylana__jdh_gypsy__driving": {
+   "km": 7.538,
+   "minutes": 9.7
+  },
+  "jdh_kaylana__jdh_mandore__driving": {
+   "km": 15.201,
+   "minutes": 17.2
+  }
+ }
+}

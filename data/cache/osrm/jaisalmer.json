@@ -1,0 +1,733 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "jsm_airport__jsm_station__driving": {
+   "km": 13.817,
+   "minutes": 19.9
+  },
+  "jsm_airport__jsm_bus_stand__driving": {
+   "km": 9.254,
+   "minutes": 19.4
+  },
+  "jsm_airport__jsm_fort__driving": {
+   "km": 9.704,
+   "minutes": 21.3
+  },
+  "jsm_airport__jsm_bhatia__driving": {
+   "km": 9.477,
+   "minutes": 20.0
+  },
+  "jsm_airport__jsm_salim__driving": {
+   "km": 9.361,
+   "minutes": 20.1
+  },
+  "jsm_airport__jsm_nathmal__driving": {
+   "km": 9.729,
+   "minutes": 20.6
+  },
+  "jsm_airport__jsm_patwon__driving": {
+   "km": 9.78,
+   "minutes": 21.0
+  },
+  "jsm_airport__jsm_gadisar__driving": {
+   "km": 9.61,
+   "minutes": 20.0
+  },
+  "jsm_airport__jsm_vyas__driving": {
+   "km": 10.813,
+   "minutes": 21.7
+  },
+  "jsm_airport__jsm_bada_bagh__driving": {
+   "km": 22.212,
+   "minutes": 26.8
+  },
+  "jsm_airport__jsm_war_museum__driving": {
+   "km": 21.211,
+   "minutes": 24.6
+  },
+  "jsm_airport__jsm_kuldhara__driving": {
+   "km": 20.239,
+   "minutes": 43.3
+  },
+  "jsm_airport__jsm_sam__driving": {
+   "km": 68.862,
+   "minutes": 80.2
+  },
+  "jsm_station__jsm_airport__driving": {
+   "km": 13.937,
+   "minutes": 20.0
+  },
+  "jsm_station__jsm_bus_stand__driving": {
+   "km": 2.183,
+   "minutes": 2.8
+  },
+  "jsm_station__jsm_fort__driving": {
+   "km": 2.05,
+   "minutes": 4.7
+  },
+  "jsm_station__jsm_bhatia__driving": {
+   "km": 1.823,
+   "minutes": 3.3
+  },
+  "jsm_station__jsm_salim__driving": {
+   "km": 1.574,
+   "minutes": 2.6
+  },
+  "jsm_station__jsm_nathmal__driving": {
+   "km": 2.075,
+   "minutes": 4.0
+  },
+  "jsm_station__jsm_patwon__driving": {
+   "km": 1.9,
+   "minutes": 3.6
+  },
+  "jsm_station__jsm_gadisar__driving": {
+   "km": 1.277,
+   "minutes": 2.0
+  },
+  "jsm_station__jsm_vyas__driving": {
+   "km": 3.742,
+   "minutes": 5.0
+  },
+  "jsm_station__jsm_bada_bagh__driving": {
+   "km": 11.552,
+   "minutes": 10.8
+  },
+  "jsm_station__jsm_war_museum__driving": {
+   "km": 10.552,
+   "minutes": 8.6
+  },
+  "jsm_station__jsm_kuldhara__driving": {
+   "km": 21.068,
+   "minutes": 33.6
+  },
+  "jsm_station__jsm_sam__driving": {
+   "km": 47.562,
+   "minutes": 70.5
+  },
+  "jsm_bus_stand__jsm_airport__driving": {
+   "km": 9.573,
+   "minutes": 19.7
+  },
+  "jsm_bus_stand__jsm_station__driving": {
+   "km": 2.342,
+   "minutes": 2.8
+  },
+  "jsm_bus_stand__jsm_fort__driving": {
+   "km": 1.52,
+   "minutes": 3.4
+  },
+  "jsm_bus_stand__jsm_bhatia__driving": {
+   "km": 1.144,
+   "minutes": 2.0
+  },
+  "jsm_bus_stand__jsm_salim__driving": {
+   "km": 1.357,
+   "minutes": 2.2
+  },
+  "jsm_bus_stand__jsm_nathmal__driving": {
+   "km": 1.089,
+   "minutes": 1.9
+  },
+  "jsm_bus_stand__jsm_patwon__driving": {
+   "km": 1.317,
+   "minutes": 2.6
+  },
+  "jsm_bus_stand__jsm_gadisar__driving": {
+   "km": 1.669,
+   "minutes": 2.2
+  },
+  "jsm_bus_stand__jsm_vyas__driving": {
+   "km": 1.559,
+   "minutes": 2.3
+  },
+  "jsm_bus_stand__jsm_bada_bagh__driving": {
+   "km": 8.398,
+   "minutes": 9.7
+  },
+  "jsm_bus_stand__jsm_war_museum__driving": {
+   "km": 12.768,
+   "minutes": 10.8
+  },
+  "jsm_bus_stand__jsm_kuldhara__driving": {
+   "km": 18.885,
+   "minutes": 30.9
+  },
+  "jsm_bus_stand__jsm_sam__driving": {
+   "km": 45.378,
+   "minutes": 67.7
+  },
+  "jsm_fort__jsm_airport__driving": {
+   "km": 10.252,
+   "minutes": 22.3
+  },
+  "jsm_fort__jsm_station__driving": {
+   "km": 1.852,
+   "minutes": 4.3
+  },
+  "jsm_fort__jsm_bus_stand__driving": {
+   "km": 1.212,
+   "minutes": 3.2
+  },
+  "jsm_fort__jsm_bhatia__driving": {
+   "km": 0.473,
+   "minutes": 2.1
+  },
+  "jsm_fort__jsm_salim__driving": {
+   "km": 0.537,
+   "minutes": 2.1
+  },
+  "jsm_fort__jsm_nathmal__driving": {
+   "km": 0.726,
+   "minutes": 2.7
+  },
+  "jsm_fort__jsm_patwon__driving": {
+   "km": 0.836,
+   "minutes": 3.0
+  },
+  "jsm_fort__jsm_gadisar__driving": {
+   "km": 1.687,
+   "minutes": 3.8
+  },
+  "jsm_fort__jsm_vyas__driving": {
+   "km": 1.92,
+   "minutes": 5.1
+  },
+  "jsm_fort__jsm_bada_bagh__driving": {
+   "km": 8.944,
+   "minutes": 12.4
+  },
+  "jsm_fort__jsm_war_museum__driving": {
+   "km": 12.278,
+   "minutes": 12.3
+  },
+  "jsm_fort__jsm_kuldhara__driving": {
+   "km": 19.392,
+   "minutes": 33.8
+  },
+  "jsm_fort__jsm_sam__driving": {
+   "km": 45.886,
+   "minutes": 70.7
+  },
+  "jsm_bhatia__jsm_airport__driving": {
+   "km": 9.947,
+   "minutes": 20.8
+  },
+  "jsm_bhatia__jsm_station__driving": {
+   "km": 1.625,
+   "minutes": 2.9
+  },
+  "jsm_bhatia__jsm_bus_stand__driving": {
+   "km": 0.837,
+   "minutes": 1.6
+  },
+  "jsm_bhatia__jsm_fort__driving": {
+   "km": 0.473,
+   "minutes": 2.0
+  },
+  "jsm_bhatia__jsm_salim__driving": {
+   "km": 0.285,
+   "minutes": 0.7
+  },
+  "jsm_bhatia__jsm_nathmal__driving": {
+   "km": 0.253,
+   "minutes": 0.7
+  },
+  "jsm_bhatia__jsm_patwon__driving": {
+   "km": 0.304,
+   "minutes": 1.0
+  },
+  "jsm_bhatia__jsm_gadisar__driving": {
+   "km": 1.46,
+   "minutes": 2.4
+  },
+  "jsm_bhatia__jsm_vyas__driving": {
+   "km": 1.447,
+   "minutes": 3.0
+  },
+  "jsm_bhatia__jsm_bada_bagh__driving": {
+   "km": 8.472,
+   "minutes": 10.4
+  },
+  "jsm_bhatia__jsm_war_museum__driving": {
+   "km": 12.05,
+   "minutes": 10.9
+  },
+  "jsm_bhatia__jsm_kuldhara__driving": {
+   "km": 18.919,
+   "minutes": 31.7
+  },
+  "jsm_bhatia__jsm_sam__driving": {
+   "km": 45.413,
+   "minutes": 68.6
+  },
+  "jsm_salim__jsm_airport__driving": {
+   "km": 13.745,
+   "minutes": 20.8
+  },
+  "jsm_salim__jsm_station__driving": {
+   "km": 1.376,
+   "minutes": 2.3
+  },
+  "jsm_salim__jsm_bus_stand__driving": {
+   "km": 1.049,
+   "minutes": 1.8
+  },
+  "jsm_salim__jsm_fort__driving": {
+   "km": 0.537,
+   "minutes": 2.1
+  },
+  "jsm_salim__jsm_bhatia__driving": {
+   "km": 0.285,
+   "minutes": 0.7
+  },
+  "jsm_salim__jsm_nathmal__driving": {
+   "km": 0.537,
+   "minutes": 1.3
+  },
+  "jsm_salim__jsm_patwon__driving": {
+   "km": 0.436,
+   "minutes": 1.3
+  },
+  "jsm_salim__jsm_gadisar__driving": {
+   "km": 0.916,
+   "minutes": 1.9
+  },
+  "jsm_salim__jsm_vyas__driving": {
+   "km": 1.732,
+   "minutes": 3.7
+  },
+  "jsm_salim__jsm_bada_bagh__driving": {
+   "km": 8.996,
+   "minutes": 10.3
+  },
+  "jsm_salim__jsm_war_museum__driving": {
+   "km": 11.802,
+   "minutes": 10.3
+  },
+  "jsm_salim__jsm_kuldhara__driving": {
+   "km": 19.203,
+   "minutes": 32.4
+  },
+  "jsm_salim__jsm_sam__driving": {
+   "km": 45.697,
+   "minutes": 69.3
+  },
+  "jsm_nathmal__jsm_airport__driving": {
+   "km": 9.892,
+   "minutes": 20.6
+  },
+  "jsm_nathmal__jsm_station__driving": {
+   "km": 1.877,
+   "minutes": 3.6
+  },
+  "jsm_nathmal__jsm_bus_stand__driving": {
+   "km": 0.781,
+   "minutes": 1.5
+  },
+  "jsm_nathmal__jsm_fort__driving": {
+   "km": 0.726,
+   "minutes": 2.6
+  },
+  "jsm_nathmal__jsm_bhatia__driving": {
+   "km": 0.253,
+   "minutes": 0.7
+  },
+  "jsm_nathmal__jsm_salim__driving": {
+   "km": 0.537,
+   "minutes": 1.4
+  },
+  "jsm_nathmal__jsm_patwon__driving": {
+   "km": 0.359,
+   "minutes": 1.0
+  },
+  "jsm_nathmal__jsm_gadisar__driving": {
+   "km": 1.713,
+   "minutes": 3.0
+  },
+  "jsm_nathmal__jsm_vyas__driving": {
+   "km": 1.277,
+   "minutes": 2.6
+  },
+  "jsm_nathmal__jsm_bada_bagh__driving": {
+   "km": 8.219,
+   "minutes": 9.7
+  },
+  "jsm_nathmal__jsm_war_museum__driving": {
+   "km": 12.303,
+   "minutes": 11.6
+  },
+  "jsm_nathmal__jsm_kuldhara__driving": {
+   "km": 18.749,
+   "minutes": 31.4
+  },
+  "jsm_nathmal__jsm_sam__driving": {
+   "km": 45.243,
+   "minutes": 68.2
+  },
+  "jsm_patwon__jsm_airport__driving": {
+   "km": 10.12,
+   "minutes": 21.3
+  },
+  "jsm_patwon__jsm_station__driving": {
+   "km": 1.702,
+   "minutes": 3.3
+  },
+  "jsm_patwon__jsm_bus_stand__driving": {
+   "km": 1.009,
+   "minutes": 2.2
+  },
+  "jsm_patwon__jsm_fort__driving": {
+   "km": 0.836,
+   "minutes": 2.9
+  },
+  "jsm_patwon__jsm_bhatia__driving": {
+   "km": 0.304,
+   "minutes": 1.1
+  },
+  "jsm_patwon__jsm_salim__driving": {
+   "km": 0.453,
+   "minutes": 1.2
+  },
+  "jsm_patwon__jsm_nathmal__driving": {
+   "km": 0.359,
+   "minutes": 1.1
+  },
+  "jsm_patwon__jsm_gadisar__driving": {
+   "km": 1.242,
+   "minutes": 2.9
+  },
+  "jsm_patwon__jsm_vyas__driving": {
+   "km": 1.378,
+   "minutes": 3.1
+  },
+  "jsm_patwon__jsm_bada_bagh__driving": {
+   "km": 8.271,
+   "minutes": 9.9
+  },
+  "jsm_patwon__jsm_war_museum__driving": {
+   "km": 12.128,
+   "minutes": 11.3
+  },
+  "jsm_patwon__jsm_kuldhara__driving": {
+   "km": 19.091,
+   "minutes": 32.3
+  },
+  "jsm_patwon__jsm_sam__driving": {
+   "km": 45.585,
+   "minutes": 69.1
+  },
+  "jsm_gadisar__jsm_airport__driving": {
+   "km": 9.652,
+   "minutes": 20.1
+  },
+  "jsm_gadisar__jsm_station__driving": {
+   "km": 1.156,
+   "minutes": 1.9
+  },
+  "jsm_gadisar__jsm_bus_stand__driving": {
+   "km": 1.317,
+   "minutes": 1.8
+  },
+  "jsm_gadisar__jsm_fort__driving": {
+   "km": 1.253,
+   "minutes": 3.8
+  },
+  "jsm_gadisar__jsm_bhatia__driving": {
+   "km": 1.026,
+   "minutes": 2.5
+  },
+  "jsm_gadisar__jsm_salim__driving": {
+   "km": 0.777,
+   "minutes": 1.8
+  },
+  "jsm_gadisar__jsm_nathmal__driving": {
+   "km": 1.278,
+   "minutes": 3.2
+  },
+  "jsm_gadisar__jsm_patwon__driving": {
+   "km": 1.103,
+   "minutes": 2.8
+  },
+  "jsm_gadisar__jsm_vyas__driving": {
+   "km": 2.876,
+   "minutes": 4.1
+  },
+  "jsm_gadisar__jsm_bada_bagh__driving": {
+   "km": 9.462,
+   "minutes": 10.1
+  },
+  "jsm_gadisar__jsm_war_museum__driving": {
+   "km": 11.582,
+   "minutes": 9.9
+  },
+  "jsm_gadisar__jsm_kuldhara__driving": {
+   "km": 20.201,
+   "minutes": 32.6
+  },
+  "jsm_gadisar__jsm_sam__driving": {
+   "km": 46.695,
+   "minutes": 69.5
+  },
+  "jsm_vyas__jsm_airport__driving": {
+   "km": 10.783,
+   "minutes": 21.5
+  },
+  "jsm_vyas__jsm_station__driving": {
+   "km": 3.552,
+   "minutes": 4.6
+  },
+  "jsm_vyas__jsm_bus_stand__driving": {
+   "km": 1.672,
+   "minutes": 2.4
+  },
+  "jsm_vyas__jsm_fort__driving": {
+   "km": 1.921,
+   "minutes": 4.9
+  },
+  "jsm_vyas__jsm_bhatia__driving": {
+   "km": 1.448,
+   "minutes": 3.0
+  },
+  "jsm_vyas__jsm_salim__driving": {
+   "km": 1.732,
+   "minutes": 3.7
+  },
+  "jsm_vyas__jsm_nathmal__driving": {
+   "km": 1.278,
+   "minutes": 2.7
+  },
+  "jsm_vyas__jsm_patwon__driving": {
+   "km": 1.36,
+   "minutes": 3.0
+  },
+  "jsm_vyas__jsm_gadisar__driving": {
+   "km": 2.879,
+   "minutes": 4.0
+  },
+  "jsm_vyas__jsm_bada_bagh__driving": {
+   "km": 7.471,
+   "minutes": 9.1
+  },
+  "jsm_vyas__jsm_war_museum__driving": {
+   "km": 14.448,
+   "minutes": 12.5
+  },
+  "jsm_vyas__jsm_kuldhara__driving": {
+   "km": 19.165,
+   "minutes": 31.7
+  },
+  "jsm_vyas__jsm_sam__driving": {
+   "km": 45.659,
+   "minutes": 68.6
+  },
+  "jsm_bada_bagh__jsm_airport__driving": {
+   "km": 21.493,
+   "minutes": 26.3
+  },
+  "jsm_bada_bagh__jsm_station__driving": {
+   "km": 9.102,
+   "minutes": 10.0
+  },
+  "jsm_bada_bagh__jsm_bus_stand__driving": {
+   "km": 7.717,
+   "minutes": 9.1
+  },
+  "jsm_bada_bagh__jsm_fort__driving": {
+   "km": 7.966,
+   "minutes": 11.7
+  },
+  "jsm_bada_bagh__jsm_bhatia__driving": {
+   "km": 7.493,
+   "minutes": 9.7
+  },
+  "jsm_bada_bagh__jsm_salim__driving": {
+   "km": 8.244,
+   "minutes": 9.7
+  },
+  "jsm_bada_bagh__jsm_nathmal__driving": {
+   "km": 7.323,
+   "minutes": 9.4
+  },
+  "jsm_bada_bagh__jsm_patwon__driving": {
+   "km": 7.405,
+   "minutes": 9.8
+  },
+  "jsm_bada_bagh__jsm_gadisar__driving": {
+   "km": 8.642,
+   "minutes": 9.5
+  },
+  "jsm_bada_bagh__jsm_vyas__driving": {
+   "km": 6.678,
+   "minutes": 8.3
+  },
+  "jsm_bada_bagh__jsm_war_museum__driving": {
+   "km": 17.175,
+   "minutes": 14.2
+  },
+  "jsm_bada_bagh__jsm_kuldhara__driving": {
+   "km": 20.26,
+   "minutes": 36.3
+  },
+  "jsm_bada_bagh__jsm_sam__driving": {
+   "km": 46.754,
+   "minutes": 73.2
+  },
+  "jsm_war_museum__jsm_airport__driving": {
+   "km": 21.281,
+   "minutes": 24.6
+  },
+  "jsm_war_museum__jsm_station__driving": {
+   "km": 10.551,
+   "minutes": 8.5
+  },
+  "jsm_war_museum__jsm_bus_stand__driving": {
+   "km": 12.446,
+   "minutes": 10.5
+  },
+  "jsm_war_museum__jsm_fort__driving": {
+   "km": 12.313,
+   "minutes": 12.4
+  },
+  "jsm_war_museum__jsm_bhatia__driving": {
+   "km": 12.085,
+   "minutes": 11.0
+  },
+  "jsm_war_museum__jsm_salim__driving": {
+   "km": 11.837,
+   "minutes": 10.4
+  },
+  "jsm_war_museum__jsm_nathmal__driving": {
+   "km": 12.338,
+   "minutes": 11.7
+  },
+  "jsm_war_museum__jsm_patwon__driving": {
+   "km": 12.163,
+   "minutes": 11.4
+  },
+  "jsm_war_museum__jsm_gadisar__driving": {
+   "km": 11.54,
+   "minutes": 9.7
+  },
+  "jsm_war_museum__jsm_vyas__driving": {
+   "km": 14.4,
+   "minutes": 12.2
+  },
+  "jsm_war_museum__jsm_bada_bagh__driving": {
+   "km": 18.018,
+   "minutes": 14.7
+  },
+  "jsm_war_museum__jsm_kuldhara__driving": {
+   "km": 31.331,
+   "minutes": 41.3
+  },
+  "jsm_war_museum__jsm_sam__driving": {
+   "km": 57.825,
+   "minutes": 78.2
+  },
+  "jsm_kuldhara__jsm_airport__driving": {
+   "km": 20.022,
+   "minutes": 42.6
+  },
+  "jsm_kuldhara__jsm_station__driving": {
+   "km": 20.963,
+   "minutes": 33.2
+  },
+  "jsm_kuldhara__jsm_bus_stand__driving": {
+   "km": 19.082,
+   "minutes": 30.9
+  },
+  "jsm_kuldhara__jsm_fort__driving": {
+   "km": 19.423,
+   "minutes": 33.5
+  },
+  "jsm_kuldhara__jsm_bhatia__driving": {
+   "km": 18.95,
+   "minutes": 31.5
+  },
+  "jsm_kuldhara__jsm_salim__driving": {
+   "km": 19.234,
+   "minutes": 32.3
+  },
+  "jsm_kuldhara__jsm_nathmal__driving": {
+   "km": 18.78,
+   "minutes": 31.2
+  },
+  "jsm_kuldhara__jsm_patwon__driving": {
+   "km": 19.122,
+   "minutes": 32.2
+  },
+  "jsm_kuldhara__jsm_gadisar__driving": {
+   "km": 20.29,
+   "minutes": 32.6
+  },
+  "jsm_kuldhara__jsm_vyas__driving": {
+   "km": 18.86,
+   "minutes": 31.5
+  },
+  "jsm_kuldhara__jsm_bada_bagh__driving": {
+   "km": 21.047,
+   "minutes": 36.8
+  },
+  "jsm_kuldhara__jsm_war_museum__driving": {
+   "km": 31.389,
+   "minutes": 41.2
+  },
+  "jsm_kuldhara__jsm_sam__driving": {
+   "km": 38.948,
+   "minutes": 61.5
+  },
+  "jsm_sam__jsm_airport__driving": {
+   "km": 46.506,
+   "minutes": 79.5
+  },
+  "jsm_sam__jsm_station__driving": {
+   "km": 47.447,
+   "minutes": 70.1
+  },
+  "jsm_sam__jsm_bus_stand__driving": {
+   "km": 45.566,
+   "minutes": 67.8
+  },
+  "jsm_sam__jsm_fort__driving": {
+   "km": 45.907,
+   "minutes": 70.4
+  },
+  "jsm_sam__jsm_bhatia__driving": {
+   "km": 45.434,
+   "minutes": 68.5
+  },
+  "jsm_sam__jsm_salim__driving": {
+   "km": 45.718,
+   "minutes": 69.2
+  },
+  "jsm_sam__jsm_nathmal__driving": {
+   "km": 45.264,
+   "minutes": 68.1
+  },
+  "jsm_sam__jsm_patwon__driving": {
+   "km": 45.606,
+   "minutes": 69.1
+  },
+  "jsm_sam__jsm_gadisar__driving": {
+   "km": 46.774,
+   "minutes": 69.5
+  },
+  "jsm_sam__jsm_vyas__driving": {
+   "km": 45.344,
+   "minutes": 68.4
+  },
+  "jsm_sam__jsm_bada_bagh__driving": {
+   "km": 47.531,
+   "minutes": 73.7
+  },
+  "jsm_sam__jsm_war_museum__driving": {
+   "km": 57.873,
+   "minutes": 78.1
+  },
+  "jsm_sam__jsm_kuldhara__driving": {
+   "km": 38.965,
+   "minutes": 61.5
+  }
+ }
+}

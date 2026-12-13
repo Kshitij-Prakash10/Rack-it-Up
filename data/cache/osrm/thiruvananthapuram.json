@@ -1,0 +1,845 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "tvm_airport__tvm_central__driving": {
+   "km": 8.735,
+   "minutes": 26.2
+  },
+  "tvm_airport__tvm_thampanoor_bus__driving": {
+   "km": 8.45,
+   "minutes": 26.0
+  },
+  "tvm_airport__tvm_padmanabhaswamy__driving": {
+   "km": 6.914,
+   "minutes": 23.7
+  },
+  "tvm_airport__tvm_kuthiramalika__driving": {
+   "km": 7.559,
+   "minutes": 24.2
+  },
+  "tvm_airport__tvm_chalai__driving": {
+   "km": 8.123,
+   "minutes": 25.3
+  },
+  "tvm_airport__tvm_ich__driving": {
+   "km": 8.53,
+   "minutes": 26.4
+  },
+  "tvm_airport__tvm_napier__driving": {
+   "km": 11.111,
+   "minutes": 29.7
+  },
+  "tvm_airport__tvm_zoo__driving": {
+   "km": 11.226,
+   "minutes": 29.2
+  },
+  "tvm_airport__tvm_kanakakkunnu__driving": {
+   "km": 11.809,
+   "minutes": 31.0
+  },
+  "tvm_airport__tvm_shanghumukham__driving": {
+   "km": 10.223,
+   "minutes": 27.6
+  },
+  "tvm_airport__tvm_kovalam__driving": {
+   "km": 18.943,
+   "minutes": 38.0
+  },
+  "tvm_airport__tvm_vizhinjam_lighthouse__driving": {
+   "km": 18.795,
+   "minutes": 38.1
+  },
+  "tvm_airport__tvm_varkala__driving": {
+   "km": 48.991,
+   "minutes": 69.3
+  },
+  "tvm_airport__tvm_varkala_station__driving": {
+   "km": 46.413,
+   "minutes": 66.3
+  },
+  "tvm_central__tvm_airport__driving": {
+   "km": 8.505,
+   "minutes": 26.2
+  },
+  "tvm_central__tvm_thampanoor_bus__driving": {
+   "km": 0.188,
+   "minutes": 0.5
+  },
+  "tvm_central__tvm_padmanabhaswamy__driving": {
+   "km": 1.695,
+   "minutes": 3.3
+  },
+  "tvm_central__tvm_kuthiramalika__driving": {
+   "km": 1.291,
+   "minutes": 2.4
+  },
+  "tvm_central__tvm_chalai__driving": {
+   "km": 1.456,
+   "minutes": 2.6
+  },
+  "tvm_central__tvm_ich__driving": {
+   "km": 0.268,
+   "minutes": 0.9
+  },
+  "tvm_central__tvm_napier__driving": {
+   "km": 3.517,
+   "minutes": 5.4
+  },
+  "tvm_central__tvm_zoo__driving": {
+   "km": 3.632,
+   "minutes": 5.0
+  },
+  "tvm_central__tvm_kanakakkunnu__driving": {
+   "km": 3.584,
+   "minutes": 6.5
+  },
+  "tvm_central__tvm_shanghumukham__driving": {
+   "km": 7.411,
+   "minutes": 9.9
+  },
+  "tvm_central__tvm_kovalam__driving": {
+   "km": 14.255,
+   "minutes": 17.9
+  },
+  "tvm_central__tvm_vizhinjam_lighthouse__driving": {
+   "km": 14.108,
+   "minutes": 18.0
+  },
+  "tvm_central__tvm_varkala__driving": {
+   "km": 45.396,
+   "minutes": 50.4
+  },
+  "tvm_central__tvm_varkala_station__driving": {
+   "km": 42.818,
+   "minutes": 47.4
+  },
+  "tvm_thampanoor_bus__tvm_airport__driving": {
+   "km": 9.259,
+   "minutes": 26.3
+  },
+  "tvm_thampanoor_bus__tvm_central__driving": {
+   "km": 0.312,
+   "minutes": 0.6
+  },
+  "tvm_thampanoor_bus__tvm_padmanabhaswamy__driving": {
+   "km": 2.637,
+   "minutes": 3.6
+  },
+  "tvm_thampanoor_bus__tvm_kuthiramalika__driving": {
+   "km": 1.603,
+   "minutes": 3.1
+  },
+  "tvm_thampanoor_bus__tvm_chalai__driving": {
+   "km": 1.296,
+   "minutes": 2.5
+  },
+  "tvm_thampanoor_bus__tvm_ich__driving": {
+   "km": 0.58,
+   "minutes": 1.5
+  },
+  "tvm_thampanoor_bus__tvm_napier__driving": {
+   "km": 3.357,
+   "minutes": 5.3
+  },
+  "tvm_thampanoor_bus__tvm_zoo__driving": {
+   "km": 3.472,
+   "minutes": 4.9
+  },
+  "tvm_thampanoor_bus__tvm_kanakakkunnu__driving": {
+   "km": 3.424,
+   "minutes": 6.4
+  },
+  "tvm_thampanoor_bus__tvm_shanghumukham__driving": {
+   "km": 8.043,
+   "minutes": 10.1
+  },
+  "tvm_thampanoor_bus__tvm_kovalam__driving": {
+   "km": 14.772,
+   "minutes": 17.8
+  },
+  "tvm_thampanoor_bus__tvm_vizhinjam_lighthouse__driving": {
+   "km": 14.624,
+   "minutes": 17.9
+  },
+  "tvm_thampanoor_bus__tvm_varkala__driving": {
+   "km": 45.708,
+   "minutes": 51.0
+  },
+  "tvm_thampanoor_bus__tvm_varkala_station__driving": {
+   "km": 43.13,
+   "minutes": 48.0
+  },
+  "tvm_padmanabhaswamy__tvm_airport__driving": {
+   "km": 6.914,
+   "minutes": 23.5
+  },
+  "tvm_padmanabhaswamy__tvm_central__driving": {
+   "km": 2.112,
+   "minutes": 3.3
+  },
+  "tvm_padmanabhaswamy__tvm_thampanoor_bus__driving": {
+   "km": 1.828,
+   "minutes": 3.1
+  },
+  "tvm_padmanabhaswamy__tvm_kuthiramalika__driving": {
+   "km": 1.042,
+   "minutes": 1.7
+  },
+  "tvm_padmanabhaswamy__tvm_chalai__driving": {
+   "km": 1.997,
+   "minutes": 3.0
+  },
+  "tvm_padmanabhaswamy__tvm_ich__driving": {
+   "km": 1.908,
+   "minutes": 3.5
+  },
+  "tvm_padmanabhaswamy__tvm_napier__driving": {
+   "km": 4.489,
+   "minutes": 6.8
+  },
+  "tvm_padmanabhaswamy__tvm_zoo__driving": {
+   "km": 4.603,
+   "minutes": 6.4
+  },
+  "tvm_padmanabhaswamy__tvm_kanakakkunnu__driving": {
+   "km": 5.187,
+   "minutes": 8.1
+  },
+  "tvm_padmanabhaswamy__tvm_shanghumukham__driving": {
+   "km": 6.109,
+   "minutes": 7.5
+  },
+  "tvm_padmanabhaswamy__tvm_kovalam__driving": {
+   "km": 13.718,
+   "minutes": 16.4
+  },
+  "tvm_padmanabhaswamy__tvm_vizhinjam_lighthouse__driving": {
+   "km": 13.57,
+   "minutes": 16.5
+  },
+  "tvm_padmanabhaswamy__tvm_varkala__driving": {
+   "km": 44.364,
+   "minutes": 48.8
+  },
+  "tvm_padmanabhaswamy__tvm_varkala_station__driving": {
+   "km": 41.785,
+   "minutes": 45.8
+  },
+  "tvm_kuthiramalika__tvm_airport__driving": {
+   "km": 7.559,
+   "minutes": 24.1
+  },
+  "tvm_kuthiramalika__tvm_central__driving": {
+   "km": 1.539,
+   "minutes": 2.8
+  },
+  "tvm_kuthiramalika__tvm_thampanoor_bus__driving": {
+   "km": 1.255,
+   "minutes": 2.5
+  },
+  "tvm_kuthiramalika__tvm_padmanabhaswamy__driving": {
+   "km": 1.035,
+   "minutes": 1.5
+  },
+  "tvm_kuthiramalika__tvm_chalai__driving": {
+   "km": 1.181,
+   "minutes": 2.2
+  },
+  "tvm_kuthiramalika__tvm_ich__driving": {
+   "km": 1.335,
+   "minutes": 3.0
+  },
+  "tvm_kuthiramalika__tvm_napier__driving": {
+   "km": 3.74,
+   "minutes": 6.8
+  },
+  "tvm_kuthiramalika__tvm_zoo__driving": {
+   "km": 3.854,
+   "minutes": 6.4
+  },
+  "tvm_kuthiramalika__tvm_kanakakkunnu__driving": {
+   "km": 4.438,
+   "minutes": 8.1
+  },
+  "tvm_kuthiramalika__tvm_shanghumukham__driving": {
+   "km": 6.431,
+   "minutes": 7.8
+  },
+  "tvm_kuthiramalika__tvm_kovalam__driving": {
+   "km": 13.232,
+   "minutes": 15.9
+  },
+  "tvm_kuthiramalika__tvm_vizhinjam_lighthouse__driving": {
+   "km": 13.085,
+   "minutes": 16.0
+  },
+  "tvm_kuthiramalika__tvm_varkala__driving": {
+   "km": 45.009,
+   "minutes": 49.4
+  },
+  "tvm_kuthiramalika__tvm_varkala_station__driving": {
+   "km": 42.431,
+   "minutes": 46.4
+  },
+  "tvm_chalai__tvm_airport__driving": {
+   "km": 8.103,
+   "minutes": 25.2
+  },
+  "tvm_chalai__tvm_central__driving": {
+   "km": 1.232,
+   "minutes": 2.2
+  },
+  "tvm_chalai__tvm_thampanoor_bus__driving": {
+   "km": 1.42,
+   "minutes": 2.7
+  },
+  "tvm_chalai__tvm_padmanabhaswamy__driving": {
+   "km": 1.964,
+   "minutes": 3.0
+  },
+  "tvm_chalai__tvm_kuthiramalika__driving": {
+   "km": 0.763,
+   "minutes": 2.3
+  },
+  "tvm_chalai__tvm_ich__driving": {
+   "km": 1.5,
+   "minutes": 3.0
+  },
+  "tvm_chalai__tvm_napier__driving": {
+   "km": 4.462,
+   "minutes": 7.1
+  },
+  "tvm_chalai__tvm_zoo__driving": {
+   "km": 4.577,
+   "minutes": 6.7
+  },
+  "tvm_chalai__tvm_kanakakkunnu__driving": {
+   "km": 4.528,
+   "minutes": 8.2
+  },
+  "tvm_chalai__tvm_shanghumukham__driving": {
+   "km": 6.723,
+   "minutes": 8.7
+  },
+  "tvm_chalai__tvm_kovalam__driving": {
+   "km": 13.567,
+   "minutes": 16.7
+  },
+  "tvm_chalai__tvm_vizhinjam_lighthouse__driving": {
+   "km": 13.42,
+   "minutes": 16.8
+  },
+  "tvm_chalai__tvm_varkala__driving": {
+   "km": 45.552,
+   "minutes": 50.5
+  },
+  "tvm_chalai__tvm_varkala_station__driving": {
+   "km": 42.974,
+   "minutes": 47.5
+  },
+  "tvm_ich__tvm_airport__driving": {
+   "km": 9.268,
+   "minutes": 26.5
+  },
+  "tvm_ich__tvm_central__driving": {
+   "km": 0.322,
+   "minutes": 0.8
+  },
+  "tvm_ich__tvm_thampanoor_bus__driving": {
+   "km": 0.51,
+   "minutes": 1.4
+  },
+  "tvm_ich__tvm_padmanabhaswamy__driving": {
+   "km": 2.646,
+   "minutes": 3.8
+  },
+  "tvm_ich__tvm_kuthiramalika__driving": {
+   "km": 1.612,
+   "minutes": 3.3
+  },
+  "tvm_ich__tvm_chalai__driving": {
+   "km": 1.306,
+   "minutes": 2.7
+  },
+  "tvm_ich__tvm_napier__driving": {
+   "km": 3.367,
+   "minutes": 5.5
+  },
+  "tvm_ich__tvm_zoo__driving": {
+   "km": 3.482,
+   "minutes": 5.1
+  },
+  "tvm_ich__tvm_kanakakkunnu__driving": {
+   "km": 3.433,
+   "minutes": 6.6
+  },
+  "tvm_ich__tvm_shanghumukham__driving": {
+   "km": 8.053,
+   "minutes": 10.2
+  },
+  "tvm_ich__tvm_kovalam__driving": {
+   "km": 14.781,
+   "minutes": 18.0
+  },
+  "tvm_ich__tvm_vizhinjam_lighthouse__driving": {
+   "km": 14.633,
+   "minutes": 18.1
+  },
+  "tvm_ich__tvm_varkala__driving": {
+   "km": 45.718,
+   "minutes": 51.2
+  },
+  "tvm_ich__tvm_varkala_station__driving": {
+   "km": 43.14,
+   "minutes": 48.2
+  },
+  "tvm_napier__tvm_airport__driving": {
+   "km": 11.122,
+   "minutes": 29.6
+  },
+  "tvm_napier__tvm_central__driving": {
+   "km": 3.621,
+   "minutes": 5.5
+  },
+  "tvm_napier__tvm_thampanoor_bus__driving": {
+   "km": 3.715,
+   "minutes": 5.8
+  },
+  "tvm_napier__tvm_padmanabhaswamy__driving": {
+   "km": 4.5,
+   "minutes": 6.9
+  },
+  "tvm_napier__tvm_kuthiramalika__driving": {
+   "km": 4.04,
+   "minutes": 6.5
+  },
+  "tvm_napier__tvm_chalai__driving": {
+   "km": 4.248,
+   "minutes": 6.8
+  },
+  "tvm_napier__tvm_ich__driving": {
+   "km": 3.795,
+   "minutes": 6.2
+  },
+  "tvm_napier__tvm_zoo__driving": {
+   "km": 1.378,
+   "minutes": 3.2
+  },
+  "tvm_napier__tvm_kanakakkunnu__driving": {
+   "km": 1.205,
+   "minutes": 3.5
+  },
+  "tvm_napier__tvm_shanghumukham__driving": {
+   "km": 9.785,
+   "minutes": 12.1
+  },
+  "tvm_napier__tvm_kovalam__driving": {
+   "km": 17.004,
+   "minutes": 21.9
+  },
+  "tvm_napier__tvm_vizhinjam_lighthouse__driving": {
+   "km": 16.857,
+   "minutes": 22.0
+  },
+  "tvm_napier__tvm_varkala__driving": {
+   "km": 45.623,
+   "minutes": 52.3
+  },
+  "tvm_napier__tvm_varkala_station__driving": {
+   "km": 43.044,
+   "minutes": 49.3
+  },
+  "tvm_zoo__tvm_airport__driving": {
+   "km": 10.748,
+   "minutes": 28.3
+  },
+  "tvm_zoo__tvm_central__driving": {
+   "km": 3.247,
+   "minutes": 4.2
+  },
+  "tvm_zoo__tvm_thampanoor_bus__driving": {
+   "km": 3.341,
+   "minutes": 4.4
+  },
+  "tvm_zoo__tvm_padmanabhaswamy__driving": {
+   "km": 4.126,
+   "minutes": 5.6
+  },
+  "tvm_zoo__tvm_kuthiramalika__driving": {
+   "km": 3.666,
+   "minutes": 5.2
+  },
+  "tvm_zoo__tvm_chalai__driving": {
+   "km": 3.874,
+   "minutes": 5.5
+  },
+  "tvm_zoo__tvm_ich__driving": {
+   "km": 3.421,
+   "minutes": 4.9
+  },
+  "tvm_zoo__tvm_napier__driving": {
+   "km": 0.647,
+   "minutes": 1.7
+  },
+  "tvm_zoo__tvm_kanakakkunnu__driving": {
+   "km": 0.978,
+   "minutes": 2.6
+  },
+  "tvm_zoo__tvm_shanghumukham__driving": {
+   "km": 9.411,
+   "minutes": 10.8
+  },
+  "tvm_zoo__tvm_kovalam__driving": {
+   "km": 16.63,
+   "minutes": 20.6
+  },
+  "tvm_zoo__tvm_vizhinjam_lighthouse__driving": {
+   "km": 16.483,
+   "minutes": 20.7
+  },
+  "tvm_zoo__tvm_varkala__driving": {
+   "km": 45.248,
+   "minutes": 51.0
+  },
+  "tvm_zoo__tvm_varkala_station__driving": {
+   "km": 42.67,
+   "minutes": 48.0
+  },
+  "tvm_kanakakkunnu__tvm_airport__driving": {
+   "km": 11.726,
+   "minutes": 31.0
+  },
+  "tvm_kanakakkunnu__tvm_central__driving": {
+   "km": 4.094,
+   "minutes": 6.8
+  },
+  "tvm_kanakakkunnu__tvm_thampanoor_bus__driving": {
+   "km": 4.319,
+   "minutes": 7.2
+  },
+  "tvm_kanakakkunnu__tvm_padmanabhaswamy__driving": {
+   "km": 5.104,
+   "minutes": 8.3
+  },
+  "tvm_kanakakkunnu__tvm_kuthiramalika__driving": {
+   "km": 4.644,
+   "minutes": 7.9
+  },
+  "tvm_kanakakkunnu__tvm_chalai__driving": {
+   "km": 4.852,
+   "minutes": 8.2
+  },
+  "tvm_kanakakkunnu__tvm_ich__driving": {
+   "km": 4.399,
+   "minutes": 7.6
+  },
+  "tvm_kanakakkunnu__tvm_napier__driving": {
+   "km": 1.625,
+   "minutes": 4.5
+  },
+  "tvm_kanakakkunnu__tvm_zoo__driving": {
+   "km": 0.978,
+   "minutes": 2.7
+  },
+  "tvm_kanakakkunnu__tvm_shanghumukham__driving": {
+   "km": 10.39,
+   "minutes": 13.5
+  },
+  "tvm_kanakakkunnu__tvm_kovalam__driving": {
+   "km": 17.608,
+   "minutes": 23.4
+  },
+  "tvm_kanakakkunnu__tvm_vizhinjam_lighthouse__driving": {
+   "km": 17.461,
+   "minutes": 23.4
+  },
+  "tvm_kanakakkunnu__tvm_varkala__driving": {
+   "km": 46.022,
+   "minutes": 53.6
+  },
+  "tvm_kanakakkunnu__tvm_varkala_station__driving": {
+   "km": 43.444,
+   "minutes": 50.6
+  },
+  "tvm_shanghumukham__tvm_airport__driving": {
+   "km": 10.231,
+   "minutes": 27.6
+  },
+  "tvm_shanghumukham__tvm_central__driving": {
+   "km": 7.953,
+   "minutes": 9.9
+  },
+  "tvm_shanghumukham__tvm_thampanoor_bus__driving": {
+   "km": 7.715,
+   "minutes": 9.9
+  },
+  "tvm_shanghumukham__tvm_padmanabhaswamy__driving": {
+   "km": 6.111,
+   "minutes": 7.5
+  },
+  "tvm_shanghumukham__tvm_kuthiramalika__driving": {
+   "km": 6.439,
+   "minutes": 7.8
+  },
+  "tvm_shanghumukham__tvm_chalai__driving": {
+   "km": 6.732,
+   "minutes": 8.6
+  },
+  "tvm_shanghumukham__tvm_ich__driving": {
+   "km": 7.795,
+   "minutes": 10.3
+  },
+  "tvm_shanghumukham__tvm_napier__driving": {
+   "km": 9.299,
+   "minutes": 11.4
+  },
+  "tvm_shanghumukham__tvm_zoo__driving": {
+   "km": 9.414,
+   "minutes": 10.9
+  },
+  "tvm_shanghumukham__tvm_kanakakkunnu__driving": {
+   "km": 9.998,
+   "minutes": 12.7
+  },
+  "tvm_shanghumukham__tvm_kovalam__driving": {
+   "km": 15.96,
+   "minutes": 19.2
+  },
+  "tvm_shanghumukham__tvm_vizhinjam_lighthouse__driving": {
+   "km": 15.813,
+   "minutes": 19.3
+  },
+  "tvm_shanghumukham__tvm_varkala__driving": {
+   "km": 42.056,
+   "minutes": 46.8
+  },
+  "tvm_shanghumukham__tvm_varkala_station__driving": {
+   "km": 39.478,
+   "minutes": 43.9
+  },
+  "tvm_kovalam__tvm_airport__driving": {
+   "km": 20.013,
+   "minutes": 39.2
+  },
+  "tvm_kovalam__tvm_central__driving": {
+   "km": 14.89,
+   "minutes": 18.6
+  },
+  "tvm_kovalam__tvm_thampanoor_bus__driving": {
+   "km": 14.463,
+   "minutes": 18.9
+  },
+  "tvm_kovalam__tvm_padmanabhaswamy__driving": {
+   "km": 13.844,
+   "minutes": 17.1
+  },
+  "tvm_kovalam__tvm_kuthiramalika__driving": {
+   "km": 13.414,
+   "minutes": 16.8
+  },
+  "tvm_kovalam__tvm_chalai__driving": {
+   "km": 13.777,
+   "minutes": 17.5
+  },
+  "tvm_kovalam__tvm_ich__driving": {
+   "km": 14.544,
+   "minutes": 19.4
+  },
+  "tvm_kovalam__tvm_napier__driving": {
+   "km": 18.109,
+   "minutes": 23.1
+  },
+  "tvm_kovalam__tvm_zoo__driving": {
+   "km": 18.224,
+   "minutes": 22.7
+  },
+  "tvm_kovalam__tvm_kanakakkunnu__driving": {
+   "km": 18.808,
+   "minutes": 24.5
+  },
+  "tvm_kovalam__tvm_shanghumukham__driving": {
+   "km": 15.925,
+   "minutes": 19.5
+  },
+  "tvm_kovalam__tvm_vizhinjam_lighthouse__driving": {
+   "km": 0.544,
+   "minutes": 1.8
+  },
+  "tvm_kovalam__tvm_varkala__driving": {
+   "km": 57.463,
+   "minutes": 64.4
+  },
+  "tvm_kovalam__tvm_varkala_station__driving": {
+   "km": 54.885,
+   "minutes": 61.4
+  },
+  "tvm_vizhinjam_lighthouse__tvm_airport__driving": {
+   "km": 19.866,
+   "minutes": 39.2
+  },
+  "tvm_vizhinjam_lighthouse__tvm_central__driving": {
+   "km": 14.743,
+   "minutes": 18.6
+  },
+  "tvm_vizhinjam_lighthouse__tvm_thampanoor_bus__driving": {
+   "km": 14.316,
+   "minutes": 18.9
+  },
+  "tvm_vizhinjam_lighthouse__tvm_padmanabhaswamy__driving": {
+   "km": 13.697,
+   "minutes": 17.1
+  },
+  "tvm_vizhinjam_lighthouse__tvm_kuthiramalika__driving": {
+   "km": 13.267,
+   "minutes": 16.8
+  },
+  "tvm_vizhinjam_lighthouse__tvm_chalai__driving": {
+   "km": 13.629,
+   "minutes": 17.5
+  },
+  "tvm_vizhinjam_lighthouse__tvm_ich__driving": {
+   "km": 14.396,
+   "minutes": 19.4
+  },
+  "tvm_vizhinjam_lighthouse__tvm_napier__driving": {
+   "km": 17.961,
+   "minutes": 23.1
+  },
+  "tvm_vizhinjam_lighthouse__tvm_zoo__driving": {
+   "km": 18.076,
+   "minutes": 22.7
+  },
+  "tvm_vizhinjam_lighthouse__tvm_kanakakkunnu__driving": {
+   "km": 18.66,
+   "minutes": 24.5
+  },
+  "tvm_vizhinjam_lighthouse__tvm_shanghumukham__driving": {
+   "km": 15.777,
+   "minutes": 19.5
+  },
+  "tvm_vizhinjam_lighthouse__tvm_kovalam__driving": {
+   "km": 0.544,
+   "minutes": 1.8
+  },
+  "tvm_vizhinjam_lighthouse__tvm_varkala__driving": {
+   "km": 57.315,
+   "minutes": 64.4
+  },
+  "tvm_vizhinjam_lighthouse__tvm_varkala_station__driving": {
+   "km": 54.737,
+   "minutes": 61.4
+  },
+  "tvm_varkala__tvm_airport__driving": {
+   "km": 48.873,
+   "minutes": 70.4
+  },
+  "tvm_varkala__tvm_central__driving": {
+   "km": 45.485,
+   "minutes": 50.7
+  },
+  "tvm_varkala__tvm_thampanoor_bus__driving": {
+   "km": 45.201,
+   "minutes": 50.5
+  },
+  "tvm_varkala__tvm_padmanabhaswamy__driving": {
+   "km": 44.452,
+   "minutes": 49.5
+  },
+  "tvm_varkala__tvm_kuthiramalika__driving": {
+   "km": 44.75,
+   "minutes": 50.0
+  },
+  "tvm_varkala__tvm_chalai__driving": {
+   "km": 45.328,
+   "minutes": 50.8
+  },
+  "tvm_varkala__tvm_ich__driving": {
+   "km": 45.281,
+   "minutes": 50.9
+  },
+  "tvm_varkala__tvm_napier__driving": {
+   "km": 45.969,
+   "minutes": 51.7
+  },
+  "tvm_varkala__tvm_zoo__driving": {
+   "km": 46.084,
+   "minutes": 51.3
+  },
+  "tvm_varkala__tvm_kanakakkunnu__driving": {
+   "km": 46.668,
+   "minutes": 53.1
+  },
+  "tvm_varkala__tvm_shanghumukham__driving": {
+   "km": 42.079,
+   "minutes": 46.9
+  },
+  "tvm_varkala__tvm_kovalam__driving": {
+   "km": 56.209,
+   "minutes": 64.2
+  },
+  "tvm_varkala__tvm_vizhinjam_lighthouse__driving": {
+   "km": 56.062,
+   "minutes": 64.2
+  },
+  "tvm_varkala__tvm_varkala_station__driving": {
+   "km": 3.438,
+   "minutes": 4.6
+  },
+  "tvm_varkala_station__tvm_airport__driving": {
+   "km": 46.243,
+   "minutes": 67.2
+  },
+  "tvm_varkala_station__tvm_central__driving": {
+   "km": 42.856,
+   "minutes": 47.6
+  },
+  "tvm_varkala_station__tvm_thampanoor_bus__driving": {
+   "km": 42.572,
+   "minutes": 47.4
+  },
+  "tvm_varkala_station__tvm_padmanabhaswamy__driving": {
+   "km": 41.823,
+   "minutes": 46.4
+  },
+  "tvm_varkala_station__tvm_kuthiramalika__driving": {
+   "km": 42.12,
+   "minutes": 46.9
+  },
+  "tvm_varkala_station__tvm_chalai__driving": {
+   "km": 42.699,
+   "minutes": 47.7
+  },
+  "tvm_varkala_station__tvm_ich__driving": {
+   "km": 42.652,
+   "minutes": 47.8
+  },
+  "tvm_varkala_station__tvm_napier__driving": {
+   "km": 43.34,
+   "minutes": 48.6
+  },
+  "tvm_varkala_station__tvm_zoo__driving": {
+   "km": 43.455,
+   "minutes": 48.2
+  },
+  "tvm_varkala_station__tvm_kanakakkunnu__driving": {
+   "km": 44.038,
+   "minutes": 50.0
+  },
+  "tvm_varkala_station__tvm_shanghumukham__driving": {
+   "km": 39.45,
+   "minutes": 43.8
+  },
+  "tvm_varkala_station__tvm_kovalam__driving": {
+   "km": 53.58,
+   "minutes": 61.0
+  },
+  "tvm_varkala_station__tvm_vizhinjam_lighthouse__driving": {
+   "km": 53.432,
+   "minutes": 61.1
+  },
+  "tvm_varkala_station__tvm_varkala__driving": {
+   "km": 3.438,
+   "minutes": 4.6
+  }
+ }
+}

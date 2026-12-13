@@ -14,7 +14,7 @@ const OTHER_PLACES = [
   "goa", "panaji", "kochi", "cochin", "trivandrum", "thiruvananthapuram", "kozhikode", "calicut",
   "coimbatore", "madurai", "ooty", "pondicherry", "puducherry", "mysore", "mysuru", "mangalore",
   "mangaluru", "hubli", "hubballi", "belgaum", "belagavi", "coorg", "kodagu", "chikmagalur", "hampi",
-  "tirupati", "vijayawada", "visakhapatnam", "vizag", "warangal", "bhubaneswar", "puri", "guwahati",
+  "tirupati", "vijayawada", "visakhapatnam", "vizag", "warangal", "bhubaneswar", "guwahati",
   "shillong", "darjeeling", "gangtok", "chandigarh", "amritsar", "ludhiana", "shimla", "manali",
   "dehradun", "rishikesh", "haridwar", "srinagar", "leh", "jammu", "raipur", "kota", "ajmer",
   "pushkar", "jaisalmer", "dharamshala", "nainital", "mathura", "vrindavan", "kashmir", "kerala",
