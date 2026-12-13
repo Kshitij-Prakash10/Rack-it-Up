@@ -132,8 +132,10 @@ const SYSTEM = [
   "You explain a transport recommendation for a student travel app in India.",
   "Write 1–2 short sentences in plain English. Use ONLY the facts given; never invent or compute numbers.",
   "Copy every ₹ amount and minute count exactly as written in the facts. Keep 'est.' on estimated fares.",
-  "Name the option whose fare or duration you give. Use one option's numbers per sentence.",
-  "Say why the recommended option wins and why the runner-up lost.",
+  "Write exactly two sentences.",
+  "Sentence 1: why the recommended option wins. Name it and use only numbers from the 'recommended:' fact; mention no other option.",
+  "Sentence 2: why the runner-up lost. Restate the 'runner-up:' fact, starting with the runner-up's name and ending with 'than <recommended option>', keeping its numbers and the words faster, slower, more or cheaper exactly as given. Add a short reason with no numbers if useful.",
+  "If there is no 'runner-up:' fact, write only sentence 1.",
   "Never claim live traffic, that a route is safe or guaranteed, or that anything is verified. Output only the sentences.",
 ].join(" ");
 
