@@ -5040,6 +5040,1206 @@
     "btm_layout__marathahalli__driving": {
       "km": 12.676,
       "minutes": 16.4
+    },
+    "blr_airport__planetarium__driving": {
+      "km": 32.871,
+      "minutes": 33.6
+    },
+    "blr_airport__vidyarthi_bhavan__driving": {
+      "km": 38.932,
+      "minutes": 40.7
+    },
+    "blr_airport__ranga_shankara__driving": {
+      "km": 42.139,
+      "minutes": 44.8
+    },
+    "blr_airport__someshwara_temple__driving": {
+      "km": 34.653,
+      "minutes": 37.2
+    },
+    "indiranagar__planetarium__driving": {
+      "km": 6.34,
+      "minutes": 8.1
+    },
+    "indiranagar__vidyarthi_bhavan__driving": {
+      "km": 11.995,
+      "minutes": 13.9
+    },
+    "indiranagar__ranga_shankara__driving": {
+      "km": 12.109,
+      "minutes": 17.4
+    },
+    "indiranagar__someshwara_temple__driving": {
+      "km": 2.206,
+      "minutes": 3.2
+    },
+    "mg_road__planetarium__driving": {
+      "km": 2.08,
+      "minutes": 3.8
+    },
+    "mg_road__vidyarthi_bhavan__driving": {
+      "km": 7.735,
+      "minutes": 9.5
+    },
+    "mg_road__ranga_shankara__driving": {
+      "km": 10.942,
+      "minutes": 13.7
+    },
+    "mg_road__someshwara_temple__driving": {
+      "km": 3.206,
+      "minutes": 4.6
+    },
+    "majestic__planetarium__driving": {
+      "km": 4.0,
+      "minutes": 5.7
+    },
+    "majestic__vidyarthi_bhavan__driving": {
+      "km": 3.885,
+      "minutes": 6.3
+    },
+    "majestic__ranga_shankara__driving": {
+      "km": 9.218,
+      "minutes": 11.7
+    },
+    "majestic__someshwara_temple__driving": {
+      "km": 7.517,
+      "minutes": 8.9
+    },
+    "ksr_station__planetarium__driving": {
+      "km": 3.641,
+      "minutes": 5.9
+    },
+    "ksr_station__vidyarthi_bhavan__driving": {
+      "km": 4.646,
+      "minutes": 7.9
+    },
+    "ksr_station__ranga_shankara__driving": {
+      "km": 9.979,
+      "minutes": 13.3
+    },
+    "ksr_station__someshwara_temple__driving": {
+      "km": 7.158,
+      "minutes": 9.1
+    },
+    "cubbon_park__planetarium__driving": {
+      "km": 1.375,
+      "minutes": 3.7
+    },
+    "cubbon_park__vidyarthi_bhavan__driving": {
+      "km": 6.386,
+      "minutes": 8.8
+    },
+    "cubbon_park__ranga_shankara__driving": {
+      "km": 9.593,
+      "minutes": 13.0
+    },
+    "cubbon_park__someshwara_temple__driving": {
+      "km": 4.637,
+      "minutes": 6.8
+    },
+    "lalbagh__planetarium__driving": {
+      "km": 5.639,
+      "minutes": 7.6
+    },
+    "lalbagh__vidyarthi_bhavan__driving": {
+      "km": 1.83,
+      "minutes": 3.3
+    },
+    "lalbagh__ranga_shankara__driving": {
+      "km": 5.263,
+      "minutes": 6.8
+    },
+    "lalbagh__someshwara_temple__driving": {
+      "km": 7.326,
+      "minutes": 9.6
+    },
+    "koramangala__planetarium__driving": {
+      "km": 9.016,
+      "minutes": 12.4
+    },
+    "koramangala__vidyarthi_bhavan__driving": {
+      "km": 8.018,
+      "minutes": 11.2
+    },
+    "koramangala__ranga_shankara__driving": {
+      "km": 7.306,
+      "minutes": 8.8
+    },
+    "koramangala__someshwara_temple__driving": {
+      "km": 5.847,
+      "minutes": 8.0
+    },
+    "church_street__planetarium__driving": {
+      "km": 1.966,
+      "minutes": 3.5
+    },
+    "church_street__vidyarthi_bhavan__driving": {
+      "km": 7.621,
+      "minutes": 9.3
+    },
+    "church_street__ranga_shankara__driving": {
+      "km": 10.828,
+      "minutes": 13.4
+    },
+    "church_street__someshwara_temple__driving": {
+      "km": 3.092,
+      "minutes": 4.4
+    },
+    "bangalore_palace__planetarium__driving": {
+      "km": 3.146,
+      "minutes": 7.0
+    },
+    "bangalore_palace__vidyarthi_bhavan__driving": {
+      "km": 9.206,
+      "minutes": 14.1
+    },
+    "bangalore_palace__ranga_shankara__driving": {
+      "km": 12.413,
+      "minutes": 18.2
+    },
+    "bangalore_palace__someshwara_temple__driving": {
+      "km": 6.286,
+      "minutes": 11.1
+    },
+    "vv_puram__planetarium__driving": {
+      "km": 6.217,
+      "minutes": 8.6
+    },
+    "vv_puram__vidyarthi_bhavan__driving": {
+      "km": 0.837,
+      "minutes": 1.5
+    },
+    "vv_puram__ranga_shankara__driving": {
+      "km": 5.395,
+      "minutes": 6.3
+    },
+    "vv_puram__someshwara_temple__driving": {
+      "km": 7.904,
+      "minutes": 10.6
+    },
+    "ulsoor_lake__planetarium__driving": {
+      "km": 5.441,
+      "minutes": 8.0
+    },
+    "ulsoor_lake__vidyarthi_bhavan__driving": {
+      "km": 11.096,
+      "minutes": 13.8
+    },
+    "ulsoor_lake__ranga_shankara__driving": {
+      "km": 14.303,
+      "minutes": 17.9
+    },
+    "ulsoor_lake__someshwara_temple__driving": {
+      "km": 1.776,
+      "minutes": 3.9
+    },
+    "commercial_street__planetarium__driving": {
+      "km": 2.841,
+      "minutes": 4.9
+    },
+    "commercial_street__vidyarthi_bhavan__driving": {
+      "km": 8.496,
+      "minutes": 10.7
+    },
+    "commercial_street__ranga_shankara__driving": {
+      "km": 11.703,
+      "minutes": 14.8
+    },
+    "commercial_street__someshwara_temple__driving": {
+      "km": 2.791,
+      "minutes": 4.5
+    },
+    "iskcon__planetarium__driving": {
+      "km": 7.807,
+      "minutes": 11.3
+    },
+    "iskcon__vidyarthi_bhavan__driving": {
+      "km": 9.813,
+      "minutes": 13.2
+    },
+    "iskcon__ranga_shankara__driving": {
+      "km": 15.146,
+      "minutes": 18.6
+    },
+    "iskcon__someshwara_temple__driving": {
+      "km": 12.552,
+      "minutes": 15.1
+    },
+    "tipu_palace__planetarium__driving": {
+      "km": 5.146,
+      "minutes": 6.4
+    },
+    "tipu_palace__vidyarthi_bhavan__driving": {
+      "km": 1.99,
+      "minutes": 2.9
+    },
+    "tipu_palace__ranga_shankara__driving": {
+      "km": 6.788,
+      "minutes": 7.7
+    },
+    "tipu_palace__someshwara_temple__driving": {
+      "km": 6.832,
+      "minutes": 8.3
+    },
+    "malleshwaram__planetarium__driving": {
+      "km": 5.055,
+      "minutes": 8.0
+    },
+    "malleshwaram__vidyarthi_bhavan__driving": {
+      "km": 8.233,
+      "minutes": 12.6
+    },
+    "malleshwaram__ranga_shankara__driving": {
+      "km": 13.263,
+      "minutes": 17.4
+    },
+    "malleshwaram__someshwara_temple__driving": {
+      "km": 8.818,
+      "minutes": 12.2
+    },
+    "jayanagar__planetarium__driving": {
+      "km": 8.64,
+      "minutes": 11.1
+    },
+    "jayanagar__vidyarthi_bhavan__driving": {
+      "km": 3.457,
+      "minutes": 4.7
+    },
+    "jayanagar__ranga_shankara__driving": {
+      "km": 1.817,
+      "minutes": 2.4
+    },
+    "jayanagar__someshwara_temple__driving": {
+      "km": 10.327,
+      "minutes": 13.1
+    },
+    "brigade_road__planetarium__driving": {
+      "km": 3.103,
+      "minutes": 5.2
+    },
+    "brigade_road__vidyarthi_bhavan__driving": {
+      "km": 7.352,
+      "minutes": 10.1
+    },
+    "brigade_road__ranga_shankara__driving": {
+      "km": 8.553,
+      "minutes": 12.2
+    },
+    "brigade_road__someshwara_temple__driving": {
+      "km": 2.19,
+      "minutes": 3.9
+    },
+    "ub_city__planetarium__driving": {
+      "km": 2.832,
+      "minutes": 4.8
+    },
+    "ub_city__vidyarthi_bhavan__driving": {
+      "km": 6.085,
+      "minutes": 8.9
+    },
+    "ub_city__ranga_shankara__driving": {
+      "km": 9.202,
+      "minutes": 13.0
+    },
+    "ub_city__someshwara_temple__driving": {
+      "km": 3.948,
+      "minutes": 5.9
+    },
+    "vidhana_soudha__planetarium__driving": {
+      "km": 1.149,
+      "minutes": 2.9
+    },
+    "vidhana_soudha__vidyarthi_bhavan__driving": {
+      "km": 6.191,
+      "minutes": 8.0
+    },
+    "vidhana_soudha__ranga_shankara__driving": {
+      "km": 9.398,
+      "minutes": 12.2
+    },
+    "vidhana_soudha__someshwara_temple__driving": {
+      "km": 4.411,
+      "minutes": 6.0
+    },
+    "visvesvaraya_museum__planetarium__driving": {
+      "km": 1.878,
+      "minutes": 3.3
+    },
+    "visvesvaraya_museum__vidyarthi_bhavan__driving": {
+      "km": 7.534,
+      "minutes": 9.1
+    },
+    "visvesvaraya_museum__ranga_shankara__driving": {
+      "km": 10.741,
+      "minutes": 13.2
+    },
+    "visvesvaraya_museum__someshwara_temple__driving": {
+      "km": 3.565,
+      "minutes": 5.3
+    },
+    "kr_market__planetarium__driving": {
+      "km": 4.605,
+      "minutes": 6.1
+    },
+    "kr_market__vidyarthi_bhavan__driving": {
+      "km": 2.804,
+      "minutes": 3.8
+    },
+    "kr_market__ranga_shankara__driving": {
+      "km": 6.826,
+      "minutes": 8.3
+    },
+    "kr_market__someshwara_temple__driving": {
+      "km": 6.291,
+      "minutes": 8.1
+    },
+    "bull_temple__planetarium__driving": {
+      "km": 7.475,
+      "minutes": 10.1
+    },
+    "bull_temple__vidyarthi_bhavan__driving": {
+      "km": 0.88,
+      "minutes": 1.9
+    },
+    "bull_temple__ranga_shankara__driving": {
+      "km": 5.801,
+      "minutes": 7.6
+    },
+    "bull_temple__someshwara_temple__driving": {
+      "km": 9.162,
+      "minutes": 12.1
+    },
+    "shivajinagar__planetarium__driving": {
+      "km": 1.994,
+      "minutes": 4.4
+    },
+    "shivajinagar__vidyarthi_bhavan__driving": {
+      "km": 7.572,
+      "minutes": 9.8
+    },
+    "shivajinagar__ranga_shankara__driving": {
+      "km": 10.779,
+      "minutes": 14.0
+    },
+    "shivajinagar__someshwara_temple__driving": {
+      "km": 3.539,
+      "minutes": 5.2
+    },
+    "mantri_mall__planetarium__driving": {
+      "km": 3.779,
+      "minutes": 6.2
+    },
+    "mantri_mall__vidyarthi_bhavan__driving": {
+      "km": 6.429,
+      "minutes": 10.3
+    },
+    "mantri_mall__ranga_shankara__driving": {
+      "km": 12.055,
+      "minutes": 15.1
+    },
+    "mantri_mall__someshwara_temple__driving": {
+      "km": 7.543,
+      "minutes": 10.3
+    },
+    "orion_mall__planetarium__driving": {
+      "km": 6.746,
+      "minutes": 9.6
+    },
+    "orion_mall__vidyarthi_bhavan__driving": {
+      "km": 8.753,
+      "minutes": 11.5
+    },
+    "orion_mall__ranga_shankara__driving": {
+      "km": 14.086,
+      "minutes": 16.9
+    },
+    "orion_mall__someshwara_temple__driving": {
+      "km": 11.491,
+      "minutes": 13.4
+    },
+    "phoenix_marketcity__planetarium__driving": {
+      "km": 13.708,
+      "minutes": 16.6
+    },
+    "phoenix_marketcity__vidyarthi_bhavan__driving": {
+      "km": 19.363,
+      "minutes": 22.3
+    },
+    "phoenix_marketcity__ranga_shankara__driving": {
+      "km": 19.478,
+      "minutes": 25.9
+    },
+    "phoenix_marketcity__someshwara_temple__driving": {
+      "km": 9.575,
+      "minutes": 11.7
+    },
+    "whitefield__planetarium__driving": {
+      "km": 19.11,
+      "minutes": 23.0
+    },
+    "whitefield__vidyarthi_bhavan__driving": {
+      "km": 24.766,
+      "minutes": 28.8
+    },
+    "whitefield__ranga_shankara__driving": {
+      "km": 23.509,
+      "minutes": 31.3
+    },
+    "whitefield__someshwara_temple__driving": {
+      "km": 14.977,
+      "minutes": 18.2
+    },
+    "hsr_layout__planetarium__driving": {
+      "km": 14.224,
+      "minutes": 18.3
+    },
+    "hsr_layout__vidyarthi_bhavan__driving": {
+      "km": 11.518,
+      "minutes": 14.6
+    },
+    "hsr_layout__ranga_shankara__driving": {
+      "km": 7.85,
+      "minutes": 10.2
+    },
+    "hsr_layout__someshwara_temple__driving": {
+      "km": 11.056,
+      "minutes": 13.9
+    },
+    "electronic_city__planetarium__driving": {
+      "km": 21.558,
+      "minutes": 27.4
+    },
+    "electronic_city__vidyarthi_bhavan__driving": {
+      "km": 18.409,
+      "minutes": 23.1
+    },
+    "electronic_city__ranga_shankara__driving": {
+      "km": 14.741,
+      "minutes": 18.8
+    },
+    "electronic_city__someshwara_temple__driving": {
+      "km": 18.532,
+      "minutes": 23.7
+    },
+    "yeshwanthpur__planetarium__driving": {
+      "km": 8.218,
+      "minutes": 11.6
+    },
+    "yeshwanthpur__vidyarthi_bhavan__driving": {
+      "km": 10.224,
+      "minutes": 13.5
+    },
+    "yeshwanthpur__ranga_shankara__driving": {
+      "km": 15.557,
+      "minutes": 18.8
+    },
+    "yeshwanthpur__someshwara_temple__driving": {
+      "km": 12.963,
+      "minutes": 15.4
+    },
+    "bannerghatta_park__planetarium__driving": {
+      "km": 24.012,
+      "minutes": 27.3
+    },
+    "bannerghatta_park__vidyarthi_bhavan__driving": {
+      "km": 19.23,
+      "minutes": 21.4
+    },
+    "bannerghatta_park__ranga_shankara__driving": {
+      "km": 14.521,
+      "minutes": 16.0
+    },
+    "bannerghatta_park__someshwara_temple__driving": {
+      "km": 23.143,
+      "minutes": 27.7
+    },
+    "hebbal__planetarium__driving": {
+      "km": 6.993,
+      "minutes": 8.4
+    },
+    "hebbal__vidyarthi_bhavan__driving": {
+      "km": 13.053,
+      "minutes": 15.5
+    },
+    "hebbal__ranga_shankara__driving": {
+      "km": 16.26,
+      "minutes": 19.7
+    },
+    "hebbal__someshwara_temple__driving": {
+      "km": 10.756,
+      "minutes": 12.6
+    },
+    "silk_board__planetarium__driving": {
+      "km": 13.406,
+      "minutes": 15.8
+    },
+    "silk_board__vidyarthi_bhavan__driving": {
+      "km": 8.223,
+      "minutes": 9.4
+    },
+    "silk_board__ranga_shankara__driving": {
+      "km": 4.554,
+      "minutes": 5.0
+    },
+    "silk_board__someshwara_temple__driving": {
+      "km": 9.91,
+      "minutes": 13.7
+    },
+    "marathahalli__planetarium__driving": {
+      "km": 13.626,
+      "minutes": 18.0
+    },
+    "marathahalli__vidyarthi_bhavan__driving": {
+      "km": 17.023,
+      "minutes": 21.6
+    },
+    "marathahalli__ranga_shankara__driving": {
+      "km": 16.395,
+      "minutes": 21.9
+    },
+    "marathahalli__someshwara_temple__driving": {
+      "km": 10.829,
+      "minutes": 13.2
+    },
+    "btm_layout__planetarium__driving": {
+      "km": 11.525,
+      "minutes": 14.9
+    },
+    "btm_layout__vidyarthi_bhavan__driving": {
+      "km": 7.323,
+      "minutes": 9.3
+    },
+    "btm_layout__ranga_shankara__driving": {
+      "km": 3.184,
+      "minutes": 4.9
+    },
+    "btm_layout__someshwara_temple__driving": {
+      "km": 8.978,
+      "minutes": 12.1
+    },
+    "planetarium__blr_airport__driving": {
+      "km": 32.111,
+      "minutes": 33.3
+    },
+    "planetarium__indiranagar__driving": {
+      "km": 7.102,
+      "minutes": 8.8
+    },
+    "planetarium__mg_road__driving": {
+      "km": 3.651,
+      "minutes": 5.0
+    },
+    "planetarium__majestic__driving": {
+      "km": 3.925,
+      "minutes": 4.6
+    },
+    "planetarium__ksr_station__driving": {
+      "km": 3.362,
+      "minutes": 4.4
+    },
+    "planetarium__cubbon_park__driving": {
+      "km": 1.605,
+      "minutes": 3.1
+    },
+    "planetarium__lalbagh__driving": {
+      "km": 4.575,
+      "minutes": 5.4
+    },
+    "planetarium__koramangala__driving": {
+      "km": 9.801,
+      "minutes": 13.1
+    },
+    "planetarium__church_street__driving": {
+      "km": 2.815,
+      "minutes": 4.8
+    },
+    "planetarium__bangalore_palace__driving": {
+      "km": 2.285,
+      "minutes": 6.2
+    },
+    "planetarium__vv_puram__driving": {
+      "km": 5.954,
+      "minutes": 7.1
+    },
+    "planetarium__ulsoor_lake__driving": {
+      "km": 5.794,
+      "minutes": 8.5
+    },
+    "planetarium__commercial_street__driving": {
+      "km": 3.779,
+      "minutes": 5.1
+    },
+    "planetarium__iskcon__driving": {
+      "km": 6.29,
+      "minutes": 8.3
+    },
+    "planetarium__tipu_palace__driving": {
+      "km": 4.826,
+      "minutes": 5.6
+    },
+    "planetarium__malleshwaram__driving": {
+      "km": 3.756,
+      "minutes": 5.2
+    },
+    "planetarium__jayanagar__driving": {
+      "km": 8.047,
+      "minutes": 10.0
+    },
+    "planetarium__brigade_road__driving": {
+      "km": 4.697,
+      "minutes": 6.6
+    },
+    "planetarium__ub_city__driving": {
+      "km": 3.338,
+      "minutes": 5.5
+    },
+    "planetarium__vidhana_soudha__driving": {
+      "km": 1.116,
+      "minutes": 3.6
+    },
+    "planetarium__visvesvaraya_museum__driving": {
+      "km": 3.673,
+      "minutes": 4.6
+    },
+    "planetarium__kr_market__driving": {
+      "km": 3.937,
+      "minutes": 4.6
+    },
+    "planetarium__bull_temple__driving": {
+      "km": 6.243,
+      "minutes": 8.4
+    },
+    "planetarium__shivajinagar__driving": {
+      "km": 2.758,
+      "minutes": 4.5
+    },
+    "planetarium__mantri_mall__driving": {
+      "km": 2.61,
+      "minutes": 4.2
+    },
+    "planetarium__orion_mall__driving": {
+      "km": 6.711,
+      "minutes": 8.1
+    },
+    "planetarium__phoenix_marketcity__driving": {
+      "km": 14.047,
+      "minutes": 16.6
+    },
+    "planetarium__whitefield__driving": {
+      "km": 19.661,
+      "minutes": 21.4
+    },
+    "planetarium__hsr_layout__driving": {
+      "km": 13.757,
+      "minutes": 17.4
+    },
+    "planetarium__electronic_city__driving": {
+      "km": 20.226,
+      "minutes": 25.5
+    },
+    "planetarium__yeshwanthpur__driving": {
+      "km": 8.61,
+      "minutes": 11.6
+    },
+    "planetarium__bannerghatta_park__driving": {
+      "km": 23.108,
+      "minutes": 25.8
+    },
+    "planetarium__hebbal__driving": {
+      "km": 7.256,
+      "minutes": 9.4
+    },
+    "planetarium__silk_board__driving": {
+      "km": 12.473,
+      "minutes": 16.8
+    },
+    "planetarium__marathahalli__driving": {
+      "km": 15.759,
+      "minutes": 19.0
+    },
+    "planetarium__btm_layout__driving": {
+      "km": 10.332,
+      "minutes": 13.0
+    },
+    "planetarium__vidyarthi_bhavan__driving": {
+      "km": 6.63,
+      "minutes": 8.1
+    },
+    "planetarium__ranga_shankara__driving": {
+      "km": 9.838,
+      "minutes": 12.3
+    },
+    "planetarium__someshwara_temple__driving": {
+      "km": 4.858,
+      "minutes": 6.3
+    },
+    "vidyarthi_bhavan__blr_airport__driving": {
+      "km": 38.221,
+      "minutes": 40.0
+    },
+    "vidyarthi_bhavan__indiranagar__driving": {
+      "km": 10.886,
+      "minutes": 13.1
+    },
+    "vidyarthi_bhavan__mg_road__driving": {
+      "km": 7.434,
+      "minutes": 9.3
+    },
+    "vidyarthi_bhavan__majestic__driving": {
+      "km": 5.75,
+      "minutes": 7.0
+    },
+    "vidyarthi_bhavan__ksr_station__driving": {
+      "km": 5.188,
+      "minutes": 6.8
+    },
+    "vidyarthi_bhavan__cubbon_park__driving": {
+      "km": 6.127,
+      "minutes": 7.8
+    },
+    "vidyarthi_bhavan__lalbagh__driving": {
+      "km": 2.309,
+      "minutes": 4.2
+    },
+    "vidyarthi_bhavan__koramangala__driving": {
+      "km": 8.682,
+      "minutes": 12.3
+    },
+    "vidyarthi_bhavan__church_street__driving": {
+      "km": 6.631,
+      "minutes": 9.1
+    },
+    "vidyarthi_bhavan__bangalore_palace__driving": {
+      "km": 8.395,
+      "minutes": 12.9
+    },
+    "vidyarthi_bhavan__vv_puram__driving": {
+      "km": 1.584,
+      "minutes": 2.5
+    },
+    "vidyarthi_bhavan__ulsoor_lake__driving": {
+      "km": 9.578,
+      "minutes": 12.8
+    },
+    "vidyarthi_bhavan__commercial_street__driving": {
+      "km": 7.562,
+      "minutes": 9.5
+    },
+    "vidyarthi_bhavan__iskcon__driving": {
+      "km": 9.577,
+      "minutes": 11.9
+    },
+    "vidyarthi_bhavan__tipu_palace__driving": {
+      "km": 1.809,
+      "minutes": 2.3
+    },
+    "vidyarthi_bhavan__malleshwaram__driving": {
+      "km": 7.487,
+      "minutes": 9.3
+    },
+    "vidyarthi_bhavan__jayanagar__driving": {
+      "km": 3.275,
+      "minutes": 4.6
+    },
+    "vidyarthi_bhavan__brigade_road__driving": {
+      "km": 6.416,
+      "minutes": 10.3
+    },
+    "vidyarthi_bhavan__ub_city__driving": {
+      "km": 7.155,
+      "minutes": 9.9
+    },
+    "vidyarthi_bhavan__vidhana_soudha__driving": {
+      "km": 6.78,
+      "minutes": 9.8
+    },
+    "vidyarthi_bhavan__visvesvaraya_museum__driving": {
+      "km": 5.234,
+      "minutes": 6.2
+    },
+    "vidyarthi_bhavan__kr_market__driving": {
+      "km": 2.451,
+      "minutes": 3.1
+    },
+    "vidyarthi_bhavan__bull_temple__driving": {
+      "km": 0.741,
+      "minutes": 1.7
+    },
+    "vidyarthi_bhavan__shivajinagar__driving": {
+      "km": 7.095,
+      "minutes": 9.2
+    },
+    "vidyarthi_bhavan__mantri_mall__driving": {
+      "km": 6.341,
+      "minutes": 8.3
+    },
+    "vidyarthi_bhavan__orion_mall__driving": {
+      "km": 9.998,
+      "minutes": 11.8
+    },
+    "vidyarthi_bhavan__phoenix_marketcity__driving": {
+      "km": 17.831,
+      "minutes": 20.9
+    },
+    "vidyarthi_bhavan__whitefield__driving": {
+      "km": 23.445,
+      "minutes": 25.7
+    },
+    "vidyarthi_bhavan__hsr_layout__driving": {
+      "km": 11.505,
+      "minutes": 14.7
+    },
+    "vidyarthi_bhavan__electronic_city__driving": {
+      "km": 18.472,
+      "minutes": 23.1
+    },
+    "vidyarthi_bhavan__yeshwanthpur__driving": {
+      "km": 12.499,
+      "minutes": 15.2
+    },
+    "vidyarthi_bhavan__bannerghatta_park__driving": {
+      "km": 19.45,
+      "minutes": 22.3
+    },
+    "vidyarthi_bhavan__hebbal__driving": {
+      "km": 13.366,
+      "minutes": 16.2
+    },
+    "vidyarthi_bhavan__silk_board__driving": {
+      "km": 10.684,
+      "minutes": 14.0
+    },
+    "vidyarthi_bhavan__marathahalli__driving": {
+      "km": 19.543,
+      "minutes": 23.3
+    },
+    "vidyarthi_bhavan__btm_layout__driving": {
+      "km": 7.292,
+      "minutes": 9.2
+    },
+    "vidyarthi_bhavan__planetarium__driving": {
+      "km": 6.955,
+      "minutes": 8.7
+    },
+    "vidyarthi_bhavan__ranga_shankara__driving": {
+      "km": 5.066,
+      "minutes": 6.8
+    },
+    "vidyarthi_bhavan__someshwara_temple__driving": {
+      "km": 8.642,
+      "minutes": 10.7
+    },
+    "ranga_shankara__blr_airport__driving": {
+      "km": 41.502,
+      "minutes": 44.4
+    },
+    "ranga_shankara__indiranagar__driving": {
+      "km": 12.772,
+      "minutes": 15.0
+    },
+    "ranga_shankara__mg_road__driving": {
+      "km": 10.715,
+      "minutes": 13.7
+    },
+    "ranga_shankara__majestic__driving": {
+      "km": 10.396,
+      "minutes": 12.1
+    },
+    "ranga_shankara__ksr_station__driving": {
+      "km": 9.834,
+      "minutes": 11.9
+    },
+    "ranga_shankara__cubbon_park__driving": {
+      "km": 9.407,
+      "minutes": 12.2
+    },
+    "ranga_shankara__lalbagh__driving": {
+      "km": 5.497,
+      "minutes": 7.9
+    },
+    "ranga_shankara__koramangala__driving": {
+      "km": 7.23,
+      "minutes": 9.3
+    },
+    "ranga_shankara__church_street__driving": {
+      "km": 8.94,
+      "minutes": 13.2
+    },
+    "ranga_shankara__bangalore_palace__driving": {
+      "km": 11.676,
+      "minutes": 17.3
+    },
+    "ranga_shankara__vv_puram__driving": {
+      "km": 5.211,
+      "minutes": 6.6
+    },
+    "ranga_shankara__ulsoor_lake__driving": {
+      "km": 12.859,
+      "minutes": 17.2
+    },
+    "ranga_shankara__commercial_street__driving": {
+      "km": 10.843,
+      "minutes": 13.8
+    },
+    "ranga_shankara__iskcon__driving": {
+      "km": 14.752,
+      "minutes": 17.3
+    },
+    "ranga_shankara__tipu_palace__driving": {
+      "km": 6.455,
+      "minutes": 7.4
+    },
+    "ranga_shankara__malleshwaram__driving": {
+      "km": 12.045,
+      "minutes": 13.9
+    },
+    "ranga_shankara__jayanagar__driving": {
+      "km": 1.897,
+      "minutes": 2.6
+    },
+    "ranga_shankara__brigade_road__driving": {
+      "km": 8.678,
+      "minutes": 12.5
+    },
+    "ranga_shankara__ub_city__driving": {
+      "km": 10.435,
+      "minutes": 14.2
+    },
+    "ranga_shankara__vidhana_soudha__driving": {
+      "km": 10.061,
+      "minutes": 14.1
+    },
+    "ranga_shankara__visvesvaraya_museum__driving": {
+      "km": 8.515,
+      "minutes": 10.5
+    },
+    "ranga_shankara__kr_market__driving": {
+      "km": 7.097,
+      "minutes": 8.2
+    },
+    "ranga_shankara__bull_temple__driving": {
+      "km": 5.508,
+      "minutes": 7.5
+    },
+    "ranga_shankara__shivajinagar__driving": {
+      "km": 10.375,
+      "minutes": 13.5
+    },
+    "ranga_shankara__mantri_mall__driving": {
+      "km": 10.898,
+      "minutes": 12.9
+    },
+    "ranga_shankara__orion_mall__driving": {
+      "km": 14.766,
+      "minutes": 17.0
+    },
+    "ranga_shankara__phoenix_marketcity__driving": {
+      "km": 20.204,
+      "minutes": 23.5
+    },
+    "ranga_shankara__whitefield__driving": {
+      "km": 25.817,
+      "minutes": 28.4
+    },
+    "ranga_shankara__hsr_layout__driving": {
+      "km": 7.92,
+      "minutes": 10.5
+    },
+    "ranga_shankara__electronic_city__driving": {
+      "km": 14.888,
+      "minutes": 18.9
+    },
+    "ranga_shankara__yeshwanthpur__driving": {
+      "km": 16.898,
+      "minutes": 20.3
+    },
+    "ranga_shankara__bannerghatta_park__driving": {
+      "km": 14.809,
+      "minutes": 16.3
+    },
+    "ranga_shankara__hebbal__driving": {
+      "km": 16.647,
+      "minutes": 20.5
+    },
+    "ranga_shankara__silk_board__driving": {
+      "km": 7.1,
+      "minutes": 9.8
+    },
+    "ranga_shankara__marathahalli__driving": {
+      "km": 15.741,
+      "minutes": 20.1
+    },
+    "ranga_shankara__btm_layout__driving": {
+      "km": 3.708,
+      "minutes": 4.9
+    },
+    "ranga_shankara__planetarium__driving": {
+      "km": 10.236,
+      "minutes": 13.1
+    },
+    "ranga_shankara__vidyarthi_bhavan__driving": {
+      "km": 5.053,
+      "minutes": 6.7
+    },
+    "ranga_shankara__someshwara_temple__driving": {
+      "km": 11.923,
+      "minutes": 15.0
+    },
+    "someshwara_temple__blr_airport__driving": {
+      "km": 34.714,
+      "minutes": 34.7
+    },
+    "someshwara_temple__indiranagar__driving": {
+      "km": 2.053,
+      "minutes": 2.5
+    },
+    "someshwara_temple__mg_road__driving": {
+      "km": 2.976,
+      "minutes": 4.5
+    },
+    "someshwara_temple__majestic__driving": {
+      "km": 8.122,
+      "minutes": 9.6
+    },
+    "someshwara_temple__ksr_station__driving": {
+      "km": 7.559,
+      "minutes": 9.4
+    },
+    "someshwara_temple__cubbon_park__driving": {
+      "km": 4.855,
+      "minutes": 6.3
+    },
+    "someshwara_temple__lalbagh__driving": {
+      "km": 8.23,
+      "minutes": 9.4
+    },
+    "someshwara_temple__koramangala__driving": {
+      "km": 6.647,
+      "minutes": 8.5
+    },
+    "someshwara_temple__church_street__driving": {
+      "km": 3.364,
+      "minutes": 5.4
+    },
+    "someshwara_temple__bangalore_palace__driving": {
+      "km": 7.71,
+      "minutes": 12.1
+    },
+    "someshwara_temple__vv_puram__driving": {
+      "km": 9.609,
+      "minutes": 11.1
+    },
+    "someshwara_temple__ulsoor_lake__driving": {
+      "km": 2.398,
+      "minutes": 4.0
+    },
+    "someshwara_temple__commercial_street__driving": {
+      "km": 2.961,
+      "minutes": 4.0
+    },
+    "someshwara_temple__iskcon__driving": {
+      "km": 12.033,
+      "minutes": 13.9
+    },
+    "someshwara_temple__tipu_palace__driving": {
+      "km": 8.481,
+      "minutes": 9.6
+    },
+    "someshwara_temple__malleshwaram__driving": {
+      "km": 9.325,
+      "minutes": 10.4
+    },
+    "someshwara_temple__jayanagar__driving": {
+      "km": 11.702,
+      "minutes": 14.0
+    },
+    "someshwara_temple__brigade_road__driving": {
+      "km": 3.253,
+      "minutes": 5.6
+    },
+    "someshwara_temple__ub_city__driving": {
+      "km": 4.74,
+      "minutes": 7.2
+    },
+    "someshwara_temple__vidhana_soudha__driving": {
+      "km": 5.467,
+      "minutes": 9.0
+    },
+    "someshwara_temple__visvesvaraya_museum__driving": {
+      "km": 4.926,
+      "minutes": 7.5
+    },
+    "someshwara_temple__kr_market__driving": {
+      "km": 7.592,
+      "minutes": 8.6
+    },
+    "someshwara_temple__bull_temple__driving": {
+      "km": 10.946,
+      "minutes": 12.4
+    },
+    "someshwara_temple__shivajinagar__driving": {
+      "km": 3.653,
+      "minutes": 5.4
+    },
+    "someshwara_temple__mantri_mall__driving": {
+      "km": 8.179,
+      "minutes": 9.4
+    },
+    "someshwara_temple__orion_mall__driving": {
+      "km": 12.046,
+      "minutes": 13.6
+    },
+    "someshwara_temple__phoenix_marketcity__driving": {
+      "km": 8.998,
+      "minutes": 10.2
+    },
+    "someshwara_temple__whitefield__driving": {
+      "km": 14.612,
+      "minutes": 15.1
+    },
+    "someshwara_temple__hsr_layout__driving": {
+      "km": 10.972,
+      "minutes": 14.2
+    },
+    "someshwara_temple__electronic_city__driving": {
+      "km": 19.061,
+      "minutes": 23.9
+    },
+    "someshwara_temple__yeshwanthpur__driving": {
+      "km": 14.178,
+      "minutes": 16.9
+    },
+    "someshwara_temple__bannerghatta_park__driving": {
+      "km": 21.907,
+      "minutes": 27.4
+    },
+    "someshwara_temple__hebbal__driving": {
+      "km": 11.779,
+      "minutes": 15.0
+    },
+    "someshwara_temple__silk_board__driving": {
+      "km": 11.309,
+      "minutes": 15.2
+    },
+    "someshwara_temple__marathahalli__driving": {
+      "km": 10.71,
+      "minutes": 12.6
+    },
+    "someshwara_temple__btm_layout__driving": {
+      "km": 10.318,
+      "minutes": 13.1
+    },
+    "someshwara_temple__planetarium__driving": {
+      "km": 4.63,
+      "minutes": 6.3
+    },
+    "someshwara_temple__vidyarthi_bhavan__driving": {
+      "km": 10.286,
+      "minutes": 12.1
+    },
+    "someshwara_temple__ranga_shankara__driving": {
+      "km": 10.4,
+      "minutes": 15.7
     }
   }
 }

@@ -116,6 +116,11 @@ const TIGHT_DAY: SlotPlan[] = [FULL_DAY[0], FULL_DAY[1], FULL_DAY[3]];
 
 export type ActivityDraft = Omit<ItineraryItem, "id" | "day" | "order">;
 
+export function directRouteItems(from: PlannerLandmark, to: PlannerLandmark, slot: TimeSlot): ItineraryItem[] {
+  const start = { id: "d1-0", day: 1, order: 0, timeSlot: slot, title: `Depart from ${from.name}`, placeLandmarkId: from.id, kind: "transit" as const, estCostInr: 0, costEstimated: false, note: null };
+  return [start, { ...start, id: "d1-1", order: 1, title: `Arrive at ${to.name}`, placeLandmarkId: to.id }];
+}
+
 /**
  * Wraps each day's activities with the code-owned stay bookends (check-in /
  * start, back to stay) and an arrival item on day 1 when the trip starts at
@@ -127,7 +132,9 @@ export function assembleDays(c: Constraints, seed: PlannerSeed, activitiesByDay:
   const stayPlace = findStayPlace(seed, stayLm);
   const stayName = stayPlace?.name ?? stayLandmark?.name ?? stayLm;
   const origin = c.originLandmarkId ? seed.landmark(c.originLandmarkId) : undefined;
-  const arrivesAtHub = origin && origin.id !== stayLm && TRANSIT_KINDS.has(origin.kind);
+  const startsElsewhere = origin && origin.id !== stayLm;
+  const arrivesAtHub = startsElsewhere && TRANSIT_KINDS.has(origin.kind);
+  const destination = c.destinationLandmarkId ? seed.landmark(c.destinationLandmarkId) : undefined;
   const items: ItineraryItem[] = [];
 
   activitiesByDay.forEach((activities, idx) => {
@@ -137,11 +144,11 @@ export function assembleDays(c: Constraints, seed: PlannerSeed, activitiesByDay:
       items.push({ id: `d${day}-${order}`, day, order, ...it });
       order++;
     };
-    if (day === 1 && arrivesAtHub && origin) {
-      const lateArrival = previousEvening(c.departAt);
+    if (day === 1 && startsElsewhere) {
+      const lateArrival = arrivesAtHub && previousEvening(c.departAt);
       push({
         timeSlot: c.departAt ? slotForTime(c.departAt) : "morning_peak",
-        title: `Arrive at ${origin.name}`,
+        title: arrivesAtHub ? `Arrive at ${origin.name}` : `Start from ${origin.name}`,
         placeLandmarkId: origin.id,
         kind: "transit",
         estCostInr: 0,
@@ -151,7 +158,7 @@ export function assembleDays(c: Constraints, seed: PlannerSeed, activitiesByDay:
     }
     const startSlot = activities[0]?.timeSlot === "early_morning" ? "early_morning" : "morning_peak";
     push({
-      timeSlot: day === 1 && arrivesAtHub && c.departAt ? slotForTime(c.departAt) : startSlot,
+      timeSlot: day === 1 && startsElsewhere && c.departAt ? slotForTime(c.departAt) : startSlot,
       title: day === 1 ? `Check in: ${stayName}` : `Start from ${stayName}`,
       placeLandmarkId: stayLandmark ? stayLm : null,
       kind: "stay",
@@ -160,7 +167,11 @@ export function assembleDays(c: Constraints, seed: PlannerSeed, activitiesByDay:
       note: stayPlace ? "1 night, per person (~₹ est.)" : "Stay cost not included",
     });
     activities.forEach(push);
-    push({ timeSlot: "night", title: `Back to ${stayName}`, placeLandmarkId: stayLandmark ? stayLm : null, kind: "stay", estCostInr: 0, costEstimated: false, note: null });
+    if (day === activitiesByDay.length && destination && TRANSIT_KINDS.has(destination.kind)) {
+      push({ timeSlot: "night", title: `Arrive at ${destination.name}`, placeLandmarkId: destination.id, kind: "transit", estCostInr: 0, costEstimated: false, note: null });
+    } else {
+      push({ timeSlot: "night", title: `Back to ${stayName}`, placeLandmarkId: stayLandmark ? stayLm : null, kind: "stay", estCostInr: 0, costEstimated: false, note: null });
+    }
   });
   return items;
 }

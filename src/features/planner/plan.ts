@@ -13,8 +13,9 @@ import {
 } from "@/lib/schemas";
 import { isCabOnly, mainMode, optionCost } from "./options";
 import { slotForTime } from "./fallback";
+import { resolvePlaceText } from "./parse";
 import { rebudget } from "./rebudget";
-import { assembleDays, chooseStayLandmark, previousEvening, SLOT_TIMES, templateItems, type ActivityDraft, type PlannerSeed } from "./template";
+import { assembleDays, chooseStayLandmark, directRouteItems, previousEvening, SLOT_TIMES, templateItems, TRANSIT_KINDS, type ActivityDraft, type PlannerSeed } from "./template";
 import { addMinutes, computeTotals, isWithinBudget } from "./totals";
 
 export function seedFor(city: City): PlannerSeed {
@@ -69,8 +70,9 @@ export function finalizeDraft(draft: LlmItineraryDraft, c: Constraints, seed: Pl
     if (it.kind === "transit" || it.kind === "stay") continue;
     if (!Number.isInteger(it.day) || it.day < 1 || it.day > days) continue;
     if (it.placeLandmarkId === null) continue; // we only keep places we can cost from seed
-    const lm = seed.landmark(it.placeLandmarkId);
-    if (!lm) continue;
+    if (!seed.landmark(it.placeLandmarkId)) continue;
+    const named = seed.places.find((p) => p.name.toLowerCase() === it.title.trim().toLowerCase());
+    if (named && named.landmarkId !== it.placeLandmarkId) continue;
     const atLm = seed.places.filter((p) => p.landmarkId === it.placeLandmarkId && p.kind !== "stay" && !usedPlaces.has(p.id));
     const place = atLm.find((p) => p.name.toLowerCase() === it.title.toLowerCase()) ?? atLm.find((p) => p.kind === it.kind) ?? atLm[0];
     if (!place) continue;
@@ -175,7 +177,7 @@ async function estimateLeg(c: Constraints, from: string, to: string, departAt: s
 }
 
 /** Schedule in absolute minutes relative to day 1. Convert to clock time only for routing and display. */
-export async function buildLegs(c: Constraints, city: City, draft: ItineraryItem[]) {
+export async function buildLegs(c: Constraints, city: City, draft: ItineraryItem[], direct = false) {
   const places = getPlaces(city);
   const items: ItineraryItem[] = [];
   const legs: Leg[] = [];
@@ -189,7 +191,8 @@ export async function buildLegs(c: Constraints, city: City, draft: ItineraryItem
     const first = dayItems[0];
     if (!first) continue;
     const transfer = first.kind === "transit";
-    const previous = transfer && previousEvening(c.departAt);
+    const origin = first.placeLandmarkId && getLandmark(city, first.placeLandmarkId);
+    const previous = !direct && transfer && origin && TRANSIT_KINDS.has(origin.kind) && previousEvening(c.departAt);
     ready = Math.max(ready, start);
     let from = first.placeLandmarkId;
     let legCount = 0;
@@ -212,8 +215,8 @@ export async function buildLegs(c: Constraints, city: City, draft: ItineraryItem
         ? await estimateLeg(c, from, to, departAt, day, `leg-d${day}-${legCount + 1}`)
         : null;
       if (!from || !to || (from !== to && !ride)) {
-        if (item.kind === "stay") {
-          warnings.push(`Day ${day} travel to the stay could not be estimated. The plan stops here and totals are partial.`);
+        if (item.kind === "stay" || item.kind === "transit") {
+          warnings.push(`Day ${day} travel to ${item.title.replace(/^(Arrive at |Check in: |Back to )/, "")} could not be estimated. The plan stops here and totals are partial.`);
           break schedule;
         }
         warnings.push(`Day ${day} could not estimate travel to ${item.title}. The stop and ride are excluded from totals.`);
@@ -252,14 +255,18 @@ export async function buildLegs(c: Constraints, city: City, draft: ItineraryItem
   return { items, legs, co2AllCabG, warnings };
 }
 
+export class PlannerLocationError extends Error {}
+
 export async function buildPlan(input: Constraints): Promise<PlanResponse> {
   const warnings: string[] = [];
-  let city: City = input.city;
+  const city = input.city;
   if (getPlaces(city).length === 0) {
-    warnings.push(`We don't have ${city} data yet — showing a Bengaluru plan.`);
-    city = "bengaluru";
+    throw new PlannerLocationError(`Trip planning is available in Bengaluru. We don't have route and place data for ${city === "delhi" ? "Delhi" : city}.`);
   }
-  const originLandmarkId = input.originLandmarkId && getLandmark(city, input.originLandmarkId) ? input.originLandmarkId : null;
+  const originLandmarkId = (input.originLandmarkId && getLandmark(city, input.originLandmarkId)?.id) || resolvePlaceText(city, input.originText);
+  const destinationLandmarkId = (input.destinationLandmarkId && getLandmark(city, input.destinationLandmarkId)?.id) || resolvePlaceText(city, input.destinationText);
+  if (input.originText?.trim() && !originLandmarkId) throw new PlannerLocationError(`We couldn't find “${input.originText}” as a starting point in Bengaluru. Try a nearby landmark.`);
+  if (input.destinationText?.trim() && !destinationLandmarkId) throw new PlannerLocationError(`We couldn't find “${input.destinationText}” as a destination in Bengaluru. Try a nearby landmark.`);
   if (input.originLandmarkId && !originLandmarkId) {
     warnings.push("Couldn't find that start point; planned from your stay");
   }
@@ -270,14 +277,18 @@ export async function buildPlan(input: Constraints): Promise<PlanResponse> {
     partySize: Math.min(6, Math.max(1, Math.round(input.partySize))),
     budgetInr: input.budgetInr === 0 ? null : input.budgetInr,
     originLandmarkId,
-    destinationLandmarkId: input.destinationLandmarkId && getLandmark(city, input.destinationLandmarkId) ? input.destinationLandmarkId : null,
+    destinationLandmarkId,
   };
   const seed = seedFor(city);
+  const from = originLandmarkId ? seed.landmark(originLandmarkId) : undefined;
+  const to = destinationLandmarkId ? seed.landmark(destinationLandmarkId) : undefined;
+  const direct = c.days === 1 && !c.interests.length && Boolean(c.originText && c.destinationText)
+    && !/\b(hostel|hotel|stay|lodge|guesthouse|guest house)\b/i.test(c.destinationText ?? "");
+  const route = direct && from && to ? directRouteItems(from, to, c.departAt ? slotForTime(c.departAt) : c.timeSlot ?? "morning_peak") : null;
+  const llm = route ? null : await llmItems(c, seed);
+  const draft = route ?? llm?.items ?? templateItems(c, seed);
 
-  const llm = await llmItems(c, seed);
-  const draft = llm?.items ?? templateItems(c, seed);
-
-  const { items, legs, co2AllCabG, warnings: legWarnings } = await buildLegs(c, city, draft);
+  const { items, legs, co2AllCabG, warnings: legWarnings } = await buildLegs(c, city, draft, route !== null);
   warnings.push(...legWarnings);
   const totals = computeTotals(items, legs, c.partySize, co2AllCabG);
   const withinBudget = isWithinBudget(totals.totalInr, c.budgetInr);

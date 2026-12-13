@@ -3,7 +3,7 @@ import landmarksJson from "../../../data/seed/bengaluru/landmarks.json";
 import placesJson from "../../../data/seed/bengaluru/places.json";
 import tariffsJson from "../../../data/seed/bengaluru/tariffs.json";
 import routeCacheJson from "../../../data/cache/osrm/bengaluru.json";
-import { getLandmark, getLandmarks, getPlaces, getTariffs, resolveLandmark } from "./load";
+import { getCachedRoute, getLandmark, getLandmarks, getPlaces, getTariffs, resolveLandmark } from "./load";
 import { Landmark, Place, RouteCache, Tariffs } from "./schemas";
 
 const HERO_IDS = [
@@ -40,6 +40,20 @@ describe("bengaluru seed files", () => {
     expect(places.length).toBeGreaterThanOrEqual(30);
     expect(new Set(places.map((p) => p.id)).size).toBe(places.length);
     for (const p of places) expect(getLandmark("bengaluru", p.landmarkId), p.id).toBeDefined();
+  });
+
+  it.each([
+    ["pl_planetarium", "planetarium"],
+    ["pl_vidyarthi_bhavan", "vidyarthi_bhavan"],
+    ["pl_ranga_shankara", "ranga_shankara"],
+    ["pl_someshwara", "someshwara_temple"],
+  ])("routes %s to its own venue in both directions", (placeId, landmarkId) => {
+    expect(getPlaces("bengaluru").find((p) => p.id === placeId)?.landmarkId).toBe(landmarkId);
+    for (const { id } of getLandmarks("bengaluru")) {
+      if (id === landmarkId) continue;
+      expect(getCachedRoute("bengaluru", id, landmarkId, "driving")?.km).toBeGreaterThan(0);
+      expect(getCachedRoute("bengaluru", landmarkId, id, "driving")?.km).toBeGreaterThan(0);
+    }
   });
 
   it("tariff sources referenced by sourceIds exist; bike taxi disallowed; metro CO2 estimated", () => {

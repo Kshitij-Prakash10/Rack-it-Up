@@ -60,8 +60,12 @@ describe("parseRequest (LLM path)", () => {
 });
 
 describe("resolvePlaceText", () => {
-  it("falls back to word windows", () => {
+  it("recognises a specific landmark within place text", () => {
     expect(resolvePlaceText("bengaluru", "the cubbon park area")).toBe("cubbon_park");
     expect(resolvePlaceText("bengaluru", null)).toBeNull();
+  });
+
+  it.each(["Yelahanka railway station", "Mysuru airport", "Kempegowda Road"])("does not substitute another landmark for %s", (text) => {
+    expect(resolvePlaceText("bengaluru", text)).toBeNull();
   });
 });

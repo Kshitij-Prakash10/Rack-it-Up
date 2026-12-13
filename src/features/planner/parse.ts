@@ -15,7 +15,7 @@ Rules:
 - preference: cheapest ("sasta", "cheap"), fastest ("jaldi", "quick"), greenest ("eco"), safest, else balanced.
 - safety: "high" if the user mentions safety ("safe", "surakshit") or travelling at night alone, else "standard".
 - language: "hinglish" for Hindi written in Latin script, "hi" for Devanagari, else "en".
-- interests: up to 6 short lowercase tags from: food, history, shopping, nature, nightlife, spiritual, cafes, culture.
+- interests: up to 6 short lowercase tags from: food, history, shopping, nature, nightlife, spiritual, cafes, culture. Do not infer interests from the name of a start or end place.
 - womenOnlyCompanions: true only if the user asks for women/girls-only companions.
 
 Examples:
@@ -26,25 +26,9 @@ JSON: {"city":"bengaluru","originText":"airport","destinationText":"indiranagar 
 Message: "hum 3 ladkiyan weekend pe jayenge, ₹5k, khana aur shopping, majestic se shuru"
 JSON: {"city":"bengaluru","originText":"majestic","destinationText":null,"originLandmarkId":null,"destinationLandmarkId":null,"days":2,"budgetInr":5000,"partySize":3,"departAt":null,"timeSlot":null,"preference":"balanced","safety":"standard","language":"hinglish","interests":["food","shopping"],"womenOnlyCompanions":false}`;
 
-const GENERIC_WORDS = new Set(["the", "a", "my", "near", "area", "hostel", "hotel", "pg", "side", "wala", "wali", "stop"]);
-
-/** Code-only landmark resolution: whole phrase first, then shorter word windows. */
+/** Resolve the complete place text, preserving qualifiers on generic landmarks. */
 export function resolvePlaceText(city: City, text: string | null): string | null {
-  if (!text) return null;
-  const clean = text.toLowerCase().trim();
-  if (!clean) return null;
-  const direct = resolveLandmark(city, clean);
-  if (direct) return direct.id;
-  const words = clean.split(/\s+/).filter(Boolean);
-  for (let len = Math.min(words.length - 1, 4); len >= 1; len--) {
-    for (let i = 0; i + len <= words.length; i++) {
-      const window = words.slice(i, i + len);
-      if (window.every((w) => GENERIC_WORDS.has(w))) continue;
-      const hit = resolveLandmark(city, window.join(" "));
-      if (hit) return hit.id;
-    }
-  }
-  return null;
+  return text ? resolveLandmark(city, text)?.id ?? null : null;
 }
 
 function withLandmarks(c: Constraints): Constraints {

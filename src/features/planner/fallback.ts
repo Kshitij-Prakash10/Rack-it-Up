@@ -260,6 +260,7 @@ export function fallbackParse(text: string, cityHint: City | null = null): Const
   const route = parseRoute(t);
   const arrivalAirport = t.match(/\b(?:land(?:ing)?|arriv(?:e|ing))\s+at\s+(?:the\s+)?((?:[a-z][a-z'-]*\s+){0,4}airport)\b/)?.[1];
   const originText = arrivalAirport ?? route.originText;
+  const interestText = [originText, route.destinationText].reduce<string>((rest, place) => place ? rest.replace(place, " ") : rest, t);
   const time = parseTime(t);
   const partySize = parsePartySize(t);
   const isRoute = originText !== null && route.destinationText !== null;
@@ -277,7 +278,7 @@ export function fallbackParse(text: string, cityHint: City | null = null): Const
     preference: parsePreference(t),
     safety: parseSafety(t),
     language: detectLanguage(text, t),
-    interests: parseInterests(t),
+    interests: parseInterests(interestText),
     womenOnlyCompanions: parseWomenOnly(t),
   };
 }

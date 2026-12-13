@@ -85,6 +85,8 @@ buildPlan(constraints: Constraints): Promise<PlanResponse>        // LLM draft â
 rebudget(req: RebudgetRequest): RebudgetResponse                  // deterministic, no LLM, no I/O beyond seed
 ```
 
+`POST /api/plan` returns `400 unsupported_location` for a city with no itinerary data or an explicit starting point or destination that cannot be resolved. A one-day request with two named endpoints and no sightseeing interests or lodging destination produces a direct transfer. Sightseeing itineraries keep the named starting point and route to a named transport hub as the final stop.
+
 ## Route handlers (thin)
 
 `/api/health` (done), `/api/landmarks` (C), `/api/transport` (C), `/api/match` (D), `/api/parse`, `/api/plan`, `/api/plan/rebudget` (A). Each: `export const runtime = "nodejs"`, `maxDuration = 30` (`/api/plan`: 60), `parseBody` from `@/lib/http/respond`, `rateLimited` from `@/lib/http/ratelimit` on LLM routes, error shape via `errorResponse`.
