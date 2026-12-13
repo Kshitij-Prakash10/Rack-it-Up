@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { AI_KEY_ENVS, demoMode, providerSummary } from "@/lib/ai/providers";
+import { accountsEnabled } from "@/lib/accounts/store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -11,6 +12,8 @@ export function GET() {
     ok: true,
     ...providerSummary(),
     demoMode: demoMode(),
+    // True only when the accounts database is configured (Vercel needs a libsql:// URL plus a token).
+    accounts: accountsEnabled(),
     commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
     envPresent,
     time: new Date().toISOString(),

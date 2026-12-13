@@ -104,9 +104,28 @@ On Vercel, set `AUTH_DATABASE_URL` to a hosted libSQL/Turso database URL and `AU
 
 ### Deploy to Vercel
 
-1. vercel.com → **Add New… → Project** → import `Rack-it-Up` from GitHub. Framework: Next.js (auto-detected); no build settings to change.
-2. Optional env vars (Production + Preview): one of `GOOGLE_GENERATIVE_AI_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY` (plus `AI_PROVIDER` / `AI_MODEL` to pin one). Without a key the app runs in rule-based mode and says so in the UI.
-3. Deploy. Every push to `main` redeploys; every PR gets a preview URL. Check `/api/health`.
+The app deploys as-is: no `vercel.json` and no build settings to change. It builds with `vercel build` and runs on Node 22. Every external call has a timeout and an offline fallback, so a deploy with **no environment variables at all** works: rule-based parsing, template explanations, straight-line routing when OSRM is down, and accounts switched off.
+
+1. vercel.com → **Add New… → Project** → import `Rack-it-Up` from GitHub. Framework: Next.js (auto-detected). Leave the build, output and install commands at their defaults; pnpm is detected from the lockfile.
+2. Under **Settings → Environment Variables**, add what you need for **Production** and **Preview**. Never prefix these with `NEXT_PUBLIC_`.
+
+   | Variable | Needed? | What it does |
+   |---|---|---|
+   | `GOOGLE_GENERATIVE_AI_API_KEY` / `GROQ_API_KEY` / `OPENAI_API_KEY` / `OPENROUTER_API_KEY` | Optional, one or two | Turns on live AI parsing and explanations. Without one, the UI says "AI offline — rule-based mode". |
+   | `AI_PROVIDER`, `AI_MODEL`, `AI_FALLBACK_PROVIDER`, `AI_FALLBACK_MODEL` | Optional | Pin a provider/model and a fallback. Empty means the first key found. |
+   | `AI_TIMEOUT_MS` | Optional | LLM timeout, default `18000`. |
+   | `AUTH_DATABASE_URL` + `AUTH_DATABASE_TOKEN` | Optional, for sign-in | A hosted libSQL/Turso database (`libsql://…` URL and its token). A `file:` URL is ignored on Vercel because its disk is read-only, so accounts stay off. |
+   | `DEMO_MODE` | Optional | `true` serves saved fixture answers with no LLM calls, a safe mode for a live demo. |
+   | `RATE_LIMIT_PER_10MIN` | Optional | Per-IP API limit, default `60`. Sign-in attempts are capped at 10. |
+   | `OSRM_BASE_URL`, `ORS_API_KEY`, `GEOCODER_USER_AGENT` | Optional | Routing overrides. The defaults use the public OSRM server. |
+
+3. **Accounts (optional):** create a database with the [Turso CLI](https://docs.turso.tech/cli/introduction): run `turso db create smartjourney`, then `turso db show smartjourney --url` for `AUTH_DATABASE_URL` and `turso db tokens create smartjourney` for `AUTH_DATABASE_TOKEN`. The tables are created on first use. Give Preview a separate database.
+4. Deploy. Every push to `main` redeploys production; every PR gets a preview URL.
+5. **After each deploy**, check:
+   - `/api/health` returns `ok: true`, the provider you expect (or `null` for rule-based mode), `accounts: true` if you configured Turso, and the deployed `commit`.
+   - The hero journey: on `/`, pick "Airport to Indiranagar at 10 pm…" → **Plan** shows ₹3,000 or less → **Compare** opens Move with "Our pick" → **Match** finds ride partners.
+   - `/signup` creates an account and `/account` shows it (only if accounts are on).
+   - The dark-mode toggle and language picker persist after a reload.
 
 - Live demo: _TBD_
 - Health check: _TBD_/api/health
