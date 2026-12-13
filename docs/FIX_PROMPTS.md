@@ -6,7 +6,7 @@ Three read-only audits ran against `main` after PRs #4–#7 were merged:
 - **Code reviewer:** reviewed the whole codebase.
 - **Demo/data auditor:** checked the hero journey, seed data, honesty copy and submission readiness.
 
-The full reports, with evidence, are in [docs/audit/](audit/): `TEST_REPORT.md` (T-xx), `CODE_REVIEW.md` (R-xx) and `DEMO_AUDIT.md` (D-xx).
+All of these files live on `main`; agents fetch `origin/main` and read them from there. The full reports, with evidence, are in [docs/audit/](audit/): `TEST_REPORT.md` (T-xx), `CODE_REVIEW.md` (R-xx) and `DEMO_AUDIT.md` (D-xx).
 
 **Baseline is green:** typecheck, lint, 148/148 tests in 20 files, and the build all pass. **Not tested:** the live LLM, OSRM, Open-Meteo, map tiles and the Vercel runtime, because the sandbox blocks them.
 
@@ -24,9 +24,10 @@ This file has three parts:
 
 ```text
 You are joining SmartJourney AI (Plan → Move → Match), a Next.js 16 app for the Rack It Up 2026
-hackathon. Repo: kshitij-prakash10/rack-it-up, branch main @ edf5ff0. Read AGENTS.md, then
-docs/PROJECT_REVIEW.md. Below is the verified list of open problems from three audits on
-13 Dec 2026 (evidence: docs/audit/*.md). Baseline checks are green; everything below is
+hackathon. Repo: kshitij-prakash10/rack-it-up; audited at main @ edf5ff0. Run `git fetch origin main`
+and read everything from origin/main: AGENTS.md, then docs/PROJECT_REVIEW.md. Below is the
+verified list of open problems from three audits on 13 Dec 2026 (evidence on main:
+docs/audit/TEST_REPORT.md, CODE_REVIEW.md, DEMO_AUDIT.md). Baseline checks are green; everything below is
 behaviour, honesty, security or docs, not a build break.
 
 P0: blocks the demo (30% of the score is "working demo")
@@ -142,9 +143,18 @@ Rules for running them:
 ### Common header (paste it in place of `<Common header>` at the top of each prompt)
 
 ```text
-Repo kshitij-prakash10/rack-it-up. Start from the latest origin/main. Work in your own git worktree on
-the branch named below; use your own dev port. Read AGENTS.md, CLAUDE.md and docs/FIX_PROMPTS.md
-(Part 1) first; evidence is in docs/audit/*.md. Next.js 16 has breaking changes: read
+Repo kshitij-prakash10/rack-it-up. Get everything from main: run `git fetch origin main`, then
+create your branch from origin/main in your own git worktree
+(`git worktree add -b <branch> ../<branch> origin/main`), then `pnpm install`. Use your own dev port.
+The files you need are all on main; read them from your worktree, not from any other branch or
+local path:
+- AGENTS.md and CLAUDE.md (rules and ownership);
+- docs/FIX_PROMPTS.md (Part 1 = the problem list; your prompt is in Part 2);
+- docs/audit/TEST_REPORT.md (T-xx), docs/audit/CODE_REVIEW.md (R-xx) and docs/audit/DEMO_AUDIT.md
+  (D-xx): evidence and repro steps;
+- docs/PROJECT_REVIEW.md, docs/INTERFACES.md, docs/ARCHITECTURE.md and docs/TASKS.md.
+If any of these is missing, run `git pull origin main` again; if still missing, stop and ask.
+Next.js 16 has breaking changes: read
 node_modules/next/dist/docs before touching framework APIs. Edit ONLY files in your write scope;
 if you need something elsewhere, write it in the PR description. Don't change src/lib/schemas/.
 The LLM never does arithmetic; never claim "safe", "verified" or "live traffic". No secrets, no
