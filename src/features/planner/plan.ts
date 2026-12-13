@@ -10,7 +10,8 @@ import {
   type PlanResponse,
 } from "@/lib/schemas";
 import { isCabOnly, mainMode, optionCost } from "./options";
-import { assembleDays, chooseStayLandmark, SLOT_TIMES, templateItems, type ActivityDraft, type PlannerSeed } from "./template";
+import { slotForTime } from "./fallback";
+import { assembleDays, chooseStayLandmark, previousEvening, SLOT_TIMES, templateItems, type ActivityDraft, type PlannerSeed } from "./template";
 import { addMinutes, computeTotals, isNight, isWithinBudget } from "./totals";
 
 export function seedFor(city: City): PlannerSeed {
@@ -126,93 +127,125 @@ async function llmItems(c: Constraints, seed: PlannerSeed): Promise<{ items: Iti
 
 // ---------------------------------------------------------------- legs + totals
 
-/** Departure time of the leg arriving at `to`: its slot time, kept after the previous leg. */
-function legDepartAt(to: ItineraryItem, prevDepart: string | null): string {
-  const base = SLOT_TIMES[to.timeSlot];
-  if (prevDepart === null) return base;
-  const toMin = (s: string) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3, 5));
-  return toMin(base) > toMin(prevDepart) ? base : addMinutes(prevDepart, 60);
+const DAY = 24 * 60;
+
+function minutesOfDay(clock: string): number {
+  const [hours, minutes] = clock.split(":").map(Number);
+  return hours * 60 + minutes;
 }
 
-export async function buildLegs(
-  c: Constraints,
-  city: City,
-  items: ItineraryItem[],
-): Promise<{ legs: Leg[]; co2AllCabG: number; warnings: string[] }> {
-  const pairs: Array<{ id: string; day: number; from: string; to: string; departAt: string }> = [];
-  for (let day = 1; day <= c.days; day++) {
-    const dayItems = items.filter((i) => i.day === day && i.placeLandmarkId).sort((a, b) => a.order - b.order);
-    let prevDepart: string | null = null;
-    let n = 0;
-    for (let k = 1; k < dayItems.length; k++) {
-      const from = dayItems[k - 1].placeLandmarkId!;
-      const to = dayItems[k].placeLandmarkId!;
-      if (from === to) continue;
-      const arrival = day === 1 && k === 1 && dayItems[0].kind === "transit";
-      // the arrival leg runs at the user's stated time (e.g. 22:00 the night before) and doesn't shift the day
-      const departAt: string = arrival ? (c.departAt ?? SLOT_TIMES[dayItems[0].timeSlot]) : legDepartAt(dayItems[k], prevDepart);
-      if (!arrival) prevDepart = departAt;
-      pairs.push({ id: `leg-d${day}-${++n}`, day, from, to, departAt });
-    }
-  }
+async function estimateLeg(c: Constraints, from: string, to: string, departAt: string, day: number, id: string) {
+  const result = await compareLeg(
+    {
+      city: c.city,
+      fromLandmarkId: from,
+      toLandmarkId: to,
+      from: null,
+      to: null,
+      departAt,
+      preference: c.preference,
+      safety: c.safety,
+      partySize: c.partySize,
+      rainCheck: false,
+    },
+    { network: false, withReason: false },
+  ).catch(() => null);
+  if (!result) return null;
+  const usable = result.options.filter((option) => !option.excluded);
+  const chosen = usable.find((option) => option.id === result.recommendedId) ?? usable[0];
+  if (!chosen) return null;
+  const leg: Leg = {
+    id,
+    day,
+    fromLandmarkId: from,
+    toLandmarkId: to,
+    departAt,
+    chosenMode: mainMode(chosen),
+    chosenOptionId: chosen.id,
+    chosenLabel: chosen.label,
+    costInr: optionCost(chosen),
+    minutes: Math.round(chosen.minutes),
+    co2g: Math.round(chosen.co2g),
+  };
+  return { leg, cabG: result.options.find(isCabOnly)?.co2g ?? chosen.co2g };
+}
 
-  const warnings: string[] = [];
-  const results = await Promise.all(
-    pairs.map(async (p) => {
-      try {
-        const res = await compareLeg(
-          {
-            city,
-            fromLandmarkId: p.from,
-            toLandmarkId: p.to,
-            from: null,
-            to: null,
-            departAt: p.departAt,
-            preference: c.preference,
-            safety: c.safety,
-            partySize: c.partySize,
-            rainCheck: false,
-          },
-          { network: false, withReason: false },
-        );
-        return { p, res };
-      } catch {
-        return { p, res: null };
-      }
-    }),
-  );
-
+/** Schedule in absolute minutes relative to day 1. Convert to clock time only for routing and display. */
+export async function buildLegs(c: Constraints, city: City, draft: ItineraryItem[]) {
+  const places = getPlaces(city);
+  const items: ItineraryItem[] = [];
   const legs: Leg[] = [];
+  const warnings: string[] = [];
   let co2AllCabG = 0;
-  let skipped = 0;
-  for (const { p, res } of results) {
-    const usable = res?.options.filter((o) => !o.excluded) ?? [];
-    const chosen = usable.find((o) => o.id === res?.recommendedId) ?? [...usable].sort((a, b) => a.score - b.score)[0];
-    if (!res || !chosen) {
-      skipped++;
-      continue;
+  let ready = 0;
+
+  schedule: for (let day = 1; day <= c.days; day++) {
+    const start = (day - 1) * DAY;
+    const dayItems = draft.filter((item) => item.day === day).sort((a, b) => a.order - b.order);
+    const first = dayItems[0];
+    if (!first) continue;
+    const transfer = first.kind === "transit";
+    const previous = transfer && previousEvening(c.departAt);
+    ready = Math.max(ready, start);
+    let from = first.placeLandmarkId;
+    let legCount = 0;
+    items.push(first);
+
+    for (const item of dayItems.slice(1)) {
+      const checkIn = transfer && item.order === 1;
+      const activity = item.kind === "food" || item.kind === "visit";
+      const to = item.placeLandmarkId;
+      const depart = checkIn
+        ? minutesOfDay(c.departAt ?? SLOT_TIMES[first.timeSlot]) - (previous ? DAY : 0)
+        : Math.max(ready, start + minutesOfDay(SLOT_TIMES[item.timeSlot]));
+      const departAt = addMinutes("00:00", depart);
+      if (depart >= start + DAY || (activity && slotForTime(departAt) !== item.timeSlot)) {
+        warnings.push(`Day ${day} omitted ${item.title} because the planned time slot had passed.`);
+        continue;
+      }
+
+      const ride = from && to && from !== to
+        ? await estimateLeg(c, from, to, departAt, day, `leg-d${day}-${legCount + 1}`)
+        : null;
+      if (!from || !to || (from !== to && !ride)) {
+        if (item.kind === "stay") {
+          warnings.push(`Day ${day} travel to the stay could not be estimated. The plan stops here and totals are partial.`);
+          break schedule;
+        }
+        warnings.push(`Day ${day} could not estimate travel to ${item.title}. The stop and ride are excluded from totals.`);
+        continue;
+      }
+      const arrival = depart + (ride?.leg.minutes ?? 0);
+      const duration = activity ? places.find((p) => p.landmarkId === to && p.name === item.title)?.durationMin : 0;
+      if (duration === undefined || (activity && arrival + duration >= start + DAY)) {
+        warnings.push(`Day ${day} omitted ${item.title} because it could not be scheduled before midnight.`);
+        continue;
+      }
+
+      if (ride) {
+        legs.push(ride.leg);
+        legCount++;
+        co2AllCabG += ride.cabG;
+      }
+      const clock = addMinutes("00:00", arrival);
+      const timeSlot = slotForTime(clock);
+      if (activity && timeSlot !== item.timeSlot) {
+        warnings.push(`Day ${day} travel delays ${item.title} until about ${clock}. Check opening hours.`);
+      }
+      let note = item.note;
+      if (checkIn || arrival >= start + DAY) {
+        const when = arrival < 0 ? "the evening before day 1" : `day ${Math.floor(arrival / DAY) + 1}`;
+        note = [`Estimated arrival ${clock} on ${when}.`, note].filter(Boolean).join(" ");
+      }
+      items.push({ ...item, timeSlot, note });
+      ready = arrival + duration;
+      from = to;
     }
-    const cab = res.options.find(isCabOnly);
-    co2AllCabG += cab ? cab.co2g : chosen.co2g;
-    legs.push({
-      id: p.id,
-      day: p.day,
-      fromLandmarkId: p.from,
-      toLandmarkId: p.to,
-      departAt: p.departAt,
-      chosenMode: mainMode(chosen),
-      chosenOptionId: chosen.id,
-      chosenLabel: chosen.label,
-      costInr: optionCost(chosen),
-      minutes: Math.round(chosen.minutes),
-      co2g: Math.round(chosen.co2g),
-    });
   }
-  if (skipped) warnings.push(`${skipped} leg(s) could not be estimated and are not included in the totals.`);
-  if (c.safety === "high" && legs.some((l) => isNight(l.departAt))) {
-    warnings.push("Night legs (after 21:00) avoid long walks and buses — night safety is on.");
+  if (c.safety === "high" && legs.some((leg) => isNight(leg.departAt))) {
+    warnings.push("At night, long walks and buses receive a ranking penalty. They may still appear in your plan.");
   }
-  return { legs, co2AllCabG, warnings };
+  return { items, legs, co2AllCabG, warnings };
 }
 
 export async function buildPlan(input: Constraints): Promise<PlanResponse> {
@@ -233,9 +266,9 @@ export async function buildPlan(input: Constraints): Promise<PlanResponse> {
   const seed = seedFor(city);
 
   const llm = await llmItems(c, seed);
-  const items = llm?.items ?? templateItems(c, seed);
+  const draft = llm?.items ?? templateItems(c, seed);
 
-  const { legs, co2AllCabG, warnings: legWarnings } = await buildLegs(c, city, items);
+  const { items, legs, co2AllCabG, warnings: legWarnings } = await buildLegs(c, city, draft);
   warnings.push(...legWarnings);
   const totals = computeTotals(items, legs, c.partySize, co2AllCabG);
   const withinBudget = isWithinBudget(totals.totalInr, c.budgetInr);
