@@ -1,10 +1,9 @@
-import type { Metadata } from "next";
-import { AuthShell } from "@/components/auth/AuthShell";
+import { AccountForm } from "@/components/account/AccountForm";
+import { accountsEnabled } from "@/lib/accounts/store";
 
-export const metadata: Metadata = {
-  title: "Sign up",
-};
+export const metadata = { title: "Sign up" };
+export const dynamic = "force-dynamic";
 
 export default function SignupPage() {
-  return <AuthShell mode="signup" />;
+  return <AccountForm mode="signup" enabled={accountsEnabled()} />;
 }

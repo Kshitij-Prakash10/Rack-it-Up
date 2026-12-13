@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState, useSyncExternalStore } from "react";
+import { useI18n } from "@/i18n/client";
 import {
   PROMPT_LANGUAGES,
   PROMPT_LANG_STORAGE_KEY,
@@ -70,6 +71,7 @@ export function PromptBox({
   submitLabel?: string;
   autoFocus?: boolean;
 }) {
+  const { t } = useI18n();
   const [text, setText] = useState(initial);
   const [autoConvert, setAutoConvert] = useState(true);
   const [converting, setConverting] = useState(false);
@@ -107,8 +109,7 @@ export function PromptBox({
         const instant = lookupOfflineWord(word, activeLang.code);
         if (instant && instant !== word) {
           e.preventDefault();
-          const updated =
-            text.slice(0, wordStart) + instant + " " + text.slice(pos);
+          const updated = text.slice(0, wordStart) + instant + " " + text.slice(pos);
           const nextCursor = wordStart + instant.length + 1;
           setText(updated);
           window.requestAnimationFrame(() => {
@@ -125,7 +126,6 @@ export function PromptBox({
         if (!converted || converted === word) return;
 
         setText((current) => {
-          // Replace the exact standalone word before whitespace so fast typing never breaks it
           const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
           const re = new RegExp(`(^|\\s)${escaped}(?=\\s|$)`);
           if (!re.test(current)) return current;
@@ -147,7 +147,8 @@ export function PromptBox({
     }
   }, [activeLang.code, canTransliterate, converting, text]);
 
-  const buttonText = submitLabel ?? activeLang.submitLabel;
+  const buttonText = submitLabel ?? (activeLang.code === "en" ? t.prompt.submit : activeLang.submitLabel);
+  const placeholderText = activeLang.code === "en" ? t.prompt.placeholder : activeLang.placeholder;
   const hasEnglishWords = canTransliterate && /[a-zA-Z]{2,}/.test(text);
 
   return (
@@ -238,7 +239,7 @@ export function PromptBox({
       )}
 
       <label htmlFor="trip-prompt" className="sr-only">
-        Describe your trip
+        {t.prompt.label}
       </label>
       <textarea
         ref={textareaRef}
@@ -249,7 +250,7 @@ export function PromptBox({
         rows={2}
         maxLength={500}
         autoFocus={autoFocus}
-        placeholder={activeLang.placeholder}
+        placeholder={placeholderText}
         className="block w-full resize-none rounded-2xl bg-transparent px-3 py-2.5 text-[17px] leading-snug text-ink placeholder:text-ink-soft/70 focus:outline-none"
       />
       <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1">

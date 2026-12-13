@@ -5,6 +5,10 @@
   aubergine ink + Namma Metro purple for structure,
   auto-rickshaw yellow as the one loud accent,
   auto-body green for savings / CO2, signal red for warnings.
+
+  Night theme: Bengaluru after 10 pm — an aubergine sky rather than black,
+  the metro purple lit from inside, and auto yellow staying the one sodium-lamp glow.
+  Tokens are plain CSS variables so `data-theme` (or the device setting) can swap them.
 */
 :root {
   color-scheme: light;
@@ -22,24 +26,64 @@
   --sj-signal: #b81f33; /* 5.46:1 on signal-soft, 6.40:1 on white (WCAG AA) */
   --sj-signal-soft: #fde8eb;
   --sj-bus: #c2410c;
+  /* Text that sits on solid auto yellow, and the dark "referee" panels */
+  --sj-on-auto: #1e1537;
+  --sj-night: #1e1537;
+  --sj-on-night: #ffffff;
+  --sj-skeleton-a: #ece7f3;
+  --sj-skeleton-b: #f8f6fb;
+  --sj-map: #e9e5f0;
 }
 
-html.dark {
+/* All night pairs are >= 7:1 except auto text on night panels (9.9:1). */
+:root[data-theme="dark"] {
   color-scheme: dark;
-  --sj-paper: #0b0814;
-  --sj-card: #151024;
-  --sj-ink: #f4f0fb;
-  --sj-ink-soft: #b8add1;
-  --sj-line: #2d2248;
-  --sj-metro: #b482f6;
-  --sj-metro-soft: #24193d;
+  --sj-paper: #0f0b1a;
+  --sj-card: #1a132c;
+  --sj-ink: #f1ecfb;
+  --sj-ink-soft: #b5abcf;
+  --sj-line: #352b52;
+  --sj-metro: #c6a3f8;
+  --sj-metro-soft: #2a1f48;
   --sj-auto: #ffc93c;
-  --sj-auto-deep: #f5b400;
-  --sj-leaf: #4ade80;
-  --sj-leaf-soft: #102a1d;
-  --sj-signal: #fb7185;
-  --sj-signal-soft: #36141e;
-  --sj-bus: #fb923c;
+  --sj-auto-deep: #f0b429;
+  --sj-leaf: #6fd8a0;
+  --sj-leaf-soft: #11301f;
+  --sj-signal: #ff919c;
+  --sj-signal-soft: #3c1623;
+  --sj-bus: #ff9f66;
+  --sj-on-auto: #1e1537;
+  --sj-night: #241a3f;
+  --sj-on-night: #ffffff;
+  --sj-skeleton-a: #241b3f;
+  --sj-skeleton-b: #2f2550;
+  --sj-map: #1d1634;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --sj-paper: #0f0b1a;
+    --sj-card: #1a132c;
+    --sj-ink: #f1ecfb;
+    --sj-ink-soft: #b5abcf;
+    --sj-line: #352b52;
+    --sj-metro: #c6a3f8;
+    --sj-metro-soft: #2a1f48;
+    --sj-auto: #ffc93c;
+    --sj-auto-deep: #f0b429;
+    --sj-leaf: #6fd8a0;
+    --sj-leaf-soft: #11301f;
+    --sj-signal: #ff919c;
+    --sj-signal-soft: #3c1623;
+    --sj-bus: #ff9f66;
+    --sj-on-auto: #1e1537;
+    --sj-night: #241a3f;
+    --sj-on-night: #ffffff;
+    --sj-skeleton-a: #241b3f;
+    --sj-skeleton-b: #2f2550;
+    --sj-map: #1d1634;
+  }
 }
 
 @theme inline {
@@ -57,40 +101,11 @@ html.dark {
   --color-signal: var(--sj-signal);
   --color-signal-soft: var(--sj-signal-soft);
   --color-bus: var(--sj-bus);
+  --color-on-auto: var(--sj-on-auto);
+  --color-night: var(--sj-night);
+  --color-on-night: var(--sj-on-night);
   --font-sans: var(--font-instrument);
   --font-display: var(--font-bricolage);
-}
-
-html.dark body {
-  background-color: var(--sj-paper);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(124, 58, 237, 0.16), transparent 60%),
-    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(255, 201, 60, 0.06), transparent 55%);
-  background-attachment: fixed;
-}
-
-/* Keep filled dark/accent surfaces high-contrast in dark mode */
-html.dark .bg-ink.text-white,
-html.dark .bg-ink.text-auto {
-  background-color: #241a3f;
-  border-color: #3f2f66;
-}
-html.dark .bg-auto.text-ink,
-html.dark .bg-auto .text-ink {
-  color: #1e1537;
-}
-html.dark .bg-metro.text-white {
-  background-color: #6b2fa0;
-}
-html.dark .border-ink {
-  border-color: #4b3975;
-}
-html.dark .skeleton {
-  background: linear-gradient(90deg, #1b142d 0, #2a2045 50%, #1b142d 100%);
-  background-size: 200px 100%;
-}
-html.dark .leaflet-container {
-  background: #151024;
 }
 
 html {
@@ -100,16 +115,54 @@ html {
 body {
   background: var(--color-paper);
   color: var(--color-ink);
-  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-family: var(--font-instrument), var(--font-mukta), var(--font-baloo-tamma), var(--font-mukta-malar), var(--font-baloo-tammudu), system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(124, 58, 237, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(255, 201, 60, 0.06), transparent 55%);
+  background-attachment: fixed;
+}
+
+/* Keep filled dark/accent surfaces high-contrast in dark mode */
+:root[data-theme="dark"] .bg-ink.text-white,
+:root[data-theme="dark"] .bg-ink.text-auto {
+  background-color: #241a3f;
+  border-color: #3f2f66;
+}
+:root[data-theme="dark"] .bg-auto.text-ink,
+:root[data-theme="dark"] .bg-auto .text-ink {
+  color: #1e1537;
+}
+:root[data-theme="dark"] .bg-metro.text-white {
+  background-color: #6b2fa0;
 }
 
 h1,
 h2,
 h3,
 .font-display {
-  font-family: var(--font-bricolage), var(--font-instrument), system-ui, sans-serif;
+  font-family: var(--font-bricolage), var(--font-instrument), var(--font-mukta), var(--font-baloo-tamma), var(--font-mukta-malar), var(--font-baloo-tammudu), system-ui, sans-serif;
   letter-spacing: -0.02em;
+}
+
+/* Devanagari and Kannada need room above and below the line, and no negative tracking. */
+:lang(hi) :is(h1, h2, h3, .font-display),
+:lang(kn) :is(h1, h2, h3, .font-display),
+:lang(ta) :is(h1, h2, h3, .font-display),
+:lang(te) :is(h1, h2, h3, .font-display),
+:lang(mr) :is(h1, h2, h3, .font-display) {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+:lang(hi) body,
+:lang(kn) body,
+:lang(ta) body,
+:lang(te) body,
+:lang(mr) body {
+  line-height: 1.6;
 }
 
 :focus-visible {
@@ -156,7 +209,7 @@ input[type="range"].budget-range::-moz-range-thumb {
   100% { background-position: calc(200px + 100%) 0; }
 }
 .skeleton {
-  background: linear-gradient(90deg, #ece7f3 0, #f8f6fb 50%, #ece7f3 100%);
+  background: linear-gradient(90deg, var(--sj-skeleton-a) 0, var(--sj-skeleton-b) 50%, var(--sj-skeleton-a) 100%);
   background-size: 200px 100%;
   animation: sj-shimmer 1.2s linear infinite;
 }
@@ -175,6 +228,16 @@ input[type="range"].budget-range::-moz-range-thumb {
 
 /* Leaflet sits inside rounded cards */
 .leaflet-container {
-  font-family: var(--font-instrument), system-ui, sans-serif;
-  background: #e9e5f0;
+  font-family: var(--font-instrument), var(--font-mukta), var(--font-baloo-tamma), var(--font-mukta-malar), var(--font-baloo-tammudu), system-ui, sans-serif;
+  background: var(--sj-map);
+}
+
+/* Night map: invert the OSM tiles into a dim street map that matches the aubergine sky. */
+:root[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(200deg) brightness(0.85) contrast(0.9) saturate(0.6);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(200deg) brightness(0.85) contrast(0.9) saturate(0.6);
+  }
 }

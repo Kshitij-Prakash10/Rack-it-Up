@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Companion } from "@/lib/schemas";
+import { useI18n } from "@/i18n/client";
 import { Badge, Button } from "../ui";
 
 function scorePct(score: number): number {
@@ -22,8 +23,10 @@ export function CompanionCard({
 }) {
   const [requested, setRequested] = useState(false);
   const [reported, setReported] = useState(false);
+  const { t } = useI18n();
+  const k = t.companion;
   const pct = scorePct(c.score);
-  const apart = c.minutesApart === 0 ? "Same time as you" : `${Math.abs(c.minutesApart)} min apart`;
+  const apart = c.minutesApart === 0 ? k.sameTime : k.apart(Math.abs(c.minutesApart));
 
   return (
     <li className="rounded-[18px] border border-line bg-card p-4">
@@ -35,7 +38,7 @@ export function CompanionCard({
           <div className="flex flex-wrap items-baseline justify-between gap-x-2">
             <h3 className="text-lg font-bold leading-tight">{c.firstName}</h3>
             <span className="text-sm text-ink-soft">
-              Leaves {c.departAt} · {apart}
+              {k.leaves(c.departAt, apart)}
             </span>
           </div>
           <p className="text-sm text-ink-soft">{c.college}</p>
@@ -44,10 +47,10 @@ export function CompanionCard({
 
       <div className="mt-3">
         <div className="flex items-center justify-between text-xs text-ink-soft">
-          <span>Match</span>
+          <span>{k.match}</span>
           <span className="font-semibold text-ink">{pct}%</span>
         </div>
-        <div className="mt-1 h-2 overflow-hidden rounded-full bg-paper" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Match score">
+        <div className="mt-1 h-2 overflow-hidden rounded-full bg-paper" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={k.score}>
           <div className="h-full rounded-full bg-leaf" style={{ width: `${pct}%` }} />
         </div>
       </div>
@@ -56,7 +59,7 @@ export function CompanionCard({
         <div className="mt-3 flex flex-wrap gap-1.5">
           {c.sharedInterests.map((i) => (
             <Badge key={i} tone="metro">
-              {i}
+              {t.match.interestNames[i] ?? i}
             </Badge>
           ))}
         </div>
@@ -65,37 +68,37 @@ export function CompanionCard({
       <p className="mt-3 text-[15px] leading-relaxed">
         {c.why}
         <span className="ml-1.5 align-middle">
-          <Badge>{c.whySource === "llm" ? "AI summary" : "Rule-based"}</Badge>
+          <Badge>{c.whySource === "llm" ? k.ai : k.rules}</Badge>
         </span>
       </p>
 
       <p className="mt-2 text-sm text-ink-soft">
-        <span aria-hidden>📍 </span>Meet at {meetingPoint}
+        <span aria-hidden>📍 </span>{k.meet(meetingPoint)}
       </p>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {requested ? (
           <p role="status" className="rounded-full bg-leaf-soft px-3 py-1.5 text-sm font-semibold text-leaf">
-            Demo request previewed. Contact details stay hidden.
+            {k.requested}
           </p>
         ) : (
           <Button size="sm" onClick={() => setRequested(true)}>
-            Request to connect
+            {k.request}
           </Button>
         )}
         <Button size="sm" variant="secondary" onClick={onShare}>
-          Share trip
+          {k.share}
         </Button>
         <span className="ml-auto flex gap-1">
           <Button size="sm" variant="ghost" disabled={reported} onClick={() => setReported(true)}>
-            {reported ? "Reported" : "Report"}
+            {reported ? k.reported : k.report}
           </Button>
           <Button size="sm" variant="danger" onClick={onBlock}>
-            Block
+            {k.block}
           </Button>
         </span>
       </div>
-      {reported ? <p className="mt-1 text-xs text-ink-soft">Demo: reports are not sent.</p> : null}
+      {reported ? <p className="mt-1 text-xs text-ink-soft">{k.reportNote}</p> : null}
     </li>
   );
 }
