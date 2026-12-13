@@ -76,7 +76,7 @@ export function CompanionCard({
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {requested ? (
           <p role="status" className="rounded-full bg-leaf-soft px-3 py-1.5 text-sm font-semibold text-leaf">
-            Request sent — contact is shared only if both accept
+            Demo request previewed. Contact details stay hidden.
           </p>
         ) : (
           <Button size="sm" onClick={() => setRequested(true)}>
