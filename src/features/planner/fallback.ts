@@ -63,6 +63,7 @@ function pad(n: number): string {
 export function normalizeText(text: string): string {
   return text
     .toLowerCase()
+    .replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - 0x0966))
     .replace(/₹\s*/g, " rs ")
     .replace(/(\d),(\d{3})/g, "$1$2")
     .replace(/(\d),(\d{3})/g, "$1$2")
@@ -96,23 +97,26 @@ function scaleAmount(num: string, suffix: string | undefined): number {
   return Math.round(n);
 }
 
-export function parseBudget(t: string): number | null {
-  const amt = String.raw`(\d+(?:\.\d+)?)\s*(k|thousand|hazaar|hazar|hajar|lakh|lac)?`;
+export function parseBudget(t: string, partySize = 1): number | null {
+  const amt = String.raw`(\d+(?:\.\d+)?)(?:\s*(k|thousand|hazaar|hazar|hajar|lakh|lac))?\b`;
+  const currency = String.raw`(?:rs\.?|inr|rupees?|rupaye?)`;
   const patterns = [
+    // "3k each", "rs 3000 per person", "3000 rupees each"
+    new RegExp(String.raw`\b${amt}(?:\s*${currency})?\s+(each|per person)\b`),
     // "budget 3000", "budget of rs 3k", "under 2000", "within ₹1500"
-    new RegExp(String.raw`\b(?:budget|under|within|max(?:imum)?|upto|up to|below|less than|only|bas)\s*(?:is|of|hai|:)?\s*(?:rs\.?|inr|rupees?)?\s*` + amt, ""),
+    new RegExp(String.raw`(?:\b(?:budget|under|within|max(?:imum)?|upto|up to|below|less than|only|bas)\b|बजट)\s*(?:is|of|hai|:)?\s*${currency}?\s*${amt}`),
     // "rs 3000", "₹3k" (₹ is normalised to "rs")
-    new RegExp(String.raw`\b(?:rs\.?|inr)\s*` + amt, ""),
-    // "3000 rs", "3k rupees", "3000 rupaye"
-    new RegExp(amt + String.raw`\s*(?:rs\b|rupees?\b|rupaye\b|rupay\b|inr\b|bucks\b|ka budget\b|budget\b)`, ""),
+    new RegExp(String.raw`\b(?:rs\.?|inr)\s*${amt}`),
+    // "3000 rs", "3k rupees", "2000 mein"
+    new RegExp(String.raw`\b${amt}\s*(?:${currency}|bucks|ka budget|budget|mein)\b`),
     // bare "3k"
     /\b(\d+(?:\.\d+)?)\s*(k)\b/,
   ];
   for (const re of patterns) {
     const m = t.match(re);
     if (m) {
-      const v = scaleAmount(m[1], m[2]);
-      if (v > 0 && v <= 1_000_000) return v;
+      const v = scaleAmount(m[1], m[2]) * (m[3] ? partySize : 1);
+      return v > 0 && v <= 1_000_000 ? v : null;
     }
   }
   return null;
@@ -173,7 +177,7 @@ export function parsePreference(t: string): Preference {
 }
 
 export function parseSafety(t: string): SafetyPref {
-  return /\b(safe|safest|safety|secure|surakshit|suraksha)\b/.test(t) ? "high" : "standard";
+  return /\b(safe|safest|safety|secure|surakshit|suraksha)\b|सुरक्षित|सुरक्षा/.test(t) ? "high" : "standard";
 }
 
 export function detectLanguage(raw: string, t: string): Language {
@@ -204,7 +208,8 @@ export function parsePartySize(t: string): number {
 }
 
 export function parseWomenOnly(t: string): boolean {
-  return /\b(ladki|ladkiyan|ladkiyon|women[- ]only|only women|girls?|female|females|ladies|lady|women)\b/.test(t);
+  const group = String.raw`(?:ladki(?:yan|yon)?|girls?|females?|ladies|lady|women)`;
+  return new RegExp(String.raw`\b(?:(?:only|sirf|with)\s+${group}|${group}(?:[- ]only|\s+ke saath))\b`).test(t);
 }
 
 export function parseCity(t: string, hint: City | null): City {
@@ -253,17 +258,20 @@ export function parseRoute(t: string): { originText: string | null; destinationT
 export function fallbackParse(text: string, cityHint: City | null = null): Constraints {
   const t = normalizeText(text);
   const route = parseRoute(t);
+  const arrivalAirport = t.match(/\b(?:land(?:ing)?|arriv(?:e|ing))\s+at\s+(?:the\s+)?((?:[a-z][a-z'-]*\s+){0,4}airport)\b/)?.[1];
+  const originText = arrivalAirport ?? route.originText;
   const time = parseTime(t);
-  const isRoute = route.originText !== null && route.destinationText !== null;
+  const partySize = parsePartySize(t);
+  const isRoute = originText !== null && route.destinationText !== null;
   return {
     city: parseCity(t, cityHint),
-    originText: route.originText,
+    originText,
     destinationText: route.destinationText,
     originLandmarkId: null,
     destinationLandmarkId: null,
     days: parseDays(t) ?? (isRoute ? 1 : 2),
-    budgetInr: parseBudget(t),
-    partySize: parsePartySize(t),
+    budgetInr: parseBudget(t, partySize),
+    partySize,
     departAt: time.departAt,
     timeSlot: time.timeSlot,
     preference: parsePreference(t),

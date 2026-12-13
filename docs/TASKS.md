@@ -97,6 +97,8 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 - [x] **T25 Re-budget algorithm + route** · C (algo) + A (route) · deps: T15, T22 · 2.5h
   - Greedy downgrade/upgrade per ARCHITECTURE §3.4; diff entries; `/api/plan/rebudget` (no LLM).
   - ✅ Test: lower budget never raises cost; diff sums to `savedInr`; < 50 ms.
+- [~] **Audit T51 Planner auto-fit and price consistency** · A · deps: Audit T54 · strict budget fit, shared offline pricing, and fallback parsing checks.
+
 - [x] **T26 Budget slider + diff UI** · B · deps: T23, T25 · 2h
   - Slider (debounced on release), animated leg swaps, diff banner "swapped cab → metro on day 2, saved ₹X".
   - ✅ ₹3,000 → ₹1,800 shows diff on prod.
