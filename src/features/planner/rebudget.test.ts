@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { RebudgetResponse, type Itinerary, type Leg } from "@/lib/schemas";
+import { getTariffs } from "@/lib/seed/load";
 import { rebudgetWith, type AlternativesFn, type LegAlternative } from "./rebudget";
 import { computeTotals } from "./totals";
 
@@ -37,6 +38,7 @@ describe("rebudget", () => {
 
   it("lowering the budget never increases cost; diff sums to savedInr; respects night rule", () => {
     const before = itinerary();
+    getTariffs(before.city); // Load and validate the city seed separately from the optimisation timing.
     const t0 = performance.now();
     const r = rebudgetWith({ itinerary: before, newBudgetInr: 2600, preference: "balanced" }, alternatives);
     const ms = performance.now() - t0;
@@ -60,6 +62,33 @@ describe("rebudget", () => {
     expect(r.itinerary.withinBudget).toBe(false);
     expect(r.itinerary.legs.map((l) => l.chosenOptionId)).toEqual(["bus", "walk", "auto"]);
     expect(r.itinerary.warnings.join(" ")).toMatch(/Skipping Palace/);
+  });
+
+  it("rejects a budget below the total even inside the old tolerance", () => {
+    const r = rebudgetWith({ itinerary: itinerary(), newBudgetInr: 3300, preference: "balanced" }, () => []);
+    expect(r.itinerary.totals.totalInr).toBe(3360);
+    expect(r.feasible).toBe(false);
+    expect(r.itinerary.withinBudget).toBe(false);
+  });
+
+  it("never swaps to a repriced copy of the current option", () => {
+    const current = itinerary();
+    const r = rebudgetWith({ itinerary: current, newBudgetInr: 3300, preference: "balanced" }, (l) => [
+      alt(l.chosenOptionId, l.chosenMode, l.costInr - 100, l.minutes),
+    ]);
+    expect(r.diff).toEqual([]);
+    expect(r.savedInr).toBe(0);
+    expect(r.itinerary.legs).toEqual(current.legs);
+  });
+
+  it("does not price alternatives when the party size cannot be inferred", () => {
+    const current = itinerary();
+    current.items = current.items.map((i) => ({ ...i, estCostInr: 0 }));
+    current.totals = computeTotals(current.items, current.legs, 2, current.totals.co2AllCabG);
+    const r = rebudgetWith({ itinerary: current, newBudgetInr: 1300, preference: "balanced" }, () => {
+      throw new Error("Ambiguous itinerary should not be priced");
+    });
+    expect(r).toMatchObject({ diff: [], savedInr: 0, feasible: false, itinerary: { ...current, warnings: ["Can't re-plan this itinerary safely"] } });
   });
 
   it("raising the budget upgrades back towards faster legs within budget", () => {

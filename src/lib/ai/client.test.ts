@@ -72,6 +72,8 @@ it("switches provider after repeated validation failures", async () => {
 
 it.each([["structured", 18000], ["reason", 12000]] as const)("bounds stalled %s providers by one deadline", async (kind, budget) => {
   vi.useFakeTimers();
+  vi.stubEnv("AI_MODEL", `mock-hang-${kind}`);
+  vi.stubEnv("AI_FALLBACK_MODEL", `mock-hang-${kind}`);
   vi.stubEnv("OPENROUTER_API_KEY", "mock");
   fetchMock.mockImplementation(() => new Promise<Response>(() => {}));
   const opts = { ...base, prompt: kind };
@@ -80,4 +82,46 @@ it.each([["structured", 18000], ["reason", 12000]] as const)("bounds stalled %s 
   expect(await result).toBeNull();
   expect(fetchMock).toHaveBeenCalledTimes(2);
   for (const [, init] of fetchMock.mock.calls) expect(init?.signal?.aborted).toBe(true);
+  const next = { ...opts, prompt: `next ${kind}` };
+  const started = performance.now();
+  expect(await generateStructured({ ...next, schema })).toBeNull();
+  expect(performance.now() - started).toBeLessThan(100);
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+});
+
+it("keeps a provider with a client error cooling until the configured interval expires", async () => {
+  vi.useFakeTimers();
+  vi.stubEnv("AI_MODEL", "mock-4xx");
+  vi.stubEnv("AI_COOLDOWN_MS", "250");
+  fetchMock.mockResolvedValueOnce(new Response("invalid request", { status: 400 })).mockResolvedValueOnce(completion("ready"));
+  expect(await generateReason({ ...base, prompt: "first error" })).toBeNull();
+  expect(await generateReason({ ...base, prompt: "still cooling" })).toBeNull();
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+  await vi.advanceTimersByTimeAsync(250);
+  expect(await generateReason({ ...base, prompt: "after cool-down" })).toMatchObject({ text: "ready" });
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+});
+
+it.each([
+  ["google", "GOOGLE_GENERATIVE_AI_API_KEY"],
+  ["groq", "GROQ_API_KEY"],
+  ["openai", "OPENAI_API_KEY"],
+] as const)("sends a compatible structured request to %s", async (provider, key) => {
+  vi.stubEnv("AI_PROVIDER", provider);
+  vi.stubEnv(key, "mock");
+  fetchMock.mockResolvedValue(new Response(null, { status: 400 }));
+  const schema = z.object({ items: z.array(z.object({
+    day: z.number().int(),
+    order: z.number().int(),
+    at: z.string().regex(/^\d\d:\d\d$/),
+  })) });
+  await generateStructured({ ...base, prompt: `shape for ${provider}`, schema });
+  const body = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+  const fields = provider === "google" ? body.generationConfig.responseJsonSchema.properties.items.items.properties
+    : provider === "openai" ? body.text.format.schema.properties.items.items.properties
+    : JSON.parse(body.messages[0].content.split("matching this schema: ")[1]).properties.items.items.properties;
+  if (provider === "groq") expect(body.response_format).toEqual({ type: "json_object" });
+  expect(fields.day).toMatchObject({ minimum: 1, maximum: 7 });
+  expect(fields.order).toMatchObject({ minimum: 0, maximum: 20 });
+  expect(fields.at).not.toHaveProperty("pattern");
 });

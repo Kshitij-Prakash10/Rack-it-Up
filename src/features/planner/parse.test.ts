@@ -33,6 +33,11 @@ describe("parseRequest (no LLM → fallback)", () => {
     expect(r.constraints.originLandmarkId).toBe("majestic");
     expect(r.constraints.destinationLandmarkId).toBe("mg_road");
   });
+
+  it("recognises a named airport on arrival", async () => {
+    const r = await parseRequest({ text: "I land at Bangalore airport at 9:40 pm and need to get to Indiranagar", city: null });
+    expect(r.constraints).toMatchObject({ originLandmarkId: "blr_airport", destinationLandmarkId: "indiranagar", departAt: "21:40" });
+  });
 });
 
 describe("parseRequest (LLM path)", () => {
