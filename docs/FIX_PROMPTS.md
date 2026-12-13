@@ -16,7 +16,7 @@ This file has three parts:
 2. **Part 2** is seven fix prompts, one per agent, with write scopes that don't overlap. Paste one prompt into one agent.
 3. **Part 3** is the human checklist: things no agent can do from the sandbox.
 
-> ⏰ The submission deadline is today, Sun 13 Dec, 17:00 IST (aim to submit by then; the hard close is 18:00), and the AGENTS.md freeze starts at 14:00. Run the **P0** prompts first: 1 (B1), 2 (A2) and 7 (D), plus the deploy in Part 3. Agents 3–6 are P1/P2 hardening. Merge them only if they are green before the freeze.
+> ⏰ The submission deadline is today, Sun 13 Dec, 17:00 IST (aim to submit by then; the hard close is 18:00), and the AGENTS.md freeze starts at 14:00. The P0 work is agents 5 (C2), 2 (A2), 1 (B1) and 7 (D), plus the deploy in Part 3. Agents 3, 4 and 6 are P1/P2 hardening: merge them only if they are green before the freeze. The exact sequence is in **[Agent order](#agent-order)** below.
 
 ---
 
@@ -122,17 +122,48 @@ shape, labels "~₹ est." / "Demo data — fictional", attribution footer, no se
 
 ## Part 2: Fix prompts (one per agent)
 
+### Agent order
+
+Agents 1–6 have write scopes that don't overlap, so they can all **start at the same time**. The order matters only for **when each one rebases and merges**. Agent 7 starts only after the others have merged.
+
+**Start order** (when to launch each agent):
+
+| Wave | Start | Agents | Why |
+|---|---|---|---|
+| 1 | Now, in parallel | **5 C2** (geo + seed), **1 B1** (landing + plan UI), **2 A2** (planner), **3 A1** (API + AI), **4 C1** (scorer) | No dependencies at start. 2 and 4 rebase later (see below). |
+| 2 | Now, or once 4 is up | **6 B2** (move + match UI) | Its copy has to match C1's new night rules, so it rebases on 4 before its final push. |
+| 3 | After 1–6 have merged (or at the latest ~13:15 IST, with whatever has merged) | **7 D** (matcher + docs + demo script) | Re-captures every hero number from the merged build, so it has to come last. |
+
+**Merge order** (squash-merge one at a time; each PR rebases on `main` and re-runs `pnpm typecheck && pnpm lint && pnpm test && pnpm build` before it merges):
+
+1. **5 C2:** removes the OSRM memo leak and adds the shared offline routing helper. Agent 2's consistency test depends on it.
+2. **1 B1:** hero chip and Compare link params (`party`, `pref`, `safety`). It is P0 and conflicts with nothing.
+3. **2 A2:** auto-fit to budget, one price per option. Rebase on 5 first.
+4. **3 A1:** rebudget guards, AI cool-down, headers. Then add the 400 mapping for C1's transport error if 4 has merged; otherwise it goes in a follow-up.
+5. **4 C1:** real night rules, no airport auto, reason text.
+6. **6 B2:** reads the Move params from 1 and copy that matches 4. Rebase on 1 and 4 first.
+7. **7 D:** split semantics, re-captured numbers, demo script, README, TASKS. Merge last, before the 14:00 freeze if possible.
+
+**If time runs short**, the minimum path to a demo is **5 → 1 → 2 → 7**, plus the deploy (Part 3, item 1), which runs in parallel and needs no agent. Skip 3, 4 and 6, and keep the demo script's night-rules wording hedged ("late buses rank lower").
+
+**Hand-offs between agents** (each one writes these in its PR description; the next agent reads them from `main`):
+
+- 5 → 2: the name of the offline routing helper.
+- 4 → 3: the name of the transport input error to map to 400.
+- 4 → 1, 6: the final night-rules wording.
+- 2, 5, 4 → 7: the new feasible rule, the routing helper and the night-rules values, for INTERFACES and ARCHITECTURE.
+
 ### How to run them
 
 | # | Agent | Role | Branch | Exclusive write scope | Priority | Merge order |
 |---|---|---|---|---|---|---|
-| 1 | Landing + Plan UI | B1 | `b/T50-hero-plan-ui` | `src/components/PromptBox.tsx`, `src/components/LandingPrompt.tsx`, `src/app/page.tsx`, `src/components/plan/**`, `src/components/ui/Badge.tsx` | **P0** | any |
-| 2 | Planner | A2 | `a/T51-planner-fit` | `src/features/planner/**` | **P0** | after 5 (one test depends on it) |
-| 3 | API, AI client, security | A1 | `a/T52-api-guards` | `src/app/api/**`, `src/lib/ai/**`, `src/lib/http/**`, `next.config.ts` | P1 | any |
-| 4 | Transport scorer + reason | C1 | `c/T53-scorer-honesty` | `src/features/transport/**` | P1 | before 6 |
-| 5 | Geo + seed data | C2 | `c/T54-geo-seed` | `src/lib/geo/**`, `src/lib/seed/**`, `data/seed/bengaluru/{landmarks,places,tariffs}.json`, `data/cache/**` | **P0/P1** | first |
-| 6 | Move + Match UI | B2 | `b/T55-move-match-ui` | `src/components/move/**`, `src/components/match/**`, `src/components/LegPicker.tsx`, `src/components/map/**`, `src/app/move/**`, `src/app/match/**`, `src/app/globals.css` | P1 | after 4 |
-| 7 | Matcher + docs + pitch | D | `d/T56-script-docs` | `src/features/matcher/**`, `data/seed/bengaluru/profiles.json`, `docs/**` (except `docs/audit/`), `README.md`, `LICENSE` | **P0** | **last**: re-captures numbers after the others merge |
+| 1 | Landing + Plan UI | B1 | `b/T50-hero-plan-ui` | `src/components/PromptBox.tsx`, `src/components/LandingPrompt.tsx`, `src/app/page.tsx`, `src/components/plan/**`, `src/components/ui/Badge.tsx` | **P0** | 2nd |
+| 2 | Planner | A2 | `a/T51-planner-fit` | `src/features/planner/**` | **P0** | 3rd (after 5) |
+| 3 | API, AI client, security | A1 | `a/T52-api-guards` | `src/app/api/**`, `src/lib/ai/**`, `src/lib/http/**`, `next.config.ts` | P1 | 4th |
+| 4 | Transport scorer + reason | C1 | `c/T53-scorer-honesty` | `src/features/transport/**` | P1 | 5th |
+| 5 | Geo + seed data | C2 | `c/T54-geo-seed` | `src/lib/geo/**`, `src/lib/seed/**`, `data/seed/bengaluru/{landmarks,places,tariffs}.json`, `data/cache/**` | **P0/P1** | 1st |
+| 6 | Move + Match UI | B2 | `b/T55-move-match-ui` | `src/components/move/**`, `src/components/match/**`, `src/components/LegPicker.tsx`, `src/components/map/**`, `src/app/move/**`, `src/app/match/**`, `src/app/globals.css` | P1 | 6th (after 1 and 4) |
+| 7 | Matcher + docs + pitch | D | `d/T56-script-docs` | `src/features/matcher/**`, `data/seed/bengaluru/profiles.json`, `docs/**` (except `docs/audit/`), `README.md`, `LICENSE` | **P0** | **7th, last**: re-captures numbers after the others merge |
 
 Rules for running them:
 
