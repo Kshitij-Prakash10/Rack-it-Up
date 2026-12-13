@@ -1,0 +1,15 @@
+[
+  {"id": "mys_pl_gokulam_stay", "landmarkId": "mys_gokulam", "name": "Hostel dorm bed, Gokulam", "kind": "stay", "interests": [], "costInr": 550, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
+  {"id": "mys_pl_central_stay", "landmarkId": "mys_bus_stand", "name": "Budget lodge near the Central Bus Stand", "kind": "stay", "interests": [], "costInr": 900, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
+  {"id": "mys_pl_palace", "landmarkId": "mys_palace", "name": "Mysore Palace", "kind": "visit", "interests": ["history", "culture"], "costInr": 120, "costEstimated": true, "durationMin": 120, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "mys_pl_palace_lights", "landmarkId": "mys_palace", "name": "Mysore Palace illumination (Sun & holidays)", "kind": "visit", "interests": ["culture"], "costInr": 0, "costEstimated": true, "durationMin": 45, "bestSlots": ["night"]},
+  {"id": "mys_pl_chamundi", "landmarkId": "mys_chamundi", "name": "Chamundi Hill temple & Nandi", "kind": "visit", "interests": ["spiritual", "nature"], "costInr": 0, "costEstimated": false, "durationMin": 120, "bestSlots": ["early_morning", "morning_peak"]},
+  {"id": "mys_pl_zoo", "landmarkId": "mys_zoo", "name": "Mysuru Zoo", "kind": "visit", "interests": ["nature"], "costInr": 150, "costEstimated": true, "durationMin": 150, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "mys_pl_devaraja", "landmarkId": "mys_devaraja", "name": "Devaraja Market flowers & spices", "kind": "visit", "interests": ["shopping", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 75, "bestSlots": ["morning_peak", "evening_peak"]},
+  {"id": "mys_pl_mysore_pak", "landmarkId": "mys_devaraja", "name": "Mysore pak & dosa near Devaraja Market", "kind": "food", "interests": ["food", "dosa"], "costInr": 150, "costEstimated": true, "durationMin": 45, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "mys_pl_philomena", "landmarkId": "mys_st_philomena", "name": "St. Philomena's Church", "kind": "visit", "interests": ["history", "spiritual"], "costInr": 0, "costEstimated": false, "durationMin": 45, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "mys_pl_jaganmohan", "landmarkId": "mys_jaganmohan", "name": "Jaganmohan Palace Art Gallery", "kind": "visit", "interests": ["culture", "history"], "costInr": 120, "costEstimated": true, "durationMin": 60, "bestSlots": ["midday"]},
+  {"id": "mys_pl_brindavan", "landmarkId": "mys_brindavan", "name": "Brindavan Gardens musical fountain", "kind": "visit", "interests": ["nature"], "costInr": 100, "costEstimated": true, "durationMin": 120, "bestSlots": ["evening_peak"]},
+  {"id": "mys_pl_srirangapatna", "landmarkId": "mys_srirangapatna", "name": "Srirangapatna & Daria Daulat Bagh", "kind": "visit", "interests": ["history"], "costInr": 25, "costEstimated": true, "durationMin": 150, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "mys_pl_meals", "landmarkId": "mys_bus_stand", "name": "Mysuru meals lunch", "kind": "food", "interests": ["food"], "costInr": 200, "costEstimated": true, "durationMin": 60, "bestSlots": ["midday", "night"]}
+]

@@ -1,0 +1,365 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "agr_cantt__agr_taj__driving": {
+   "km": 6.709,
+   "minutes": 11.6
+  },
+  "agr_cantt__agr_taj_ganj__driving": {
+   "km": 6.12,
+   "minutes": 9.8
+  },
+  "agr_cantt__agr_fort__driving": {
+   "km": 4.23,
+   "minutes": 5.7
+  },
+  "agr_cantt__agr_mehtab_bagh__driving": {
+   "km": 8.844,
+   "minutes": 14.2
+  },
+  "agr_cantt__agr_itimad__driving": {
+   "km": 7.082,
+   "minutes": 9.3
+  },
+  "agr_cantt__agr_kinari__driving": {
+   "km": 4.166,
+   "minutes": 6.1
+  },
+  "agr_cantt__agr_sadar__driving": {
+   "km": 2.346,
+   "minutes": 4.3
+  },
+  "agr_cantt__agr_sikandra__driving": {
+   "km": 10.176,
+   "minutes": 13.0
+  },
+  "agr_cantt__agr_fatehpur__driving": {
+   "km": 36.49,
+   "minutes": 30.9
+  },
+  "agr_taj__agr_cantt__driving": {
+   "km": 6.666,
+   "minutes": 11.6
+  },
+  "agr_taj__agr_taj_ganj__driving": {
+   "km": 0.741,
+   "minutes": 2.3
+  },
+  "agr_taj__agr_fort__driving": {
+   "km": 3.844,
+   "minutes": 6.8
+  },
+  "agr_taj__agr_mehtab_bagh__driving": {
+   "km": 8.409,
+   "minutes": 14.8
+  },
+  "agr_taj__agr_itimad__driving": {
+   "km": 6.647,
+   "minutes": 9.9
+  },
+  "agr_taj__agr_kinari__driving": {
+   "km": 4.528,
+   "minutes": 7.9
+  },
+  "agr_taj__agr_sadar__driving": {
+   "km": 5.061,
+   "minutes": 9.6
+  },
+  "agr_taj__agr_sikandra__driving": {
+   "km": 15.665,
+   "minutes": 17.0
+  },
+  "agr_taj__agr_fatehpur__driving": {
+   "km": 41.109,
+   "minutes": 36.3
+  },
+  "agr_taj_ganj__agr_cantt__driving": {
+   "km": 6.078,
+   "minutes": 9.8
+  },
+  "agr_taj_ganj__agr_taj__driving": {
+   "km": 0.741,
+   "minutes": 2.2
+  },
+  "agr_taj_ganj__agr_fort__driving": {
+   "km": 3.256,
+   "minutes": 5.0
+  },
+  "agr_taj_ganj__agr_mehtab_bagh__driving": {
+   "km": 7.821,
+   "minutes": 13.0
+  },
+  "agr_taj_ganj__agr_itimad__driving": {
+   "km": 6.059,
+   "minutes": 8.1
+  },
+  "agr_taj_ganj__agr_kinari__driving": {
+   "km": 3.94,
+   "minutes": 6.2
+  },
+  "agr_taj_ganj__agr_sadar__driving": {
+   "km": 4.473,
+   "minutes": 7.9
+  },
+  "agr_taj_ganj__agr_sikandra__driving": {
+   "km": 15.076,
+   "minutes": 15.2
+  },
+  "agr_taj_ganj__agr_fatehpur__driving": {
+   "km": 40.52,
+   "minutes": 34.6
+  },
+  "agr_fort__agr_cantt__driving": {
+   "km": 4.263,
+   "minutes": 5.8
+  },
+  "agr_fort__agr_taj__driving": {
+   "km": 3.632,
+   "minutes": 6.4
+  },
+  "agr_fort__agr_taj_ganj__driving": {
+   "km": 3.043,
+   "minutes": 4.6
+  },
+  "agr_fort__agr_mehtab_bagh__driving": {
+   "km": 5.903,
+   "minutes": 9.6
+  },
+  "agr_fort__agr_itimad__driving": {
+   "km": 4.142,
+   "minutes": 4.7
+  },
+  "agr_fort__agr_kinari__driving": {
+   "km": 0.959,
+   "minutes": 1.6
+  },
+  "agr_fort__agr_sadar__driving": {
+   "km": 3.263,
+   "minutes": 4.0
+  },
+  "agr_fort__agr_sikandra__driving": {
+   "km": 13.159,
+   "minutes": 11.8
+  },
+  "agr_fort__agr_fatehpur__driving": {
+   "km": 38.056,
+   "minutes": 30.3
+  },
+  "agr_mehtab_bagh__agr_cantt__driving": {
+   "km": 9.638,
+   "minutes": 15.3
+  },
+  "agr_mehtab_bagh__agr_taj__driving": {
+   "km": 8.411,
+   "minutes": 15.1
+  },
+  "agr_mehtab_bagh__agr_taj_ganj__driving": {
+   "km": 7.822,
+   "minutes": 13.3
+  },
+  "agr_mehtab_bagh__agr_fort__driving": {
+   "km": 6.166,
+   "minutes": 10.3
+  },
+  "agr_mehtab_bagh__agr_itimad__driving": {
+   "km": 2.629,
+   "minutes": 6.7
+  },
+  "agr_mehtab_bagh__agr_kinari__driving": {
+   "km": 4.269,
+   "minutes": 9.9
+  },
+  "agr_mehtab_bagh__agr_sadar__driving": {
+   "km": 8.639,
+   "minutes": 13.5
+  },
+  "agr_mehtab_bagh__agr_sikandra__driving": {
+   "km": 13.191,
+   "minutes": 16.0
+  },
+  "agr_mehtab_bagh__agr_fatehpur__driving": {
+   "km": 43.024,
+   "minutes": 38.2
+  },
+  "agr_itimad__agr_cantt__driving": {
+   "km": 7.874,
+   "minutes": 10.0
+  },
+  "agr_itimad__agr_taj__driving": {
+   "km": 6.646,
+   "minutes": 9.9
+  },
+  "agr_itimad__agr_taj_ganj__driving": {
+   "km": 6.058,
+   "minutes": 8.1
+  },
+  "agr_itimad__agr_fort__driving": {
+   "km": 4.402,
+   "minutes": 5.0
+  },
+  "agr_itimad__agr_mehtab_bagh__driving": {
+   "km": 2.609,
+   "minutes": 6.5
+  },
+  "agr_itimad__agr_kinari__driving": {
+   "km": 3.195,
+   "minutes": 4.6
+  },
+  "agr_itimad__agr_sadar__driving": {
+   "km": 6.874,
+   "minutes": 8.2
+  },
+  "agr_itimad__agr_sikandra__driving": {
+   "km": 11.427,
+   "minutes": 10.7
+  },
+  "agr_itimad__agr_fatehpur__driving": {
+   "km": 41.26,
+   "minutes": 32.9
+  },
+  "agr_kinari__agr_cantt__driving": {
+   "km": 4.202,
+   "minutes": 6.0
+  },
+  "agr_kinari__agr_taj__driving": {
+   "km": 4.469,
+   "minutes": 7.7
+  },
+  "agr_kinari__agr_taj_ganj__driving": {
+   "km": 3.88,
+   "minutes": 5.9
+  },
+  "agr_kinari__agr_fort__driving": {
+   "km": 0.837,
+   "minutes": 1.3
+  },
+  "agr_kinari__agr_mehtab_bagh__driving": {
+   "km": 4.857,
+   "minutes": 9.1
+  },
+  "agr_kinari__agr_itimad__driving": {
+   "km": 3.096,
+   "minutes": 4.2
+  },
+  "agr_kinari__agr_sadar__driving": {
+   "km": 3.202,
+   "minutes": 4.2
+  },
+  "agr_kinari__agr_sikandra__driving": {
+   "km": 10.781,
+   "minutes": 11.2
+  },
+  "agr_kinari__agr_fatehpur__driving": {
+   "km": 37.051,
+   "minutes": 30.2
+  },
+  "agr_sadar__agr_cantt__driving": {
+   "km": 2.607,
+   "minutes": 4.4
+  },
+  "agr_sadar__agr_taj__driving": {
+   "km": 5.235,
+   "minutes": 9.6
+  },
+  "agr_sadar__agr_taj_ganj__driving": {
+   "km": 4.647,
+   "minutes": 7.8
+  },
+  "agr_sadar__agr_fort__driving": {
+   "km": 2.993,
+   "minutes": 3.8
+  },
+  "agr_sadar__agr_mehtab_bagh__driving": {
+   "km": 7.607,
+   "minutes": 12.3
+  },
+  "agr_sadar__agr_itimad__driving": {
+   "km": 5.845,
+   "minutes": 7.4
+  },
+  "agr_sadar__agr_kinari__driving": {
+   "km": 2.929,
+   "minutes": 4.1
+  },
+  "agr_sadar__agr_sikandra__driving": {
+   "km": 12.933,
+   "minutes": 11.7
+  },
+  "agr_sadar__agr_fatehpur__driving": {
+   "km": 37.57,
+   "minutes": 30.0
+  },
+  "agr_sikandra__agr_cantt__driving": {
+   "km": 13.658,
+   "minutes": 13.5
+  },
+  "agr_sikandra__agr_taj__driving": {
+   "km": 15.115,
+   "minutes": 16.9
+  },
+  "agr_sikandra__agr_taj_ganj__driving": {
+   "km": 14.527,
+   "minutes": 15.1
+  },
+  "agr_sikandra__agr_fort__driving": {
+   "km": 12.068,
+   "minutes": 11.6
+  },
+  "agr_sikandra__agr_mehtab_bagh__driving": {
+   "km": 12.64,
+   "minutes": 15.5
+  },
+  "agr_sikandra__agr_itimad__driving": {
+   "km": 11.292,
+   "minutes": 10.3
+  },
+  "agr_sikandra__agr_kinari__driving": {
+   "km": 10.232,
+   "minutes": 11.0
+  },
+  "agr_sikandra__agr_sadar__driving": {
+   "km": 12.658,
+   "minutes": 11.7
+  },
+  "agr_sikandra__agr_fatehpur__driving": {
+   "km": 40.361,
+   "minutes": 33.7
+  },
+  "agr_fatehpur__agr_cantt__driving": {
+   "km": 36.568,
+   "minutes": 30.1
+  },
+  "agr_fatehpur__agr_taj__driving": {
+   "km": 41.16,
+   "minutes": 36.5
+  },
+  "agr_fatehpur__agr_taj_ganj__driving": {
+   "km": 40.571,
+   "minutes": 34.7
+  },
+  "agr_fatehpur__agr_fort__driving": {
+   "km": 37.276,
+   "minutes": 30.2
+  },
+  "agr_fatehpur__agr_mehtab_bagh__driving": {
+   "km": 43.063,
+   "minutes": 38.1
+  },
+  "agr_fatehpur__agr_itimad__driving": {
+   "km": 41.302,
+   "minutes": 33.2
+  },
+  "agr_fatehpur__agr_kinari__driving": {
+   "km": 36.928,
+   "minutes": 30.0
+  },
+  "agr_fatehpur__agr_sadar__driving": {
+   "km": 37.867,
+   "minutes": 30.2
+  },
+  "agr_fatehpur__agr_sikandra__driving": {
+   "km": 37.32,
+   "minutes": 31.5
+  }
+ }
+}

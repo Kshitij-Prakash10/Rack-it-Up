@@ -1,0 +1,181 @@
+# SmartJourney AI — Plan → Move → Match
+
+**The neutral, budget-first travel referee for everyday India.** SmartJourney ranks metro, bus, auto, cab and walking by rupees, minutes, estimated traffic and CO2, explains *why* it picked one, and finds someone on the same leg to split the fare with. You can ask in Hinglish.
+
+> *"They sell you the flight and hotel. Maps shows you routes. We referee the ₹40-vs-₹180 decisions you make six times a day once you land, we tell you why, and we find someone on your leg to split it with."*
+
+Built for **Rack It Up 2026** (48-hour online hackathon by Rack'Em / Karma Enterprises) · Theme: **AI for Everyday India**
+
+> **Status: MVP built (13 Dec 2026).** Plan, Move and Match work end to end, with or without an LLM key (rule-based fallbacks). Deploys to Vercel with zero config. The live link, video and deck will be added here.
+>
+> **No login or accounts.** Nothing is stored server-side; companion profiles are fictional demo data. Verified sign-in (college email OTP, DigiLocker) is on the roadmap.
+
+---
+
+## The problem statement :
+
+A traveller in India uses several apps for one trip, and none of them answers the small daily question: *"Metro, bus, auto or cab — which is cheapest, fast enough and sensible at 10 pm, and why?"* Every operator app shows its own inventory. Maps shows routes, but it doesn't weigh your budget, the time of day, safety and CO2 together across operators. Cheap, safe options are hardest to find for students and solo women. The original brief is in [docs/PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md).
+
+Meet **Priya**: 20, a student from Indore, landing at Bengaluru airport at 10 pm with ₹3,000 for two days.
+
+## Features
+
+| Module | What it does | 48h scope |
+|---|---|---|
+| **Move: Transport Companion** (hero) | A deterministic TypeScript scorer ranks walk, metro, bus, auto and cab, plus combinations such as bus + last-mile auto. It uses official tariffs where available, OSRM durations scaled by time-of-day traffic, and CO2 per mode. After 21:00, long walks are excluded and late buses rank lower; rain adds a penalty. The LLM only parses the request and writes a one- or two-sentence reason from the scorer's numbers. | **Solid** |
+| **Plan: Trip Planner** | The LLM writes a thin, structured JSON itinerary. Code recomputes every cost and total and checks business rules. A **budget slider** re-optimises the legs and shows a diff, e.g. "Upgraded Airport bus + auto → Cab (app) on day 1: 33 min faster for ₹1,135 more". | **Solid** |
+| **Match: Companion Matcher** | "Split the ride, not your safety." It finds people on the **same leg** within ±20 min, using seeded fictional profiles. Hard filters (18+, opt-in same-gender) run before similarity scoring. It shows the per-head fare and has safety-by-design UI: first name only, masked connect, public pickup points, share-trip and report/block. | **Thin** |
+| Hinglish input, CO2 badge, map | Polish | Polish / last |
+| Voice, offline, emergency assistant, live replanning, translation, KYC | Not built in the hackathon | **Roadmap** |
+
+Design rule: **code owns every rupee, minute and gram of CO2. The LLM only translates intent in and explanations out.**
+
+## Hackathon facts
+
+| | |
+|---|---|
+| Build window | **Fri 11 Dec 2026 18:00 → Sun 13 Dec 2026 18:00 IST**, online |
+| Our submit target | **Sun 13 Dec, 17:00 IST** (we don't know if there is a grace period) |
+| Judging | **30%** working deployed demo · **25%** impact · **25%** technical depth · **20%** presentation |
+| Rules | Teams of 1–4. All code is written during the hackathon. OSS, APIs and AI tools are allowed. Pre-built projects are not. |
+| After the hack | Panel review 14–15 Dec → top 10 per theme on 16 Dec → **semi-final resubmission by 17 Dec, 22:00** → finalists on 18 Dec → tech check on 19 Dec → **live Demo Day on Sun 20 Dec**. The app has to stay up until then. |
+| Sponsor tracks | Not pursued (team decision, 12 Dec) |
+
+**Submission checklist (Unstop):**
+- [ ] Project name + theme (AI for Everyday India)
+- [ ] Live deployed link
+- [ ] Public code repository
+- [ ] Demo video, ≤ 3 minutes
+- [ ] Presentation (PPT/PDF) on the **official Rack It Up template** (a 10-slide maximum is *unverified*)
+
+Full checklist: [docs/DEMO_AND_PITCH.md §5](docs/DEMO_AND_PITCH.md#5-unstop-submission-checklist-target-sun-13-dec-1700-ist-official-deadline-1800-grace-unconfirmed).
+
+## How it works
+
+1. **Parse:** your sentence (English or Hinglish) becomes structured constraints (origin, destination, days, budget, start time, night rules). An LLM does this when a key is set; otherwise a rule-based parser.
+2. **Plan:** an LLM (or a template) picks places from our seeded list; code prices every leg and activity, adds the totals and fits the plan to your budget.
+3. **Move:** a tested TypeScript scorer ranks every way to make a leg on fare, minutes, estimated traffic, walking and CO2, with night rules after 21:00. The reason text is written only from the scorer's numbers.
+4. **Re-budget:** the slider swaps rides greedily (best ₹ per minute) and shows exactly what changed. No LLM.
+5. **Match:** fictional profiles on the same leg within ±20 min pass hard filters (18+, opt-in same-gender), get scored, and the fare is split per head (auto 3 seats, cab 4).
+
+## Tech stack
+
+- **Next.js** (App Router, TypeScript, Tailwind), a single app on **Vercel**. Route handlers run on the Node runtime.
+- **Vercel AI SDK + Zod** for structured LLM output. Provider chain: Gemini / Groq / OpenAI / OpenRouter → fallback provider → rule-based fallback (parse fixtures in `DEMO_MODE`).
+- **JSON seed data** in the repo for Bengaluru fares, speeds, CO2, landmarks, places and fictional profiles. No database.
+- **OSRM** (public FOSSGIS server) for routing on Move, with a committed cache and haversine × detour as fallbacks. Plan and re-budget always route offline (cache or haversine). **Open-Meteo** for rain.
+- **react-leaflet** with OpenStreetMap tiles (`tile.openstreetmap.org`), loaded client-only.
+- **Vitest** for pure logic. **`DEMO_MODE`** and **`/api/health`** for reliability.
+
+## Repo structure
+
+```
+src/app/                 pages (/, /plan, /move, /match) + api/{health,landmarks,parse,plan,plan/rebudget,transport,match}
+src/features/planner/    itinerary prompt, validation, recompute, re-budget
+src/features/transport/  fares, time, CO2, scorer (+ tests), grounded reason
+src/features/matcher/    filters, score, split, explanation (+ tests)
+src/lib/schemas/         Zod contracts (frozen)
+src/lib/ai/client.ts     the only way to call an LLM
+src/lib/geo/             OSRM, committed cache, haversine, weather, warm-cache CLI (warmCache.ts)
+data/seed/bengaluru/     tariffs, landmarks, places, profiles
+data/cache/osrm/         committed road routes for all landmark pairs (OSRM)
+data/fixtures/           parse fixtures for DEMO_MODE
+docs/                    plan, architecture, data, demo, tasks, verify
+```
+
+## Getting started
+
+```bash
+# prerequisites: Node.js 20+ (22 recommended), pnpm 10
+pnpm install
+cp .env.example .env.local   # optional: add ONE LLM key; the app works without any
+pnpm dev                     # http://localhost:3000
+pnpm typecheck && pnpm lint && pnpm test
+```
+
+Pages: `/` (prompt), `/plan` (itinerary + budget slider + CO2), `/move` (ride comparison), `/match` (split the ride).
+API: `GET /api/health`, `GET /api/landmarks`, `POST /api/parse`, `/api/plan`, `/api/plan/rebudget`, `/api/transport`, `/api/match` — contracts in `src/lib/schemas/`.
+
+### Optional accounts
+
+Use `/signup` to create a username and password, or `/login` to sign in. Plan, Move and Match are available to guests. For local testing, run `mkdir -p .data` and set `AUTH_DATABASE_URL=file:./.data/accounts.db` in `.env.local`. The app creates the tables on first use.
+
+On Vercel, set `AUTH_DATABASE_URL` to a hosted libSQL/Turso database URL and `AUTH_DATABASE_TOKEN` to its server-side token. Use a separate database for previews. Accounts stay unavailable when the database settings are missing. Password reset and email recovery are outside this flow.
+
+### Deploy to Vercel
+
+The app deploys as-is: no `vercel.json` and no build settings to change. It builds with `vercel build` and runs on Node 22. Every external call has a timeout and an offline fallback, so a deploy with **no environment variables at all** works: rule-based parsing, template explanations, straight-line routing when OSRM is down, and accounts switched off.
+
+1. vercel.com → **Add New… → Project** → import `Rack-it-Up` from GitHub. Framework: Next.js (auto-detected). Leave the build, output and install commands at their defaults; pnpm is detected from the lockfile.
+2. Under **Settings → Environment Variables**, add what you need for **Production** and **Preview**. Never prefix these with `NEXT_PUBLIC_`.
+
+   | Variable | Needed? | What it does |
+   |---|---|---|
+   | `GOOGLE_GENERATIVE_AI_API_KEY` / `GROQ_API_KEY` / `OPENAI_API_KEY` / `OPENROUTER_API_KEY` | Optional, one or two | Turns on live AI parsing and explanations. Without one, the UI says "AI offline — rule-based mode". |
+   | `AI_PROVIDER`, `AI_MODEL`, `AI_FALLBACK_PROVIDER`, `AI_FALLBACK_MODEL` | Optional | Pin a provider/model and a fallback. Empty means the first key found. |
+   | `AI_TIMEOUT_MS` | Optional | LLM timeout, default `18000`. |
+   | `AUTH_DATABASE_URL` + `AUTH_DATABASE_TOKEN` (or `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN`) | Optional, for sign-in | A hosted libSQL/Turso database (`libsql://…` URL and its token). The `TURSO_*` names, which Turso's Vercel integration creates, also work; `AUTH_*` wins if both are set. A `file:` URL is ignored on Vercel because its disk is read-only, so accounts stay off. |
+   | `DEMO_MODE` | Optional | `true` serves saved fixture answers with no LLM calls, a safe mode for a live demo. |
+   | `RATE_LIMIT_PER_10MIN` | Optional | Per-IP API limit, default `60`. Sign-in attempts are capped at 10. |
+   | `OSRM_BASE_URL`, `ORS_API_KEY`, `GEOCODER_USER_AGENT` | Optional | Routing overrides. The defaults use the public OSRM server. |
+
+3. **Accounts (optional):** create a database with the [Turso CLI](https://docs.turso.tech/cli/introduction): run `turso db create smartjourney`, then `turso db show smartjourney --url` for `AUTH_DATABASE_URL` and `turso db tokens create smartjourney` for `AUTH_DATABASE_TOKEN`. The tables are created on first use. Give Preview a separate database.
+4. Deploy. Every push to `main` redeploys production; every PR gets a preview URL.
+5. **After each deploy**, check:
+   - `/api/health` returns `ok: true`, the provider you expect (or `null` for rule-based mode), `accounts: true` if you configured Turso, and the deployed `commit`.
+   - The hero journey: on `/`, pick "Airport to Indiranagar at 10 pm…" → **Plan** shows ₹3,000 or less → **Compare** opens Move with "Our pick" → **Match** finds ride partners.
+   - `/signup` creates an account and `/account` shows it (only if accounts are on).
+   - The dark-mode toggle and language picker persist after a reload.
+
+### Data sources: what's live, estimated and mocked
+
+Every price comes from the seed JSON in `data/seed/bengaluru/` (sources in [docs/DATA.md](docs/DATA.md)), and the app labels estimates **"~₹ est."**. The only external calls are free, keyless APIs: OSRM (routing on Move), Open-Meteo (rain) and OSM tiles (map), plus an optional LLM. Each has a timeout and an offline fallback.
+
+| Data | Status |
+|---|---|
+| Routes and durations | **Real road distances and drive times** from OpenStreetMap (OSRM) for all 1,260 pairs of the 36 Bengaluru landmarks, committed in `data/cache/osrm/bengaluru.json`, so Plan, re-budget and Move use them with no network call. Refresh with `pnpm dlx tsx src/lib/geo/warmCache.ts --all` (one OSRM table request). Off-landmark points use live OSRM, else straight-line × detour. Traffic is an **estimate** (calibrated time-of-day multiplier), labelled "est. traffic". |
+| Auto tariffs (Bengaluru) | Official notified tariff (as reported); still "~₹ est." on straight-line distances. Not offered for airport legs. |
+| Metro fares | Reported slabs. Some zones are estimated and labelled "approx." |
+| Bus and cab fares | **Estimated** ranges, labelled "~₹ est.". Airport cabs include an estimated ₹200 toll and pickup fee. |
+| CO2 factors | Bus, auto and taxi are sourced. Metro is **estimated**. |
+| Companion profiles | **Fictional demo data** |
+
+Sources: [docs/DATA.md](docs/DATA.md).
+
+## Docs index
+
+| Doc | What's in it |
+|---|---|
+| [AGENTS.md](AGENTS.md) | Rules for humans and AI coding agents working in parallel (read first) |
+| [CLAUDE.md](CLAUDE.md) | Claude Code notes (imports AGENTS.md) |
+| [docs/PROJECT_REVIEW.md](docs/PROJECT_REVIEW.md) | Current state, known issues, next steps (review of 12 Dec 2026, fixes marked with PR numbers) |
+| [docs/PLAN.md](docs/PLAN.md) | Positioning, scope and cut list, 48h timeline by role, milestones, risks, post-hack plan |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System diagram, module boundaries, API contracts, scoring formulas, LLM policy, external APIs, env vars, reliability checklist |
+| [docs/DATA.md](docs/DATA.md) | India seed data (tariffs, fares, speeds, CO2) with sources and dates; seed file schemas |
+| [docs/DEMO_AND_PITCH.md](docs/DEMO_AND_PITCH.md) | Priya story, 3-minute video script, deck outline, live-demo safeguards, submission checklist |
+| [docs/TASKS.md](docs/TASKS.md) | Task board (T01–T66) with owners, dependencies and acceptance criteria |
+| [docs/VERIFY.md](docs/VERIFY.md) | Everything to verify by hand, with where to check |
+| [docs/PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md) | Original problem statement |
+| [reports/SmartJourney AI hackathon plan.md](reports/SmartJourney%20AI%20hackathon%20plan.md) | Synthesized research report (primary source for these docs) |
+| [research_notes/](research_notes/README.md) | Raw research notes (taken from search snippets; verify before quoting) |
+
+## Status
+
+- [x] Research and planning complete (11 Dec 2026)
+- [x] Scaffold, contracts, AI client with fallbacks (T01, T03, T04, T16)
+- [x] Seed data, geo fallbacks, fares, scorer, grounded reason, `/api/transport` (M1)
+- [x] Parser, planner, rebudget, matcher, all UI pages (M2, M3)
+- [x] Audit fixes #10–#15 and T66 — **200 unit tests** in 23 files (`pnpm test`, 13 Dec)
+- [ ] Vercel production deploy + LLM key (T02)
+- [ ] M5 demo-ready · M6 video + deck · M7 submitted
+
+
+**AI contributor** · OpenAI Codex assisted with the Wave 1 audit fixes and verification.
+
+Data and services: Routing © OpenStreetMap contributors (OSRM) · Weather by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) · Map tiles © OpenStreetMap contributors (`tile.openstreetmap.org`) · Fare and emission sources are listed in [docs/DATA.md](docs/DATA.md).
+
+License: _TBD_ (the team hasn't picked one yet).
+
+## Roadmap
+
+Verified sign-in and accounts, ONDC-ready ticketing (not integrated today), more cities after Bengaluru, a one-college pilot, voice input.

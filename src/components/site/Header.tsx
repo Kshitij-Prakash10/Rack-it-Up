@@ -1,0 +1,59 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { Theme } from "@/i18n/config";
+import { useI18n } from "@/i18n/client";
+import { LogoMark } from "./Logo";
+import { LanguagePicker, ThemeToggle } from "./Preferences";
+
+const STOPS = ["plan", "move", "match", "account"] as const;
+
+export function Header({ theme }: { theme: Theme | null }) {
+  const pathname = usePathname();
+  const { t } = useI18n();
+  return (
+    <header className="sticky top-0 z-[1000] border-b border-line bg-paper/90 backdrop-blur">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5 sm:flex-nowrap">
+        <Link href="/" className="flex items-center gap-2" aria-label={t.nav.home}>
+          <LogoMark />
+          <span className="font-display text-[17px] font-extrabold leading-none tracking-tight sm:hidden md:inline">
+            SmartJourney<span className="text-metro"> AI</span>
+          </span>
+        </Link>
+
+        {/* Keep the transit links and account accessible on narrow screens. */}
+        <nav aria-label={t.nav.main} className="relative order-last flex w-full justify-center sm:order-none sm:w-auto">
+          <div className="relative">
+            <div aria-hidden className="absolute left-4 right-4 top-1/2 h-[3px] -translate-y-1/2 rounded bg-metro/25" />
+            <ol className="relative flex flex-wrap items-center justify-center gap-1.5 sm:gap-3">
+              {STOPS.map((s) => {
+                const href = `/${s}`;
+                const active = pathname === href || (s === "account" && (pathname === "/login" || pathname === "/signup"));
+                return (
+                  <li key={s}>
+                    <Link
+                      href={href}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex items-center gap-1.5 rounded-full border-2 px-2.5 py-1 text-[13px] font-semibold transition-colors sm:px-3 sm:text-sm ${
+                        active ? "border-ink bg-auto text-on-auto" : "border-metro/30 bg-paper text-ink-soft hover:border-metro hover:text-metro"
+                      }`}
+                    >
+                      <span aria-hidden className={`hidden h-2 w-2 shrink-0 rounded-full sm:inline-block ${active ? "bg-on-auto" : "bg-metro/50"}`} />
+                      {t.nav[s]}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </nav>
+
+        <div className="flex items-center gap-1.5">
+          <LanguagePicker />
+          <ThemeToggle initial={theme} />
+        </div>
+      </div>
+    </header>
+  );
+}

@@ -1,0 +1,104 @@
+"use client";
+
+import { useState } from "react";
+import type { Companion } from "@/lib/schemas";
+import { useI18n } from "@/i18n/client";
+import { Badge, Button } from "../ui";
+
+function scorePct(score: number): number {
+  const s = score > 1 ? score / 100 : score;
+  return Math.max(0, Math.min(100, Math.round(s * 100)));
+}
+
+export function CompanionCard({
+  c,
+  onBlock,
+  onShare,
+  meetingPoint,
+}: {
+  c: Companion;
+  onBlock: () => void;
+  onShare: () => void;
+  meetingPoint: string;
+}) {
+  const [requested, setRequested] = useState(false);
+  const [reported, setReported] = useState(false);
+  const { t } = useI18n();
+  const k = t.companion;
+  const pct = scorePct(c.score);
+  const apart = c.minutesApart === 0 ? k.sameTime : k.apart(Math.abs(c.minutesApart));
+
+  return (
+    <li className="rounded-[18px] border border-line bg-card p-4">
+      <div className="flex items-start gap-3">
+        <span aria-hidden className="font-display grid h-11 w-11 shrink-0 place-items-center rounded-full bg-metro-soft text-lg font-extrabold text-metro">
+          {c.firstName.charAt(0)}
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+            <h3 className="text-lg font-bold leading-tight">{c.firstName}</h3>
+            <span className="text-sm text-ink-soft">
+              {k.leaves(c.departAt, apart)}
+            </span>
+          </div>
+          <p className="text-sm text-ink-soft">{c.college}</p>
+        </div>
+      </div>
+
+      <div className="mt-3">
+        <div className="flex items-center justify-between text-xs text-ink-soft">
+          <span>{k.match}</span>
+          <span className="font-semibold text-ink">{pct}%</span>
+        </div>
+        <div className="mt-1 h-2 overflow-hidden rounded-full bg-paper" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={k.score}>
+          <div className="h-full rounded-full bg-leaf" style={{ width: `${pct}%` }} />
+        </div>
+      </div>
+
+      {c.sharedInterests.length > 0 ? (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {c.sharedInterests.map((i) => (
+            <Badge key={i} tone="metro">
+              {t.match.interestNames[i] ?? i}
+            </Badge>
+          ))}
+        </div>
+      ) : null}
+
+      <p className="mt-3 text-[15px] leading-relaxed">
+        {c.why}
+        <span className="ml-1.5 align-middle">
+          <Badge>{c.whySource === "llm" ? k.ai : k.rules}</Badge>
+        </span>
+      </p>
+
+      <p className="mt-2 text-sm text-ink-soft">
+        <span aria-hidden>📍 </span>{k.meet(meetingPoint)}
+      </p>
+
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {requested ? (
+          <p role="status" className="rounded-full bg-leaf-soft px-3 py-1.5 text-sm font-semibold text-leaf">
+            {k.requested}
+          </p>
+        ) : (
+          <Button size="sm" onClick={() => setRequested(true)}>
+            {k.request}
+          </Button>
+        )}
+        <Button size="sm" variant="secondary" onClick={onShare}>
+          {k.share}
+        </Button>
+        <span className="ml-auto flex gap-1">
+          <Button size="sm" variant="ghost" disabled={reported} onClick={() => setReported(true)}>
+            {reported ? k.reported : k.report}
+          </Button>
+          <Button size="sm" variant="danger" onClick={onBlock}>
+            {k.block}
+          </Button>
+        </span>
+      </div>
+      {reported ? <p className="mt-1 text-xs text-ink-soft">{k.reportNote}</p> : null}
+    </li>
+  );
+}
