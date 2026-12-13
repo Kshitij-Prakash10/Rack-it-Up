@@ -107,6 +107,7 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 - [x] **T29 Matcher UI + safety UI** · B · deps: T28 · 2.5h
   - Women-only toggle, companion cards (first name + college only), per-head split vs solo, masked "Request to connect", public pickup point, Share trip, Report/Block, "Demo data — fictional" label.
   - ✅ Hero step 4 on prod.
+- [x] **T55 Move and Match UI audit fixes** · B · PR pending — Move reads party/pref/safety from the Compare link, night-rules copy, "Safety first" chip, "tariff · est. distance" badge and publisher names, rain warning above 60%, Match "Top N fit" rider note and demo copy, AA contrast for leaf/signal text, visible focus rings, live region on results.
 - [x] **T30 CO2 badge** · C (calc) + B (UI) · deps: T22 · 1h
   - Trip CO2 vs all-cab baseline (kg and %).
   - ✅ Hero step 5 on prod. **= M3 exit.**

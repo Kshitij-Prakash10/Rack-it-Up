@@ -9,14 +9,16 @@ import { fieldLabel, inputCls, LegPicker, Segmented, Toggle } from "../LegPicker
 import { LegMap } from "../map/LegMap";
 import { Badge, Button, Card, ErrorState, SkeletonStack, Spinner, buttonClass } from "../ui";
 import { formatCo2, formatInrRange, formatMinutes } from "../format";
+import type { SourceNames } from "./labels";
 import { OptionCard } from "./OptionCard";
+import type { MoveInitial } from "./params";
 
 const PREFS: ReadonlyArray<{ value: Preference; label: string }> = [
   { value: "balanced", label: "Balanced" },
   { value: "cheapest", label: "Cheapest" },
   { value: "fastest", label: "Fastest" },
   { value: "greenest", label: "Greenest" },
-  { value: "safest", label: "Safest" },
+  { value: "safest", label: "Safety first" },
 ];
 
 const ROUTING_LABEL: Record<TransportResponse["routingSource"], string> = {
@@ -26,20 +28,17 @@ const ROUTING_LABEL: Record<TransportResponse["routingSource"], string> = {
   haversine: "Distance: straight-line estimate",
 };
 
-export interface MoveInitial {
-  from: string;
-  to: string;
-  at: string;
-}
+/** Rain chance above this changes the ranking (scorer RAIN_THRESHOLD), so only then is it a warning. */
+const RAIN_WARN_PCT = 60;
 
-export function MoveView({ initial }: { initial: MoveInitial }) {
+export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourceNames: SourceNames }) {
   const { landmarks, byId, nameOf, offline } = useLandmarks();
   const [from, setFrom] = useState(initial.from);
   const [to, setTo] = useState(initial.to);
   const [at, setAt] = useState(initial.at);
-  const [preference, setPreference] = useState<Preference>("balanced");
-  const [safety, setSafety] = useState<SafetyPref>("high");
-  const [partySize, setPartySize] = useState(1);
+  const [preference, setPreference] = useState<Preference>(initial.preference);
+  const [safety, setSafety] = useState<SafetyPref>(initial.safety);
+  const [partySize, setPartySize] = useState(initial.partySize);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<{ res: TransportResponse; from: string; to: string; at: string; partySize: number } | null>(null);
@@ -131,7 +130,7 @@ export function MoveView({ initial }: { initial: MoveInitial }) {
               </select>
             </label>
             <div className="col-span-2 self-end sm:col-span-1">
-              <Toggle label="Night-safety rules" hint="Shorter walks and no late buses after dark" checked={safety === "high"} onChange={(v) => setSafety(v ? "high" : "standard")} />
+              <Toggle label="Night rules" hint="Night rules after 21:00: long walks excluded, late buses rank lower" checked={safety === "high"} onChange={(v) => setSafety(v ? "high" : "standard")} />
             </div>
           </div>
           <Segmented
@@ -200,7 +199,7 @@ export function MoveView({ initial }: { initial: MoveInitial }) {
             <div className="flex flex-wrap gap-1.5">
               <Badge tone="metro">{ROUTING_LABEL[res.routingSource]}</Badge>
               {res.weather.source === "open-meteo" && res.weather.precipProbability !== null ? (
-                <Badge tone={res.weather.precipProbability >= 50 ? "signal" : "neutral"}>🌦️ Rain chance {Math.round(res.weather.precipProbability)}%</Badge>
+                <Badge tone={res.weather.precipProbability > RAIN_WARN_PCT ? "signal" : "neutral"}>🌦️ Rain chance {Math.round(res.weather.precipProbability)}%</Badge>
               ) : (
                 <Badge>Weather not checked</Badge>
               )}
@@ -209,7 +208,7 @@ export function MoveView({ initial }: { initial: MoveInitial }) {
 
             <ol className="space-y-3" aria-label="All options, best first">
               {options.map((o) => (
-                <OptionCard key={o.id} option={o} recommended={o.id === res.recommendedId} />
+                <OptionCard key={o.id} option={o} recommended={o.id === res.recommendedId} routingSource={res.routingSource} sourceNames={sourceNames} />
               ))}
             </ol>
           </div>
