@@ -65,6 +65,22 @@
    "km": 23.151,
    "minutes": 29.7
   },
+  "jai_airport__jai_raj_mandir__driving": {
+   "km": 12.983,
+   "minutes": 16.9
+  },
+  "jai_airport__jai_sisodia__driving": {
+   "km": 14.518,
+   "minutes": 19.4
+  },
+  "jai_airport__jai_jkk__driving": {
+   "km": 6.843,
+   "minutes": 11.7
+  },
+  "jai_airport__jai_durgapura__driving": {
+   "km": 6.641,
+   "minutes": 12.4
+  },
   "jai_station__jai_airport__driving": {
    "km": 15.636,
    "minutes": 18.4
@@ -128,6 +144,22 @@
   "jai_station__jai_panna_meena__driving": {
    "km": 14.226,
    "minutes": 17.8
+  },
+  "jai_station__jai_raj_mandir__driving": {
+   "km": 3.32,
+   "minutes": 4.9
+  },
+  "jai_station__jai_sisodia__driving": {
+   "km": 8.933,
+   "minutes": 9.0
+  },
+  "jai_station__jai_jkk__driving": {
+   "km": 9.768,
+   "minutes": 11.5
+  },
+  "jai_station__jai_durgapura__driving": {
+   "km": 9.95,
+   "minutes": 12.7
   },
   "jai_sindhi_camp__jai_airport__driving": {
    "km": 13.898,
@@ -193,6 +225,22 @@
    "km": 11.753,
    "minutes": 14.8
   },
+  "jai_sindhi_camp__jai_raj_mandir__driving": {
+   "km": 1.582,
+   "minutes": 2.4
+  },
+  "jai_sindhi_camp__jai_sisodia__driving": {
+   "km": 7.195,
+   "minutes": 6.4
+  },
+  "jai_sindhi_camp__jai_jkk__driving": {
+   "km": 8.03,
+   "minutes": 9.0
+  },
+  "jai_sindhi_camp__jai_durgapura__driving": {
+   "km": 10.29,
+   "minutes": 11.3
+  },
   "jai_hawa_mahal__jai_airport__driving": {
    "km": 13.945,
    "minutes": 15.9
@@ -256,6 +304,22 @@
   "jai_hawa_mahal__jai_panna_meena__driving": {
    "km": 8.8,
    "minutes": 11.9
+  },
+  "jai_hawa_mahal__jai_raj_mandir__driving": {
+   "km": 3.37,
+   "minutes": 4.4
+  },
+  "jai_hawa_mahal__jai_sisodia__driving": {
+   "km": 5.75,
+   "minutes": 5.4
+  },
+  "jai_hawa_mahal__jai_jkk__driving": {
+   "km": 7.052,
+   "minutes": 8.7
+  },
+  "jai_hawa_mahal__jai_durgapura__driving": {
+   "km": 11.895,
+   "minutes": 13.2
   },
   "jai_city_palace__jai_airport__driving": {
    "km": 13.204,
@@ -321,6 +385,22 @@
    "km": 9.593,
    "minutes": 13.6
   },
+  "jai_city_palace__jai_raj_mandir__driving": {
+   "km": 2.587,
+   "minutes": 4.5
+  },
+  "jai_city_palace__jai_sisodia__driving": {
+   "km": 5.848,
+   "minutes": 6.3
+  },
+  "jai_city_palace__jai_jkk__driving": {
+   "km": 6.311,
+   "minutes": 8.8
+  },
+  "jai_city_palace__jai_durgapura__driving": {
+   "km": 11.155,
+   "minutes": 13.4
+  },
   "jai_amber__jai_airport__driving": {
    "km": 22.622,
    "minutes": 28.5
@@ -384,6 +464,22 @@
   "jai_amber__jai_panna_meena__driving": {
    "km": 1.012,
    "minutes": 3.1
+  },
+  "jai_amber__jai_raj_mandir__driving": {
+   "km": 12.048,
+   "minutes": 17.0
+  },
+  "jai_amber__jai_sisodia__driving": {
+   "km": 16.381,
+   "minutes": 16.2
+  },
+  "jai_amber__jai_jkk__driving": {
+   "km": 15.729,
+   "minutes": 21.3
+  },
+  "jai_amber__jai_durgapura__driving": {
+   "km": 20.573,
+   "minutes": 25.8
   },
   "jai_nahargarh__jai_airport__driving": {
    "km": 27.402,
@@ -449,6 +545,22 @@
    "km": 11.563,
    "minutes": 25.6
   },
+  "jai_nahargarh__jai_raj_mandir__driving": {
+   "km": 16.827,
+   "minutes": 30.3
+  },
+  "jai_nahargarh__jai_sisodia__driving": {
+   "km": 18.627,
+   "minutes": 29.9
+  },
+  "jai_nahargarh__jai_jkk__driving": {
+   "km": 20.509,
+   "minutes": 34.5
+  },
+  "jai_nahargarh__jai_durgapura__driving": {
+   "km": 25.353,
+   "minutes": 39.0
+  },
   "jai_jal_mahal__jai_airport__driving": {
    "km": 17.311,
    "minutes": 20.3
@@ -512,6 +624,22 @@
   "jai_jal_mahal__jai_panna_meena__driving": {
    "km": 6.353,
    "minutes": 10.0
+  },
+  "jai_jal_mahal__jai_raj_mandir__driving": {
+   "km": 6.736,
+   "minutes": 8.8
+  },
+  "jai_jal_mahal__jai_sisodia__driving": {
+   "km": 8.536,
+   "minutes": 8.5
+  },
+  "jai_jal_mahal__jai_jkk__driving": {
+   "km": 10.418,
+   "minutes": 13.0
+  },
+  "jai_jal_mahal__jai_durgapura__driving": {
+   "km": 15.261,
+   "minutes": 17.6
   },
   "jai_albert_hall__jai_airport__driving": {
    "km": 9.987,
@@ -577,6 +705,22 @@
    "km": 11.266,
    "minutes": 15.0
   },
+  "jai_albert_hall__jai_raj_mandir__driving": {
+   "km": 2.109,
+   "minutes": 3.6
+  },
+  "jai_albert_hall__jai_sisodia__driving": {
+   "km": 5.726,
+   "minutes": 4.8
+  },
+  "jai_albert_hall__jai_jkk__driving": {
+   "km": 4.556,
+   "minutes": 5.4
+  },
+  "jai_albert_hall__jai_durgapura__driving": {
+   "km": 9.567,
+   "minutes": 10.9
+  },
   "jai_johari__jai_airport__driving": {
    "km": 13.213,
    "minutes": 15.0
@@ -640,6 +784,22 @@
   "jai_johari__jai_panna_meena__driving": {
    "km": 9.7,
    "minutes": 13.7
+  },
+  "jai_johari__jai_raj_mandir__driving": {
+   "km": 2.939,
+   "minutes": 4.0
+  },
+  "jai_johari__jai_sisodia__driving": {
+   "km": 5.017,
+   "minutes": 4.5
+  },
+  "jai_johari__jai_jkk__driving": {
+   "km": 6.319,
+   "minutes": 7.8
+  },
+  "jai_johari__jai_durgapura__driving": {
+   "km": 11.163,
+   "minutes": 12.3
   },
   "jai_bani_park__jai_airport__driving": {
    "km": 15.543,
@@ -705,6 +865,22 @@
    "km": 12.31,
    "minutes": 15.4
   },
+  "jai_bani_park__jai_raj_mandir__driving": {
+   "km": 3.227,
+   "minutes": 3.7
+  },
+  "jai_bani_park__jai_sisodia__driving": {
+   "km": 8.84,
+   "minutes": 7.8
+  },
+  "jai_bani_park__jai_jkk__driving": {
+   "km": 9.675,
+   "minutes": 10.3
+  },
+  "jai_bani_park__jai_durgapura__driving": {
+   "km": 11.9,
+   "minutes": 12.7
+  },
   "jai_jaigarh__jai_airport__driving": {
    "km": 23.988,
    "minutes": 34.1
@@ -768,6 +944,22 @@
   "jai_jaigarh__jai_panna_meena__driving": {
    "km": 8.149,
    "minutes": 18.0
+  },
+  "jai_jaigarh__jai_raj_mandir__driving": {
+   "km": 13.413,
+   "minutes": 22.7
+  },
+  "jai_jaigarh__jai_sisodia__driving": {
+   "km": 15.213,
+   "minutes": 22.3
+  },
+  "jai_jaigarh__jai_jkk__driving": {
+   "km": 17.095,
+   "minutes": 26.9
+  },
+  "jai_jaigarh__jai_durgapura__driving": {
+   "km": 21.939,
+   "minutes": 31.4
   },
   "jai_galta__jai_airport__driving": {
    "km": 24.17,
@@ -833,6 +1025,22 @@
    "km": 13.921,
    "minutes": 39.5
   },
+  "jai_galta__jai_raj_mandir__driving": {
+   "km": 16.109,
+   "minutes": 40.0
+  },
+  "jai_galta__jai_sisodia__driving": {
+   "km": 14.563,
+   "minutes": 37.1
+  },
+  "jai_galta__jai_jkk__driving": {
+   "km": 18.761,
+   "minutes": 43.7
+  },
+  "jai_galta__jai_durgapura__driving": {
+   "km": 25.54,
+   "minutes": 48.5
+  },
   "jai_birla_mandir__jai_airport__driving": {
    "km": 8.695,
    "minutes": 12.4
@@ -896,6 +1104,22 @@
   "jai_birla_mandir__jai_panna_meena__driving": {
    "km": 14.069,
    "minutes": 17.9
+  },
+  "jai_birla_mandir__jai_raj_mandir__driving": {
+   "km": 4.553,
+   "minutes": 5.7
+  },
+  "jai_birla_mandir__jai_sisodia__driving": {
+   "km": 5.964,
+   "minutes": 7.2
+  },
+  "jai_birla_mandir__jai_jkk__driving": {
+   "km": 3.265,
+   "minutes": 4.3
+  },
+  "jai_birla_mandir__jai_durgapura__driving": {
+   "km": 8.702,
+   "minutes": 10.0
   },
   "jai_patrika_gate__jai_airport__driving": {
    "km": 1.986,
@@ -961,6 +1185,22 @@
    "km": 21.896,
    "minutes": 26.6
   },
+  "jai_patrika_gate__jai_raj_mandir__driving": {
+   "km": 11.728,
+   "minutes": 13.8
+  },
+  "jai_patrika_gate__jai_sisodia__driving": {
+   "km": 12.945,
+   "minutes": 15.9
+  },
+  "jai_patrika_gate__jai_jkk__driving": {
+   "km": 5.588,
+   "minutes": 8.6
+  },
+  "jai_patrika_gate__jai_durgapura__driving": {
+   "km": 5.386,
+   "minutes": 9.3
+  },
   "jai_chokhi_dhani__jai_airport__driving": {
    "km": 12.679,
    "minutes": 13.2
@@ -1025,6 +1265,22 @@
    "km": 28.852,
    "minutes": 30.5
   },
+  "jai_chokhi_dhani__jai_raj_mandir__driving": {
+   "km": 18.684,
+   "minutes": 17.7
+  },
+  "jai_chokhi_dhani__jai_sisodia__driving": {
+   "km": 23.293,
+   "minutes": 20.3
+  },
+  "jai_chokhi_dhani__jai_jkk__driving": {
+   "km": 14.454,
+   "minutes": 13.8
+  },
+  "jai_chokhi_dhani__jai_durgapura__driving": {
+   "km": 12.341,
+   "minutes": 13.2
+  },
   "jai_panna_meena__jai_airport__driving": {
    "km": 22.317,
    "minutes": 27.2
@@ -1088,6 +1344,342 @@
   "jai_panna_meena__jai_chokhi_dhani__driving": {
    "km": 29.609,
    "minutes": 31.0
+  },
+  "jai_panna_meena__jai_raj_mandir__driving": {
+   "km": 11.742,
+   "minutes": 15.8
+  },
+  "jai_panna_meena__jai_sisodia__driving": {
+   "km": 16.075,
+   "minutes": 14.9
+  },
+  "jai_panna_meena__jai_jkk__driving": {
+   "km": 15.424,
+   "minutes": 20.0
+  },
+  "jai_panna_meena__jai_durgapura__driving": {
+   "km": 20.267,
+   "minutes": 24.5
+  },
+  "jai_raj_mandir__jai_airport__driving": {
+   "km": 12.485,
+   "minutes": 14.2
+  },
+  "jai_raj_mandir__jai_station__driving": {
+   "km": 3.114,
+   "minutes": 5.1
+  },
+  "jai_raj_mandir__jai_sindhi_camp__driving": {
+   "km": 3.583,
+   "minutes": 4.3
+  },
+  "jai_raj_mandir__jai_hawa_mahal__driving": {
+   "km": 2.541,
+   "minutes": 3.1
+  },
+  "jai_raj_mandir__jai_city_palace__driving": {
+   "km": 2.277,
+   "minutes": 3.8
+  },
+  "jai_raj_mandir__jai_amber__driving": {
+   "km": 11.554,
+   "minutes": 15.5
+  },
+  "jai_raj_mandir__jai_nahargarh__driving": {
+   "km": 16.426,
+   "minutes": 29.6
+  },
+  "jai_raj_mandir__jai_jal_mahal__driving": {
+   "km": 6.935,
+   "minutes": 8.8
+  },
+  "jai_raj_mandir__jai_albert_hall__driving": {
+   "km": 1.689,
+   "minutes": 2.0
+  },
+  "jai_raj_mandir__jai_johari__driving": {
+   "km": 2.631,
+   "minutes": 3.2
+  },
+  "jai_raj_mandir__jai_bani_park__driving": {
+   "km": 4.341,
+   "minutes": 5.3
+  },
+  "jai_raj_mandir__jai_jaigarh__driving": {
+   "km": 13.012,
+   "minutes": 22.0
+  },
+  "jai_raj_mandir__jai_galta__driving": {
+   "km": 15.9,
+   "minutes": 39.3
+  },
+  "jai_raj_mandir__jai_birla_mandir__driving": {
+   "km": 4.099,
+   "minutes": 4.4
+  },
+  "jai_raj_mandir__jai_patrika_gate__driving": {
+   "km": 11.973,
+   "minutes": 14.3
+  },
+  "jai_raj_mandir__jai_chokhi_dhani__driving": {
+   "km": 19.777,
+   "minutes": 18.1
+  },
+  "jai_raj_mandir__jai_panna_meena__driving": {
+   "km": 11.341,
+   "minutes": 15.0
+  },
+  "jai_raj_mandir__jai_sisodia__driving": {
+   "km": 5.782,
+   "minutes": 4.8
+  },
+  "jai_raj_mandir__jai_jkk__driving": {
+   "km": 6.616,
+   "minutes": 7.4
+  },
+  "jai_raj_mandir__jai_durgapura__driving": {
+   "km": 10.435,
+   "minutes": 11.5
+  },
+  "jai_sisodia__jai_airport__driving": {
+   "km": 13.211,
+   "minutes": 16.3
+  },
+  "jai_sisodia__jai_station__driving": {
+   "km": 9.34,
+   "minutes": 9.4
+  },
+  "jai_sisodia__jai_sindhi_camp__driving": {
+   "km": 7.967,
+   "minutes": 7.3
+  },
+  "jai_sisodia__jai_hawa_mahal__driving": {
+   "km": 5.246,
+   "minutes": 4.7
+  },
+  "jai_sisodia__jai_city_palace__driving": {
+   "km": 6.66,
+   "minutes": 6.8
+  },
+  "jai_sisodia__jai_amber__driving": {
+   "km": 14.259,
+   "minutes": 17.2
+  },
+  "jai_sisodia__jai_nahargarh__driving": {
+   "km": 19.131,
+   "minutes": 31.2
+  },
+  "jai_sisodia__jai_jal_mahal__driving": {
+   "km": 9.64,
+   "minutes": 10.4
+  },
+  "jai_sisodia__jai_albert_hall__driving": {
+   "km": 5.193,
+   "minutes": 4.3
+  },
+  "jai_sisodia__jai_johari__driving": {
+   "km": 5.336,
+   "minutes": 4.9
+  },
+  "jai_sisodia__jai_bani_park__driving": {
+   "km": 8.725,
+   "minutes": 8.2
+  },
+  "jai_sisodia__jai_jaigarh__driving": {
+   "km": 15.717,
+   "minutes": 23.6
+  },
+  "jai_sisodia__jai_galta__driving": {
+   "km": 15.563,
+   "minutes": 39.1
+  },
+  "jai_sisodia__jai_birla_mandir__driving": {
+   "km": 7.525,
+   "minutes": 6.7
+  },
+  "jai_sisodia__jai_patrika_gate__driving": {
+   "km": 12.699,
+   "minutes": 16.4
+  },
+  "jai_sisodia__jai_chokhi_dhani__driving": {
+   "km": 23.934,
+   "minutes": 20.8
+  },
+  "jai_sisodia__jai_panna_meena__driving": {
+   "km": 14.046,
+   "minutes": 16.7
+  },
+  "jai_sisodia__jai_raj_mandir__driving": {
+   "km": 6.368,
+   "minutes": 6.0
+  },
+  "jai_sisodia__jai_jkk__driving": {
+   "km": 9.749,
+   "minutes": 9.8
+  },
+  "jai_sisodia__jai_durgapura__driving": {
+   "km": 14.592,
+   "minutes": 14.3
+  },
+  "jai_jkk__jai_airport__driving": {
+   "km": 6.053,
+   "minutes": 9.4
+  },
+  "jai_jkk__jai_station__driving": {
+   "km": 7.007,
+   "minutes": 10.8
+  },
+  "jai_jkk__jai_sindhi_camp__driving": {
+   "km": 8.246,
+   "minutes": 9.6
+  },
+  "jai_jkk__jai_hawa_mahal__driving": {
+   "km": 6.358,
+   "minutes": 7.7
+  },
+  "jai_jkk__jai_city_palace__driving": {
+   "km": 6.939,
+   "minutes": 9.1
+  },
+  "jai_jkk__jai_amber__driving": {
+   "km": 15.371,
+   "minutes": 20.1
+  },
+  "jai_jkk__jai_nahargarh__driving": {
+   "km": 20.243,
+   "minutes": 34.2
+  },
+  "jai_jkk__jai_jal_mahal__driving": {
+   "km": 10.752,
+   "minutes": 13.4
+  },
+  "jai_jkk__jai_albert_hall__driving": {
+   "km": 4.654,
+   "minutes": 5.3
+  },
+  "jai_jkk__jai_johari__driving": {
+   "km": 6.447,
+   "minutes": 7.8
+  },
+  "jai_jkk__jai_bani_park__driving": {
+   "km": 9.004,
+   "minutes": 10.5
+  },
+  "jai_jkk__jai_jaigarh__driving": {
+   "km": 16.829,
+   "minutes": 26.6
+  },
+  "jai_jkk__jai_galta__driving": {
+   "km": 19.735,
+   "minutes": 43.8
+  },
+  "jai_jkk__jai_birla_mandir__driving": {
+   "km": 2.242,
+   "minutes": 3.1
+  },
+  "jai_jkk__jai_patrika_gate__driving": {
+   "km": 5.541,
+   "minutes": 9.5
+  },
+  "jai_jkk__jai_chokhi_dhani__driving": {
+   "km": 15.087,
+   "minutes": 14.8
+  },
+  "jai_jkk__jai_panna_meena__driving": {
+   "km": 15.158,
+   "minutes": 19.6
+  },
+  "jai_jkk__jai_raj_mandir__driving": {
+   "km": 5.641,
+   "minutes": 7.5
+  },
+  "jai_jkk__jai_sisodia__driving": {
+   "km": 9.617,
+   "minutes": 9.4
+  },
+  "jai_jkk__jai_durgapura__driving": {
+   "km": 5.742,
+   "minutes": 7.4
+  },
+  "jai_durgapura__jai_airport__driving": {
+   "km": 5.798,
+   "minutes": 10.7
+  },
+  "jai_durgapura__jai_station__driving": {
+   "km": 10.253,
+   "minutes": 12.9
+  },
+  "jai_durgapura__jai_sindhi_camp__driving": {
+   "km": 11.093,
+   "minutes": 12.6
+  },
+  "jai_durgapura__jai_hawa_mahal__driving": {
+   "km": 10.597,
+   "minutes": 13.6
+  },
+  "jai_durgapura__jai_city_palace__driving": {
+   "km": 10.487,
+   "minutes": 14.5
+  },
+  "jai_durgapura__jai_amber__driving": {
+   "km": 19.61,
+   "minutes": 26.0
+  },
+  "jai_durgapura__jai_nahargarh__driving": {
+   "km": 24.483,
+   "minutes": 40.1
+  },
+  "jai_durgapura__jai_jal_mahal__driving": {
+   "km": 14.991,
+   "minutes": 19.3
+  },
+  "jai_durgapura__jai_albert_hall__driving": {
+   "km": 9.352,
+   "minutes": 11.6
+  },
+  "jai_durgapura__jai_johari__driving": {
+   "km": 10.687,
+   "minutes": 13.7
+  },
+  "jai_durgapura__jai_bani_park__driving": {
+   "km": 11.566,
+   "minutes": 13.4
+  },
+  "jai_durgapura__jai_jaigarh__driving": {
+   "km": 21.068,
+   "minutes": 32.5
+  },
+  "jai_durgapura__jai_galta__driving": {
+   "km": 23.956,
+   "minutes": 49.7
+  },
+  "jai_durgapura__jai_birla_mandir__driving": {
+   "km": 6.981,
+   "minutes": 9.3
+  },
+  "jai_durgapura__jai_patrika_gate__driving": {
+   "km": 5.286,
+   "minutes": 10.8
+  },
+  "jai_durgapura__jai_chokhi_dhani__driving": {
+   "km": 13.09,
+   "minutes": 14.6
+  },
+  "jai_durgapura__jai_panna_meena__driving": {
+   "km": 19.397,
+   "minutes": 25.5
+  },
+  "jai_durgapura__jai_raj_mandir__driving": {
+   "km": 11.045,
+   "minutes": 11.7
+  },
+  "jai_durgapura__jai_sisodia__driving": {
+   "km": 13.838,
+   "minutes": 15.3
+  },
+  "jai_durgapura__jai_jkk__driving": {
+   "km": 5.771,
+   "minutes": 8.0
   }
  }
 }

@@ -20,5 +20,9 @@
   {"id": "goi_arambol_pl1", "landmarkId": "goi_arambol", "name": "Hostel dorm bed, Arambol", "kind": "stay", "interests": [], "costInr": 550, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
   {"id": "goi_arambol_pl2", "landmarkId": "goi_arambol", "name": "Arambol beach & drum circle sunset", "kind": "visit", "interests": ["nature", "nightlife", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 120, "bestSlots": ["evening_peak"]},
   {"id": "goi_mangueshi_pl", "landmarkId": "goi_mangueshi", "name": "Shri Mangueshi Temple", "kind": "visit", "interests": ["spiritual", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 45, "bestSlots": ["morning_peak", "midday"]},
-  {"id": "goi_spice_farm_pl", "landmarkId": "goi_spice_farm", "name": "Spice plantation tour with Goan lunch", "kind": "visit", "interests": ["nature", "food"], "costInr": 500, "costEstimated": true, "durationMin": 150, "bestSlots": ["morning_peak", "midday"]}
+  {"id": "goi_spice_farm_pl", "landmarkId": "goi_spice_farm", "name": "Spice plantation tour with Goan lunch", "kind": "visit", "interests": ["nature", "food"], "costInr": 500, "costEstimated": true, "durationMin": 150, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "goi_dudhsagar_pl", "landmarkId": "goi_dudhsagar", "name": "Dudhsagar Falls jeep safari (Collem)", "kind": "visit", "interests": ["nature"], "costInr": 700, "costEstimated": true, "durationMin": 300, "bestSlots": ["morning_peak"]},
+  {"id": "goi_agonda_pl", "landmarkId": "goi_agonda", "name": "Beach hut, Agonda", "kind": "stay", "interests": [], "costInr": 1500, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
+  {"id": "goi_ritz_pl", "landmarkId": "goi_ritz", "name": "Goan fish thali at Ritz Classic", "kind": "food", "interests": ["food"], "costInr": 350, "costEstimated": true, "durationMin": 60, "bestSlots": ["midday"]},
+  {"id": "goi_cabo_de_rama_pl", "landmarkId": "goi_cabo_de_rama", "name": "Cabo de Rama Fort sunset", "kind": "visit", "interests": ["history", "nature"], "costInr": 0, "costEstimated": true, "durationMin": 60, "bestSlots": ["evening_peak"]}
 ]

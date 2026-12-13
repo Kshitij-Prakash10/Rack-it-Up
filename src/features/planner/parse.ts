@@ -58,6 +58,16 @@ function withLandmarks(input: Constraints): Constraints {
   };
 }
 
+/**
+ * No city named and no start or end given ("Elephanta caves 1 day trip"): take the
+ * city whose landmark the message names, if exactly one city has it.
+ */
+function cityFromMessage(req: ParseRequest, c: Constraints): Constraints {
+  if (req.city || cityIn(req.text) || c.originText || c.destinationText) return c;
+  const guess = cityOfPlace(c.city, req.text);
+  return guess && guess !== c.city ? withLandmarks({ ...c, city: guess }) : c;
+}
+
 export async function parseRequest(req: ParseRequest): Promise<ParseResponse> {
   const llm = await generateStructured({
     feature: "parse",
@@ -68,12 +78,12 @@ export async function parseRequest(req: ParseRequest): Promise<ParseResponse> {
 
   if (llm) {
     const c = llm.data;
-    const constraints = withLandmarks({
+    const constraints = cityFromMessage(req, withLandmarks({
       ...c,
       interests: c.interests.map((s) => s.toLowerCase().trim()).filter(Boolean).slice(0, 6),
-    });
+    }));
     return { constraints, source: "live", provider: llm.provider };
   }
 
-  return { constraints: withLandmarks(fallbackParse(req.text, req.city)), source: "fallback", provider: null };
+  return { constraints: cityFromMessage(req, withLandmarks(fallbackParse(req.text, req.city))), source: "fallback", provider: null };
 }

@@ -6240,6 +6240,294 @@
     "someshwara_temple__ranga_shankara__driving": {
       "km": 10.4,
       "minutes": 15.7
+    },
+    "smvt__blr_airport__driving": {
+      "km": 32.871,
+      "minutes": 33.7
+    },
+    "smvt__indiranagar__driving": {
+      "km": 3.281,
+      "minutes": 5.1
+    },
+    "smvt__majestic__driving": {
+      "km": 11.207,
+      "minutes": 14.4
+    },
+    "smvt__mg_road__driving": {
+      "km": 7.005,
+      "minutes": 9.9
+    },
+    "smvt__koramangala__driving": {
+      "km": 11.147,
+      "minutes": 14.4
+    },
+    "kr_puram_station__blr_airport__driving": {
+      "km": 38.986,
+      "minutes": 36.1
+    },
+    "kr_puram_station__indiranagar__driving": {
+      "km": 5.166,
+      "minutes": 6.2
+    },
+    "kr_puram_station__majestic__driving": {
+      "km": 14.507,
+      "minutes": 16.6
+    },
+    "kr_puram_station__mg_road__driving": {
+      "km": 9.361,
+      "minutes": 11.5
+    },
+    "kr_puram_station__koramangala__driving": {
+      "km": 13.032,
+      "minutes": 15.5
+    },
+    "brahmins_coffee_bar__blr_airport__driving": {
+      "km": 37.516,
+      "minutes": 39.9
+    },
+    "brahmins_coffee_bar__indiranagar__driving": {
+      "km": 10.181,
+      "minutes": 13.0
+    },
+    "brahmins_coffee_bar__majestic__driving": {
+      "km": 4.194,
+      "minutes": 5.4
+    },
+    "brahmins_coffee_bar__mg_road__driving": {
+      "km": 6.73,
+      "minutes": 9.2
+    },
+    "brahmins_coffee_bar__koramangala__driving": {
+      "km": 8.622,
+      "minutes": 12.2
+    },
+    "bangalore_fort__blr_airport__driving": {
+      "km": 35.95,
+      "minutes": 37.2
+    },
+    "bangalore_fort__indiranagar__driving": {
+      "km": 8.615,
+      "minutes": 10.3
+    },
+    "bangalore_fort__majestic__driving": {
+      "km": 3.479,
+      "minutes": 4.2
+    },
+    "bangalore_fort__mg_road__driving": {
+      "km": 5.164,
+      "minutes": 6.5
+    },
+    "bangalore_fort__koramangala__driving": {
+      "km": 7.74,
+      "minutes": 10.6
+    },
+    "blr_airport__smvt__driving": {
+      "km": 32.255,
+      "minutes": 34.1
+    },
+    "blr_airport__kr_puram_station__driving": {
+      "km": 39.422,
+      "minutes": 36.7
+    },
+    "blr_airport__brahmins_coffee_bar__driving": {
+      "km": 37.362,
+      "minutes": 39.4
+    },
+    "blr_airport__bangalore_fort__driving": {
+      "km": 36.705,
+      "minutes": 37.8
+    },
+    "indiranagar__smvt__driving": {
+      "km": 2.855,
+      "minutes": 4.2
+    },
+    "indiranagar__kr_puram_station__driving": {
+      "km": 4.866,
+      "minutes": 5.2
+    },
+    "indiranagar__brahmins_coffee_bar__driving": {
+      "km": 11.473,
+      "minutes": 12.6
+    },
+    "indiranagar__bangalore_fort__driving": {
+      "km": 9.768,
+      "minutes": 11.0
+    },
+    "majestic__smvt__driving": {
+      "km": 11.084,
+      "minutes": 13.5
+    },
+    "majestic__kr_puram_station__driving": {
+      "km": 14.14,
+      "minutes": 15.8
+    },
+    "majestic__brahmins_coffee_bar__driving": {
+      "km": 2.851,
+      "minutes": 4.7
+    },
+    "majestic__bangalore_fort__driving": {
+      "km": 2.702,
+      "minutes": 4.4
+    },
+    "mg_road__smvt__driving": {
+      "km": 6.773,
+      "minutes": 9.2
+    },
+    "mg_road__kr_puram_station__driving": {
+      "km": 9.829,
+      "minutes": 11.5
+    },
+    "mg_road__brahmins_coffee_bar__driving": {
+      "km": 7.214,
+      "minutes": 8.3
+    },
+    "mg_road__bangalore_fort__driving": {
+      "km": 5.508,
+      "minutes": 6.6
+    },
+    "koramangala__smvt__driving": {
+      "km": 8.852,
+      "minutes": 11.1
+    },
+    "koramangala__kr_puram_station__driving": {
+      "km": 10.863,
+      "minutes": 12.0
+    },
+    "koramangala__brahmins_coffee_bar__driving": {
+      "km": 8.817,
+      "minutes": 11.2
+    },
+    "koramangala__bangalore_fort__driving": {
+      "km": 8.415,
+      "minutes": 10.2
+    },
+    "smvt__planetarium__driving": {
+      "km": 7.852,
+      "minutes": 11.0
+    },
+    "smvt__vidyarthi_bhavan__driving": {
+      "km": 13.19,
+      "minutes": 17.2
+    },
+    "smvt__ranga_shankara__driving": {
+      "km": 16.397,
+      "minutes": 21.3
+    },
+    "smvt__someshwara_temple__driving": {
+      "km": 4.997,
+      "minutes": 7.4
+    },
+    "kr_puram_station__planetarium__driving": {
+      "km": 11.016,
+      "minutes": 13.4
+    },
+    "kr_puram_station__vidyarthi_bhavan__driving": {
+      "km": 16.671,
+      "minutes": 19.1
+    },
+    "kr_puram_station__ranga_shankara__driving": {
+      "km": 16.786,
+      "minutes": 22.7
+    },
+    "kr_puram_station__someshwara_temple__driving": {
+      "km": 6.882,
+      "minutes": 8.5
+    },
+    "brahmins_coffee_bar__planetarium__driving": {
+      "km": 6.25,
+      "minutes": 8.6
+    },
+    "brahmins_coffee_bar__vidyarthi_bhavan__driving": {
+      "km": 1.205,
+      "minutes": 2.3
+    },
+    "brahmins_coffee_bar__ranga_shankara__driving": {
+      "km": 6.51,
+      "minutes": 8.2
+    },
+    "brahmins_coffee_bar__someshwara_temple__driving": {
+      "km": 7.937,
+      "minutes": 10.6
+    },
+    "bangalore_fort__planetarium__driving": {
+      "km": 4.684,
+      "minutes": 5.9
+    },
+    "bangalore_fort__vidyarthi_bhavan__driving": {
+      "km": 2.984,
+      "minutes": 4.1
+    },
+    "bangalore_fort__ranga_shankara__driving": {
+      "km": 7.006,
+      "minutes": 8.6
+    },
+    "bangalore_fort__someshwara_temple__driving": {
+      "km": 6.371,
+      "minutes": 7.8
+    },
+    "planetarium__smvt__driving": {
+      "km": 8.202,
+      "minutes": 10.3
+    },
+    "planetarium__kr_puram_station__driving": {
+      "km": 11.481,
+      "minutes": 13.3
+    },
+    "planetarium__brahmins_coffee_bar__driving": {
+      "km": 5.061,
+      "minutes": 6.8
+    },
+    "planetarium__bangalore_fort__driving": {
+      "km": 4.403,
+      "minutes": 5.2
+    },
+    "vidyarthi_bhavan__smvt__driving": {
+      "km": 12.209,
+      "minutes": 15.2
+    },
+    "vidyarthi_bhavan__kr_puram_station__driving": {
+      "km": 15.265,
+      "minutes": 17.6
+    },
+    "vidyarthi_bhavan__brahmins_coffee_bar__driving": {
+      "km": 1.353,
+      "minutes": 2.3
+    },
+    "vidyarthi_bhavan__bangalore_fort__driving": {
+      "km": 2.271,
+      "minutes": 2.8
+    },
+    "ranga_shankara__smvt__driving": {
+      "km": 15.627,
+      "minutes": 19.2
+    },
+    "ranga_shankara__kr_puram_station__driving": {
+      "km": 17.638,
+      "minutes": 20.2
+    },
+    "ranga_shankara__brahmins_coffee_bar__driving": {
+      "km": 6.409,
+      "minutes": 8.0
+    },
+    "ranga_shankara__bangalore_fort__driving": {
+      "km": 6.917,
+      "minutes": 7.9
+    },
+    "someshwara_temple__smvt__driving": {
+      "km": 4.421,
+      "minutes": 6.0
+    },
+    "someshwara_temple__kr_puram_station__driving": {
+      "km": 6.432,
+      "minutes": 6.9
+    },
+    "someshwara_temple__brahmins_coffee_bar__driving": {
+      "km": 9.764,
+      "minutes": 10.8
+    },
+    "someshwara_temple__bangalore_fort__driving": {
+      "km": 8.058,
+      "minutes": 9.2
     }
   }
 }

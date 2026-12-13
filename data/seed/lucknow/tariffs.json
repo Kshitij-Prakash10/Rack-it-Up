@@ -47,9 +47,10 @@
     "estimated": true,
     "confidence": "reported",
     "sourceIds": [
+      "99acres-lucknow-metro",
       "smartjourney-city-estimates"
     ],
-    "note": "No metro stations are seeded for this city, so metro is never offered."
+    "note": "No metro stations are seeded for this city, so metro is never offered. Lucknow has an operating Red Line (₹10–₹60 by station count, reported), but stations must be seeded before it can be offered."
   },
   "bus": {
     "baseFareInr": 6,
@@ -258,6 +259,12 @@
       "title": "Fare estimates compiled from published city fare notices and news reports (approximate; verify locally)",
       "publisher": "SmartJourney team",
       "url": null
+    },
+    {
+      "id": "99acres-lucknow-metro",
+      "title": "Lucknow Metro Phase 1",
+      "publisher": "99acres",
+      "url": "https://www.99acres.com/articles/lucknow-metro-phase-1.html"
     }
   ]
 }

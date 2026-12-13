@@ -47,9 +47,10 @@
     "estimated": true,
     "confidence": "reported",
     "sourceIds": [
+      "onmanorama-agra-metro",
       "smartjourney-city-estimates"
     ],
-    "note": "No metro stations are seeded for this city, so metro is never offered."
+    "note": "No metro stations are seeded for this city, so metro is never offered. Agra has a ~6 km priority corridor (Taj East Gate–Mankameshwar, open since Mar 2024, ₹10–₹20, reported), but stations must be seeded before it can be offered."
   },
   "bus": {
     "baseFareInr": 6,
@@ -258,6 +259,12 @@
       "title": "Fare estimates compiled from published city fare notices and news reports (approximate; verify locally)",
       "publisher": "SmartJourney team",
       "url": null
+    },
+    {
+      "id": "onmanorama-agra-metro",
+      "title": "Agra Metro: Taj Mahal, ticket fares, booking",
+      "publisher": "Onmanorama",
+      "url": "https://www.onmanorama.com/travel/travel-news/2024/03/14/agra-metro-taj-mahal-ticket-fares-booking-tourist-destinations-facilities.html"
     }
   ]
 }

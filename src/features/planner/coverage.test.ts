@@ -42,6 +42,8 @@ describe("coverage", () => {
     ["Charminar to Golconda Fort, 1 day, ₹1500", "hyderabad", "hyd_golconda"],
     ["2 days in Jaipur, history, ₹4000", "jaipur", null],
     ["Agra Cantt to Taj Mahal, 1 day, ₹2000", "agra", "agr_taj"],
+    ["Elephanta caves 1 day trip", "mumbai", null],
+    ["Konark Sun Temple, 1 day", "bhubaneswar", null],
     ["Golden Temple to Wagah border, 1 day, ₹1500", "amritsar", "atq_wagah"],
     ["2 days in Udaipur, culture, ₹5000", "udaipur", null],
     ["Fort Kochi to Mattancherry, 1 day, history", "kochi", "cok_mattancherry"],

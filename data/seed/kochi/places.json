@@ -11,5 +11,7 @@
   {"id": "cok_kathakali_pl", "landmarkId": "cok_kathakali", "name": "Kathakali performance", "kind": "visit", "interests": ["culture"], "costInr": 400, "costEstimated": true, "durationMin": 90, "bestSlots": ["evening_peak"]},
   {"id": "cok_lulu_pl", "landmarkId": "cok_lulu", "name": "Lulu Mall", "kind": "visit", "interests": ["shopping"], "costInr": 0, "costEstimated": false, "durationMin": 120, "bestSlots": ["midday", "evening_peak"]},
   {"id": "cok_hill_palace_pl", "landmarkId": "cok_hill_palace", "name": "Hill Palace Museum", "kind": "visit", "interests": ["history"], "costInr": 30, "costEstimated": true, "durationMin": 90, "bestSlots": ["morning_peak", "midday"]},
-  {"id": "cok_cherai_pl", "landmarkId": "cok_cherai", "name": "Cherai Beach", "kind": "visit", "interests": ["nature"], "costInr": 0, "costEstimated": false, "durationMin": 120, "bestSlots": ["midday", "evening_peak"]}
+  {"id": "cok_cherai_pl", "landmarkId": "cok_cherai", "name": "Cherai Beach", "kind": "visit", "interests": ["nature"], "costInr": 0, "costEstimated": false, "durationMin": 120, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "cok_santa_cruz_pl", "landmarkId": "cok_santa_cruz", "name": "Santa Cruz Basilica", "kind": "visit", "interests": ["history", "spiritual"], "costInr": 0, "costEstimated": true, "durationMin": 30, "bestSlots": ["morning_peak", "evening_peak"]},
+  {"id": "cok_kashi_pl", "landmarkId": "cok_kashi", "name": "Coffee & cake at Kashi Art Cafe", "kind": "food", "interests": ["cafes", "culture"], "costInr": 350, "costEstimated": true, "durationMin": 60, "bestSlots": ["morning_peak", "midday"]}
 ]

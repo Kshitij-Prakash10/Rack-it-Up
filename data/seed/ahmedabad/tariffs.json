@@ -47,9 +47,10 @@
     "estimated": true,
     "confidence": "reported",
     "sourceIds": [
+      "metrofare-ahmedabad",
       "smartjourney-city-estimates"
     ],
-    "note": "No metro stations are seeded for this city, so metro is never offered."
+    "note": "No metro stations are seeded for this city, so metro is never offered. Ahmedabad has an operating GMRC metro (₹5 for 0–2 km up to ₹25 beyond 12 km, reported), but stations must be seeded before it can be offered."
   },
   "bus": {
     "baseFareInr": 6,
@@ -258,6 +259,12 @@
       "title": "Fare estimates compiled from published city fare notices and news reports (approximate; verify locally)",
       "publisher": "SmartJourney team",
       "url": null
+    },
+    {
+      "id": "metrofare-ahmedabad",
+      "title": "Ahmedabad Metro fare calculator",
+      "publisher": "metrofare.in",
+      "url": "https://www.metrofare.in/en/india/ahmedabad-metro/fare-calculator/"
     }
   ]
 }

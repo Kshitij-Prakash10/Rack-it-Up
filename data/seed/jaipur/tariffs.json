@@ -47,9 +47,10 @@
     "estimated": true,
     "confidence": "reported",
     "sourceIds": [
+      "jmrc-fare-2025-mirror",
       "smartjourney-city-estimates"
     ],
-    "note": "No metro stations are seeded for this city, so metro is never offered."
+    "note": "No metro stations are seeded for this city, so metro is never offered. Jaipur has an operating Pink Line (₹10–₹30 by station count from 31 Jan 2025, reported), but stations must be seeded before it can be offered."
   },
   "bus": {
     "baseFareInr": 6,
@@ -258,6 +259,12 @@
       "title": "Fare estimates compiled from published city fare notices and news reports (approximate; verify locally)",
       "publisher": "SmartJourney team",
       "url": null
+    },
+    {
+      "id": "jmrc-fare-2025-mirror",
+      "title": "JMRC notification of fare revision effective 31-01-2025 (unofficial mirror)",
+      "publisher": "Scribd",
+      "url": "https://www.scribd.com/document/850078294/Notification-of-Fare-Revision-Effective-From-31-01-2025"
     }
   ]
 }

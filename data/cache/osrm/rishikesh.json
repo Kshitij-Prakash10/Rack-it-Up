@@ -41,6 +41,18 @@
    "km": 43.629,
    "minutes": 58.3
   },
+  "rsk_airport__rsk_haridwar_stn__driving": {
+   "km": 36.684,
+   "minutes": 49.3
+  },
+  "rsk_airport__rsk_rishikesh_old_stn__driving": {
+   "km": 18.339,
+   "minutes": 25.3
+  },
+  "rsk_airport__rsk_janki_setu__driving": {
+   "km": 31.911,
+   "minutes": 43.5
+  },
   "rsk_station__rsk_airport__driving": {
    "km": 17.72,
    "minutes": 24.3
@@ -80,6 +92,18 @@
   "rsk_station__rsk_neelkanth__driving": {
    "km": 28.395,
    "minutes": 37.5
+  },
+  "rsk_station__rsk_haridwar_stn__driving": {
+   "km": 23.581,
+   "minutes": 27.9
+  },
+  "rsk_station__rsk_rishikesh_old_stn__driving": {
+   "km": 2.211,
+   "minutes": 4.3
+  },
+  "rsk_station__rsk_janki_setu__driving": {
+   "km": 16.677,
+   "minutes": 22.8
   },
   "rsk_bus_stand__rsk_airport__driving": {
    "km": 17.607,
@@ -121,6 +145,18 @@
    "km": 26.022,
    "minutes": 35.0
   },
+  "rsk_bus_stand__rsk_haridwar_stn__driving": {
+   "km": 25.505,
+   "minutes": 29.1
+  },
+  "rsk_bus_stand__rsk_rishikesh_old_stn__driving": {
+   "km": 1.215,
+   "minutes": 2.8
+  },
+  "rsk_bus_stand__rsk_janki_setu__driving": {
+   "km": 14.853,
+   "minutes": 20.9
+  },
   "rsk_laxman_jhula__rsk_airport__driving": {
    "km": 21.881,
    "minutes": 28.9
@@ -160,6 +196,18 @@
   "rsk_laxman_jhula__rsk_neelkanth__driving": {
    "km": 21.822,
    "minutes": 29.8
+  },
+  "rsk_laxman_jhula__rsk_haridwar_stn__driving": {
+   "km": 28.105,
+   "minutes": 33.4
+  },
+  "rsk_laxman_jhula__rsk_rishikesh_old_stn__driving": {
+   "km": 4.886,
+   "minutes": 7.0
+  },
+  "rsk_laxman_jhula__rsk_janki_setu__driving": {
+   "km": 11.096,
+   "minutes": 21.9
   },
   "rsk_tapovan__rsk_airport__driving": {
    "km": 22.865,
@@ -201,6 +249,18 @@
    "km": 22.175,
    "minutes": 31.1
   },
+  "rsk_tapovan__rsk_haridwar_stn__driving": {
+   "km": 29.089,
+   "minutes": 35.5
+  },
+  "rsk_tapovan__rsk_rishikesh_old_stn__driving": {
+   "km": 5.87,
+   "minutes": 9.1
+  },
+  "rsk_tapovan__rsk_janki_setu__driving": {
+   "km": 11.449,
+   "minutes": 23.2
+  },
   "rsk_ram_jhula__rsk_airport__driving": {
    "km": 32.075,
    "minutes": 44.1
@@ -240,6 +300,18 @@
   "rsk_ram_jhula__rsk_neelkanth__driving": {
    "km": 23.186,
    "minutes": 38.7
+  },
+  "rsk_ram_jhula__rsk_haridwar_stn__driving": {
+   "km": 31.845,
+   "minutes": 43.5
+  },
+  "rsk_ram_jhula__rsk_rishikesh_old_stn__driving": {
+   "km": 13.871,
+   "minutes": 21.2
+  },
+  "rsk_ram_jhula__rsk_janki_setu__driving": {
+   "km": 0.182,
+   "minutes": 0.7
   },
   "rsk_parmarth__rsk_airport__driving": {
    "km": 32.159,
@@ -281,6 +353,18 @@
    "km": 23.076,
    "minutes": 38.7
   },
+  "rsk_parmarth__rsk_haridwar_stn__driving": {
+   "km": 31.93,
+   "minutes": 44.1
+  },
+  "rsk_parmarth__rsk_rishikesh_old_stn__driving": {
+   "km": 13.956,
+   "minutes": 21.7
+  },
+  "rsk_parmarth__rsk_janki_setu__driving": {
+   "km": 0.459,
+   "minutes": 1.6
+  },
   "rsk_beatles__rsk_airport__driving": {
    "km": 30.693,
    "minutes": 40.4
@@ -320,6 +404,18 @@
   "rsk_beatles__rsk_neelkanth__driving": {
    "km": 23.588,
    "minutes": 39.4
+  },
+  "rsk_beatles__rsk_haridwar_stn__driving": {
+   "km": 30.463,
+   "minutes": 39.9
+  },
+  "rsk_beatles__rsk_rishikesh_old_stn__driving": {
+   "km": 12.489,
+   "minutes": 17.5
+  },
+  "rsk_beatles__rsk_janki_setu__driving": {
+   "km": 1.289,
+   "minutes": 3.2
   },
   "rsk_triveni__rsk_airport__driving": {
    "km": 19.143,
@@ -361,6 +457,18 @@
    "km": 25.821,
    "minutes": 35.6
   },
+  "rsk_triveni__rsk_haridwar_stn__driving": {
+   "km": 25.367,
+   "minutes": 30.8
+  },
+  "rsk_triveni__rsk_rishikesh_old_stn__driving": {
+   "km": 2.148,
+   "minutes": 4.4
+  },
+  "rsk_triveni__rsk_janki_setu__driving": {
+   "km": 14.607,
+   "minutes": 21.5
+  },
   "rsk_shivpuri__rsk_airport__driving": {
    "km": 46.411,
    "minutes": 65.5
@@ -401,6 +509,18 @@
    "km": 38.213,
    "minutes": 54.9
   },
+  "rsk_shivpuri__rsk_haridwar_stn__driving": {
+   "km": 52.635,
+   "minutes": 70.1
+  },
+  "rsk_shivpuri__rsk_rishikesh_old_stn__driving": {
+   "km": 29.416,
+   "minutes": 43.7
+  },
+  "rsk_shivpuri__rsk_janki_setu__driving": {
+   "km": 27.487,
+   "minutes": 47.0
+  },
   "rsk_neelkanth__rsk_airport__driving": {
    "km": 43.702,
    "minutes": 58.7
@@ -440,6 +560,174 @@
   "rsk_neelkanth__rsk_shivpuri__driving": {
    "km": 38.213,
    "minutes": 54.9
+  },
+  "rsk_neelkanth__rsk_haridwar_stn__driving": {
+   "km": 49.926,
+   "minutes": 63.3
+  },
+  "rsk_neelkanth__rsk_rishikesh_old_stn__driving": {
+   "km": 26.707,
+   "minutes": 36.9
+  },
+  "rsk_neelkanth__rsk_janki_setu__driving": {
+   "km": 22.984,
+   "minutes": 38.1
+  },
+  "rsk_haridwar_stn__rsk_airport__driving": {
+   "km": 36.821,
+   "minutes": 48.7
+  },
+  "rsk_haridwar_stn__rsk_station__driving": {
+   "km": 23.571,
+   "minutes": 28.1
+  },
+  "rsk_haridwar_stn__rsk_bus_stand__driving": {
+   "km": 25.419,
+   "minutes": 29.1
+  },
+  "rsk_haridwar_stn__rsk_laxman_jhula__driving": {
+   "km": 29.775,
+   "minutes": 34.2
+  },
+  "rsk_haridwar_stn__rsk_tapovan__driving": {
+   "km": 30.76,
+   "minutes": 36.4
+  },
+  "rsk_haridwar_stn__rsk_ram_jhula__driving": {
+   "km": 31.855,
+   "minutes": 44.6
+  },
+  "rsk_haridwar_stn__rsk_parmarth__driving": {
+   "km": 31.94,
+   "minutes": 45.1
+  },
+  "rsk_haridwar_stn__rsk_beatles__driving": {
+   "km": 30.473,
+   "minutes": 40.9
+  },
+  "rsk_haridwar_stn__rsk_triveni__driving": {
+   "km": 27.038,
+   "minutes": 31.6
+  },
+  "rsk_haridwar_stn__rsk_shivpuri__driving": {
+   "km": 54.306,
+   "minutes": 70.8
+  },
+  "rsk_haridwar_stn__rsk_neelkanth__driving": {
+   "km": 51.597,
+   "minutes": 64.0
+  },
+  "rsk_haridwar_stn__rsk_rishikesh_old_stn__driving": {
+   "km": 25.413,
+   "minutes": 30.8
+  },
+  "rsk_haridwar_stn__rsk_janki_setu__driving": {
+   "km": 31.762,
+   "minutes": 44.1
+  },
+  "rsk_rishikesh_old_stn__rsk_airport__driving": {
+   "km": 18.412,
+   "minutes": 25.8
+  },
+  "rsk_rishikesh_old_stn__rsk_station__driving": {
+   "km": 2.211,
+   "minutes": 4.3
+  },
+  "rsk_rishikesh_old_stn__rsk_bus_stand__driving": {
+   "km": 1.147,
+   "minutes": 2.6
+  },
+  "rsk_rishikesh_old_stn__rsk_laxman_jhula__driving": {
+   "km": 4.752,
+   "minutes": 7.1
+  },
+  "rsk_rishikesh_old_stn__rsk_tapovan__driving": {
+   "km": 5.737,
+   "minutes": 9.2
+  },
+  "rsk_rishikesh_old_stn__rsk_ram_jhula__driving": {
+   "km": 13.871,
+   "minutes": 21.4
+  },
+  "rsk_rishikesh_old_stn__rsk_parmarth__driving": {
+   "km": 13.956,
+   "minutes": 21.8
+  },
+  "rsk_rishikesh_old_stn__rsk_beatles__driving": {
+   "km": 12.489,
+   "minutes": 17.6
+  },
+  "rsk_rishikesh_old_stn__rsk_triveni__driving": {
+   "km": 2.015,
+   "minutes": 4.4
+  },
+  "rsk_rishikesh_old_stn__rsk_shivpuri__driving": {
+   "km": 29.282,
+   "minutes": 43.7
+  },
+  "rsk_rishikesh_old_stn__rsk_neelkanth__driving": {
+   "km": 26.574,
+   "minutes": 36.9
+  },
+  "rsk_rishikesh_old_stn__rsk_haridwar_stn__driving": {
+   "km": 24.538,
+   "minutes": 30.1
+  },
+  "rsk_rishikesh_old_stn__rsk_janki_setu__driving": {
+   "km": 13.778,
+   "minutes": 20.8
+  },
+  "rsk_janki_setu__rsk_airport__driving": {
+   "km": 31.982,
+   "minutes": 43.6
+  },
+  "rsk_janki_setu__rsk_station__driving": {
+   "km": 16.667,
+   "minutes": 22.4
+  },
+  "rsk_janki_setu__rsk_bus_stand__driving": {
+   "km": 14.716,
+   "minutes": 20.4
+  },
+  "rsk_janki_setu__rsk_laxman_jhula__driving": {
+   "km": 11.116,
+   "minutes": 22.0
+  },
+  "rsk_janki_setu__rsk_tapovan__driving": {
+   "km": 11.47,
+   "minutes": 23.4
+  },
+  "rsk_janki_setu__rsk_ram_jhula__driving": {
+   "km": 0.182,
+   "minutes": 0.7
+  },
+  "rsk_janki_setu__rsk_parmarth__driving": {
+   "km": 0.459,
+   "minutes": 1.6
+  },
+  "rsk_janki_setu__rsk_beatles__driving": {
+   "km": 1.289,
+   "minutes": 3.2
+  },
+  "rsk_janki_setu__rsk_triveni__driving": {
+   "km": 14.604,
+   "minutes": 21.1
+  },
+  "rsk_janki_setu__rsk_shivpuri__driving": {
+   "km": 27.507,
+   "minutes": 47.1
+  },
+  "rsk_janki_setu__rsk_neelkanth__driving": {
+   "km": 23.004,
+   "minutes": 38.1
+  },
+  "rsk_janki_setu__rsk_haridwar_stn__driving": {
+   "km": 31.752,
+   "minutes": 43.0
+  },
+  "rsk_janki_setu__rsk_rishikesh_old_stn__driving": {
+   "km": 13.778,
+   "minutes": 20.7
   }
  }
 }

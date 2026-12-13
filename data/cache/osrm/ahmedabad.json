@@ -49,6 +49,30 @@
    "km": 7.743,
    "minutes": 14.1
   },
+  "amd_airport__amd_sabarmati_stn__driving": {
+   "km": 15.303,
+   "minutes": 22.2
+  },
+  "amd_airport__amd_jama_masjid__driving": {
+   "km": 11.692,
+   "minutes": 19.3
+  },
+  "amd_airport__amd_rani_hajiro__driving": {
+   "km": 11.336,
+   "minutes": 18.4
+  },
+  "amd_airport__amd_hutheesing__driving": {
+   "km": 9.295,
+   "minutes": 15.5
+  },
+  "amd_airport__amd_akshardham__driving": {
+   "km": 23.115,
+   "minutes": 27.6
+  },
+  "amd_airport__amd_science_city__driving": {
+   "km": 21.054,
+   "minutes": 28.9
+  },
   "amd_kalupur__amd_airport__driving": {
    "km": 12.899,
    "minutes": 19.6
@@ -96,6 +120,30 @@
   "amd_kalupur__amd_calico__driving": {
    "km": 5.672,
    "minutes": 6.7
+  },
+  "amd_kalupur__amd_sabarmati_stn__driving": {
+   "km": 10.668,
+   "minutes": 11.9
+  },
+  "amd_kalupur__amd_jama_masjid__driving": {
+   "km": 2.234,
+   "minutes": 4.0
+  },
+  "amd_kalupur__amd_rani_hajiro__driving": {
+   "km": 1.994,
+   "minutes": 3.3
+  },
+  "amd_kalupur__amd_hutheesing__driving": {
+   "km": 4.412,
+   "minutes": 5.3
+  },
+  "amd_kalupur__amd_akshardham__driving": {
+   "km": 29.247,
+   "minutes": 27.7
+  },
+  "amd_kalupur__amd_science_city__driving": {
+   "km": 15.955,
+   "minutes": 18.4
   },
   "amd_geeta_mandir__amd_airport__driving": {
    "km": 14.075,
@@ -145,6 +193,30 @@
    "km": 6.849,
    "minutes": 7.8
   },
+  "amd_geeta_mandir__amd_sabarmati_stn__driving": {
+   "km": 10.347,
+   "minutes": 11.9
+  },
+  "amd_geeta_mandir__amd_jama_masjid__driving": {
+   "km": 1.992,
+   "minutes": 3.6
+  },
+  "amd_geeta_mandir__amd_rani_hajiro__driving": {
+   "km": 1.751,
+   "minutes": 3.0
+  },
+  "amd_geeta_mandir__amd_hutheesing__driving": {
+   "km": 5.589,
+   "minutes": 6.5
+  },
+  "amd_geeta_mandir__amd_akshardham__driving": {
+   "km": 30.424,
+   "minutes": 28.8
+  },
+  "amd_geeta_mandir__amd_science_city__driving": {
+   "km": 15.634,
+   "minutes": 18.4
+  },
   "amd_sabarmati_ashram__amd_airport__driving": {
    "km": 10.877,
    "minutes": 17.2
@@ -192,6 +264,30 @@
   "amd_sabarmati_ashram__amd_calico__driving": {
    "km": 3.65,
    "minutes": 4.3
+  },
+  "amd_sabarmati_ashram__amd_sabarmati_stn__driving": {
+   "km": 3.74,
+   "minutes": 4.5
+  },
+  "amd_sabarmati_ashram__amd_jama_masjid__driving": {
+   "km": 6.412,
+   "minutes": 7.1
+  },
+  "amd_sabarmati_ashram__amd_rani_hajiro__driving": {
+   "km": 5.385,
+   "minutes": 6.8
+  },
+  "amd_sabarmati_ashram__amd_hutheesing__driving": {
+   "km": 3.936,
+   "minutes": 4.4
+  },
+  "amd_sabarmati_ashram__amd_akshardham__driving": {
+   "km": 25.82,
+   "minutes": 23.7
+  },
+  "amd_sabarmati_ashram__amd_science_city__driving": {
+   "km": 11.858,
+   "minutes": 13.3
   },
   "amd_riverfront__amd_airport__driving": {
    "km": 13.16,
@@ -241,6 +337,30 @@
    "km": 5.934,
    "minutes": 7.4
   },
+  "amd_riverfront__amd_sabarmati_stn__driving": {
+   "km": 8.074,
+   "minutes": 9.3
+  },
+  "amd_riverfront__amd_jama_masjid__driving": {
+   "km": 2.486,
+   "minutes": 4.2
+  },
+  "amd_riverfront__amd_rani_hajiro__driving": {
+   "km": 2.829,
+   "minutes": 4.9
+  },
+  "amd_riverfront__amd_hutheesing__driving": {
+   "km": 4.673,
+   "minutes": 6.1
+  },
+  "amd_riverfront__amd_akshardham__driving": {
+   "km": 29.508,
+   "minutes": 28.4
+  },
+  "amd_riverfront__amd_science_city__driving": {
+   "km": 13.362,
+   "minutes": 15.9
+  },
   "amd_adalaj__amd_airport__driving": {
    "km": 17.299,
    "minutes": 23.3
@@ -288,6 +408,30 @@
   "amd_adalaj__amd_calico__driving": {
    "km": 18.418,
    "minutes": 18.1
+  },
+  "amd_adalaj__amd_sabarmati_stn__driving": {
+   "km": 14.005,
+   "minutes": 14.6
+  },
+  "amd_adalaj__amd_jama_masjid__driving": {
+   "km": 21.142,
+   "minutes": 21.6
+  },
+  "amd_adalaj__amd_rani_hajiro__driving": {
+   "km": 20.026,
+   "minutes": 21.3
+  },
+  "amd_adalaj__amd_hutheesing__driving": {
+   "km": 18.578,
+   "minutes": 18.9
+  },
+  "amd_adalaj__amd_akshardham__driving": {
+   "km": 13.684,
+   "minutes": 12.3
+  },
+  "amd_adalaj__amd_science_city__driving": {
+   "km": 15.341,
+   "minutes": 13.4
   },
   "amd_sidi_saiyyed__amd_airport__driving": {
    "km": 11.215,
@@ -337,6 +481,30 @@
    "km": 3.988,
    "minutes": 4.4
   },
+  "amd_sidi_saiyyed__amd_sabarmati_stn__driving": {
+   "km": 8.082,
+   "minutes": 8.6
+  },
+  "amd_sidi_saiyyed__amd_jama_masjid__driving": {
+   "km": 1.569,
+   "minutes": 2.5
+  },
+  "amd_sidi_saiyyed__amd_rani_hajiro__driving": {
+   "km": 1.039,
+   "minutes": 2.0
+  },
+  "amd_sidi_saiyyed__amd_hutheesing__driving": {
+   "km": 2.728,
+   "minutes": 3.1
+  },
+  "amd_sidi_saiyyed__amd_akshardham__driving": {
+   "km": 27.563,
+   "minutes": 25.4
+  },
+  "amd_sidi_saiyyed__amd_science_city__driving": {
+   "km": 13.369,
+   "minutes": 15.1
+  },
   "amd_bhadra__amd_airport__driving": {
    "km": 11.441,
    "minutes": 18.8
@@ -384,6 +552,30 @@
   "amd_bhadra__amd_calico__driving": {
    "km": 4.215,
    "minutes": 5.9
+  },
+  "amd_bhadra__amd_sabarmati_stn__driving": {
+   "km": 8.594,
+   "minutes": 9.8
+  },
+  "amd_bhadra__amd_jama_masjid__driving": {
+   "km": 0.952,
+   "minutes": 2.4
+  },
+  "amd_bhadra__amd_rani_hajiro__driving": {
+   "km": 0.834,
+   "minutes": 2.3
+  },
+  "amd_bhadra__amd_hutheesing__driving": {
+   "km": 2.955,
+   "minutes": 4.6
+  },
+  "amd_bhadra__amd_akshardham__driving": {
+   "km": 27.789,
+   "minutes": 27.0
+  },
+  "amd_bhadra__amd_science_city__driving": {
+   "km": 13.881,
+   "minutes": 16.3
   },
   "amd_manek_chowk__amd_airport__driving": {
    "km": 11.855,
@@ -433,6 +625,30 @@
    "km": 4.629,
    "minutes": 6.4
   },
+  "amd_manek_chowk__amd_sabarmati_stn__driving": {
+   "km": 9.115,
+   "minutes": 10.8
+  },
+  "amd_manek_chowk__amd_jama_masjid__driving": {
+   "km": 0.348,
+   "minutes": 0.8
+  },
+  "amd_manek_chowk__amd_rani_hajiro__driving": {
+   "km": 0.253,
+   "minutes": 0.7
+  },
+  "amd_manek_chowk__amd_hutheesing__driving": {
+   "km": 3.369,
+   "minutes": 5.1
+  },
+  "amd_manek_chowk__amd_akshardham__driving": {
+   "km": 28.203,
+   "minutes": 27.4
+  },
+  "amd_manek_chowk__amd_science_city__driving": {
+   "km": 14.402,
+   "minutes": 17.3
+  },
   "amd_kankaria__amd_airport__driving": {
    "km": 14.931,
    "minutes": 21.8
@@ -480,6 +696,30 @@
   "amd_kankaria__amd_calico__driving": {
    "km": 7.704,
    "minutes": 8.9
+  },
+  "amd_kankaria__amd_sabarmati_stn__driving": {
+   "km": 11.844,
+   "minutes": 13.6
+  },
+  "amd_kankaria__amd_jama_masjid__driving": {
+   "km": 3.3,
+   "minutes": 4.9
+  },
+  "amd_kankaria__amd_rani_hajiro__driving": {
+   "km": 3.059,
+   "minutes": 4.3
+  },
+  "amd_kankaria__amd_hutheesing__driving": {
+   "km": 6.444,
+   "minutes": 7.6
+  },
+  "amd_kankaria__amd_akshardham__driving": {
+   "km": 31.279,
+   "minutes": 29.9
+  },
+  "amd_kankaria__amd_science_city__driving": {
+   "km": 17.132,
+   "minutes": 20.1
   },
   "amd_law_garden__amd_airport__driving": {
    "km": 13.62,
@@ -529,6 +769,30 @@
    "km": 6.394,
    "minutes": 6.9
   },
+  "amd_law_garden__amd_sabarmati_stn__driving": {
+   "km": 7.518,
+   "minutes": 8.3
+  },
+  "amd_law_garden__amd_jama_masjid__driving": {
+   "km": 3.189,
+   "minutes": 4.5
+  },
+  "amd_law_garden__amd_rani_hajiro__driving": {
+   "km": 3.533,
+   "minutes": 5.1
+  },
+  "amd_law_garden__amd_hutheesing__driving": {
+   "km": 5.134,
+   "minutes": 5.6
+  },
+  "amd_law_garden__amd_akshardham__driving": {
+   "km": 29.597,
+   "minutes": 27.5
+  },
+  "amd_law_garden__amd_science_city__driving": {
+   "km": 11.957,
+   "minutes": 13.8
+  },
   "amd_relief_road__amd_airport__driving": {
    "km": 11.317,
    "minutes": 17.6
@@ -577,6 +841,30 @@
    "km": 4.09,
    "minutes": 4.7
   },
+  "amd_relief_road__amd_sabarmati_stn__driving": {
+   "km": 8.576,
+   "minutes": 9.1
+  },
+  "amd_relief_road__amd_jama_masjid__driving": {
+   "km": 0.994,
+   "minutes": 2.2
+  },
+  "amd_relief_road__amd_rani_hajiro__driving": {
+   "km": 0.637,
+   "minutes": 1.3
+  },
+  "amd_relief_road__amd_hutheesing__driving": {
+   "km": 2.83,
+   "minutes": 3.4
+  },
+  "amd_relief_road__amd_akshardham__driving": {
+   "km": 27.665,
+   "minutes": 25.7
+  },
+  "amd_relief_road__amd_science_city__driving": {
+   "km": 13.864,
+   "minutes": 15.6
+  },
   "amd_calico__amd_airport__driving": {
    "km": 7.784,
    "minutes": 14.5
@@ -624,6 +912,462 @@
   "amd_calico__amd_relief_road__driving": {
    "km": 3.569,
    "minutes": 4.4
+  },
+  "amd_calico__amd_sabarmati_stn__driving": {
+   "km": 8.104,
+   "minutes": 9.3
+  },
+  "amd_calico__amd_jama_masjid__driving": {
+   "km": 4.493,
+   "minutes": 6.4
+  },
+  "amd_calico__amd_rani_hajiro__driving": {
+   "km": 4.137,
+   "minutes": 5.5
+  },
+  "amd_calico__amd_hutheesing__driving": {
+   "km": 2.097,
+   "minutes": 2.7
+  },
+  "amd_calico__amd_akshardham__driving": {
+   "km": 24.132,
+   "minutes": 22.6
+  },
+  "amd_calico__amd_science_city__driving": {
+   "km": 13.855,
+   "minutes": 16.0
+  },
+  "amd_sabarmati_stn__amd_airport__driving": {
+   "km": 13.449,
+   "minutes": 20.7
+  },
+  "amd_sabarmati_stn__amd_kalupur__driving": {
+   "km": 8.436,
+   "minutes": 10.4
+  },
+  "amd_sabarmati_stn__amd_geeta_mandir__driving": {
+   "km": 10.068,
+   "minutes": 11.2
+  },
+  "amd_sabarmati_stn__amd_sabarmati_ashram__driving": {
+   "km": 2.778,
+   "minutes": 3.8
+  },
+  "amd_sabarmati_stn__amd_riverfront__driving": {
+   "km": 8.033,
+   "minutes": 9.7
+  },
+  "amd_sabarmati_stn__amd_adalaj__driving": {
+   "km": 13.937,
+   "minutes": 14.6
+  },
+  "amd_sabarmati_stn__amd_sidi_saiyyed__driving": {
+   "km": 7.919,
+   "minutes": 8.6
+  },
+  "amd_sabarmati_stn__amd_bhadra__driving": {
+   "km": 8.309,
+   "minutes": 9.8
+  },
+  "amd_sabarmati_stn__amd_manek_chowk__driving": {
+   "km": 8.047,
+   "minutes": 10.5
+  },
+  "amd_sabarmati_stn__amd_kankaria__driving": {
+   "km": 11.492,
+   "minutes": 12.7
+  },
+  "amd_sabarmati_stn__amd_law_garden__driving": {
+   "km": 7.517,
+   "minutes": 8.5
+  },
+  "amd_sabarmati_stn__amd_relief_road__driving": {
+   "km": 7.389,
+   "minutes": 9.2
+  },
+  "amd_sabarmati_stn__amd_calico__driving": {
+   "km": 6.222,
+   "minutes": 7.8
+  },
+  "amd_sabarmati_stn__amd_jama_masjid__driving": {
+   "km": 9.072,
+   "minutes": 10.5
+  },
+  "amd_sabarmati_stn__amd_rani_hajiro__driving": {
+   "km": 7.957,
+   "minutes": 10.2
+  },
+  "amd_sabarmati_stn__amd_hutheesing__driving": {
+   "km": 6.508,
+   "minutes": 7.8
+  },
+  "amd_sabarmati_stn__amd_akshardham__driving": {
+   "km": 24.21,
+   "minutes": 22.9
+  },
+  "amd_sabarmati_stn__amd_science_city__driving": {
+   "km": 12.488,
+   "minutes": 14.3
+  },
+  "amd_jama_masjid__amd_airport__driving": {
+   "km": 11.507,
+   "minutes": 18.5
+  },
+  "amd_jama_masjid__amd_kalupur__driving": {
+   "km": 2.14,
+   "minutes": 3.5
+  },
+  "amd_jama_masjid__amd_geeta_mandir__driving": {
+   "km": 1.862,
+   "minutes": 3.2
+  },
+  "amd_jama_masjid__amd_sabarmati_ashram__driving": {
+   "km": 6.847,
+   "minutes": 7.6
+  },
+  "amd_jama_masjid__amd_riverfront__driving": {
+   "km": 2.978,
+   "minutes": 4.9
+  },
+  "amd_jama_masjid__amd_adalaj__driving": {
+   "km": 20.572,
+   "minutes": 20.8
+  },
+  "amd_jama_masjid__amd_sidi_saiyyed__driving": {
+   "km": 0.985,
+   "minutes": 1.7
+  },
+  "amd_jama_masjid__amd_bhadra__driving": {
+   "km": 0.78,
+   "minutes": 2.6
+  },
+  "amd_jama_masjid__amd_manek_chowk__driving": {
+   "km": 0.434,
+   "minutes": 1.0
+  },
+  "amd_jama_masjid__amd_kankaria__driving": {
+   "km": 3.109,
+   "minutes": 4.6
+  },
+  "amd_jama_masjid__amd_law_garden__driving": {
+   "km": 3.599,
+   "minutes": 5.1
+  },
+  "amd_jama_masjid__amd_relief_road__driving": {
+   "km": 0.418,
+   "minutes": 1.0
+  },
+  "amd_jama_masjid__amd_calico__driving": {
+   "km": 4.28,
+   "minutes": 5.6
+  },
+  "amd_jama_masjid__amd_sabarmati_stn__driving": {
+   "km": 8.767,
+   "minutes": 10.0
+  },
+  "amd_jama_masjid__amd_rani_hajiro__driving": {
+   "km": 0.344,
+   "minutes": 0.7
+  },
+  "amd_jama_masjid__amd_hutheesing__driving": {
+   "km": 3.02,
+   "minutes": 4.3
+  },
+  "amd_jama_masjid__amd_akshardham__driving": {
+   "km": 27.855,
+   "minutes": 26.6
+  },
+  "amd_jama_masjid__amd_science_city__driving": {
+   "km": 14.054,
+   "minutes": 16.5
+  },
+  "amd_rani_hajiro__amd_airport__driving": {
+   "km": 12.328,
+   "minutes": 19.1
+  },
+  "amd_rani_hajiro__amd_kalupur__driving": {
+   "km": 1.677,
+   "minutes": 2.9
+  },
+  "amd_rani_hajiro__amd_geeta_mandir__driving": {
+   "km": 1.518,
+   "minutes": 2.6
+  },
+  "amd_rani_hajiro__amd_sabarmati_ashram__driving": {
+   "km": 7.36,
+   "minutes": 8.3
+  },
+  "amd_rani_hajiro__amd_riverfront__driving": {
+   "km": 3.491,
+   "minutes": 5.6
+  },
+  "amd_rani_hajiro__amd_adalaj__driving": {
+   "km": 21.085,
+   "minutes": 21.5
+  },
+  "amd_rani_hajiro__amd_sidi_saiyyed__driving": {
+   "km": 1.498,
+   "minutes": 2.4
+  },
+  "amd_rani_hajiro__amd_bhadra__driving": {
+   "km": 1.567,
+   "minutes": 3.3
+  },
+  "amd_rani_hajiro__amd_manek_chowk__driving": {
+   "km": 0.253,
+   "minutes": 0.6
+  },
+  "amd_rani_hajiro__amd_kankaria__driving": {
+   "km": 2.765,
+   "minutes": 3.9
+  },
+  "amd_rani_hajiro__amd_law_garden__driving": {
+   "km": 4.112,
+   "minutes": 5.8
+  },
+  "amd_rani_hajiro__amd_relief_road__driving": {
+   "km": 0.703,
+   "minutes": 1.5
+  },
+  "amd_rani_hajiro__amd_calico__driving": {
+   "km": 5.101,
+   "minutes": 6.2
+  },
+  "amd_rani_hajiro__amd_sabarmati_stn__driving": {
+   "km": 9.279,
+   "minutes": 10.7
+  },
+  "amd_rani_hajiro__amd_jama_masjid__driving": {
+   "km": 0.481,
+   "minutes": 1.3
+  },
+  "amd_rani_hajiro__amd_hutheesing__driving": {
+   "km": 3.841,
+   "minutes": 4.9
+  },
+  "amd_rani_hajiro__amd_akshardham__driving": {
+   "km": 28.676,
+   "minutes": 27.2
+  },
+  "amd_rani_hajiro__amd_science_city__driving": {
+   "km": 14.567,
+   "minutes": 17.2
+  },
+  "amd_hutheesing__amd_airport__driving": {
+   "km": 9.457,
+   "minutes": 15.6
+  },
+  "amd_hutheesing__amd_kalupur__driving": {
+   "km": 2.701,
+   "minutes": 3.6
+  },
+  "amd_hutheesing__amd_geeta_mandir__driving": {
+   "km": 4.923,
+   "minutes": 5.2
+  },
+  "amd_hutheesing__amd_sabarmati_ashram__driving": {
+   "km": 5.832,
+   "minutes": 6.0
+  },
+  "amd_hutheesing__amd_riverfront__driving": {
+   "km": 4.166,
+   "minutes": 5.7
+  },
+  "amd_hutheesing__amd_adalaj__driving": {
+   "km": 19.556,
+   "minutes": 19.3
+  },
+  "amd_hutheesing__amd_sidi_saiyyed__driving": {
+   "km": 1.873,
+   "minutes": 2.2
+  },
+  "amd_hutheesing__amd_bhadra__driving": {
+   "km": 2.262,
+   "minutes": 3.4
+  },
+  "amd_hutheesing__amd_manek_chowk__driving": {
+   "km": 2.312,
+   "minutes": 3.7
+  },
+  "amd_hutheesing__amd_kankaria__driving": {
+   "km": 5.39,
+   "minutes": 6.0
+  },
+  "amd_hutheesing__amd_law_garden__driving": {
+   "km": 4.548,
+   "minutes": 5.1
+  },
+  "amd_hutheesing__amd_relief_road__driving": {
+   "km": 1.654,
+   "minutes": 2.4
+  },
+  "amd_hutheesing__amd_calico__driving": {
+   "km": 2.23,
+   "minutes": 2.7
+  },
+  "amd_hutheesing__amd_sabarmati_stn__driving": {
+   "km": 7.751,
+   "minutes": 8.4
+  },
+  "amd_hutheesing__amd_jama_masjid__driving": {
+   "km": 2.578,
+   "minutes": 4.3
+  },
+  "amd_hutheesing__amd_rani_hajiro__driving": {
+   "km": 2.222,
+   "minutes": 3.4
+  },
+  "amd_hutheesing__amd_akshardham__driving": {
+   "km": 25.805,
+   "minutes": 23.8
+  },
+  "amd_hutheesing__amd_science_city__driving": {
+   "km": 13.038,
+   "minutes": 14.9
+  },
+  "amd_akshardham__amd_airport__driving": {
+   "km": 24.079,
+   "minutes": 28.1
+  },
+  "amd_akshardham__amd_kalupur__driving": {
+   "km": 29.27,
+   "minutes": 27.3
+  },
+  "amd_akshardham__amd_geeta_mandir__driving": {
+   "km": 31.492,
+   "minutes": 29.0
+  },
+  "amd_akshardham__amd_sabarmati_ashram__driving": {
+   "km": 25.953,
+   "minutes": 23.7
+  },
+  "amd_akshardham__amd_riverfront__driving": {
+   "km": 30.735,
+   "minutes": 29.5
+  },
+  "amd_akshardham__amd_adalaj__driving": {
+   "km": 15.387,
+   "minutes": 12.8
+  },
+  "amd_akshardham__amd_sidi_saiyyed__driving": {
+   "km": 28.441,
+   "minutes": 25.9
+  },
+  "amd_akshardham__amd_bhadra__driving": {
+   "km": 28.831,
+   "minutes": 27.1
+  },
+  "amd_akshardham__amd_manek_chowk__driving": {
+   "km": 28.881,
+   "minutes": 27.5
+  },
+  "amd_akshardham__amd_kankaria__driving": {
+   "km": 31.959,
+   "minutes": 29.7
+  },
+  "amd_akshardham__amd_law_garden__driving": {
+   "km": 30.692,
+   "minutes": 28.5
+  },
+  "amd_akshardham__amd_relief_road__driving": {
+   "km": 28.223,
+   "minutes": 26.1
+  },
+  "amd_akshardham__amd_calico__driving": {
+   "km": 25.198,
+   "minutes": 22.9
+  },
+  "amd_akshardham__amd_sabarmati_stn__driving": {
+   "km": 25.11,
+   "minutes": 23.5
+  },
+  "amd_akshardham__amd_jama_masjid__driving": {
+   "km": 29.147,
+   "minutes": 28.1
+  },
+  "amd_akshardham__amd_rani_hajiro__driving": {
+   "km": 28.791,
+   "minutes": 27.2
+  },
+  "amd_akshardham__amd_hutheesing__driving": {
+   "km": 26.75,
+   "minutes": 24.3
+  },
+  "amd_akshardham__amd_science_city__driving": {
+   "km": 28.771,
+   "minutes": 22.6
+  },
+  "amd_science_city__amd_airport__driving": {
+   "km": 22.724,
+   "minutes": 30.3
+  },
+  "amd_science_city__amd_kalupur__driving": {
+   "km": 16.79,
+   "minutes": 18.0
+  },
+  "amd_science_city__amd_geeta_mandir__driving": {
+   "km": 16.829,
+   "minutes": 18.2
+  },
+  "amd_science_city__amd_sabarmati_ashram__driving": {
+   "km": 14.584,
+   "minutes": 15.8
+  },
+  "amd_science_city__amd_riverfront__driving": {
+   "km": 14.794,
+   "minutes": 16.6
+  },
+  "amd_science_city__amd_adalaj__driving": {
+   "km": 20.14,
+   "minutes": 17.1
+  },
+  "amd_science_city__amd_sidi_saiyyed__driving": {
+   "km": 14.681,
+   "minutes": 15.6
+  },
+  "amd_science_city__amd_bhadra__driving": {
+   "km": 15.07,
+   "minutes": 16.8
+  },
+  "amd_science_city__amd_manek_chowk__driving": {
+   "km": 15.81,
+   "minutes": 17.9
+  },
+  "amd_science_city__amd_kankaria__driving": {
+   "km": 17.887,
+   "minutes": 19.6
+  },
+  "amd_science_city__amd_law_garden__driving": {
+   "km": 13.342,
+   "minutes": 14.0
+  },
+  "amd_science_city__amd_relief_road__driving": {
+   "km": 15.277,
+   "minutes": 16.3
+  },
+  "amd_science_city__amd_calico__driving": {
+   "km": 15.498,
+   "minutes": 17.4
+  },
+  "amd_science_city__amd_sabarmati_stn__driving": {
+   "km": 14.911,
+   "minutes": 16.6
+  },
+  "amd_science_city__amd_jama_masjid__driving": {
+   "km": 15.833,
+   "minutes": 17.5
+  },
+  "amd_science_city__amd_rani_hajiro__driving": {
+   "km": 15.719,
+   "minutes": 17.6
+  },
+  "amd_science_city__amd_hutheesing__driving": {
+   "km": 15.499,
+   "minutes": 16.2
+  },
+  "amd_science_city__amd_akshardham__driving": {
+   "km": 29.941,
+   "minutes": 23.0
   }
  }
 }

@@ -9,9 +9,9 @@
     "to": "05:00"
   },
   "auto": {
-    "baseFareInr": 25,
+    "baseFareInr": 30,
     "baseKm": 1.6,
-    "perKmInr": 15,
+    "perKmInr": 14,
     "night": {
       "from": "23:00",
       "to": "05:00",
@@ -19,64 +19,66 @@
     },
     "maxPassengers": 3,
     "estimated": true,
-    "confidence": "estimate",
+    "confidence": "official",
     "sourceIds": [
+      "dc-telangana-auto-2026",
+      "hansindia-telangana-auto",
       "smartjourney-city-estimates"
     ],
-    "note": "Telangana auto meter fare ~₹25 base; meters often not used — fares are negotiated."
+    "note": "Telangana GO (2026): ₹30 for the first 1.6 km, then ₹14/km; 1.5× night fare 23:00–05:00. Exact effective date unconfirmed and meters are still often not used, so fares stay labelled est."
   },
   "metro": {
     "activeTable": "2025",
     "slabs": [
       {
         "maxKm": 2,
-        "fareInr": 12,
-        "estimated": true
+        "fareInr": 11,
+        "estimated": false
       },
       {
         "maxKm": 4,
-        "fareInr": 18,
+        "fareInr": 17,
         "estimated": true
       },
       {
         "maxKm": 6,
-        "fareInr": 30,
+        "fareInr": 28,
         "estimated": true
       },
       {
         "maxKm": 9,
-        "fareInr": 40,
+        "fareInr": 37,
         "estimated": true
       },
       {
         "maxKm": 12,
-        "fareInr": 50,
+        "fareInr": 47,
         "estimated": true
       },
       {
         "maxKm": 15,
-        "fareInr": 55,
+        "fareInr": 51,
         "estimated": true
       },
       {
         "maxKm": 18,
-        "fareInr": 60,
+        "fareInr": 56,
         "estimated": true
       },
       {
         "maxKm": 21,
-        "fareInr": 66,
+        "fareInr": 61,
         "estimated": true
       },
       {
         "maxKm": 24,
-        "fareInr": 70,
+        "fareInr": 65,
         "estimated": true
       },
       {
         "maxKm": null,
-        "fareInr": 75,
-        "estimated": true
+        "fareInr": 69,
+        "estimated": false
       }
     ],
     "inVehicleKmh": 33,
@@ -92,9 +94,11 @@
     "estimated": true,
     "confidence": "reported",
     "sourceIds": [
+      "bizzbuzz-hmr-fare-2025",
+      "ltmetro-fare-chart-2025",
       "smartjourney-city-estimates"
     ],
-    "note": "Hyderabad Metro 2025 revised slabs (₹12–₹75, reported)."
+    "note": "Hyderabad Metro ₹11–₹69 after the 10% rollback effective 24 May 2025 (min and max official); intermediate slabs are estimates to verify against the L&T fare chart."
   },
   "bus": {
     "baseFareInr": 6,
@@ -109,15 +113,16 @@
     "estimated": true,
     "confidence": "estimate",
     "sourceIds": [
-      "smartjourney-city-estimates"
+      "smartjourney-city-estimates",
+      "newsonair-mahalakshmi"
     ],
-    "note": "City bus fare estimate; no primary source."
+    "note": "City bus fare estimate; no primary source. Mahalakshmi scheme: free travel for women, girls and transgender persons resident in Telangana on non-AC city buses (not applied)."
   },
   "airportBus": {
     "name": "Pushpak (TGSRTC airport bus)",
     "perKmInr": 8,
-    "minInr": 150,
-    "maxInr": 350,
+    "minInr": 100,
+    "maxInr": 300,
     "freeFlowKmh": 40,
     "waitMinDay": 15,
     "waitMinNight": 25,
@@ -125,11 +130,12 @@
     "defaultLastMileKm": 3,
     "dropPoints": {},
     "estimated": true,
-    "confidence": "estimate",
+    "confidence": "official",
     "sourceIds": [
+      "siasat-pushpak-cut",
       "smartjourney-city-estimates"
     ],
-    "note": "Airport bus fare estimate; verify locally."
+    "note": "TGSRTC Pushpak AC airport fares after the cuts: e.g. Gachibowli ₹150, Lingampally ₹200, Mehdipatnam (night) ₹300. Per-km rate is an estimate."
   },
   "cab": {
     "vehicle": "sedan",
@@ -303,6 +309,42 @@
       "title": "Fare estimates compiled from published city fare notices and news reports (approximate; verify locally)",
       "publisher": "SmartJourney team",
       "url": null
+    },
+    {
+      "id": "dc-telangana-auto-2026",
+      "title": "Telangana govt increases auto-rickshaw fares",
+      "publisher": "Deccan Chronicle",
+      "url": "https://www.deccanchronicle.com/southern-states/telangana/telangana-govt-increases-auto-rickshaw-fares-1992525"
+    },
+    {
+      "id": "hansindia-telangana-auto",
+      "title": "Telangana autos get long-awaited fare hike",
+      "publisher": "The Hans India",
+      "url": "https://www.thehansindia.com/news/cities/hyderabad/telangana-autos-get-long-awaited-fare-hike-1128165"
+    },
+    {
+      "id": "bizzbuzz-hmr-fare-2025",
+      "title": "Hyderabad Metro updates fares: new rates between Rs 11 and Rs 69 from May 24",
+      "publisher": "BizzBuzz",
+      "url": "https://www.bizzbuzz.news/national/hyderabad-metro-updates-fares-new-rates-between-11-and-69-start-may-24-1362902"
+    },
+    {
+      "id": "ltmetro-fare-chart-2025",
+      "title": "Hyderabad Metro Rail revised fare chart",
+      "publisher": "L&T Metro Rail (Hyderabad)",
+      "url": "https://ltmetro.com/wp-content/uploads/2025/05/Hyderabad-Metro-Rail-Revised-Fare-Chart-Final.pdf"
+    },
+    {
+      "id": "siasat-pushpak-cut",
+      "title": "Pushpak AC bus fares to Hyderabad airport cut by up to 40 pc",
+      "publisher": "Siasat",
+      "url": "https://www.siasat.com/pushpak-ac-bus-fares-to-hyderabad-airport-cut-by-up-to-40-pc-3553627/"
+    },
+    {
+      "id": "newsonair-mahalakshmi",
+      "title": "TGSRTC announces Mahalakshmi free bus travel scheme",
+      "publisher": "News On AIR",
+      "url": "https://www.newsonair.gov.in/tgsrtc-announces-mahalakshmi-free-bus-travel-scheme-saved-travel-costs-of-women-across-state/"
     }
   ]
 }

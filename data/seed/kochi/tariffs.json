@@ -19,11 +19,12 @@
     },
     "maxPassengers": 3,
     "estimated": true,
-    "confidence": "reported",
+    "confidence": "official",
     "sourceIds": [
+      "keralacm-cabinet-2022",
       "smartjourney-city-estimates"
     ],
-    "note": "Kerala auto fare (2022 revision) reported at ₹30 for 1.5 km and ₹15/km; meters often not used."
+    "note": "Kerala auto fare (Cabinet decision, effective 1 May 2022): ₹30 for the first 1.5 km, then ₹15/km. The 1.5× night charge from 22:00 is unverified; meters often not used."
   },
   "metro": {
     "activeTable": "none",
@@ -47,12 +48,13 @@
     "estimated": true,
     "confidence": "reported",
     "sourceIds": [
+      "indiametroroute-kochi",
       "smartjourney-city-estimates"
     ],
-    "note": "No metro stations are seeded for this city, so metro is never offered."
+    "note": "No metro stations are seeded for this city, so metro is never offered. Kochi Metro operates at ₹10–₹60 (reported), but stations must be seeded before it can be offered."
   },
   "bus": {
-    "baseFareInr": 6,
+    "baseFareInr": 10,
     "baseKm": 2,
     "perKmInr": 1.5,
     "capInr": 30,
@@ -62,11 +64,12 @@
     "waitMinNight": 20,
     "nightPenalty": 0.5,
     "estimated": true,
-    "confidence": "estimate",
+    "confidence": "official",
     "sourceIds": [
+      "onmanorama-kerala-fare-2022",
       "smartjourney-city-estimates"
     ],
-    "note": "City bus fare estimate; no primary source."
+    "note": "Kerala bus minimum fare ₹10 (official, 1 May 2022); per-km step and cap are estimates."
   },
   "airportBus": {
     "name": "KSRTC airport bus",
@@ -258,6 +261,24 @@
       "title": "Fare estimates compiled from published city fare notices and news reports (approximate; verify locally)",
       "publisher": "SmartJourney team",
       "url": null
+    },
+    {
+      "id": "keralacm-cabinet-2022",
+      "title": "Cabinet decisions 20-04-2022 (auto and bus fare revision)",
+      "publisher": "Kerala Chief Minister's Office",
+      "url": "https://keralacm.gov.in/?p=2059"
+    },
+    {
+      "id": "onmanorama-kerala-fare-2022",
+      "title": "Rs 10, Rs 30 minimum fare for bus, auto: Cabinet gives nod for hike",
+      "publisher": "Onmanorama",
+      "url": "https://www.onmanorama.com/news/kerala/2022/04/20/rs-10-rs-30-minimum-fare-for-bus-auto-cabinet-gives-nod-for-hike.html"
+    },
+    {
+      "id": "indiametroroute-kochi",
+      "title": "Kochi Metro fare",
+      "publisher": "IndiaMetroRoute",
+      "url": "https://indiametroroute.com/kochi-metro-fare"
     }
   ]
 }

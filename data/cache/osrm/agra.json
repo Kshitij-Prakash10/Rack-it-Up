@@ -57,6 +57,26 @@
    "km": 7.299,
    "minutes": 12.5
   },
+  "agr_cantt__agr_fort_stn__driving": {
+   "km": 4.486,
+   "minutes": 6.6
+  },
+  "agr_cantt__agr_isbt__driving": {
+   "km": 10.597,
+   "minutes": 10.5
+  },
+  "agr_cantt__agr_mariam__driving": {
+   "km": 10.304,
+   "minutes": 13.3
+  },
+  "agr_cantt__agr_panchhi__driving": {
+   "km": 2.535,
+   "minutes": 3.9
+  },
+  "agr_cantt__agr_deviram__driving": {
+   "km": 2.398,
+   "minutes": 3.4
+  },
   "agr_taj__agr_cantt__driving": {
    "km": 7.182,
    "minutes": 12.8
@@ -112,6 +132,26 @@
   "agr_taj__agr_taj_nature_walk__driving": {
    "km": 0.984,
    "minutes": 4.7
+  },
+  "agr_taj__agr_fort_stn__driving": {
+   "km": 4.763,
+   "minutes": 8.6
+  },
+  "agr_taj__agr_isbt__driving": {
+   "km": 12.006,
+   "minutes": 13.9
+  },
+  "agr_taj__agr_mariam__driving": {
+   "km": 15.707,
+   "minutes": 17.3
+  },
+  "agr_taj__agr_panchhi__driving": {
+   "km": 4.495,
+   "minutes": 8.4
+  },
+  "agr_taj__agr_deviram__driving": {
+   "km": 4.897,
+   "minutes": 8.7
   },
   "agr_taj_ganj__agr_cantt__driving": {
    "km": 6.442,
@@ -169,6 +209,26 @@
    "km": 1.146,
    "minutes": 3.6
   },
+  "agr_taj_ganj__agr_fort_stn__driving": {
+   "km": 4.024,
+   "minutes": 6.4
+  },
+  "agr_taj_ganj__agr_isbt__driving": {
+   "km": 11.267,
+   "minutes": 11.7
+  },
+  "agr_taj_ganj__agr_mariam__driving": {
+   "km": 14.968,
+   "minutes": 15.2
+  },
+  "agr_taj_ganj__agr_panchhi__driving": {
+   "km": 3.756,
+   "minutes": 6.2
+  },
+  "agr_taj_ganj__agr_deviram__driving": {
+   "km": 4.158,
+   "minutes": 6.5
+  },
   "agr_fort__agr_cantt__driving": {
    "km": 4.778,
    "minutes": 7.0
@@ -224,6 +284,26 @@
   "agr_fort__agr_taj_nature_walk__driving": {
    "km": 3.978,
    "minutes": 7.6
+  },
+  "agr_fort__agr_fort_stn__driving": {
+   "km": 1.193,
+   "minutes": 2.3
+  },
+  "agr_fort__agr_isbt__driving": {
+   "km": 9.501,
+   "minutes": 8.7
+  },
+  "agr_fort__agr_mariam__driving": {
+   "km": 13.201,
+   "minutes": 12.1
+  },
+  "agr_fort__agr_panchhi__driving": {
+   "km": 2.849,
+   "minutes": 3.4
+  },
+  "agr_fort__agr_deviram__driving": {
+   "km": 2.739,
+   "minutes": 2.9
   },
   "agr_mehtab_bagh__agr_cantt__driving": {
    "km": 10.167,
@@ -281,6 +361,26 @@
    "km": 8.77,
    "minutes": 16.4
   },
+  "agr_mehtab_bagh__agr_fort_stn__driving": {
+   "km": 4.428,
+   "minutes": 10.8
+  },
+  "agr_mehtab_bagh__agr_isbt__driving": {
+   "km": 9.546,
+   "minutes": 13.0
+  },
+  "agr_mehtab_bagh__agr_mariam__driving": {
+   "km": 13.247,
+   "minutes": 16.5
+  },
+  "agr_mehtab_bagh__agr_panchhi__driving": {
+   "km": 8.257,
+   "minutes": 12.8
+  },
+  "agr_mehtab_bagh__agr_deviram__driving": {
+   "km": 8.127,
+   "minutes": 12.6
+  },
   "agr_itimad__agr_cantt__driving": {
    "km": 8.389,
    "minutes": 11.2
@@ -336,6 +436,26 @@
   "agr_itimad__agr_taj_nature_walk__driving": {
    "km": 6.992,
    "minutes": 11.0
+  },
+  "agr_itimad__agr_fort_stn__driving": {
+   "km": 3.34,
+   "minutes": 5.4
+  },
+  "agr_itimad__agr_isbt__driving": {
+   "km": 7.768,
+   "minutes": 7.6
+  },
+  "agr_itimad__agr_mariam__driving": {
+   "km": 11.469,
+   "minutes": 11.1
+  },
+  "agr_itimad__agr_panchhi__driving": {
+   "km": 6.479,
+   "minutes": 7.4
+  },
+  "agr_itimad__agr_deviram__driving": {
+   "km": 6.35,
+   "minutes": 7.2
   },
   "agr_kinari__agr_cantt__driving": {
    "km": 4.677,
@@ -393,6 +513,26 @@
    "km": 5.209,
    "minutes": 9.9
   },
+  "agr_kinari__agr_fort_stn__driving": {
+   "km": 1.038,
+   "minutes": 2.7
+  },
+  "agr_kinari__agr_isbt__driving": {
+   "km": 7.769,
+   "minutes": 8.6
+  },
+  "agr_kinari__agr_mariam__driving": {
+   "km": 11.47,
+   "minutes": 12.1
+  },
+  "agr_kinari__agr_panchhi__driving": {
+   "km": 3.227,
+   "minutes": 4.0
+  },
+  "agr_kinari__agr_deviram__driving": {
+   "km": 2.638,
+   "minutes": 3.4
+  },
   "agr_sadar__agr_cantt__driving": {
    "km": 2.753,
    "minutes": 5.0
@@ -448,6 +588,26 @@
   "agr_sadar__agr_taj_nature_walk__driving": {
    "km": 5.135,
    "minutes": 9.7
+  },
+  "agr_sadar__agr_fort_stn__driving": {
+   "km": 3.459,
+   "minutes": 4.8
+  },
+  "agr_sadar__agr_isbt__driving": {
+   "km": 9.571,
+   "minutes": 8.6
+  },
+  "agr_sadar__agr_mariam__driving": {
+   "km": 13.271,
+   "minutes": 12.0
+  },
+  "agr_sadar__agr_panchhi__driving": {
+   "km": 0.139,
+   "minutes": 0.4
+  },
+  "agr_sadar__agr_deviram__driving": {
+   "km": 1.135,
+   "minutes": 1.4
   },
   "agr_sikandra__agr_cantt__driving": {
    "km": 14.173,
@@ -505,6 +665,26 @@
    "km": 15.461,
    "minutes": 18.1
   },
+  "agr_sikandra__agr_fort_stn__driving": {
+   "km": 10.377,
+   "minutes": 11.5
+  },
+  "agr_sikandra__agr_isbt__driving": {
+   "km": 3.679,
+   "minutes": 5.3
+  },
+  "agr_sikandra__agr_mariam__driving": {
+   "km": 5.121,
+   "minutes": 6.8
+  },
+  "agr_sikandra__agr_panchhi__driving": {
+   "km": 12.723,
+   "minutes": 11.3
+  },
+  "agr_sikandra__agr_deviram__driving": {
+   "km": 12.134,
+   "minutes": 10.7
+  },
   "agr_fatehpur__agr_cantt__driving": {
    "km": 39.982,
    "minutes": 36.1
@@ -560,6 +740,26 @@
   "agr_fatehpur__agr_taj_nature_walk__driving": {
    "km": 44.404,
    "minutes": 42.5
+  },
+  "agr_fatehpur__agr_fort_stn__driving": {
+   "km": 40.061,
+   "minutes": 35.4
+  },
+  "agr_fatehpur__agr_isbt__driving": {
+   "km": 42.527,
+   "minutes": 37.9
+  },
+  "agr_fatehpur__agr_mariam__driving": {
+   "km": 40.26,
+   "minutes": 36.8
+  },
+  "agr_fatehpur__agr_panchhi__driving": {
+   "km": 40.83,
+   "minutes": 34.6
+  },
+  "agr_fatehpur__agr_deviram__driving": {
+   "km": 40.241,
+   "minutes": 34.0
   },
   "agr_airport__agr_cantt__driving": {
    "km": 8.667,
@@ -617,6 +817,26 @@
    "km": 13.088,
    "minutes": 24.4
   },
+  "agr_airport__agr_fort_stn__driving": {
+   "km": 8.746,
+   "minutes": 17.4
+  },
+  "agr_airport__agr_isbt__driving": {
+   "km": 12.964,
+   "minutes": 20.1
+  },
+  "agr_airport__agr_mariam__driving": {
+   "km": 12.034,
+   "minutes": 20.7
+  },
+  "agr_airport__agr_panchhi__driving": {
+   "km": 9.514,
+   "minutes": 16.5
+  },
+  "agr_airport__agr_deviram__driving": {
+   "km": 8.925,
+   "minutes": 15.9
+  },
   "agr_idgah__agr_cantt__driving": {
    "km": 2.005,
    "minutes": 3.8
@@ -672,6 +892,26 @@
   "agr_idgah__agr_taj_nature_walk__driving": {
    "km": 6.883,
    "minutes": 11.1
+  },
+  "agr_idgah__agr_fort_stn__driving": {
+   "km": 3.544,
+   "minutes": 4.9
+  },
+  "agr_idgah__agr_isbt__driving": {
+   "km": 9.655,
+   "minutes": 8.7
+  },
+  "agr_idgah__agr_mariam__driving": {
+   "km": 8.829,
+   "minutes": 10.3
+  },
+  "agr_idgah__agr_panchhi__driving": {
+   "km": 2.638,
+   "minutes": 2.7
+  },
+  "agr_idgah__agr_deviram__driving": {
+   "km": 1.835,
+   "minutes": 2.1
   },
   "agr_chini_ka_rauza__agr_cantt__driving": {
    "km": 12.378,
@@ -729,6 +969,26 @@
    "km": 9.053,
    "minutes": 13.0
   },
+  "agr_chini_ka_rauza__agr_fort_stn__driving": {
+   "km": 5.401,
+   "minutes": 7.4
+  },
+  "agr_chini_ka_rauza__agr_isbt__driving": {
+   "km": 7.211,
+   "minutes": 6.9
+  },
+  "agr_chini_ka_rauza__agr_mariam__driving": {
+   "km": 10.912,
+   "minutes": 10.4
+  },
+  "agr_chini_ka_rauza__agr_panchhi__driving": {
+   "km": 10.928,
+   "minutes": 9.2
+  },
+  "agr_chini_ka_rauza__agr_deviram__driving": {
+   "km": 10.339,
+   "minutes": 8.6
+  },
   "agr_ram_bagh__agr_cantt__driving": {
    "km": 12.033,
    "minutes": 11.7
@@ -785,6 +1045,26 @@
    "km": 8.707,
    "minutes": 12.1
   },
+  "agr_ram_bagh__agr_fort_stn__driving": {
+   "km": 5.055,
+   "minutes": 6.5
+  },
+  "agr_ram_bagh__agr_isbt__driving": {
+   "km": 6.865,
+   "minutes": 6.0
+  },
+  "agr_ram_bagh__agr_mariam__driving": {
+   "km": 10.566,
+   "minutes": 9.4
+  },
+  "agr_ram_bagh__agr_panchhi__driving": {
+   "km": 10.582,
+   "minutes": 8.2
+  },
+  "agr_ram_bagh__agr_deviram__driving": {
+   "km": 9.993,
+   "minutes": 7.6
+  },
   "agr_taj_nature_walk__agr_cantt__driving": {
    "km": 7.778,
    "minutes": 13.7
@@ -840,6 +1120,406 @@
   "agr_taj_nature_walk__agr_ram_bagh__driving": {
    "km": 8.17,
    "minutes": 11.3
+  },
+  "agr_taj_nature_walk__agr_fort_stn__driving": {
+   "km": 5.108,
+   "minutes": 9.6
+  },
+  "agr_taj_nature_walk__agr_isbt__driving": {
+   "km": 12.352,
+   "minutes": 14.9
+  },
+  "agr_taj_nature_walk__agr_mariam__driving": {
+   "km": 16.052,
+   "minutes": 18.4
+  },
+  "agr_taj_nature_walk__agr_panchhi__driving": {
+   "km": 5.092,
+   "minutes": 9.3
+  },
+  "agr_taj_nature_walk__agr_deviram__driving": {
+   "km": 5.494,
+   "minutes": 9.6
+  },
+  "agr_fort_stn__agr_cantt__driving": {
+   "km": 4.952,
+   "minutes": 7.9
+  },
+  "agr_fort_stn__agr_taj__driving": {
+   "km": 4.703,
+   "minutes": 8.5
+  },
+  "agr_fort_stn__agr_taj_ganj__driving": {
+   "km": 3.964,
+   "minutes": 6.4
+  },
+  "agr_fort_stn__agr_fort__driving": {
+   "km": 1.071,
+   "minutes": 2.1
+  },
+  "agr_fort_stn__agr_mehtab_bagh__driving": {
+   "km": 5.016,
+   "minutes": 9.9
+  },
+  "agr_fort_stn__agr_itimad__driving": {
+   "km": 3.241,
+   "minutes": 4.9
+  },
+  "agr_fort_stn__agr_kinari__driving": {
+   "km": 1.038,
+   "minutes": 2.7
+  },
+  "agr_fort_stn__agr_sadar__driving": {
+   "km": 3.57,
+   "minutes": 4.7
+  },
+  "agr_fort_stn__agr_sikandra__driving": {
+   "km": 10.927,
+   "minutes": 11.8
+  },
+  "agr_fort_stn__agr_fatehpur__driving": {
+   "km": 39.441,
+   "minutes": 35.3
+  },
+  "agr_fort_stn__agr_airport__driving": {
+   "km": 8.898,
+   "minutes": 17.9
+  },
+  "agr_fort_stn__agr_idgah__driving": {
+   "km": 3.592,
+   "minutes": 4.8
+  },
+  "agr_fort_stn__agr_chini_ka_rauza__driving": {
+   "km": 4.544,
+   "minutes": 6.5
+  },
+  "agr_fort_stn__agr_ram_bagh__driving": {
+   "km": 4.418,
+   "minutes": 5.3
+  },
+  "agr_fort_stn__agr_taj_nature_walk__driving": {
+   "km": 5.049,
+   "minutes": 9.6
+  },
+  "agr_fort_stn__agr_isbt__driving": {
+   "km": 7.268,
+   "minutes": 8.7
+  },
+  "agr_fort_stn__agr_mariam__driving": {
+   "km": 10.969,
+   "minutes": 12.1
+  },
+  "agr_fort_stn__agr_panchhi__driving": {
+   "km": 3.501,
+   "minutes": 4.5
+  },
+  "agr_fort_stn__agr_deviram__driving": {
+   "km": 2.912,
+   "minutes": 3.9
+  },
+  "agr_isbt__agr_cantt__driving": {
+   "km": 9.707,
+   "minutes": 12.8
+  },
+  "agr_isbt__agr_taj__driving": {
+   "km": 12.126,
+   "minutes": 15.2
+  },
+  "agr_isbt__agr_taj_ganj__driving": {
+   "km": 11.387,
+   "minutes": 13.1
+  },
+  "agr_isbt__agr_fort__driving": {
+   "km": 7.601,
+   "minutes": 9.6
+  },
+  "agr_isbt__agr_mehtab_bagh__driving": {
+   "km": 9.665,
+   "minutes": 14.0
+  },
+  "agr_isbt__agr_itimad__driving": {
+   "km": 8.314,
+   "minutes": 8.7
+  },
+  "agr_isbt__agr_kinari__driving": {
+   "km": 6.898,
+   "minutes": 9.2
+  },
+  "agr_isbt__agr_sadar__driving": {
+   "km": 8.325,
+   "minutes": 9.5
+  },
+  "agr_isbt__agr_sikandra__driving": {
+   "km": 4.258,
+   "minutes": 5.5
+  },
+  "agr_isbt__agr_fatehpur__driving": {
+   "km": 41.695,
+   "minutes": 37.1
+  },
+  "agr_isbt__agr_airport__driving": {
+   "km": 10.367,
+   "minutes": 20.7
+  },
+  "agr_isbt__agr_idgah__driving": {
+   "km": 6.673,
+   "minutes": 9.6
+  },
+  "agr_isbt__agr_chini_ka_rauza__driving": {
+   "km": 9.512,
+   "minutes": 10.4
+  },
+  "agr_isbt__agr_ram_bagh__driving": {
+   "km": 6.349,
+   "minutes": 6.4
+  },
+  "agr_isbt__agr_taj_nature_walk__driving": {
+   "km": 12.472,
+   "minutes": 16.4
+  },
+  "agr_isbt__agr_fort_stn__driving": {
+   "km": 5.91,
+   "minutes": 9.6
+  },
+  "agr_isbt__agr_mariam__driving": {
+   "km": 4.3,
+   "minutes": 5.8
+  },
+  "agr_isbt__agr_panchhi__driving": {
+   "km": 8.256,
+   "minutes": 9.3
+  },
+  "agr_isbt__agr_deviram__driving": {
+   "km": 7.667,
+   "minutes": 8.7
+  },
+  "agr_mariam__agr_cantt__driving": {
+   "km": 13.429,
+   "minutes": 16.7
+  },
+  "agr_mariam__agr_taj__driving": {
+   "km": 18.427,
+   "minutes": 20.8
+  },
+  "agr_mariam__agr_taj_ganj__driving": {
+   "km": 17.688,
+   "minutes": 18.7
+  },
+  "agr_mariam__agr_fort__driving": {
+   "km": 15.38,
+   "minutes": 15.5
+  },
+  "agr_mariam__agr_mehtab_bagh__driving": {
+   "km": 15.965,
+   "minutes": 19.5
+  },
+  "agr_mariam__agr_itimad__driving": {
+   "km": 14.604,
+   "minutes": 14.2
+  },
+  "agr_mariam__agr_kinari__driving": {
+   "km": 14.677,
+   "minutes": 15.0
+  },
+  "agr_mariam__agr_sadar__driving": {
+   "km": 16.103,
+   "minutes": 15.4
+  },
+  "agr_mariam__agr_sikandra__driving": {
+   "km": 4.682,
+   "minutes": 7.6
+  },
+  "agr_mariam__agr_fatehpur__driving": {
+   "km": 40.721,
+   "minutes": 36.3
+  },
+  "agr_mariam__agr_airport__driving": {
+   "km": 14.68,
+   "minutes": 23.8
+  },
+  "agr_mariam__agr_idgah__driving": {
+   "km": 11.461,
+   "minutes": 13.1
+  },
+  "agr_mariam__agr_chini_ka_rauza__driving": {
+   "km": 15.803,
+   "minutes": 15.9
+  },
+  "agr_mariam__agr_ram_bagh__driving": {
+   "km": 12.639,
+   "minutes": 11.8
+  },
+  "agr_mariam__agr_taj_nature_walk__driving": {
+   "km": 18.773,
+   "minutes": 21.9
+  },
+  "agr_mariam__agr_fort_stn__driving": {
+   "km": 13.689,
+   "minutes": 15.4
+  },
+  "agr_mariam__agr_isbt__driving": {
+   "km": 6.99,
+   "minutes": 9.2
+  },
+  "agr_mariam__agr_panchhi__driving": {
+   "km": 16.035,
+   "minutes": 15.1
+  },
+  "agr_mariam__agr_deviram__driving": {
+   "km": 15.446,
+   "minutes": 14.5
+  },
+  "agr_panchhi__agr_cantt__driving": {
+   "km": 2.82,
+   "minutes": 4.7
+  },
+  "agr_panchhi__agr_taj__driving": {
+   "km": 5.124,
+   "minutes": 9.0
+  },
+  "agr_panchhi__agr_taj_ganj__driving": {
+   "km": 4.611,
+   "minutes": 6.9
+  },
+  "agr_panchhi__agr_fort__driving": {
+   "km": 3.234,
+   "minutes": 3.4
+  },
+  "agr_panchhi__agr_mehtab_bagh__driving": {
+   "km": 7.862,
+   "minutes": 11.9
+  },
+  "agr_panchhi__agr_itimad__driving": {
+   "km": 6.087,
+   "minutes": 6.9
+  },
+  "agr_panchhi__agr_kinari__driving": {
+   "km": 3.258,
+   "minutes": 3.9
+  },
+  "agr_panchhi__agr_sadar__driving": {
+   "km": 0.738,
+   "minutes": 1.1
+  },
+  "agr_panchhi__agr_sikandra__driving": {
+   "km": 13.175,
+   "minutes": 11.3
+  },
+  "agr_panchhi__agr_fatehpur__driving": {
+   "km": 39.966,
+   "minutes": 33.9
+  },
+  "agr_panchhi__agr_airport__driving": {
+   "km": 9.424,
+   "minutes": 16.5
+  },
+  "agr_panchhi__agr_idgah__driving": {
+   "km": 2.58,
+   "minutes": 2.7
+  },
+  "agr_panchhi__agr_chini_ka_rauza__driving": {
+   "km": 7.389,
+   "minutes": 8.5
+  },
+  "agr_panchhi__agr_ram_bagh__driving": {
+   "km": 7.264,
+   "minutes": 7.3
+  },
+  "agr_panchhi__agr_taj_nature_walk__driving": {
+   "km": 5.628,
+   "minutes": 10.0
+  },
+  "agr_panchhi__agr_fort_stn__driving": {
+   "km": 3.405,
+   "minutes": 4.4
+  },
+  "agr_panchhi__agr_isbt__driving": {
+   "km": 9.516,
+   "minutes": 8.2
+  },
+  "agr_panchhi__agr_mariam__driving": {
+   "km": 13.217,
+   "minutes": 11.6
+  },
+  "agr_panchhi__agr_deviram__driving": {
+   "km": 1.08,
+   "minutes": 1.0
+  },
+  "agr_deviram__agr_cantt__driving": {
+   "km": 2.883,
+   "minutes": 4.8
+  },
+  "agr_deviram__agr_taj__driving": {
+   "km": 5.253,
+   "minutes": 8.4
+  },
+  "agr_deviram__agr_taj_ganj__driving": {
+   "km": 4.514,
+   "minutes": 6.3
+  },
+  "agr_deviram__agr_fort__driving": {
+   "km": 2.154,
+   "minutes": 2.3
+  },
+  "agr_deviram__agr_mehtab_bagh__driving": {
+   "km": 6.782,
+   "minutes": 10.9
+  },
+  "agr_deviram__agr_itimad__driving": {
+   "km": 5.007,
+   "minutes": 5.9
+  },
+  "agr_deviram__agr_kinari__driving": {
+   "km": 2.178,
+   "minutes": 2.8
+  },
+  "agr_deviram__agr_sadar__driving": {
+   "km": 1.257,
+   "minutes": 1.5
+  },
+  "agr_deviram__agr_sikandra__driving": {
+   "km": 12.095,
+   "minutes": 10.2
+  },
+  "agr_deviram__agr_fatehpur__driving": {
+   "km": 38.886,
+   "minutes": 32.9
+  },
+  "agr_deviram__agr_airport__driving": {
+   "km": 8.344,
+   "minutes": 15.5
+  },
+  "agr_deviram__agr_idgah__driving": {
+   "km": 1.5,
+   "minutes": 1.7
+  },
+  "agr_deviram__agr_chini_ka_rauza__driving": {
+   "km": 6.309,
+   "minutes": 7.5
+  },
+  "agr_deviram__agr_ram_bagh__driving": {
+   "km": 6.184,
+   "minutes": 6.3
+  },
+  "agr_deviram__agr_taj_nature_walk__driving": {
+   "km": 5.599,
+   "minutes": 9.6
+  },
+  "agr_deviram__agr_fort_stn__driving": {
+   "km": 2.325,
+   "minutes": 3.3
+  },
+  "agr_deviram__agr_isbt__driving": {
+   "km": 8.436,
+   "minutes": 7.1
+  },
+  "agr_deviram__agr_mariam__driving": {
+   "km": 12.137,
+   "minutes": 10.6
+  },
+  "agr_deviram__agr_panchhi__driving": {
+   "km": 1.188,
+   "minutes": 1.3
   }
  }
 }

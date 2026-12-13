@@ -8,5 +8,8 @@
   {"id": "ixc_sector_22_pl1", "landmarkId": "ixc_sector_22", "name": "Budget hotel, Sector 22", "kind": "stay", "interests": [], "costInr": 1000, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
   {"id": "ixc_sector_22_pl2", "landmarkId": "ixc_sector_22", "name": "Chole bhature in Sector 22", "kind": "food", "interests": ["food", "street_food"], "costInr": 150, "costEstimated": true, "durationMin": 45, "bestSlots": ["morning_peak", "midday"]},
   {"id": "ixc_elante_pl", "landmarkId": "ixc_elante", "name": "Elante Mall", "kind": "visit", "interests": ["shopping"], "costInr": 0, "costEstimated": false, "durationMin": 90, "bestSlots": ["midday", "evening_peak"]},
-  {"id": "ixc_pinjore_pl", "landmarkId": "ixc_pinjore", "name": "Pinjore (Yadavindra) Gardens", "kind": "visit", "interests": ["history", "nature"], "costInr": 30, "costEstimated": true, "durationMin": 90, "bestSlots": ["midday", "evening_peak"]}
+  {"id": "ixc_pinjore_pl", "landmarkId": "ixc_pinjore", "name": "Pinjore (Yadavindra) Gardens", "kind": "visit", "interests": ["history", "nature"], "costInr": 30, "costEstimated": true, "durationMin": 90, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "ixc_museum_pl", "landmarkId": "ixc_museum", "name": "Government Museum & Art Gallery", "kind": "visit", "interests": ["history", "culture"], "costInr": 30, "costEstimated": false, "durationMin": 90, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "ixc_le_corbusier_pl", "landmarkId": "ixc_le_corbusier", "name": "Le Corbusier Centre", "kind": "visit", "interests": ["history", "culture"], "costInr": 10, "costEstimated": true, "durationMin": 45, "bestSlots": ["midday"]},
+  {"id": "ixc_pal_dhaba_pl", "landmarkId": "ixc_pal_dhaba", "name": "Butter chicken at Pal Dhaba", "kind": "food", "interests": ["food"], "costInr": 400, "costEstimated": true, "durationMin": 60, "bestSlots": ["night"]}
 ]

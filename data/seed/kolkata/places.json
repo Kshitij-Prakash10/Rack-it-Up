@@ -1,6 +1,6 @@
 [
   {"id": "ccu_pl_sudder_stay", "landmarkId": "ccu_sudder", "name": "Budget guesthouse, Sudder Street", "kind": "stay", "interests": [], "costInr": 800, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
-  {"id": "ccu_pl_victoria", "landmarkId": "ccu_victoria", "name": "Victoria Memorial", "kind": "visit", "interests": ["history", "culture"], "costInr": 30, "costEstimated": true, "durationMin": 120, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "ccu_pl_victoria", "landmarkId": "ccu_victoria", "name": "Victoria Memorial", "kind": "visit", "interests": ["history", "culture"], "costInr": 50, "costEstimated": true, "durationMin": 120, "bestSlots": ["morning_peak", "midday"]},
   {"id": "ccu_pl_maidan", "landmarkId": "ccu_victoria", "name": "Maidan & Victoria gardens at sunset", "kind": "visit", "interests": ["nature"], "costInr": 0, "costEstimated": false, "durationMin": 60, "bestSlots": ["evening_peak"]},
   {"id": "ccu_pl_park_street", "landmarkId": "ccu_park_street", "name": "Dinner on Park Street", "kind": "food", "interests": ["food", "nightlife"], "costInr": 600, "costEstimated": true, "durationMin": 75, "bestSlots": ["night"]},
   {"id": "ccu_pl_flurys", "landmarkId": "ccu_park_street", "name": "Breakfast at a Park Street tearoom", "kind": "food", "interests": ["food", "cafes"], "costInr": 350, "costEstimated": true, "durationMin": 45, "bestSlots": ["morning_peak"]},
@@ -18,5 +18,8 @@
   {"id": "ccu_marble_palace_pl", "landmarkId": "ccu_marble_palace", "name": "Marble Palace", "kind": "visit", "interests": ["history"], "costInr": 0, "costEstimated": false, "durationMin": 60, "bestSlots": ["morning_peak", "midday"]},
   {"id": "ccu_jorasanko_pl", "landmarkId": "ccu_jorasanko", "name": "Jorasanko Thakur Bari (Tagore's house)", "kind": "visit", "interests": ["history", "culture"], "costInr": 50, "costEstimated": true, "durationMin": 75, "bestSlots": ["morning_peak", "midday"]},
   {"id": "ccu_prinsep_pl", "landmarkId": "ccu_prinsep", "name": "Sunset & boat ride at Prinsep Ghat", "kind": "visit", "interests": ["nature", "history"], "costInr": 100, "costEstimated": true, "durationMin": 75, "bestSlots": ["evening_peak"]},
-  {"id": "ccu_eco_park_pl", "landmarkId": "ccu_eco_park", "name": "Eco Park, New Town", "kind": "visit", "interests": ["nature"], "costInr": 50, "costEstimated": true, "durationMin": 150, "bestSlots": ["midday", "evening_peak"]}
+  {"id": "ccu_eco_park_pl", "landmarkId": "ccu_eco_park", "name": "Eco Park, New Town", "kind": "visit", "interests": ["nature"], "costInr": 50, "costEstimated": true, "durationMin": 150, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "ccu_mother_house_pl", "landmarkId": "ccu_mother_house", "name": "Mother Teresa's tomb at Mother House", "kind": "visit", "interests": ["spiritual", "history"], "costInr": 0, "costEstimated": false, "durationMin": 45, "bestSlots": ["morning_peak", "evening_peak"]},
+  {"id": "ccu_st_pauls_pl", "landmarkId": "ccu_st_pauls", "name": "St. Paul's Cathedral", "kind": "visit", "interests": ["history", "spiritual"], "costInr": 0, "costEstimated": true, "durationMin": 30, "bestSlots": ["morning_peak", "evening_peak"]},
+  {"id": "ccu_botanic_pl", "landmarkId": "ccu_botanic", "name": "Great Banyan at the Botanic Garden", "kind": "visit", "interests": ["nature"], "costInr": 30, "costEstimated": true, "durationMin": 150, "bestSlots": ["early_morning", "morning_peak"]}
 ]

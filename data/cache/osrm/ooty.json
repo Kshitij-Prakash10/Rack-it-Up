@@ -37,6 +37,30 @@
    "km": 21.326,
    "minutes": 32.7
   },
+  "ooty_station__ooty_mettupalayam__driving": {
+   "km": 60.161,
+   "minutes": 73.9
+  },
+  "ooty_station__ooty_coonoor_stn__driving": {
+   "km": 17.599,
+   "minutes": 31.5
+  },
+  "ooty_station__ooty_sims_park__driving": {
+   "km": 20.874,
+   "minutes": 36.2
+  },
+  "ooty_station__ooty_pine_forest__driving": {
+   "km": 9.004,
+   "minutes": 9.6
+  },
+  "ooty_station__ooty_shooting_spot__driving": {
+   "km": 15.643,
+   "minutes": 22.1
+  },
+  "ooty_station__ooty_avalanche__driving": {
+   "km": 21.271,
+   "minutes": 28.4
+  },
   "ooty_bus_stand__ooty_station__driving": {
    "km": 2.68,
    "minutes": 3.6
@@ -72,6 +96,30 @@
   "ooty_bus_stand__ooty_pykara__driving": {
    "km": 21.487,
    "minutes": 32.0
+  },
+  "ooty_bus_stand__ooty_mettupalayam__driving": {
+   "km": 58.501,
+   "minutes": 71.8
+  },
+  "ooty_bus_stand__ooty_coonoor_stn__driving": {
+   "km": 16.748,
+   "minutes": 30.7
+  },
+  "ooty_bus_stand__ooty_sims_park__driving": {
+   "km": 20.023,
+   "minutes": 35.4
+  },
+  "ooty_bus_stand__ooty_pine_forest__driving": {
+   "km": 9.165,
+   "minutes": 9.0
+  },
+  "ooty_bus_stand__ooty_shooting_spot__driving": {
+   "km": 15.805,
+   "minutes": 21.4
+  },
+  "ooty_bus_stand__ooty_avalanche__driving": {
+   "km": 22.453,
+   "minutes": 28.9
   },
   "ooty_charing_cross__ooty_station__driving": {
    "km": 2.014,
@@ -109,6 +157,30 @@
    "km": 21.964,
    "minutes": 32.5
   },
+  "ooty_charing_cross__ooty_mettupalayam__driving": {
+   "km": 57.835,
+   "minutes": 71.1
+  },
+  "ooty_charing_cross__ooty_coonoor_stn__driving": {
+   "km": 16.083,
+   "minutes": 30.0
+  },
+  "ooty_charing_cross__ooty_sims_park__driving": {
+   "km": 19.357,
+   "minutes": 34.7
+  },
+  "ooty_charing_cross__ooty_pine_forest__driving": {
+   "km": 9.641,
+   "minutes": 9.4
+  },
+  "ooty_charing_cross__ooty_shooting_spot__driving": {
+   "km": 16.281,
+   "minutes": 21.9
+  },
+  "ooty_charing_cross__ooty_avalanche__driving": {
+   "km": 22.93,
+   "minutes": 29.4
+  },
   "ooty_botanical__ooty_station__driving": {
    "km": 3.148,
    "minutes": 6.2
@@ -144,6 +216,30 @@
   "ooty_botanical__ooty_pykara__driving": {
    "km": 23.355,
    "minutes": 35.6
+  },
+  "ooty_botanical__ooty_mettupalayam__driving": {
+   "km": 58.054,
+   "minutes": 73.2
+  },
+  "ooty_botanical__ooty_coonoor_stn__driving": {
+   "km": 17.216,
+   "minutes": 33.2
+  },
+  "ooty_botanical__ooty_sims_park__driving": {
+   "km": 20.491,
+   "minutes": 37.9
+  },
+  "ooty_botanical__ooty_pine_forest__driving": {
+   "km": 11.033,
+   "minutes": 12.5
+  },
+  "ooty_botanical__ooty_shooting_spot__driving": {
+   "km": 17.672,
+   "minutes": 25.0
+  },
+  "ooty_botanical__ooty_avalanche__driving": {
+   "km": 24.321,
+   "minutes": 32.5
   },
   "ooty_lake__ooty_station__driving": {
    "km": 0.681,
@@ -181,6 +277,30 @@
    "km": 21.956,
    "minutes": 33.5
   },
+  "ooty_lake__ooty_mettupalayam__driving": {
+   "km": 60.791,
+   "minutes": 74.7
+  },
+  "ooty_lake__ooty_coonoor_stn__driving": {
+   "km": 17.96,
+   "minutes": 31.9
+  },
+  "ooty_lake__ooty_sims_park__driving": {
+   "km": 21.234,
+   "minutes": 36.5
+  },
+  "ooty_lake__ooty_pine_forest__driving": {
+   "km": 9.634,
+   "minutes": 10.4
+  },
+  "ooty_lake__ooty_shooting_spot__driving": {
+   "km": 16.274,
+   "minutes": 22.9
+  },
+  "ooty_lake__ooty_avalanche__driving": {
+   "km": 20.329,
+   "minutes": 27.1
+  },
   "ooty_rose_garden__ooty_station__driving": {
    "km": 2.344,
    "minutes": 4.0
@@ -216,6 +336,30 @@
   "ooty_rose_garden__ooty_pykara__driving": {
    "km": 22.784,
    "minutes": 34.2
+  },
+  "ooty_rose_garden__ooty_mettupalayam__driving": {
+   "km": 58.723,
+   "minutes": 73.3
+  },
+  "ooty_rose_garden__ooty_coonoor_stn__driving": {
+   "km": 15.663,
+   "minutes": 29.2
+  },
+  "ooty_rose_garden__ooty_sims_park__driving": {
+   "km": 18.937,
+   "minutes": 33.9
+  },
+  "ooty_rose_garden__ooty_pine_forest__driving": {
+   "km": 10.461,
+   "minutes": 11.2
+  },
+  "ooty_rose_garden__ooty_shooting_spot__driving": {
+   "km": 17.101,
+   "minutes": 23.7
+  },
+  "ooty_rose_garden__ooty_avalanche__driving": {
+   "km": 22.736,
+   "minutes": 29.9
   },
   "ooty_doddabetta__ooty_station__driving": {
    "km": 8.827,
@@ -253,6 +397,30 @@
    "km": 28.708,
    "minutes": 45.7
   },
+  "ooty_doddabetta__ooty_mettupalayam__driving": {
+   "km": 56.133,
+   "minutes": 70.1
+  },
+  "ooty_doddabetta__ooty_coonoor_stn__driving": {
+   "km": 22.033,
+   "minutes": 39.4
+  },
+  "ooty_doddabetta__ooty_sims_park__driving": {
+   "km": 25.307,
+   "minutes": 44.1
+  },
+  "ooty_doddabetta__ooty_pine_forest__driving": {
+   "km": 16.386,
+   "minutes": 22.6
+  },
+  "ooty_doddabetta__ooty_shooting_spot__driving": {
+   "km": 23.026,
+   "minutes": 35.1
+  },
+  "ooty_doddabetta__ooty_avalanche__driving": {
+   "km": 29.674,
+   "minutes": 42.6
+  },
   "ooty_tea_factory__ooty_station__driving": {
    "km": 5.09,
    "minutes": 7.7
@@ -288,6 +456,30 @@
   "ooty_tea_factory__ooty_pykara__driving": {
    "km": 24.972,
    "minutes": 37.0
+  },
+  "ooty_tea_factory__ooty_mettupalayam__driving": {
+   "km": 55.273,
+   "minutes": 66.9
+  },
+  "ooty_tea_factory__ooty_coonoor_stn__driving": {
+   "km": 18.97,
+   "minutes": 34.7
+  },
+  "ooty_tea_factory__ooty_sims_park__driving": {
+   "km": 22.244,
+   "minutes": 39.4
+  },
+  "ooty_tea_factory__ooty_pine_forest__driving": {
+   "km": 12.65,
+   "minutes": 13.9
+  },
+  "ooty_tea_factory__ooty_shooting_spot__driving": {
+   "km": 19.289,
+   "minutes": 26.4
+  },
+  "ooty_tea_factory__ooty_avalanche__driving": {
+   "km": 25.938,
+   "minutes": 33.9
   },
   "ooty_st_stephens__ooty_station__driving": {
    "km": 2.134,
@@ -325,6 +517,30 @@
    "km": 21.037,
    "minutes": 31.5
   },
+  "ooty_st_stephens__ooty_mettupalayam__driving": {
+   "km": 58.519,
+   "minutes": 71.7
+  },
+  "ooty_st_stephens__ooty_coonoor_stn__driving": {
+   "km": 16.767,
+   "minutes": 30.6
+  },
+  "ooty_st_stephens__ooty_sims_park__driving": {
+   "km": 20.041,
+   "minutes": 35.3
+  },
+  "ooty_st_stephens__ooty_pine_forest__driving": {
+   "km": 8.714,
+   "minutes": 8.4
+  },
+  "ooty_st_stephens__ooty_shooting_spot__driving": {
+   "km": 15.354,
+   "minutes": 20.9
+  },
+  "ooty_st_stephens__ooty_avalanche__driving": {
+   "km": 22.003,
+   "minutes": 28.4
+  },
   "ooty_pykara__ooty_station__driving": {
    "km": 21.575,
    "minutes": 33.1
@@ -360,6 +576,390 @@
   "ooty_pykara__ooty_st_stephens__driving": {
    "km": 21.003,
    "minutes": 31.4
+  },
+  "ooty_pykara__ooty_mettupalayam__driving": {
+   "km": 79.313,
+   "minutes": 102.5
+  },
+  "ooty_pykara__ooty_coonoor_stn__driving": {
+   "km": 37.561,
+   "minutes": 61.4
+  },
+  "ooty_pykara__ooty_sims_park__driving": {
+   "km": 40.836,
+   "minutes": 66.1
+  },
+  "ooty_pykara__ooty_pine_forest__driving": {
+   "km": 12.322,
+   "minutes": 23.0
+  },
+  "ooty_pykara__ooty_shooting_spot__driving": {
+   "km": 5.683,
+   "minutes": 10.5
+  },
+  "ooty_pykara__ooty_avalanche__driving": {
+   "km": 38.355,
+   "minutes": 56.5
+  },
+  "ooty_mettupalayam__ooty_station__driving": {
+   "km": 59.473,
+   "minutes": 73.3
+  },
+  "ooty_mettupalayam__ooty_bus_stand__driving": {
+   "km": 58.496,
+   "minutes": 71.9
+  },
+  "ooty_mettupalayam__ooty_charing_cross__driving": {
+   "km": 57.854,
+   "minutes": 71.1
+  },
+  "ooty_mettupalayam__ooty_botanical__driving": {
+   "km": 58.08,
+   "minutes": 73.4
+  },
+  "ooty_mettupalayam__ooty_lake__driving": {
+   "km": 59.898,
+   "minutes": 73.5
+  },
+  "ooty_mettupalayam__ooty_rose_garden__driving": {
+   "km": 58.645,
+   "minutes": 73.1
+  },
+  "ooty_mettupalayam__ooty_doddabetta__driving": {
+   "km": 56.219,
+   "minutes": 70.5
+  },
+  "ooty_mettupalayam__ooty_tea_factory__driving": {
+   "km": 55.287,
+   "minutes": 67.0
+  },
+  "ooty_mettupalayam__ooty_st_stephens__driving": {
+   "km": 58.562,
+   "minutes": 71.7
+  },
+  "ooty_mettupalayam__ooty_pykara__driving": {
+   "km": 79.355,
+   "minutes": 102.5
+  },
+  "ooty_mettupalayam__ooty_coonoor_stn__driving": {
+   "km": 46.599,
+   "minutes": 53.5
+  },
+  "ooty_mettupalayam__ooty_sims_park__driving": {
+   "km": 44.508,
+   "minutes": 52.2
+  },
+  "ooty_mettupalayam__ooty_pine_forest__driving": {
+   "km": 67.032,
+   "minutes": 79.5
+  },
+  "ooty_mettupalayam__ooty_shooting_spot__driving": {
+   "km": 73.672,
+   "minutes": 92.0
+  },
+  "ooty_mettupalayam__ooty_avalanche__driving": {
+   "km": 66.742,
+   "minutes": 103.5
+  },
+  "ooty_coonoor_stn__ooty_station__driving": {
+   "km": 17.525,
+   "minutes": 31.6
+  },
+  "ooty_coonoor_stn__ooty_bus_stand__driving": {
+   "km": 16.769,
+   "minutes": 30.7
+  },
+  "ooty_coonoor_stn__ooty_charing_cross__driving": {
+   "km": 16.128,
+   "minutes": 30.0
+  },
+  "ooty_coonoor_stn__ooty_botanical__driving": {
+   "km": 17.261,
+   "minutes": 33.1
+  },
+  "ooty_coonoor_stn__ooty_lake__driving": {
+   "km": 17.95,
+   "minutes": 31.9
+  },
+  "ooty_coonoor_stn__ooty_rose_garden__driving": {
+   "km": 15.672,
+   "minutes": 29.2
+  },
+  "ooty_coonoor_stn__ooty_doddabetta__driving": {
+   "km": 22.105,
+   "minutes": 39.7
+  },
+  "ooty_coonoor_stn__ooty_tea_factory__driving": {
+   "km": 18.98,
+   "minutes": 34.7
+  },
+  "ooty_coonoor_stn__ooty_st_stephens__driving": {
+   "km": 16.835,
+   "minutes": 30.5
+  },
+  "ooty_coonoor_stn__ooty_pykara__driving": {
+   "km": 37.628,
+   "minutes": 61.4
+  },
+  "ooty_coonoor_stn__ooty_mettupalayam__driving": {
+   "km": 46.592,
+   "minutes": 53.4
+  },
+  "ooty_coonoor_stn__ooty_sims_park__driving": {
+   "km": 3.96,
+   "minutes": 7.1
+  },
+  "ooty_coonoor_stn__ooty_pine_forest__driving": {
+   "km": 25.306,
+   "minutes": 38.3
+  },
+  "ooty_coonoor_stn__ooty_shooting_spot__driving": {
+   "km": 31.946,
+   "minutes": 50.8
+  },
+  "ooty_coonoor_stn__ooty_avalanche__driving": {
+   "km": 36.386,
+   "minutes": 54.7
+  },
+  "ooty_sims_park__ooty_station__driving": {
+   "km": 20.857,
+   "minutes": 36.6
+  },
+  "ooty_sims_park__ooty_bus_stand__driving": {
+   "km": 20.101,
+   "minutes": 35.7
+  },
+  "ooty_sims_park__ooty_charing_cross__driving": {
+   "km": 19.46,
+   "minutes": 35.0
+  },
+  "ooty_sims_park__ooty_botanical__driving": {
+   "km": 20.593,
+   "minutes": 38.1
+  },
+  "ooty_sims_park__ooty_lake__driving": {
+   "km": 21.281,
+   "minutes": 36.9
+  },
+  "ooty_sims_park__ooty_rose_garden__driving": {
+   "km": 19.004,
+   "minutes": 34.2
+  },
+  "ooty_sims_park__ooty_doddabetta__driving": {
+   "km": 25.437,
+   "minutes": 44.7
+  },
+  "ooty_sims_park__ooty_tea_factory__driving": {
+   "km": 22.311,
+   "minutes": 39.7
+  },
+  "ooty_sims_park__ooty_st_stephens__driving": {
+   "km": 20.167,
+   "minutes": 35.5
+  },
+  "ooty_sims_park__ooty_pykara__driving": {
+   "km": 40.96,
+   "minutes": 66.4
+  },
+  "ooty_sims_park__ooty_mettupalayam__driving": {
+   "km": 44.494,
+   "minutes": 52.2
+  },
+  "ooty_sims_park__ooty_coonoor_stn__driving": {
+   "km": 3.954,
+   "minutes": 7.2
+  },
+  "ooty_sims_park__ooty_pine_forest__driving": {
+   "km": 28.638,
+   "minutes": 43.3
+  },
+  "ooty_sims_park__ooty_shooting_spot__driving": {
+   "km": 35.278,
+   "minutes": 55.8
+  },
+  "ooty_sims_park__ooty_avalanche__driving": {
+   "km": 39.718,
+   "minutes": 59.7
+  },
+  "ooty_pine_forest__ooty_station__driving": {
+   "km": 9.253,
+   "minutes": 10.1
+  },
+  "ooty_pine_forest__ooty_bus_stand__driving": {
+   "km": 9.167,
+   "minutes": 9.1
+  },
+  "ooty_pine_forest__ooty_charing_cross__driving": {
+   "km": 9.343,
+   "minutes": 9.0
+  },
+  "ooty_pine_forest__ooty_botanical__driving": {
+   "km": 10.404,
+   "minutes": 12.0
+  },
+  "ooty_pine_forest__ooty_lake__driving": {
+   "km": 9.678,
+   "minutes": 10.4
+  },
+  "ooty_pine_forest__ooty_rose_garden__driving": {
+   "km": 10.469,
+   "minutes": 11.2
+  },
+  "ooty_pine_forest__ooty_doddabetta__driving": {
+   "km": 16.431,
+   "minutes": 22.8
+  },
+  "ooty_pine_forest__ooty_tea_factory__driving": {
+   "km": 12.623,
+   "minutes": 14.0
+  },
+  "ooty_pine_forest__ooty_st_stephens__driving": {
+   "km": 8.68,
+   "minutes": 8.4
+  },
+  "ooty_pine_forest__ooty_pykara__driving": {
+   "km": 12.322,
+   "minutes": 23.1
+  },
+  "ooty_pine_forest__ooty_mettupalayam__driving": {
+   "km": 66.991,
+   "minutes": 79.5
+  },
+  "ooty_pine_forest__ooty_coonoor_stn__driving": {
+   "km": 25.239,
+   "minutes": 38.4
+  },
+  "ooty_pine_forest__ooty_sims_park__driving": {
+   "km": 28.513,
+   "minutes": 43.1
+  },
+  "ooty_pine_forest__ooty_shooting_spot__driving": {
+   "km": 6.64,
+   "minutes": 12.5
+  },
+  "ooty_pine_forest__ooty_avalanche__driving": {
+   "km": 26.033,
+   "minutes": 33.5
+  },
+  "ooty_shooting_spot__ooty_station__driving": {
+   "km": 15.893,
+   "minutes": 22.6
+  },
+  "ooty_shooting_spot__ooty_bus_stand__driving": {
+   "km": 15.807,
+   "minutes": 21.6
+  },
+  "ooty_shooting_spot__ooty_charing_cross__driving": {
+   "km": 15.983,
+   "minutes": 21.4
+  },
+  "ooty_shooting_spot__ooty_botanical__driving": {
+   "km": 17.043,
+   "minutes": 24.5
+  },
+  "ooty_shooting_spot__ooty_lake__driving": {
+   "km": 16.317,
+   "minutes": 22.8
+  },
+  "ooty_shooting_spot__ooty_rose_garden__driving": {
+   "km": 17.108,
+   "minutes": 23.6
+  },
+  "ooty_shooting_spot__ooty_doddabetta__driving": {
+   "km": 23.071,
+   "minutes": 35.3
+  },
+  "ooty_shooting_spot__ooty_tea_factory__driving": {
+   "km": 19.262,
+   "minutes": 26.4
+  },
+  "ooty_shooting_spot__ooty_st_stephens__driving": {
+   "km": 15.32,
+   "minutes": 20.9
+  },
+  "ooty_shooting_spot__ooty_pykara__driving": {
+   "km": 5.683,
+   "minutes": 10.6
+  },
+  "ooty_shooting_spot__ooty_mettupalayam__driving": {
+   "km": 73.631,
+   "minutes": 91.9
+  },
+  "ooty_shooting_spot__ooty_coonoor_stn__driving": {
+   "km": 31.879,
+   "minutes": 50.8
+  },
+  "ooty_shooting_spot__ooty_sims_park__driving": {
+   "km": 35.153,
+   "minutes": 55.5
+  },
+  "ooty_shooting_spot__ooty_pine_forest__driving": {
+   "km": 6.64,
+   "minutes": 12.4
+  },
+  "ooty_shooting_spot__ooty_avalanche__driving": {
+   "km": 32.672,
+   "minutes": 46.0
+  },
+  "ooty_avalanche__ooty_station__driving": {
+   "km": 21.145,
+   "minutes": 28.2
+  },
+  "ooty_avalanche__ooty_bus_stand__driving": {
+   "km": 22.468,
+   "minutes": 29.1
+  },
+  "ooty_avalanche__ooty_charing_cross__driving": {
+   "km": 22.644,
+   "minutes": 29.0
+  },
+  "ooty_avalanche__ooty_botanical__driving": {
+   "km": 23.705,
+   "minutes": 32.0
+  },
+  "ooty_avalanche__ooty_lake__driving": {
+   "km": 20.329,
+   "minutes": 27.0
+  },
+  "ooty_avalanche__ooty_rose_garden__driving": {
+   "km": 22.736,
+   "minutes": 29.8
+  },
+  "ooty_avalanche__ooty_doddabetta__driving": {
+   "km": 29.732,
+   "minutes": 42.9
+  },
+  "ooty_avalanche__ooty_tea_factory__driving": {
+   "km": 25.924,
+   "minutes": 34.0
+  },
+  "ooty_avalanche__ooty_st_stephens__driving": {
+   "km": 21.981,
+   "minutes": 28.4
+  },
+  "ooty_avalanche__ooty_pykara__driving": {
+   "km": 38.368,
+   "minutes": 56.7
+  },
+  "ooty_avalanche__ooty_mettupalayam__driving": {
+   "km": 66.735,
+   "minutes": 103.7
+  },
+  "ooty_avalanche__ooty_coonoor_stn__driving": {
+   "km": 36.438,
+   "minutes": 54.8
+  },
+  "ooty_avalanche__ooty_sims_park__driving": {
+   "km": 39.713,
+   "minutes": 59.5
+  },
+  "ooty_avalanche__ooty_pine_forest__driving": {
+   "km": 26.046,
+   "minutes": 33.6
+  },
+  "ooty_avalanche__ooty_shooting_spot__driving": {
+   "km": 32.685,
+   "minutes": 46.1
   }
  }
 }

@@ -10,5 +10,8 @@
   {"id": "atq_durgiana_pl", "landmarkId": "atq_durgiana", "name": "Durgiana Temple", "kind": "visit", "interests": ["spiritual"], "costInr": 0, "costEstimated": false, "durationMin": 45, "bestSlots": ["morning_peak", "evening_peak"]},
   {"id": "atq_ranjit_avenue_pl", "landmarkId": "atq_ranjit_avenue", "name": "Budget hotel, Ranjit Avenue", "kind": "stay", "interests": [], "costInr": 1000, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
   {"id": "atq_golden_temple_stay_pl", "landmarkId": "atq_golden_temple_stay", "name": "Hostel dorm bed near the Golden Temple", "kind": "stay", "interests": [], "costInr": 500, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
-  {"id": "atq_wagah_pl", "landmarkId": "atq_wagah", "name": "Beating Retreat ceremony at Attari–Wagah", "kind": "visit", "interests": ["history", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 180, "bestSlots": ["evening_peak"]}
+  {"id": "atq_wagah_pl", "landmarkId": "atq_wagah", "name": "Beating Retreat ceremony at Attari–Wagah", "kind": "visit", "interests": ["history", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 180, "bestSlots": ["evening_peak"]},
+  {"id": "atq_ram_bagh_pl", "landmarkId": "atq_ram_bagh", "name": "Maharaja Ranjit Singh Panorama & museum", "kind": "visit", "interests": ["history"], "costInr": 40, "costEstimated": true, "durationMin": 75, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "atq_bharawan_pl", "landmarkId": "atq_bharawan", "name": "Thali & lassi at Bharawan Da Dhaba", "kind": "food", "interests": ["food"], "costInr": 250, "costEstimated": true, "durationMin": 45, "bestSlots": ["midday", "night"]},
+  {"id": "atq_mata_lal_devi_pl", "landmarkId": "atq_mata_lal_devi", "name": "Mata Lal Devi cave temple", "kind": "visit", "interests": ["spiritual"], "costInr": 0, "costEstimated": true, "durationMin": 45, "bestSlots": ["morning_peak", "evening_peak"]}
 ]

@@ -81,6 +81,34 @@
    "km": 51.511,
    "minutes": 56.6
   },
+  "goi_airport__goi_karmali__driving": {
+   "km": 27.532,
+   "minutes": 33.4
+  },
+  "goi_airport__goi_vasco__driving": {
+   "km": 4.176,
+   "minutes": 11.0
+  },
+  "goi_airport__goi_mapusa_bus__driving": {
+   "km": 42.137,
+   "minutes": 47.4
+  },
+  "goi_airport__goi_dudhsagar__driving": {
+   "km": 78.74,
+   "minutes": 131.7
+  },
+  "goi_airport__goi_agonda__driving": {
+   "km": 67.956,
+   "minutes": 71.3
+  },
+  "goi_airport__goi_cabo_de_rama__driving": {
+   "km": 58.942,
+   "minutes": 66.1
+  },
+  "goi_airport__goi_ritz__driving": {
+   "km": 30.942,
+   "minutes": 33.9
+  },
   "goi_mopa__goi_airport__driving": {
    "km": 61.776,
    "minutes": 68.8
@@ -160,6 +188,34 @@
   "goi_mopa__goi_thivim__driving": {
    "km": 19.139,
    "minutes": 25.5
+  },
+  "goi_mopa__goi_karmali__driving": {
+   "km": 43.153,
+   "minutes": 49.5
+  },
+  "goi_mopa__goi_vasco__driving": {
+   "km": 60.209,
+   "minutes": 65.2
+  },
+  "goi_mopa__goi_mapusa_bus__driving": {
+   "km": 20.566,
+   "minutes": 24.1
+  },
+  "goi_mopa__goi_dudhsagar__driving": {
+   "km": 90.835,
+   "minutes": 148.9
+  },
+  "goi_mopa__goi_agonda__driving": {
+   "km": 100.145,
+   "minutes": 103.6
+  },
+  "goi_mopa__goi_cabo_de_rama__driving": {
+   "km": 91.132,
+   "minutes": 98.4
+  },
+  "goi_mopa__goi_ritz__driving": {
+   "km": 32.772,
+   "minutes": 39.3
   },
   "goi_madgaon__goi_airport__driving": {
    "km": 33.603,
@@ -241,6 +297,34 @@
    "km": 55.646,
    "minutes": 55.9
   },
+  "goi_madgaon__goi_karmali__driving": {
+   "km": 31.666,
+   "minutes": 32.7
+  },
+  "goi_madgaon__goi_vasco__driving": {
+   "km": 32.036,
+   "minutes": 31.5
+  },
+  "goi_madgaon__goi_mapusa_bus__driving": {
+   "km": 46.272,
+   "minutes": 46.7
+  },
+  "goi_madgaon__goi_dudhsagar__driving": {
+   "km": 50.633,
+   "minutes": 102.8
+  },
+  "goi_madgaon__goi_agonda__driving": {
+   "km": 35.403,
+   "minutes": 39.2
+  },
+  "goi_madgaon__goi_cabo_de_rama__driving": {
+   "km": 26.389,
+   "minutes": 34.0
+  },
+  "goi_madgaon__goi_ritz__driving": {
+   "km": 35.076,
+   "minutes": 33.2
+  },
   "goi_panaji__goi_airport__driving": {
    "km": 32.082,
    "minutes": 35.4
@@ -320,6 +404,34 @@
   "goi_panaji__goi_thivim__driving": {
    "km": 23.564,
    "minutes": 25.8
+  },
+  "goi_panaji__goi_karmali__driving": {
+   "km": 13.459,
+   "minutes": 16.0
+  },
+  "goi_panaji__goi_vasco__driving": {
+   "km": 30.516,
+   "minutes": 31.8
+  },
+  "goi_panaji__goi_mapusa_bus__driving": {
+   "km": 14.19,
+   "minutes": 16.6
+  },
+  "goi_panaji__goi_dudhsagar__driving": {
+   "km": 81.236,
+   "minutes": 130.5
+  },
+  "goi_panaji__goi_agonda__driving": {
+   "km": 70.452,
+   "minutes": 70.1
+  },
+  "goi_panaji__goi_cabo_de_rama__driving": {
+   "km": 61.438,
+   "minutes": 64.9
+  },
+  "goi_panaji__goi_ritz__driving": {
+   "km": 2.147,
+   "minutes": 3.3
   },
   "goi_old_goa__goi_airport__driving": {
    "km": 29.201,
@@ -401,6 +513,34 @@
    "km": 35.488,
    "minutes": 32.7
   },
+  "goi_old_goa__goi_karmali__driving": {
+   "km": 2.07,
+   "minutes": 3.0
+  },
+  "goi_old_goa__goi_vasco__driving": {
+   "km": 27.634,
+   "minutes": 31.5
+  },
+  "goi_old_goa__goi_mapusa_bus__driving": {
+   "km": 22.271,
+   "minutes": 25.3
+  },
+  "goi_old_goa__goi_dudhsagar__driving": {
+   "km": 63.887,
+   "minutes": 122.5
+  },
+  "goi_old_goa__goi_agonda__driving": {
+   "km": 67.57,
+   "minutes": 69.8
+  },
+  "goi_old_goa__goi_cabo_de_rama__driving": {
+   "km": 58.556,
+   "minutes": 64.6
+  },
+  "goi_old_goa__goi_ritz__driving": {
+   "km": 10.411,
+   "minutes": 12.4
+  },
   "goi_calangute__goi_airport__driving": {
    "km": 42.147,
    "minutes": 45.7
@@ -480,6 +620,34 @@
   "goi_calangute__goi_thivim__driving": {
    "km": 17.216,
    "minutes": 18.5
+  },
+  "goi_calangute__goi_karmali__driving": {
+   "km": 23.524,
+   "minutes": 26.3
+  },
+  "goi_calangute__goi_vasco__driving": {
+   "km": 40.58,
+   "minutes": 42.1
+  },
+  "goi_calangute__goi_mapusa_bus__driving": {
+   "km": 7.842,
+   "minutes": 9.3
+  },
+  "goi_calangute__goi_dudhsagar__driving": {
+   "km": 91.3,
+   "minutes": 140.8
+  },
+  "goi_calangute__goi_agonda__driving": {
+   "km": 80.516,
+   "minutes": 80.4
+  },
+  "goi_calangute__goi_cabo_de_rama__driving": {
+   "km": 71.503,
+   "minutes": 75.2
+  },
+  "goi_calangute__goi_ritz__driving": {
+   "km": 13.033,
+   "minutes": 15.7
   },
   "goi_baga__goi_airport__driving": {
    "km": 44.417,
@@ -561,6 +729,34 @@
    "km": 18.559,
    "minutes": 21.3
   },
+  "goi_baga__goi_karmali__driving": {
+   "km": 25.794,
+   "minutes": 30.1
+  },
+  "goi_baga__goi_vasco__driving": {
+   "km": 42.851,
+   "minutes": 45.8
+  },
+  "goi_baga__goi_mapusa_bus__driving": {
+   "km": 9.185,
+   "minutes": 12.1
+  },
+  "goi_baga__goi_dudhsagar__driving": {
+   "km": 93.571,
+   "minutes": 144.6
+  },
+  "goi_baga__goi_agonda__driving": {
+   "km": 82.787,
+   "minutes": 84.2
+  },
+  "goi_baga__goi_cabo_de_rama__driving": {
+   "km": 73.773,
+   "minutes": 79.0
+  },
+  "goi_baga__goi_ritz__driving": {
+   "km": 15.303,
+   "minutes": 19.5
+  },
   "goi_anjuna__goi_airport__driving": {
    "km": 48.928,
    "minutes": 53.5
@@ -640,6 +836,34 @@
   "goi_anjuna__goi_thivim__driving": {
    "km": 18.188,
    "minutes": 19.2
+  },
+  "goi_anjuna__goi_karmali__driving": {
+   "km": 30.305,
+   "minutes": 34.2
+  },
+  "goi_anjuna__goi_vasco__driving": {
+   "km": 47.362,
+   "minutes": 49.9
+  },
+  "goi_anjuna__goi_mapusa_bus__driving": {
+   "km": 8.813,
+   "minutes": 10.0
+  },
+  "goi_anjuna__goi_dudhsagar__driving": {
+   "km": 89.883,
+   "minutes": 142.6
+  },
+  "goi_anjuna__goi_agonda__driving": {
+   "km": 87.298,
+   "minutes": 88.3
+  },
+  "goi_anjuna__goi_cabo_de_rama__driving": {
+   "km": 78.284,
+   "minutes": 83.1
+  },
+  "goi_anjuna__goi_ritz__driving": {
+   "km": 19.814,
+   "minutes": 23.5
   },
   "goi_chapora__goi_airport__driving": {
    "km": 50.439,
@@ -721,6 +945,34 @@
    "km": 18.562,
    "minutes": 19.7
   },
+  "goi_chapora__goi_karmali__driving": {
+   "km": 31.816,
+   "minutes": 35.6
+  },
+  "goi_chapora__goi_vasco__driving": {
+   "km": 48.872,
+   "minutes": 51.4
+  },
+  "goi_chapora__goi_mapusa_bus__driving": {
+   "km": 9.188,
+   "minutes": 10.6
+  },
+  "goi_chapora__goi_dudhsagar__driving": {
+   "km": 90.258,
+   "minutes": 143.2
+  },
+  "goi_chapora__goi_agonda__driving": {
+   "km": 88.808,
+   "minutes": 89.7
+  },
+  "goi_chapora__goi_cabo_de_rama__driving": {
+   "km": 79.795,
+   "minutes": 84.5
+  },
+  "goi_chapora__goi_ritz__driving": {
+   "km": 21.325,
+   "minutes": 25.0
+  },
   "goi_aguada__goi_airport__driving": {
    "km": 44.036,
    "minutes": 48.2
@@ -800,6 +1052,34 @@
   "goi_aguada__goi_thivim__driving": {
    "km": 24.936,
    "minutes": 27.0
+  },
+  "goi_aguada__goi_karmali__driving": {
+   "km": 25.413,
+   "minutes": 28.8
+  },
+  "goi_aguada__goi_vasco__driving": {
+   "km": 42.469,
+   "minutes": 44.6
+  },
+  "goi_aguada__goi_mapusa_bus__driving": {
+   "km": 15.561,
+   "minutes": 17.8
+  },
+  "goi_aguada__goi_dudhsagar__driving": {
+   "km": 93.189,
+   "minutes": 143.3
+  },
+  "goi_aguada__goi_agonda__driving": {
+   "km": 82.406,
+   "minutes": 82.9
+  },
+  "goi_aguada__goi_cabo_de_rama__driving": {
+   "km": 73.392,
+   "minutes": 77.8
+  },
+  "goi_aguada__goi_ritz__driving": {
+   "km": 14.922,
+   "minutes": 18.2
   },
   "goi_mapusa__goi_airport__driving": {
    "km": 41.764,
@@ -881,6 +1161,34 @@
    "km": 9.818,
    "minutes": 10.6
   },
+  "goi_mapusa__goi_karmali__driving": {
+   "km": 23.141,
+   "minutes": 26.6
+  },
+  "goi_mapusa__goi_vasco__driving": {
+   "km": 40.197,
+   "minutes": 42.3
+  },
+  "goi_mapusa__goi_mapusa_bus__driving": {
+   "km": 0.554,
+   "minutes": 1.2
+  },
+  "goi_mapusa__goi_dudhsagar__driving": {
+   "km": 81.514,
+   "minutes": 134.0
+  },
+  "goi_mapusa__goi_agonda__driving": {
+   "km": 80.133,
+   "minutes": 80.7
+  },
+  "goi_mapusa__goi_cabo_de_rama__driving": {
+   "km": 71.12,
+   "minutes": 75.5
+  },
+  "goi_mapusa__goi_ritz__driving": {
+   "km": 12.76,
+   "minutes": 16.3
+  },
   "goi_colva__goi_airport__driving": {
    "km": 30.886,
    "minutes": 39.4
@@ -960,6 +1268,34 @@
   "goi_colva__goi_thivim__driving": {
    "km": 52.929,
    "minutes": 60.3
+  },
+  "goi_colva__goi_karmali__driving": {
+   "km": 28.949,
+   "minutes": 37.0
+  },
+  "goi_colva__goi_vasco__driving": {
+   "km": 29.32,
+   "minutes": 35.8
+  },
+  "goi_colva__goi_mapusa_bus__driving": {
+   "km": 43.555,
+   "minutes": 51.1
+  },
+  "goi_colva__goi_dudhsagar__driving": {
+   "km": 57.361,
+   "minutes": 114.5
+  },
+  "goi_colva__goi_agonda__driving": {
+   "km": 42.715,
+   "minutes": 48.9
+  },
+  "goi_colva__goi_cabo_de_rama__driving": {
+   "km": 33.702,
+   "minutes": 43.7
+  },
+  "goi_colva__goi_ritz__driving": {
+   "km": 32.359,
+   "minutes": 37.5
   },
   "goi_palolem__goi_airport__driving": {
    "km": 68.401,
@@ -1041,6 +1377,34 @@
    "km": 90.445,
    "minutes": 87.7
   },
+  "goi_palolem__goi_karmali__driving": {
+   "km": 66.465,
+   "minutes": 64.4
+  },
+  "goi_palolem__goi_vasco__driving": {
+   "km": 66.835,
+   "minutes": 63.2
+  },
+  "goi_palolem__goi_mapusa_bus__driving": {
+   "km": 81.071,
+   "minutes": 78.5
+  },
+  "goi_palolem__goi_dudhsagar__driving": {
+   "km": 71.831,
+   "minutes": 126.4
+  },
+  "goi_palolem__goi_agonda__driving": {
+   "km": 9.127,
+   "minutes": 15.5
+  },
+  "goi_palolem__goi_cabo_de_rama__driving": {
+   "km": 23.778,
+   "minutes": 41.1
+  },
+  "goi_palolem__goi_ritz__driving": {
+   "km": 69.875,
+   "minutes": 64.9
+  },
   "goi_dona_paula__goi_airport__driving": {
    "km": 32.042,
    "minutes": 35.8
@@ -1120,6 +1484,34 @@
   "goi_dona_paula__goi_thivim__driving": {
    "km": 29.455,
    "minutes": 31.0
+  },
+  "goi_dona_paula__goi_karmali__driving": {
+   "km": 19.097,
+   "minutes": 21.0
+  },
+  "goi_dona_paula__goi_vasco__driving": {
+   "km": 30.476,
+   "minutes": 32.2
+  },
+  "goi_dona_paula__goi_mapusa_bus__driving": {
+   "km": 20.081,
+   "minutes": 21.8
+  },
+  "goi_dona_paula__goi_dudhsagar__driving": {
+   "km": 81.196,
+   "minutes": 130.9
+  },
+  "goi_dona_paula__goi_agonda__driving": {
+   "km": 70.412,
+   "minutes": 70.5
+  },
+  "goi_dona_paula__goi_cabo_de_rama__driving": {
+   "km": 61.398,
+   "minutes": 65.4
+  },
+  "goi_dona_paula__goi_ritz__driving": {
+   "km": 7.73,
+   "minutes": 8.9
   },
   "goi_reis_magos__goi_airport__driving": {
    "km": 36.111,
@@ -1201,6 +1593,34 @@
    "km": 22.33,
    "minutes": 26.4
   },
+  "goi_reis_magos__goi_karmali__driving": {
+   "km": 17.488,
+   "minutes": 21.7
+  },
+  "goi_reis_magos__goi_vasco__driving": {
+   "km": 34.545,
+   "minutes": 37.5
+  },
+  "goi_reis_magos__goi_mapusa_bus__driving": {
+   "km": 12.956,
+   "minutes": 17.2
+  },
+  "goi_reis_magos__goi_dudhsagar__driving": {
+   "km": 85.265,
+   "minutes": 136.2
+  },
+  "goi_reis_magos__goi_agonda__driving": {
+   "km": 74.481,
+   "minutes": 75.8
+  },
+  "goi_reis_magos__goi_cabo_de_rama__driving": {
+   "km": 65.467,
+   "minutes": 70.7
+  },
+  "goi_reis_magos__goi_ritz__driving": {
+   "km": 6.997,
+   "minutes": 11.1
+  },
   "goi_candolim__goi_airport__driving": {
    "km": 40.576,
    "minutes": 44.1
@@ -1280,6 +1700,34 @@
   "goi_candolim__goi_thivim__driving": {
    "km": 20.155,
    "minutes": 21.5
+  },
+  "goi_candolim__goi_karmali__driving": {
+   "km": 21.953,
+   "minutes": 24.8
+  },
+  "goi_candolim__goi_vasco__driving": {
+   "km": 39.01,
+   "minutes": 40.5
+  },
+  "goi_candolim__goi_mapusa_bus__driving": {
+   "km": 10.78,
+   "minutes": 12.3
+  },
+  "goi_candolim__goi_dudhsagar__driving": {
+   "km": 89.73,
+   "minutes": 139.3
+  },
+  "goi_candolim__goi_agonda__driving": {
+   "km": 78.946,
+   "minutes": 78.9
+  },
+  "goi_candolim__goi_cabo_de_rama__driving": {
+   "km": 69.932,
+   "minutes": 73.7
+  },
+  "goi_candolim__goi_ritz__driving": {
+   "km": 11.463,
+   "minutes": 14.1
   },
   "goi_arambol__goi_airport__driving": {
    "km": 63.137,
@@ -1361,6 +1809,34 @@
    "km": 27.869,
    "minutes": 33.3
   },
+  "goi_arambol__goi_karmali__driving": {
+   "km": 44.514,
+   "minutes": 52.8
+  },
+  "goi_arambol__goi_vasco__driving": {
+   "km": 61.571,
+   "minutes": 68.6
+  },
+  "goi_arambol__goi_mapusa_bus__driving": {
+   "km": 21.927,
+   "minutes": 27.5
+  },
+  "goi_arambol__goi_dudhsagar__driving": {
+   "km": 99.565,
+   "minutes": 156.7
+  },
+  "goi_arambol__goi_agonda__driving": {
+   "km": 101.507,
+   "minutes": 106.9
+  },
+  "goi_arambol__goi_cabo_de_rama__driving": {
+   "km": 92.493,
+   "minutes": 101.8
+  },
+  "goi_arambol__goi_ritz__driving": {
+   "km": 34.133,
+   "minutes": 42.6
+  },
   "goi_mangueshi__goi_airport__driving": {
    "km": 44.134,
    "minutes": 48.6
@@ -1440,6 +1916,34 @@
   "goi_mangueshi__goi_thivim__driving": {
    "km": 40.764,
    "minutes": 40.6
+  },
+  "goi_mangueshi__goi_karmali__driving": {
+   "km": 12.124,
+   "minutes": 18.9
+  },
+  "goi_mangueshi__goi_vasco__driving": {
+   "km": 42.568,
+   "minutes": 45.0
+  },
+  "goi_mangueshi__goi_mapusa_bus__driving": {
+   "km": 33.004,
+   "minutes": 40.7
+  },
+  "goi_mangueshi__goi_dudhsagar__driving": {
+   "km": 51.24,
+   "minutes": 111.8
+  },
+  "goi_mangueshi__goi_agonda__driving": {
+   "km": 61.981,
+   "minutes": 70.0
+  },
+  "goi_mangueshi__goi_cabo_de_rama__driving": {
+   "km": 52.968,
+   "minutes": 64.8
+  },
+  "goi_mangueshi__goi_ritz__driving": {
+   "km": 21.144,
+   "minutes": 27.7
   },
   "goi_spice_farm__goi_airport__driving": {
    "km": 37.418,
@@ -1521,6 +2025,34 @@
    "km": 38.354,
    "minutes": 41.8
   },
+  "goi_spice_farm__goi_karmali__driving": {
+   "km": 19.081,
+   "minutes": 28.7
+  },
+  "goi_spice_farm__goi_vasco__driving": {
+   "km": 35.851,
+   "minutes": 35.6
+  },
+  "goi_spice_farm__goi_mapusa_bus__driving": {
+   "km": 47.592,
+   "minutes": 50.3
+  },
+  "goi_spice_farm__goi_dudhsagar__driving": {
+   "km": 45.955,
+   "minutes": 100.8
+  },
+  "goi_spice_farm__goi_agonda__driving": {
+   "km": 55.265,
+   "minutes": 60.6
+  },
+  "goi_spice_farm__goi_cabo_de_rama__driving": {
+   "km": 46.251,
+   "minutes": 55.4
+  },
+  "goi_spice_farm__goi_ritz__driving": {
+   "km": 38.891,
+   "minutes": 37.3
+  },
   "goi_kadamba__goi_airport__driving": {
    "km": 30.332,
    "minutes": 33.5
@@ -1601,6 +2133,34 @@
    "km": 22.038,
    "minutes": 24.1
   },
+  "goi_kadamba__goi_karmali__driving": {
+   "km": 11.71,
+   "minutes": 14.1
+  },
+  "goi_kadamba__goi_vasco__driving": {
+   "km": 28.766,
+   "minutes": 29.9
+  },
+  "goi_kadamba__goi_mapusa_bus__driving": {
+   "km": 12.664,
+   "minutes": 14.9
+  },
+  "goi_kadamba__goi_dudhsagar__driving": {
+   "km": 79.486,
+   "minutes": 128.6
+  },
+  "goi_kadamba__goi_agonda__driving": {
+   "km": 68.702,
+   "minutes": 68.2
+  },
+  "goi_kadamba__goi_cabo_de_rama__driving": {
+   "km": 59.688,
+   "minutes": 63.1
+  },
+  "goi_kadamba__goi_ritz__driving": {
+   "km": 2.492,
+   "minutes": 4.3
+  },
   "goi_thivim__goi_airport__driving": {
    "km": 51.128,
    "minutes": 55.1
@@ -1680,6 +2240,790 @@
   "goi_thivim__goi_kadamba__driving": {
    "km": 22.399,
    "minutes": 26.3
+  },
+  "goi_thivim__goi_karmali__driving": {
+   "km": 37.169,
+   "minutes": 34.9
+  },
+  "goi_thivim__goi_vasco__driving": {
+   "km": 49.562,
+   "minutes": 51.5
+  },
+  "goi_thivim__goi_mapusa_bus__driving": {
+   "km": 9.918,
+   "minutes": 10.4
+  },
+  "goi_thivim__goi_dudhsagar__driving": {
+   "km": 72.377,
+   "minutes": 125.3
+  },
+  "goi_thivim__goi_agonda__driving": {
+   "km": 89.498,
+   "minutes": 89.8
+  },
+  "goi_thivim__goi_cabo_de_rama__driving": {
+   "km": 80.484,
+   "minutes": 84.6
+  },
+  "goi_thivim__goi_ritz__driving": {
+   "km": 22.124,
+   "minutes": 25.5
+  },
+  "goi_karmali__goi_airport__driving": {
+   "km": 27.372,
+   "minutes": 33.2
+  },
+  "goi_karmali__goi_mopa__driving": {
+   "km": 43.211,
+   "minutes": 49.3
+  },
+  "goi_karmali__goi_madgaon__driving": {
+   "km": 31.697,
+   "minutes": 33.8
+  },
+  "goi_karmali__goi_panaji__driving": {
+   "km": 13.597,
+   "minutes": 15.8
+  },
+  "goi_karmali__goi_old_goa__driving": {
+   "km": 2.042,
+   "minutes": 2.9
+  },
+  "goi_karmali__goi_calangute__driving": {
+   "km": 23.595,
+   "minutes": 25.9
+  },
+  "goi_karmali__goi_baga__driving": {
+   "km": 25.858,
+   "minutes": 30.0
+  },
+  "goi_karmali__goi_anjuna__driving": {
+   "km": 30.341,
+   "minutes": 33.8
+  },
+  "goi_karmali__goi_chapora__driving": {
+   "km": 31.852,
+   "minutes": 35.2
+  },
+  "goi_karmali__goi_aguada__driving": {
+   "km": 25.408,
+   "minutes": 29.1
+  },
+  "goi_karmali__goi_mapusa__driving": {
+   "km": 23.665,
+   "minutes": 27.0
+  },
+  "goi_karmali__goi_colva__driving": {
+   "km": 29.622,
+   "minutes": 38.2
+  },
+  "goi_karmali__goi_palolem__driving": {
+   "km": 66.457,
+   "minutes": 65.5
+  },
+  "goi_karmali__goi_dona_paula__driving": {
+   "km": 18.947,
+   "minutes": 20.6
+  },
+  "goi_karmali__goi_reis_magos__driving": {
+   "km": 17.483,
+   "minutes": 21.8
+  },
+  "goi_karmali__goi_candolim__driving": {
+   "km": 21.944,
+   "minutes": 25.0
+  },
+  "goi_karmali__goi_arambol__driving": {
+   "km": 44.667,
+   "minutes": 52.8
+  },
+  "goi_karmali__goi_mangueshi__driving": {
+   "km": 11.916,
+   "minutes": 19.3
+  },
+  "goi_karmali__goi_spice_farm__driving": {
+   "km": 19.032,
+   "minutes": 29.0
+  },
+  "goi_karmali__goi_kadamba__driving": {
+   "km": 11.825,
+   "minutes": 14.5
+  },
+  "goi_karmali__goi_thivim__driving": {
+   "km": 37.181,
+   "minutes": 34.8
+  },
+  "goi_karmali__goi_vasco__driving": {
+   "km": 25.806,
+   "minutes": 29.6
+  },
+  "goi_karmali__goi_mapusa_bus__driving": {
+   "km": 23.439,
+   "minutes": 26.7
+  },
+  "goi_karmali__goi_dudhsagar__driving": {
+   "km": 65.581,
+   "minutes": 124.6
+  },
+  "goi_karmali__goi_agonda__driving": {
+   "km": 65.742,
+   "minutes": 67.9
+  },
+  "goi_karmali__goi_cabo_de_rama__driving": {
+   "km": 56.728,
+   "minutes": 62.8
+  },
+  "goi_karmali__goi_ritz__driving": {
+   "km": 11.578,
+   "minutes": 13.7
+  },
+  "goi_vasco__goi_airport__driving": {
+   "km": 5.385,
+   "minutes": 10.3
+  },
+  "goi_vasco__goi_mopa__driving": {
+   "km": 59.858,
+   "minutes": 63.9
+  },
+  "goi_vasco__goi_madgaon__driving": {
+   "km": 31.859,
+   "minutes": 31.1
+  },
+  "goi_vasco__goi_panaji__driving": {
+   "km": 29.646,
+   "minutes": 29.6
+  },
+  "goi_vasco__goi_old_goa__driving": {
+   "km": 27.28,
+   "minutes": 29.1
+  },
+  "goi_vasco__goi_calangute__driving": {
+   "km": 40.242,
+   "minutes": 40.6
+  },
+  "goi_vasco__goi_baga__driving": {
+   "km": 42.505,
+   "minutes": 44.6
+  },
+  "goi_vasco__goi_anjuna__driving": {
+   "km": 46.988,
+   "minutes": 48.4
+  },
+  "goi_vasco__goi_chapora__driving": {
+   "km": 48.499,
+   "minutes": 49.8
+  },
+  "goi_vasco__goi_aguada__driving": {
+   "km": 42.055,
+   "minutes": 43.7
+  },
+  "goi_vasco__goi_mapusa__driving": {
+   "km": 40.312,
+   "minutes": 41.7
+  },
+  "goi_vasco__goi_colva__driving": {
+   "km": 29.785,
+   "minutes": 35.6
+  },
+  "goi_vasco__goi_palolem__driving": {
+   "km": 66.62,
+   "minutes": 62.8
+  },
+  "goi_vasco__goi_dona_paula__driving": {
+   "km": 30.275,
+   "minutes": 29.3
+  },
+  "goi_vasco__goi_reis_magos__driving": {
+   "km": 34.131,
+   "minutes": 36.5
+  },
+  "goi_vasco__goi_candolim__driving": {
+   "km": 38.592,
+   "minutes": 39.6
+  },
+  "goi_vasco__goi_arambol__driving": {
+   "km": 61.314,
+   "minutes": 67.5
+  },
+  "goi_vasco__goi_mangueshi__driving": {
+   "km": 32.366,
+   "minutes": 43.4
+  },
+  "goi_vasco__goi_spice_farm__driving": {
+   "km": 35.586,
+   "minutes": 34.9
+  },
+  "goi_vasco__goi_kadamba__driving": {
+   "km": 29.137,
+   "minutes": 28.4
+  },
+  "goi_vasco__goi_thivim__driving": {
+   "km": 49.46,
+   "minutes": 50.5
+  },
+  "goi_vasco__goi_karmali__driving": {
+   "km": 25.48,
+   "minutes": 27.3
+  },
+  "goi_vasco__goi_mapusa_bus__driving": {
+   "km": 40.086,
+   "minutes": 41.3
+  },
+  "goi_vasco__goi_dudhsagar__driving": {
+   "km": 76.688,
+   "minutes": 125.7
+  },
+  "goi_vasco__goi_agonda__driving": {
+   "km": 65.904,
+   "minutes": 65.3
+  },
+  "goi_vasco__goi_cabo_de_rama__driving": {
+   "km": 56.891,
+   "minutes": 60.1
+  },
+  "goi_vasco__goi_ritz__driving": {
+   "km": 28.89,
+   "minutes": 27.8
+  },
+  "goi_mapusa_bus__goi_airport__driving": {
+   "km": 41.324,
+   "minutes": 45.3
+  },
+  "goi_mapusa_bus__goi_mopa__driving": {
+   "km": 20.467,
+   "minutes": 23.9
+  },
+  "goi_mapusa_bus__goi_madgaon__driving": {
+   "km": 45.649,
+   "minutes": 46.0
+  },
+  "goi_mapusa_bus__goi_panaji__driving": {
+   "km": 13.751,
+   "minutes": 16.5
+  },
+  "goi_mapusa_bus__goi_old_goa__driving": {
+   "km": 21.44,
+   "minutes": 24.4
+  },
+  "goi_mapusa_bus__goi_calangute__driving": {
+   "km": 7.407,
+   "minutes": 8.9
+  },
+  "goi_mapusa_bus__goi_baga__driving": {
+   "km": 8.847,
+   "minutes": 11.9
+  },
+  "goi_mapusa_bus__goi_anjuna__driving": {
+   "km": 8.921,
+   "minutes": 10.2
+  },
+  "goi_mapusa_bus__goi_chapora__driving": {
+   "km": 9.295,
+   "minutes": 10.7
+  },
+  "goi_mapusa_bus__goi_aguada__driving": {
+   "km": 15.145,
+   "minutes": 17.6
+  },
+  "goi_mapusa_bus__goi_mapusa__driving": {
+   "km": 0.921,
+   "minutes": 1.6
+  },
+  "goi_mapusa_bus__goi_colva__driving": {
+   "km": 43.574,
+   "minutes": 50.4
+  },
+  "goi_mapusa_bus__goi_palolem__driving": {
+   "km": 80.409,
+   "minutes": 77.6
+  },
+  "goi_mapusa_bus__goi_dona_paula__driving": {
+   "km": 19.101,
+   "minutes": 21.3
+  },
+  "goi_mapusa_bus__goi_reis_magos__driving": {
+   "km": 12.282,
+   "minutes": 16.5
+  },
+  "goi_mapusa_bus__goi_candolim__driving": {
+   "km": 10.36,
+   "minutes": 12.0
+  },
+  "goi_mapusa_bus__goi_arambol__driving": {
+   "km": 21.923,
+   "minutes": 27.4
+  },
+  "goi_mapusa_bus__goi_mangueshi__driving": {
+   "km": 32.026,
+   "minutes": 40.6
+  },
+  "goi_mapusa_bus__goi_spice_farm__driving": {
+   "km": 49.376,
+   "minutes": 49.8
+  },
+  "goi_mapusa_bus__goi_kadamba__driving": {
+   "km": 12.596,
+   "minutes": 16.6
+  },
+  "goi_mapusa_bus__goi_thivim__driving": {
+   "km": 10.069,
+   "minutes": 10.5
+  },
+  "goi_mapusa_bus__goi_karmali__driving": {
+   "km": 22.701,
+   "minutes": 26.0
+  },
+  "goi_mapusa_bus__goi_vasco__driving": {
+   "km": 39.758,
+   "minutes": 41.7
+  },
+  "goi_mapusa_bus__goi_dudhsagar__driving": {
+   "km": 81.764,
+   "minutes": 133.9
+  },
+  "goi_mapusa_bus__goi_agonda__driving": {
+   "km": 79.694,
+   "minutes": 80.1
+  },
+  "goi_mapusa_bus__goi_cabo_de_rama__driving": {
+   "km": 70.68,
+   "minutes": 74.9
+  },
+  "goi_mapusa_bus__goi_ritz__driving": {
+   "km": 12.321,
+   "minutes": 15.8
+  },
+  "goi_dudhsagar__goi_airport__driving": {
+   "km": 78.723,
+   "minutes": 130.3
+  },
+  "goi_dudhsagar__goi_mopa__driving": {
+   "km": 91.662,
+   "minutes": 148.8
+  },
+  "goi_dudhsagar__goi_madgaon__driving": {
+   "km": 50.571,
+   "minutes": 103.0
+  },
+  "goi_dudhsagar__goi_panaji__driving": {
+   "km": 80.953,
+   "minutes": 130.2
+  },
+  "goi_dudhsagar__goi_old_goa__driving": {
+   "km": 63.901,
+   "minutes": 122.6
+  },
+  "goi_dudhsagar__goi_calangute__driving": {
+   "km": 91.549,
+   "minutes": 141.2
+  },
+  "goi_dudhsagar__goi_baga__driving": {
+   "km": 90.339,
+   "minutes": 145.1
+  },
+  "goi_dudhsagar__goi_anjuna__driving": {
+   "km": 89.849,
+   "minutes": 143.1
+  },
+  "goi_dudhsagar__goi_chapora__driving": {
+   "km": 90.224,
+   "minutes": 143.5
+  },
+  "goi_dudhsagar__goi_aguada__driving": {
+   "km": 93.362,
+   "minutes": 144.4
+  },
+  "goi_dudhsagar__goi_mapusa__driving": {
+   "km": 81.657,
+   "minutes": 133.9
+  },
+  "goi_dudhsagar__goi_colva__driving": {
+   "km": 57.355,
+   "minutes": 114.9
+  },
+  "goi_dudhsagar__goi_palolem__driving": {
+   "km": 71.763,
+   "minutes": 126.5
+  },
+  "goi_dudhsagar__goi_dona_paula__driving": {
+   "km": 81.582,
+   "minutes": 129.9
+  },
+  "goi_dudhsagar__goi_reis_magos__driving": {
+   "km": 85.437,
+   "minutes": 137.1
+  },
+  "goi_dudhsagar__goi_candolim__driving": {
+   "km": 89.898,
+   "minutes": 140.2
+  },
+  "goi_dudhsagar__goi_arambol__driving": {
+   "km": 98.584,
+   "minutes": 156.6
+  },
+  "goi_dudhsagar__goi_mangueshi__driving": {
+   "km": 51.233,
+   "minutes": 111.2
+  },
+  "goi_dudhsagar__goi_spice_farm__driving": {
+   "km": 43.214,
+   "minutes": 100.2
+  },
+  "goi_dudhsagar__goi_kadamba__driving": {
+   "km": 80.443,
+   "minutes": 129.0
+  },
+  "goi_dudhsagar__goi_thivim__driving": {
+   "km": 72.369,
+   "minutes": 125.2
+  },
+  "goi_dudhsagar__goi_karmali__driving": {
+   "km": 65.556,
+   "minutes": 124.6
+  },
+  "goi_dudhsagar__goi_vasco__driving": {
+   "km": 77.157,
+   "minutes": 126.7
+  },
+  "goi_dudhsagar__goi_mapusa_bus__driving": {
+   "km": 81.607,
+   "minutes": 133.8
+  },
+  "goi_dudhsagar__goi_agonda__driving": {
+   "km": 71.047,
+   "minutes": 128.9
+  },
+  "goi_dudhsagar__goi_cabo_de_rama__driving": {
+   "km": 69.611,
+   "minutes": 129.0
+  },
+  "goi_dudhsagar__goi_ritz__driving": {
+   "km": 80.197,
+   "minutes": 128.4
+  },
+  "goi_agonda__goi_airport__driving": {
+   "km": 67.705,
+   "minutes": 69.5
+  },
+  "goi_agonda__goi_mopa__driving": {
+   "km": 100.147,
+   "minutes": 103.8
+  },
+  "goi_agonda__goi_madgaon__driving": {
+   "km": 35.527,
+   "minutes": 39.5
+  },
+  "goi_agonda__goi_panaji__driving": {
+   "km": 69.935,
+   "minutes": 69.4
+  },
+  "goi_agonda__goi_old_goa__driving": {
+   "km": 67.569,
+   "minutes": 68.9
+  },
+  "goi_agonda__goi_calangute__driving": {
+   "km": 80.531,
+   "minutes": 80.4
+  },
+  "goi_agonda__goi_baga__driving": {
+   "km": 82.793,
+   "minutes": 84.4
+  },
+  "goi_agonda__goi_anjuna__driving": {
+   "km": 87.277,
+   "minutes": 88.3
+  },
+  "goi_agonda__goi_chapora__driving": {
+   "km": 88.788,
+   "minutes": 89.6
+  },
+  "goi_agonda__goi_aguada__driving": {
+   "km": 82.344,
+   "minutes": 83.5
+  },
+  "goi_agonda__goi_mapusa__driving": {
+   "km": 80.601,
+   "minutes": 81.5
+  },
+  "goi_agonda__goi_colva__driving": {
+   "km": 42.596,
+   "minutes": 48.6
+  },
+  "goi_agonda__goi_palolem__driving": {
+   "km": 9.127,
+   "minutes": 15.6
+  },
+  "goi_agonda__goi_dona_paula__driving": {
+   "km": 70.564,
+   "minutes": 69.1
+  },
+  "goi_agonda__goi_reis_magos__driving": {
+   "km": 74.419,
+   "minutes": 76.3
+  },
+  "goi_agonda__goi_candolim__driving": {
+   "km": 78.88,
+   "minutes": 79.4
+  },
+  "goi_agonda__goi_arambol__driving": {
+   "km": 101.603,
+   "minutes": 107.3
+  },
+  "goi_agonda__goi_mangueshi__driving": {
+   "km": 61.948,
+   "minutes": 68.5
+  },
+  "goi_agonda__goi_spice_farm__driving": {
+   "km": 55.4,
+   "minutes": 59.6
+  },
+  "goi_agonda__goi_kadamba__driving": {
+   "km": 69.425,
+   "minutes": 68.2
+  },
+  "goi_agonda__goi_thivim__driving": {
+   "km": 89.749,
+   "minutes": 90.4
+  },
+  "goi_agonda__goi_karmali__driving": {
+   "km": 65.769,
+   "minutes": 67.1
+  },
+  "goi_agonda__goi_vasco__driving": {
+   "km": 66.139,
+   "minutes": 65.9
+  },
+  "goi_agonda__goi_mapusa_bus__driving": {
+   "km": 80.374,
+   "minutes": 81.2
+  },
+  "goi_agonda__goi_dudhsagar__driving": {
+   "km": 71.135,
+   "minutes": 129.1
+  },
+  "goi_agonda__goi_cabo_de_rama__driving": {
+   "km": 14.716,
+   "minutes": 26.0
+  },
+  "goi_agonda__goi_ritz__driving": {
+   "km": 69.179,
+   "minutes": 67.6
+  },
+  "goi_cabo_de_rama__goi_airport__driving": {
+   "km": 58.654,
+   "minutes": 64.3
+  },
+  "goi_cabo_de_rama__goi_mopa__driving": {
+   "km": 91.096,
+   "minutes": 98.6
+  },
+  "goi_cabo_de_rama__goi_madgaon__driving": {
+   "km": 26.477,
+   "minutes": 34.4
+  },
+  "goi_cabo_de_rama__goi_panaji__driving": {
+   "km": 60.884,
+   "minutes": 64.3
+  },
+  "goi_cabo_de_rama__goi_old_goa__driving": {
+   "km": 58.518,
+   "minutes": 63.7
+  },
+  "goi_cabo_de_rama__goi_calangute__driving": {
+   "km": 71.48,
+   "minutes": 75.2
+  },
+  "goi_cabo_de_rama__goi_baga__driving": {
+   "km": 73.743,
+   "minutes": 79.3
+  },
+  "goi_cabo_de_rama__goi_anjuna__driving": {
+   "km": 78.226,
+   "minutes": 83.1
+  },
+  "goi_cabo_de_rama__goi_chapora__driving": {
+   "km": 79.737,
+   "minutes": 84.5
+  },
+  "goi_cabo_de_rama__goi_aguada__driving": {
+   "km": 73.293,
+   "minutes": 78.4
+  },
+  "goi_cabo_de_rama__goi_mapusa__driving": {
+   "km": 71.55,
+   "minutes": 76.3
+  },
+  "goi_cabo_de_rama__goi_colva__driving": {
+   "km": 33.545,
+   "minutes": 43.5
+  },
+  "goi_cabo_de_rama__goi_palolem__driving": {
+   "km": 23.778,
+   "minutes": 41.1
+  },
+  "goi_cabo_de_rama__goi_dona_paula__driving": {
+   "km": 61.513,
+   "minutes": 64.0
+  },
+  "goi_cabo_de_rama__goi_reis_magos__driving": {
+   "km": 65.368,
+   "minutes": 71.1
+  },
+  "goi_cabo_de_rama__goi_candolim__driving": {
+   "km": 69.829,
+   "minutes": 74.3
+  },
+  "goi_cabo_de_rama__goi_arambol__driving": {
+   "km": 92.552,
+   "minutes": 102.1
+  },
+  "goi_cabo_de_rama__goi_mangueshi__driving": {
+   "km": 52.897,
+   "minutes": 63.3
+  },
+  "goi_cabo_de_rama__goi_spice_farm__driving": {
+   "km": 46.349,
+   "minutes": 54.4
+  },
+  "goi_cabo_de_rama__goi_kadamba__driving": {
+   "km": 60.374,
+   "minutes": 63.1
+  },
+  "goi_cabo_de_rama__goi_thivim__driving": {
+   "km": 80.698,
+   "minutes": 85.2
+  },
+  "goi_cabo_de_rama__goi_karmali__driving": {
+   "km": 56.718,
+   "minutes": 62.0
+  },
+  "goi_cabo_de_rama__goi_vasco__driving": {
+   "km": 57.088,
+   "minutes": 60.7
+  },
+  "goi_cabo_de_rama__goi_mapusa_bus__driving": {
+   "km": 71.323,
+   "minutes": 76.0
+  },
+  "goi_cabo_de_rama__goi_dudhsagar__driving": {
+   "km": 69.621,
+   "minutes": 129.0
+  },
+  "goi_cabo_de_rama__goi_agonda__driving": {
+   "km": 14.716,
+   "minutes": 25.9
+  },
+  "goi_cabo_de_rama__goi_ritz__driving": {
+   "km": 60.128,
+   "minutes": 62.5
+  },
+  "goi_ritz__goi_airport__driving": {
+   "km": 30.301,
+   "minutes": 33.0
+  },
+  "goi_ritz__goi_mopa__driving": {
+   "km": 32.405,
+   "minutes": 37.0
+  },
+  "goi_ritz__goi_madgaon__driving": {
+   "km": 34.625,
+   "minutes": 33.6
+  },
+  "goi_ritz__goi_panaji__driving": {
+   "km": 2.826,
+   "minutes": 3.9
+  },
+  "goi_ritz__goi_old_goa__driving": {
+   "km": 10.417,
+   "minutes": 12.1
+  },
+  "goi_ritz__goi_calangute__driving": {
+   "km": 12.789,
+   "minutes": 13.6
+  },
+  "goi_ritz__goi_baga__driving": {
+   "km": 15.051,
+   "minutes": 17.7
+  },
+  "goi_ritz__goi_anjuna__driving": {
+   "km": 19.535,
+   "minutes": 21.5
+  },
+  "goi_ritz__goi_chapora__driving": {
+   "km": 21.046,
+   "minutes": 22.9
+  },
+  "goi_ritz__goi_aguada__driving": {
+   "km": 14.602,
+   "minutes": 16.8
+  },
+  "goi_ritz__goi_mapusa__driving": {
+   "km": 12.858,
+   "minutes": 14.7
+  },
+  "goi_ritz__goi_colva__driving": {
+   "km": 32.551,
+   "minutes": 38.0
+  },
+  "goi_ritz__goi_palolem__driving": {
+   "km": 69.386,
+   "minutes": 65.3
+  },
+  "goi_ritz__goi_dona_paula__driving": {
+   "km": 7.687,
+   "minutes": 8.5
+  },
+  "goi_ritz__goi_reis_magos__driving": {
+   "km": 6.677,
+   "minutes": 9.5
+  },
+  "goi_ritz__goi_candolim__driving": {
+   "km": 11.138,
+   "minutes": 12.7
+  },
+  "goi_ritz__goi_arambol__driving": {
+   "km": 33.861,
+   "minutes": 40.5
+  },
+  "goi_ritz__goi_mangueshi__driving": {
+   "km": 21.003,
+   "minutes": 28.2
+  },
+  "goi_ritz__goi_spice_farm__driving": {
+   "km": 38.352,
+   "minutes": 37.4
+  },
+  "goi_ritz__goi_kadamba__driving": {
+   "km": 0.36,
+   "minutes": 1.3
+  },
+  "goi_ritz__goi_thivim__driving": {
+   "km": 22.006,
+   "minutes": 23.6
+  },
+  "goi_ritz__goi_karmali__driving": {
+   "km": 11.678,
+   "minutes": 13.6
+  },
+  "goi_ritz__goi_vasco__driving": {
+   "km": 28.735,
+   "minutes": 29.4
+  },
+  "goi_ritz__goi_mapusa_bus__driving": {
+   "km": 12.632,
+   "minutes": 14.4
+  },
+  "goi_ritz__goi_dudhsagar__driving": {
+   "km": 79.454,
+   "minutes": 128.1
+  },
+  "goi_ritz__goi_agonda__driving": {
+   "km": 68.671,
+   "minutes": 67.7
+  },
+  "goi_ritz__goi_cabo_de_rama__driving": {
+   "km": 59.657,
+   "minutes": 62.5
   }
  }
 }

@@ -81,6 +81,26 @@
    "km": 26.798,
    "minutes": 33.4
   },
+  "hyd_airport__hyd_nampally__driving": {
+   "km": 24.529,
+   "minutes": 30.3
+  },
+  "hyd_airport__hyd_kacheguda__driving": {
+   "km": 24.518,
+   "minutes": 30.7
+  },
+  "hyd_airport__hyd_jbs__driving": {
+   "km": 32.19,
+   "minutes": 40.1
+  },
+  "hyd_airport__hyd_nimrah__driving": {
+   "km": 21.155,
+   "minutes": 26.0
+  },
+  "hyd_airport__hyd_falaknuma__driving": {
+   "km": 15.715,
+   "minutes": 23.1
+  },
   "hyd_charminar__hyd_airport__driving": {
    "km": 18.997,
    "minutes": 22.6
@@ -160,6 +180,26 @@
   "hyd_charminar__hyd_ntr_gardens__driving": {
    "km": 7.725,
    "minutes": 10.7
+  },
+  "hyd_charminar__hyd_nampally__driving": {
+   "km": 5.455,
+   "minutes": 7.7
+  },
+  "hyd_charminar__hyd_kacheguda__driving": {
+   "km": 5.445,
+   "minutes": 8.0
+  },
+  "hyd_charminar__hyd_jbs__driving": {
+   "km": 13.117,
+   "minutes": 17.5
+  },
+  "hyd_charminar__hyd_nimrah__driving": {
+   "km": 1.56,
+   "minutes": 3.7
+  },
+  "hyd_charminar__hyd_falaknuma__driving": {
+   "km": 4.42,
+   "minutes": 8.1
   },
   "hyd_chowmahalla__hyd_airport__driving": {
    "km": 18.936,
@@ -241,6 +281,26 @@
    "km": 7.31,
    "minutes": 10.4
   },
+  "hyd_chowmahalla__hyd_nampally__driving": {
+   "km": 5.041,
+   "minutes": 7.4
+  },
+  "hyd_chowmahalla__hyd_kacheguda__driving": {
+   "km": 6.609,
+   "minutes": 9.0
+  },
+  "hyd_chowmahalla__hyd_jbs__driving": {
+   "km": 12.702,
+   "minutes": 17.2
+  },
+  "hyd_chowmahalla__hyd_nimrah__driving": {
+   "km": 1.171,
+   "minutes": 2.4
+  },
+  "hyd_chowmahalla__hyd_falaknuma__driving": {
+   "km": 4.36,
+   "minutes": 8.3
+  },
   "hyd_salarjung__hyd_airport__driving": {
    "km": 20.155,
    "minutes": 25.0
@@ -320,6 +380,26 @@
   "hyd_salarjung__hyd_ntr_gardens__driving": {
    "km": 6.305,
    "minutes": 9.1
+  },
+  "hyd_salarjung__hyd_nampally__driving": {
+   "km": 4.036,
+   "minutes": 6.1
+  },
+  "hyd_salarjung__hyd_kacheguda__driving": {
+   "km": 3.53,
+   "minutes": 5.4
+  },
+  "hyd_salarjung__hyd_jbs__driving": {
+   "km": 11.22,
+   "minutes": 15.4
+  },
+  "hyd_salarjung__hyd_nimrah__driving": {
+   "km": 2.643,
+   "minutes": 5.2
+  },
+  "hyd_salarjung__hyd_falaknuma__driving": {
+   "km": 6.316,
+   "minutes": 11.0
   },
   "hyd_golconda__hyd_airport__driving": {
    "km": 27.871,
@@ -401,6 +481,26 @@
    "km": 10.747,
    "minutes": 14.7
   },
+  "hyd_golconda__hyd_nampally__driving": {
+   "km": 9.638,
+   "minutes": 14.1
+  },
+  "hyd_golconda__hyd_kacheguda__driving": {
+   "km": 13.376,
+   "minutes": 18.5
+  },
+  "hyd_golconda__hyd_jbs__driving": {
+   "km": 16.306,
+   "minutes": 21.7
+  },
+  "hyd_golconda__hyd_nimrah__driving": {
+   "km": 9.378,
+   "minutes": 14.2
+  },
+  "hyd_golconda__hyd_falaknuma__driving": {
+   "km": 14.737,
+   "minutes": 20.1
+  },
   "hyd_qutb_shahi__hyd_airport__driving": {
    "km": 29.728,
    "minutes": 29.7
@@ -480,6 +580,26 @@
   "hyd_qutb_shahi__hyd_ntr_gardens__driving": {
    "km": 9.447,
    "minutes": 13.0
+  },
+  "hyd_qutb_shahi__hyd_nampally__driving": {
+   "km": 8.338,
+   "minutes": 12.4
+  },
+  "hyd_qutb_shahi__hyd_kacheguda__driving": {
+   "km": 13.67,
+   "minutes": 18.1
+  },
+  "hyd_qutb_shahi__hyd_jbs__driving": {
+   "km": 15.007,
+   "minutes": 20.0
+  },
+  "hyd_qutb_shahi__hyd_nimrah__driving": {
+   "km": 11.518,
+   "minutes": 16.4
+  },
+  "hyd_qutb_shahi__hyd_falaknuma__driving": {
+   "km": 16.877,
+   "minutes": 22.2
   },
   "hyd_lumbini__hyd_airport__driving": {
    "km": 25.414,
@@ -561,6 +681,26 @@
    "km": 1.694,
    "minutes": 3.0
   },
+  "hyd_lumbini__hyd_nampally__driving": {
+   "km": 3.248,
+   "minutes": 5.3
+  },
+  "hyd_lumbini__hyd_kacheguda__driving": {
+   "km": 4.465,
+   "minutes": 6.6
+  },
+  "hyd_lumbini__hyd_jbs__driving": {
+   "km": 5.802,
+   "minutes": 8.5
+  },
+  "hyd_lumbini__hyd_nimrah__driving": {
+   "km": 6.905,
+   "minutes": 10.4
+  },
+  "hyd_lumbini__hyd_falaknuma__driving": {
+   "km": 11.125,
+   "minutes": 17.6
+  },
   "hyd_birla_mandir__hyd_airport__driving": {
    "km": 25.13,
    "minutes": 31.5
@@ -640,6 +780,26 @@
   "hyd_birla_mandir__hyd_ntr_gardens__driving": {
    "km": 1.865,
    "minutes": 3.4
+  },
+  "hyd_birla_mandir__hyd_nampally__driving": {
+   "km": 2.464,
+   "minutes": 4.5
+  },
+  "hyd_birla_mandir__hyd_kacheguda__driving": {
+   "km": 5.032,
+   "minutes": 8.1
+  },
+  "hyd_birla_mandir__hyd_jbs__driving": {
+   "km": 6.977,
+   "minutes": 10.3
+  },
+  "hyd_birla_mandir__hyd_nimrah__driving": {
+   "km": 6.457,
+   "minutes": 9.9
+  },
+  "hyd_birla_mandir__hyd_falaknuma__driving": {
+   "km": 10.841,
+   "minutes": 17.4
   },
   "hyd_ameerpet__hyd_airport__driving": {
    "km": 29.835,
@@ -721,6 +881,26 @@
    "km": 4.784,
    "minutes": 6.6
   },
+  "hyd_ameerpet__hyd_nampally__driving": {
+   "km": 7.181,
+   "minutes": 9.8
+  },
+  "hyd_ameerpet__hyd_kacheguda__driving": {
+   "km": 10.212,
+   "minutes": 13.5
+  },
+  "hyd_ameerpet__hyd_jbs__driving": {
+   "km": 7.68,
+   "minutes": 10.6
+  },
+  "hyd_ameerpet__hyd_nimrah__driving": {
+   "km": 11.163,
+   "minutes": 15.3
+  },
+  "hyd_ameerpet__hyd_falaknuma__driving": {
+   "km": 15.193,
+   "minutes": 22.8
+  },
   "hyd_hitec__hyd_airport__driving": {
    "km": 34.756,
    "minutes": 28.6
@@ -800,6 +980,26 @@
   "hyd_hitec__hyd_ntr_gardens__driving": {
    "km": 12.41,
    "minutes": 16.3
+  },
+  "hyd_hitec__hyd_nampally__driving": {
+   "km": 13.92,
+   "minutes": 18.6
+  },
+  "hyd_hitec__hyd_kacheguda__driving": {
+   "km": 17.838,
+   "minutes": 23.2
+  },
+  "hyd_hitec__hyd_jbs__driving": {
+   "km": 16.411,
+   "minutes": 21.4
+  },
+  "hyd_hitec__hyd_nimrah__driving": {
+   "km": 18.349,
+   "minutes": 24.3
+  },
+  "hyd_hitec__hyd_falaknuma__driving": {
+   "km": 23.708,
+   "minutes": 30.1
   },
   "hyd_shilparamam__hyd_airport__driving": {
    "km": 34.736,
@@ -881,6 +1081,26 @@
    "km": 12.422,
    "minutes": 16.8
   },
+  "hyd_shilparamam__hyd_nampally__driving": {
+   "km": 13.933,
+   "minutes": 19.2
+  },
+  "hyd_shilparamam__hyd_kacheguda__driving": {
+   "km": 17.851,
+   "minutes": 23.7
+  },
+  "hyd_shilparamam__hyd_jbs__driving": {
+   "km": 16.424,
+   "minutes": 21.9
+  },
+  "hyd_shilparamam__hyd_nimrah__driving": {
+   "km": 18.297,
+   "minutes": 24.8
+  },
+  "hyd_shilparamam__hyd_falaknuma__driving": {
+   "km": 23.656,
+   "minutes": 30.6
+  },
   "hyd_jubilee__hyd_airport__driving": {
    "km": 38.054,
    "minutes": 34.1
@@ -960,6 +1180,26 @@
   "hyd_jubilee__hyd_ntr_gardens__driving": {
    "km": 8.418,
    "minutes": 11.2
+  },
+  "hyd_jubilee__hyd_nampally__driving": {
+   "km": 9.928,
+   "minutes": 13.5
+  },
+  "hyd_jubilee__hyd_kacheguda__driving": {
+   "km": 13.846,
+   "minutes": 18.1
+  },
+  "hyd_jubilee__hyd_jbs__driving": {
+   "km": 12.419,
+   "minutes": 16.2
+  },
+  "hyd_jubilee__hyd_nimrah__driving": {
+   "km": 14.258,
+   "minutes": 19.4
+  },
+  "hyd_jubilee__hyd_falaknuma__driving": {
+   "km": 17.366,
+   "minutes": 26.3
   },
   "hyd_secunderabad__hyd_airport__driving": {
    "km": 29.605,
@@ -1041,6 +1281,26 @@
    "km": 5.885,
    "minutes": 8.5
   },
+  "hyd_secunderabad__hyd_nampally__driving": {
+   "km": 7.439,
+   "minutes": 10.7
+  },
+  "hyd_secunderabad__hyd_kacheguda__driving": {
+   "km": 7.13,
+   "minutes": 9.8
+  },
+  "hyd_secunderabad__hyd_jbs__driving": {
+   "km": 2.413,
+   "minutes": 3.6
+  },
+  "hyd_secunderabad__hyd_nimrah__driving": {
+   "km": 11.096,
+   "minutes": 15.9
+  },
+  "hyd_secunderabad__hyd_falaknuma__driving": {
+   "km": 15.316,
+   "minutes": 23.1
+  },
   "hyd_mgbs__hyd_airport__driving": {
    "km": 21.304,
    "minutes": 26.7
@@ -1120,6 +1380,26 @@
   "hyd_mgbs__hyd_ntr_gardens__driving": {
    "km": 5.666,
    "minutes": 8.7
+  },
+  "hyd_mgbs__hyd_nampally__driving": {
+   "km": 3.396,
+   "minutes": 5.7
+  },
+  "hyd_mgbs__hyd_kacheguda__driving": {
+   "km": 2.66,
+   "minutes": 4.1
+  },
+  "hyd_mgbs__hyd_jbs__driving": {
+   "km": 10.35,
+   "minutes": 14.1
+  },
+  "hyd_mgbs__hyd_nimrah__driving": {
+   "km": 4.171,
+   "minutes": 6.1
+  },
+  "hyd_mgbs__hyd_falaknuma__driving": {
+   "km": 7.465,
+   "minutes": 12.7
   },
   "hyd_ramoji__hyd_airport__driving": {
    "km": 40.497,
@@ -1201,6 +1481,26 @@
    "km": 38.38,
    "minutes": 51.7
   },
+  "hyd_ramoji__hyd_nampally__driving": {
+   "km": 36.111,
+   "minutes": 48.6
+  },
+  "hyd_ramoji__hyd_kacheguda__driving": {
+   "km": 34.414,
+   "minutes": 46.6
+  },
+  "hyd_ramoji__hyd_jbs__driving": {
+   "km": 40.777,
+   "minutes": 55.5
+  },
+  "hyd_ramoji__hyd_nimrah__driving": {
+   "km": 34.597,
+   "minutes": 47.0
+  },
+  "hyd_ramoji__hyd_falaknuma__driving": {
+   "km": 35.536,
+   "minutes": 51.4
+  },
   "hyd_mecca_masjid__hyd_airport__driving": {
    "km": 19.672,
    "minutes": 24.5
@@ -1280,6 +1580,26 @@
   "hyd_mecca_masjid__hyd_ntr_gardens__driving": {
    "km": 7.516,
    "minutes": 11.9
+  },
+  "hyd_mecca_masjid__hyd_nampally__driving": {
+   "km": 5.246,
+   "minutes": 8.9
+  },
+  "hyd_mecca_masjid__hyd_kacheguda__driving": {
+   "km": 6.814,
+   "minutes": 10.5
+  },
+  "hyd_mecca_masjid__hyd_jbs__driving": {
+   "km": 12.908,
+   "minutes": 18.7
+  },
+  "hyd_mecca_masjid__hyd_nimrah__driving": {
+   "km": 0.203,
+   "minutes": 0.5
+  },
+  "hyd_mecca_masjid__hyd_falaknuma__driving": {
+   "km": 5.096,
+   "minutes": 10.1
   },
   "hyd_zoo__hyd_airport__driving": {
    "km": 22.048,
@@ -1361,6 +1681,26 @@
    "km": 8.933,
    "minutes": 16.4
   },
+  "hyd_zoo__hyd_nampally__driving": {
+   "km": 6.29,
+   "minutes": 12.8
+  },
+  "hyd_zoo__hyd_kacheguda__driving": {
+   "km": 8.975,
+   "minutes": 15.1
+  },
+  "hyd_zoo__hyd_jbs__driving": {
+   "km": 14.325,
+   "minutes": 23.2
+  },
+  "hyd_zoo__hyd_nimrah__driving": {
+   "km": 4.589,
+   "minutes": 10.3
+  },
+  "hyd_zoo__hyd_falaknuma__driving": {
+   "km": 5.771,
+   "minutes": 13.4
+  },
   "hyd_paradise__hyd_airport__driving": {
    "km": 29.218,
    "minutes": 36.0
@@ -1440,6 +1780,26 @@
   "hyd_paradise__hyd_ntr_gardens__driving": {
    "km": 5.498,
    "minutes": 7.3
+  },
+  "hyd_paradise__hyd_nampally__driving": {
+   "km": 7.052,
+   "minutes": 9.5
+  },
+  "hyd_paradise__hyd_kacheguda__driving": {
+   "km": 7.496,
+   "minutes": 10.0
+  },
+  "hyd_paradise__hyd_jbs__driving": {
+   "km": 2.141,
+   "minutes": 3.3
+  },
+  "hyd_paradise__hyd_nimrah__driving": {
+   "km": 10.709,
+   "minutes": 14.7
+  },
+  "hyd_paradise__hyd_falaknuma__driving": {
+   "km": 14.929,
+   "minutes": 21.9
   },
   "hyd_durgam_cheruvu__hyd_airport__driving": {
    "km": 34.56,
@@ -1521,6 +1881,26 @@
    "km": 13.041,
    "minutes": 17.4
   },
+  "hyd_durgam_cheruvu__hyd_nampally__driving": {
+   "km": 13.795,
+   "minutes": 19.1
+  },
+  "hyd_durgam_cheruvu__hyd_kacheguda__driving": {
+   "km": 18.47,
+   "minutes": 24.3
+  },
+  "hyd_durgam_cheruvu__hyd_jbs__driving": {
+   "km": 17.043,
+   "minutes": 22.4
+  },
+  "hyd_durgam_cheruvu__hyd_nimrah__driving": {
+   "km": 16.975,
+   "minutes": 23.1
+  },
+  "hyd_durgam_cheruvu__hyd_falaknuma__driving": {
+   "km": 22.334,
+   "minutes": 29.0
+  },
   "hyd_kbr__hyd_airport__driving": {
    "km": 38.95,
    "minutes": 33.6
@@ -1601,6 +1981,26 @@
    "km": 9.136,
    "minutes": 12.1
   },
+  "hyd_kbr__hyd_nampally__driving": {
+   "km": 10.647,
+   "minutes": 14.5
+  },
+  "hyd_kbr__hyd_kacheguda__driving": {
+   "km": 14.565,
+   "minutes": 19.0
+  },
+  "hyd_kbr__hyd_jbs__driving": {
+   "km": 13.138,
+   "minutes": 17.2
+  },
+  "hyd_kbr__hyd_nimrah__driving": {
+   "km": 14.976,
+   "minutes": 20.4
+  },
+  "hyd_kbr__hyd_falaknuma__driving": {
+   "km": 19.388,
+   "minutes": 26.4
+  },
   "hyd_ntr_gardens__hyd_airport__driving": {
    "km": 27.818,
    "minutes": 34.5
@@ -1680,6 +2080,526 @@
   "hyd_ntr_gardens__hyd_kbr__driving": {
    "km": 7.143,
    "minutes": 9.5
+  },
+  "hyd_ntr_gardens__hyd_nampally__driving": {
+   "km": 5.413,
+   "minutes": 7.6
+  },
+  "hyd_ntr_gardens__hyd_kacheguda__driving": {
+   "km": 6.869,
+   "minutes": 9.4
+  },
+  "hyd_ntr_gardens__hyd_jbs__driving": {
+   "km": 8.206,
+   "minutes": 11.2
+  },
+  "hyd_ntr_gardens__hyd_nimrah__driving": {
+   "km": 9.395,
+   "minutes": 13.0
+  },
+  "hyd_ntr_gardens__hyd_falaknuma__driving": {
+   "km": 13.529,
+   "minutes": 20.4
+  },
+  "hyd_nampally__hyd_airport__driving": {
+   "km": 24.096,
+   "minutes": 30.1
+  },
+  "hyd_nampally__hyd_charminar__driving": {
+   "km": 5.751,
+   "minutes": 9.0
+  },
+  "hyd_nampally__hyd_chowmahalla__driving": {
+   "km": 5.585,
+   "minutes": 8.0
+  },
+  "hyd_nampally__hyd_salarjung__driving": {
+   "km": 4.482,
+   "minutes": 6.8
+  },
+  "hyd_nampally__hyd_golconda__driving": {
+   "km": 10.983,
+   "minutes": 15.0
+  },
+  "hyd_nampally__hyd_qutb_shahi__driving": {
+   "km": 9.557,
+   "minutes": 12.9
+  },
+  "hyd_nampally__hyd_lumbini__driving": {
+   "km": 2.873,
+   "minutes": 4.6
+  },
+  "hyd_nampally__hyd_birla_mandir__driving": {
+   "km": 2.899,
+   "minutes": 4.7
+  },
+  "hyd_nampally__hyd_ameerpet__driving": {
+   "km": 6.852,
+   "minutes": 9.8
+  },
+  "hyd_nampally__hyd_hitec__driving": {
+   "km": 14.221,
+   "minutes": 18.7
+  },
+  "hyd_nampally__hyd_shilparamam__driving": {
+   "km": 15.64,
+   "minutes": 20.9
+  },
+  "hyd_nampally__hyd_jubilee__driving": {
+   "km": 11.133,
+   "minutes": 14.9
+  },
+  "hyd_nampally__hyd_secunderabad__driving": {
+   "km": 7.627,
+   "minutes": 10.7
+  },
+  "hyd_nampally__hyd_mgbs__driving": {
+   "km": 4.547,
+   "minutes": 6.7
+  },
+  "hyd_nampally__hyd_ramoji__driving": {
+   "km": 37.492,
+   "minutes": 50.6
+  },
+  "hyd_nampally__hyd_mecca_masjid__driving": {
+   "km": 5.403,
+   "minutes": 8.5
+  },
+  "hyd_nampally__hyd_zoo__driving": {
+   "km": 7.91,
+   "minutes": 14.2
+  },
+  "hyd_nampally__hyd_paradise__driving": {
+   "km": 7.092,
+   "minutes": 9.7
+  },
+  "hyd_nampally__hyd_durgam_cheruvu__driving": {
+   "km": 11.948,
+   "minutes": 15.7
+  },
+  "hyd_nampally__hyd_kbr__driving": {
+   "km": 7.572,
+   "minutes": 10.3
+  },
+  "hyd_nampally__hyd_ntr_gardens__driving": {
+   "km": 2.857,
+   "minutes": 4.9
+  },
+  "hyd_nampally__hyd_kacheguda__driving": {
+   "km": 4.221,
+   "minutes": 7.2
+  },
+  "hyd_nampally__hyd_jbs__driving": {
+   "km": 8.249,
+   "minutes": 11.6
+  },
+  "hyd_nampally__hyd_nimrah__driving": {
+   "km": 5.423,
+   "minutes": 8.5
+  },
+  "hyd_nampally__hyd_falaknuma__driving": {
+   "km": 9.806,
+   "minutes": 16.0
+  },
+  "hyd_kacheguda__hyd_airport__driving": {
+   "km": 23.36,
+   "minutes": 29.0
+  },
+  "hyd_kacheguda__hyd_charminar__driving": {
+   "km": 5.466,
+   "minutes": 8.0
+  },
+  "hyd_kacheguda__hyd_chowmahalla__driving": {
+   "km": 6.389,
+   "minutes": 8.0
+  },
+  "hyd_kacheguda__hyd_salarjung__driving": {
+   "km": 3.44,
+   "minutes": 4.9
+  },
+  "hyd_kacheguda__hyd_golconda__driving": {
+   "km": 12.712,
+   "minutes": 17.2
+  },
+  "hyd_kacheguda__hyd_qutb_shahi__driving": {
+   "km": 12.093,
+   "minutes": 16.2
+  },
+  "hyd_kacheguda__hyd_lumbini__driving": {
+   "km": 4.919,
+   "minutes": 7.2
+  },
+  "hyd_kacheguda__hyd_birla_mandir__driving": {
+   "km": 5.753,
+   "minutes": 8.3
+  },
+  "hyd_kacheguda__hyd_ameerpet__driving": {
+   "km": 9.768,
+   "minutes": 13.8
+  },
+  "hyd_kacheguda__hyd_hitec__driving": {
+   "km": 17.138,
+   "minutes": 22.7
+  },
+  "hyd_kacheguda__hyd_shilparamam__driving": {
+   "km": 18.883,
+   "minutes": 24.7
+  },
+  "hyd_kacheguda__hyd_jubilee__driving": {
+   "km": 14.05,
+   "minutes": 18.9
+  },
+  "hyd_kacheguda__hyd_secunderabad__driving": {
+   "km": 6.464,
+   "minutes": 8.9
+  },
+  "hyd_kacheguda__hyd_mgbs__driving": {
+   "km": 3.099,
+   "minutes": 4.3
+  },
+  "hyd_kacheguda__hyd_ramoji__driving": {
+   "km": 34.906,
+   "minutes": 46.3
+  },
+  "hyd_kacheguda__hyd_mecca_masjid__driving": {
+   "km": 6.207,
+   "minutes": 8.4
+  },
+  "hyd_kacheguda__hyd_zoo__driving": {
+   "km": 8.714,
+   "minutes": 14.2
+  },
+  "hyd_kacheguda__hyd_paradise__driving": {
+   "km": 7.739,
+   "minutes": 10.6
+  },
+  "hyd_kacheguda__hyd_durgam_cheruvu__driving": {
+   "km": 14.864,
+   "minutes": 19.7
+  },
+  "hyd_kacheguda__hyd_kbr__driving": {
+   "km": 10.489,
+   "minutes": 14.3
+  },
+  "hyd_kacheguda__hyd_ntr_gardens__driving": {
+   "km": 5.349,
+   "minutes": 7.5
+  },
+  "hyd_kacheguda__hyd_nampally__driving": {
+   "km": 4.08,
+   "minutes": 6.5
+  },
+  "hyd_kacheguda__hyd_jbs__driving": {
+   "km": 8.363,
+   "minutes": 11.5
+  },
+  "hyd_kacheguda__hyd_nimrah__driving": {
+   "km": 6.227,
+   "minutes": 8.4
+  },
+  "hyd_kacheguda__hyd_falaknuma__driving": {
+   "km": 9.521,
+   "minutes": 15.0
+  },
+  "hyd_jbs__hyd_airport__driving": {
+   "km": 30.455,
+   "minutes": 38.8
+  },
+  "hyd_jbs__hyd_charminar__driving": {
+   "km": 12.111,
+   "minutes": 17.7
+  },
+  "hyd_jbs__hyd_chowmahalla__driving": {
+   "km": 12.108,
+   "minutes": 17.0
+  },
+  "hyd_jbs__hyd_salarjung__driving": {
+   "km": 10.841,
+   "minutes": 15.5
+  },
+  "hyd_jbs__hyd_golconda__driving": {
+   "km": 15.963,
+   "minutes": 22.4
+  },
+  "hyd_jbs__hyd_qutb_shahi__driving": {
+   "km": 14.537,
+   "minutes": 20.3
+  },
+  "hyd_jbs__hyd_lumbini__driving": {
+   "km": 6.304,
+   "minutes": 9.8
+  },
+  "hyd_jbs__hyd_birla_mandir__driving": {
+   "km": 7.139,
+   "minutes": 10.8
+  },
+  "hyd_jbs__hyd_ameerpet__driving": {
+   "km": 6.973,
+   "minutes": 10.0
+  },
+  "hyd_jbs__hyd_hitec__driving": {
+   "km": 16.828,
+   "minutes": 22.7
+  },
+  "hyd_jbs__hyd_shilparamam__driving": {
+   "km": 18.504,
+   "minutes": 25.8
+  },
+  "hyd_jbs__hyd_jubilee__driving": {
+   "km": 13.74,
+   "minutes": 18.8
+  },
+  "hyd_jbs__hyd_secunderabad__driving": {
+   "km": 2.024,
+   "minutes": 3.5
+  },
+  "hyd_jbs__hyd_mgbs__driving": {
+   "km": 10.685,
+   "minutes": 15.3
+  },
+  "hyd_jbs__hyd_ramoji__driving": {
+   "km": 41.014,
+   "minutes": 55.2
+  },
+  "hyd_jbs__hyd_mecca_masjid__driving": {
+   "km": 11.926,
+   "minutes": 17.5
+  },
+  "hyd_jbs__hyd_zoo__driving": {
+   "km": 14.433,
+   "minutes": 23.2
+  },
+  "hyd_jbs__hyd_paradise__driving": {
+   "km": 1.779,
+   "minutes": 3.5
+  },
+  "hyd_jbs__hyd_durgam_cheruvu__driving": {
+   "km": 16.149,
+   "minutes": 21.4
+  },
+  "hyd_jbs__hyd_kbr__driving": {
+   "km": 11.739,
+   "minutes": 16.0
+  },
+  "hyd_jbs__hyd_ntr_gardens__driving": {
+   "km": 6.735,
+   "minutes": 10.1
+  },
+  "hyd_jbs__hyd_nampally__driving": {
+   "km": 8.289,
+   "minutes": 12.4
+  },
+  "hyd_jbs__hyd_kacheguda__driving": {
+   "km": 8.317,
+   "minutes": 12.2
+  },
+  "hyd_jbs__hyd_nimrah__driving": {
+   "km": 11.946,
+   "minutes": 17.5
+  },
+  "hyd_jbs__hyd_falaknuma__driving": {
+   "km": 16.166,
+   "minutes": 24.7
+  },
+  "hyd_nimrah__hyd_airport__driving": {
+   "km": 19.692,
+   "minutes": 24.5
+  },
+  "hyd_nimrah__hyd_charminar__driving": {
+   "km": 2.23,
+   "minutes": 4.6
+  },
+  "hyd_nimrah__hyd_chowmahalla__driving": {
+   "km": 0.756,
+   "minutes": 1.8
+  },
+  "hyd_nimrah__hyd_salarjung__driving": {
+   "km": 3.199,
+   "minutes": 6.4
+  },
+  "hyd_nimrah__hyd_golconda__driving": {
+   "km": 9.01,
+   "minutes": 14.2
+  },
+  "hyd_nimrah__hyd_qutb_shahi__driving": {
+   "km": 11.408,
+   "minutes": 16.1
+  },
+  "hyd_nimrah__hyd_lumbini__driving": {
+   "km": 7.552,
+   "minutes": 11.6
+  },
+  "hyd_nimrah__hyd_birla_mandir__driving": {
+   "km": 7.578,
+   "minutes": 11.7
+  },
+  "hyd_nimrah__hyd_ameerpet__driving": {
+   "km": 11.531,
+   "minutes": 16.8
+  },
+  "hyd_nimrah__hyd_hitec__driving": {
+   "km": 18.034,
+   "minutes": 25.1
+  },
+  "hyd_nimrah__hyd_shilparamam__driving": {
+   "km": 18.198,
+   "minutes": 24.6
+  },
+  "hyd_nimrah__hyd_jubilee__driving": {
+   "km": 14.947,
+   "minutes": 21.2
+  },
+  "hyd_nimrah__hyd_secunderabad__driving": {
+   "km": 12.306,
+   "minutes": 17.7
+  },
+  "hyd_nimrah__hyd_mgbs__driving": {
+   "km": 4.619,
+   "minutes": 7.3
+  },
+  "hyd_nimrah__hyd_ramoji__driving": {
+   "km": 36.028,
+   "minutes": 47.5
+  },
+  "hyd_nimrah__hyd_mecca_masjid__driving": {
+   "km": 0.203,
+   "minutes": 0.6
+  },
+  "hyd_nimrah__hyd_zoo__driving": {
+   "km": 4.511,
+   "minutes": 9.8
+  },
+  "hyd_nimrah__hyd_paradise__driving": {
+   "km": 11.771,
+   "minutes": 16.8
+  },
+  "hyd_nimrah__hyd_durgam_cheruvu__driving": {
+   "km": 15.761,
+   "minutes": 22.0
+  },
+  "hyd_nimrah__hyd_kbr__driving": {
+   "km": 11.386,
+   "minutes": 16.6
+  },
+  "hyd_nimrah__hyd_ntr_gardens__driving": {
+   "km": 7.536,
+   "minutes": 11.9
+  },
+  "hyd_nimrah__hyd_nampally__driving": {
+   "km": 5.266,
+   "minutes": 8.9
+  },
+  "hyd_nimrah__hyd_kacheguda__driving": {
+   "km": 6.834,
+   "minutes": 10.4
+  },
+  "hyd_nimrah__hyd_jbs__driving": {
+   "km": 12.928,
+   "minutes": 18.6
+  },
+  "hyd_nimrah__hyd_falaknuma__driving": {
+   "km": 5.116,
+   "minutes": 10.1
+  },
+  "hyd_falaknuma__hyd_airport__driving": {
+   "km": 15.559,
+   "minutes": 23.1
+  },
+  "hyd_falaknuma__hyd_charminar__driving": {
+   "km": 4.487,
+   "minutes": 9.0
+  },
+  "hyd_falaknuma__hyd_chowmahalla__driving": {
+   "km": 4.343,
+   "minutes": 8.3
+  },
+  "hyd_falaknuma__hyd_salarjung__driving": {
+   "km": 6.211,
+   "minutes": 11.0
+  },
+  "hyd_falaknuma__hyd_golconda__driving": {
+   "km": 14.133,
+   "minutes": 19.6
+  },
+  "hyd_falaknuma__hyd_qutb_shahi__driving": {
+   "km": 16.53,
+   "minutes": 21.4
+  },
+  "hyd_falaknuma__hyd_lumbini__driving": {
+   "km": 11.797,
+   "minutes": 18.1
+  },
+  "hyd_falaknuma__hyd_birla_mandir__driving": {
+   "km": 11.822,
+   "minutes": 18.2
+  },
+  "hyd_falaknuma__hyd_ameerpet__driving": {
+   "km": 15.775,
+   "minutes": 23.2
+  },
+  "hyd_falaknuma__hyd_hitec__driving": {
+   "km": 24.335,
+   "minutes": 30.7
+  },
+  "hyd_falaknuma__hyd_shilparamam__driving": {
+   "km": 23.32,
+   "minutes": 29.9
+  },
+  "hyd_falaknuma__hyd_jubilee__driving": {
+   "km": 21.354,
+   "minutes": 27.5
+  },
+  "hyd_falaknuma__hyd_secunderabad__driving": {
+   "km": 15.627,
+   "minutes": 23.1
+  },
+  "hyd_falaknuma__hyd_mgbs__driving": {
+   "km": 7.619,
+   "minutes": 13.1
+  },
+  "hyd_falaknuma__hyd_ramoji__driving": {
+   "km": 38.285,
+   "minutes": 52.0
+  },
+  "hyd_falaknuma__hyd_mecca_masjid__driving": {
+   "km": 5.493,
+   "minutes": 10.6
+  },
+  "hyd_falaknuma__hyd_zoo__driving": {
+   "km": 4.764,
+   "minutes": 13.4
+  },
+  "hyd_falaknuma__hyd_paradise__driving": {
+   "km": 16.016,
+   "minutes": 23.2
+  },
+  "hyd_falaknuma__hyd_durgam_cheruvu__driving": {
+   "km": 22.168,
+   "minutes": 28.2
+  },
+  "hyd_falaknuma__hyd_kbr__driving": {
+   "km": 15.231,
+   "minutes": 22.9
+  },
+  "hyd_falaknuma__hyd_ntr_gardens__driving": {
+   "km": 11.78,
+   "minutes": 18.3
+  },
+  "hyd_falaknuma__hyd_nampally__driving": {
+   "km": 9.511,
+   "minutes": 15.3
+  },
+  "hyd_falaknuma__hyd_kacheguda__driving": {
+   "km": 9.5,
+   "minutes": 15.6
+  },
+  "hyd_falaknuma__hyd_jbs__driving": {
+   "km": 17.172,
+   "minutes": 25.1
+  },
+  "hyd_falaknuma__hyd_nimrah__driving": {
+   "km": 5.513,
+   "minutes": 10.7
   }
  }
 }

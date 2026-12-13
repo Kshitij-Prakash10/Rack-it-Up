@@ -10,5 +10,8 @@
   {"id": "lko_hazratganj_pl2", "landmarkId": "lko_hazratganj", "name": "Evening 'Ganjing' walk & chaat in Hazratganj", "kind": "food", "interests": ["food", "shopping"], "costInr": 200, "costEstimated": true, "durationMin": 60, "bestSlots": ["evening_peak"]},
   {"id": "lko_residency_pl", "landmarkId": "lko_residency", "name": "The Residency ruins", "kind": "visit", "interests": ["history"], "costInr": 25, "costEstimated": true, "durationMin": 90, "bestSlots": ["morning_peak", "midday"]},
   {"id": "lko_ambedkar_pl", "landmarkId": "lko_ambedkar", "name": "Ambedkar Memorial Park", "kind": "visit", "interests": ["culture"], "costInr": 20, "costEstimated": true, "durationMin": 60, "bestSlots": ["evening_peak"]},
-  {"id": "lko_charbagh_stay_pl", "landmarkId": "lko_charbagh_stay", "name": "Budget lodge near Charbagh", "kind": "stay", "interests": [], "costInr": 800, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]}
+  {"id": "lko_charbagh_stay_pl", "landmarkId": "lko_charbagh_stay", "name": "Budget lodge near Charbagh", "kind": "stay", "interests": [], "costInr": 800, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
+  {"id": "lko_zoo_pl", "landmarkId": "lko_zoo", "name": "Lucknow Zoo", "kind": "visit", "interests": ["nature"], "costInr": 60, "costEstimated": true, "durationMin": 120, "bestSlots": ["morning_peak"]},
+  {"id": "lko_janeshwar_pl", "landmarkId": "lko_janeshwar", "name": "Janeshwar Mishra Park evening", "kind": "visit", "interests": ["nature"], "costInr": 0, "costEstimated": true, "durationMin": 90, "bestSlots": ["evening_peak"]},
+  {"id": "lko_prakash_kulfi_pl", "landmarkId": "lko_prakash_kulfi", "name": "Kulfi-falooda at Prakash", "kind": "food", "interests": ["street_food"], "costInr": 80, "costEstimated": true, "durationMin": 20, "bestSlots": ["evening_peak", "night"]}
 ]

@@ -69,6 +69,22 @@
    "km": 29.782,
    "minutes": 29.1
   },
+  "vns_airport__vns_banaras_stn__driving": {
+   "km": 27.686,
+   "minutes": 23.3
+  },
+  "vns_airport__vns_ddu__driving": {
+   "km": 38.947,
+   "minutes": 32.0
+  },
+  "vns_airport__vns_harishchandra__driving": {
+   "km": 26.386,
+   "minutes": 23.7
+  },
+  "vns_airport__vns_blue_lassi__driving": {
+   "km": 25.211,
+   "minutes": 22.8
+  },
   "vns_junction__vns_airport__driving": {
    "km": 21.92,
    "minutes": 19.7
@@ -136,6 +152,22 @@
   "vns_junction__vns_bhu_museum__driving": {
    "km": 9.59,
    "minutes": 13.8
+  },
+  "vns_junction__vns_banaras_stn__driving": {
+   "km": 7.046,
+   "minutes": 7.9
+  },
+  "vns_junction__vns_ddu__driving": {
+   "km": 19.291,
+   "minutes": 17.5
+  },
+  "vns_junction__vns_harishchandra__driving": {
+   "km": 6.194,
+   "minutes": 8.4
+  },
+  "vns_junction__vns_blue_lassi__driving": {
+   "km": 5.018,
+   "minutes": 7.5
   },
   "vns_dashashwamedh__vns_airport__driving": {
    "km": 26.156,
@@ -205,6 +237,22 @@
    "km": 5.398,
    "minutes": 9.7
   },
+  "vns_dashashwamedh__vns_banaras_stn__driving": {
+   "km": 5.434,
+   "minutes": 7.4
+  },
+  "vns_dashashwamedh__vns_ddu__driving": {
+   "km": 17.522,
+   "minutes": 17.8
+  },
+  "vns_dashashwamedh__vns_harishchandra__driving": {
+   "km": 1.147,
+   "minutes": 2.9
+  },
+  "vns_dashashwamedh__vns_blue_lassi__driving": {
+   "km": 1.09,
+   "minutes": 2.6
+  },
   "vns_vishwanath__vns_airport__driving": {
    "km": 26.255,
    "minutes": 23.5
@@ -272,6 +320,22 @@
   "vns_vishwanath__vns_bhu_museum__driving": {
    "km": 5.804,
    "minutes": 10.5
+  },
+  "vns_vishwanath__vns_banaras_stn__driving": {
+   "km": 5.533,
+   "minutes": 8.1
+  },
+  "vns_vishwanath__vns_ddu__driving": {
+   "km": 17.62,
+   "minutes": 18.1
+  },
+  "vns_vishwanath__vns_harishchandra__driving": {
+   "km": 2.128,
+   "minutes": 4.2
+  },
+  "vns_vishwanath__vns_blue_lassi__driving": {
+   "km": 1.188,
+   "minutes": 2.9
   },
   "vns_manikarnika__vns_airport__driving": {
    "km": 26.118,
@@ -341,6 +405,22 @@
    "km": 6.497,
    "minutes": 11.8
   },
+  "vns_manikarnika__vns_banaras_stn__driving": {
+   "km": 6.108,
+   "minutes": 9.2
+  },
+  "vns_manikarnika__vns_ddu__driving": {
+   "km": 16.419,
+   "minutes": 16.7
+  },
+  "vns_manikarnika__vns_harishchandra__driving": {
+   "km": 2.82,
+   "minutes": 5.5
+  },
+  "vns_manikarnika__vns_blue_lassi__driving": {
+   "km": 0.404,
+   "minutes": 1.3
+  },
   "vns_assi__vns_airport__driving": {
    "km": 29.407,
    "minutes": 28.5
@@ -408,6 +488,22 @@
   "vns_assi__vns_bhu_museum__driving": {
    "km": 3.026,
    "minutes": 9.2
+  },
+  "vns_assi__vns_banaras_stn__driving": {
+   "km": 7.333,
+   "minutes": 11.7
+  },
+  "vns_assi__vns_ddu__driving": {
+   "km": 20.788,
+   "minutes": 24.3
+  },
+  "vns_assi__vns_harishchandra__driving": {
+   "km": 2.749,
+   "minutes": 6.6
+  },
+  "vns_assi__vns_blue_lassi__driving": {
+   "km": 4.356,
+   "minutes": 9.1
   },
   "vns_bengali_tola__vns_airport__driving": {
    "km": 26.637,
@@ -477,6 +573,22 @@
    "km": 4.029,
    "minutes": 8.9
   },
+  "vns_bengali_tola__vns_banaras_stn__driving": {
+   "km": 5.46,
+   "minutes": 8.0
+  },
+  "vns_bengali_tola__vns_ddu__driving": {
+   "km": 18.328,
+   "minutes": 19.0
+  },
+  "vns_bengali_tola__vns_harishchandra__driving": {
+   "km": 0.39,
+   "minutes": 1.1
+  },
+  "vns_bengali_tola__vns_blue_lassi__driving": {
+   "km": 1.897,
+   "minutes": 3.8
+  },
   "vns_godowlia__vns_airport__driving": {
    "km": 25.939,
    "minutes": 21.9
@@ -544,6 +656,22 @@
   "vns_godowlia__vns_bhu_museum__driving": {
    "km": 5.181,
    "minutes": 8.9
+  },
+  "vns_godowlia__vns_banaras_stn__driving": {
+   "km": 5.217,
+   "minutes": 6.5
+  },
+  "vns_godowlia__vns_ddu__driving": {
+   "km": 17.123,
+   "minutes": 16.6
+  },
+  "vns_godowlia__vns_harishchandra__driving": {
+   "km": 1.505,
+   "minutes": 2.6
+  },
+  "vns_godowlia__vns_blue_lassi__driving": {
+   "km": 0.691,
+   "minutes": 1.4
   },
   "vns_sarnath__vns_airport__driving": {
    "km": 25.873,
@@ -613,6 +741,22 @@
    "km": 14.804,
    "minutes": 17.6
   },
+  "vns_sarnath__vns_banaras_stn__driving": {
+   "km": 12.708,
+   "minutes": 11.8
+  },
+  "vns_sarnath__vns_ddu__driving": {
+   "km": 18.718,
+   "minutes": 16.4
+  },
+  "vns_sarnath__vns_harishchandra__driving": {
+   "km": 10.555,
+   "minutes": 12.1
+  },
+  "vns_sarnath__vns_blue_lassi__driving": {
+   "km": 8.597,
+   "minutes": 9.3
+  },
   "vns_bhu__vns_airport__driving": {
    "km": 31.288,
    "minutes": 31.6
@@ -680,6 +824,22 @@
   "vns_bhu__vns_bhu_museum__driving": {
    "km": 1.298,
    "minutes": 3.9
+  },
+  "vns_bhu__vns_banaras_stn__driving": {
+   "km": 7.561,
+   "minutes": 13.4
+  },
+  "vns_bhu__vns_ddu__driving": {
+   "km": 19.473,
+   "minutes": 24.1
+  },
+  "vns_bhu__vns_harishchandra__driving": {
+   "km": 5.026,
+   "minutes": 10.8
+  },
+  "vns_bhu__vns_blue_lassi__driving": {
+   "km": 6.827,
+   "minutes": 12.7
   },
   "vns_durga_kund__vns_airport__driving": {
    "km": 27.968,
@@ -749,6 +909,22 @@
    "km": 2.435,
    "minutes": 5.6
   },
+  "vns_durga_kund__vns_banaras_stn__driving": {
+   "km": 6.182,
+   "minutes": 7.7
+  },
+  "vns_durga_kund__vns_ddu__driving": {
+   "km": 19.939,
+   "minutes": 20.1
+  },
+  "vns_durga_kund__vns_harishchandra__driving": {
+   "km": 1.706,
+   "minutes": 3.0
+  },
+  "vns_durga_kund__vns_blue_lassi__driving": {
+   "km": 3.507,
+   "minutes": 4.9
+  },
   "vns_ramnagar__vns_airport__driving": {
    "km": 32.03,
    "minutes": 28.5
@@ -816,6 +992,22 @@
   "vns_ramnagar__vns_bhu_museum__driving": {
    "km": 3.996,
    "minutes": 7.8
+  },
+  "vns_ramnagar__vns_banaras_stn__driving": {
+   "km": 8.303,
+   "minutes": 10.3
+  },
+  "vns_ramnagar__vns_ddu__driving": {
+   "km": 15.529,
+   "minutes": 17.6
+  },
+  "vns_ramnagar__vns_harishchandra__driving": {
+   "km": 5.768,
+   "minutes": 7.7
+  },
+  "vns_ramnagar__vns_blue_lassi__driving": {
+   "km": 7.569,
+   "minutes": 9.6
   },
   "vns_sankat_mochan__vns_airport__driving": {
    "km": 28.797,
@@ -885,6 +1077,22 @@
    "km": 1.922,
    "minutes": 6.1
   },
+  "vns_sankat_mochan__vns_banaras_stn__driving": {
+   "km": 5.595,
+   "minutes": 7.9
+  },
+  "vns_sankat_mochan__vns_ddu__driving": {
+   "km": 20.768,
+   "minutes": 22.1
+  },
+  "vns_sankat_mochan__vns_harishchandra__driving": {
+   "km": 2.769,
+   "minutes": 5.3
+  },
+  "vns_sankat_mochan__vns_blue_lassi__driving": {
+   "km": 4.336,
+   "minutes": 6.9
+  },
   "vns_tulsi_manas__vns_airport__driving": {
    "km": 28.036,
    "minutes": 24.6
@@ -952,6 +1160,22 @@
   "vns_tulsi_manas__vns_bhu_museum__driving": {
    "km": 2.478,
    "minutes": 6.5
+  },
+  "vns_tulsi_manas__vns_banaras_stn__driving": {
+   "km": 6.251,
+   "minutes": 8.5
+  },
+  "vns_tulsi_manas__vns_ddu__driving": {
+   "km": 20.007,
+   "minutes": 20.8
+  },
+  "vns_tulsi_manas__vns_harishchandra__driving": {
+   "km": 2.09,
+   "minutes": 4.1
+  },
+  "vns_tulsi_manas__vns_blue_lassi__driving": {
+   "km": 3.575,
+   "minutes": 5.6
   },
   "vns_bharat_mata__vns_airport__driving": {
    "km": 24.059,
@@ -1021,6 +1245,22 @@
    "km": 6.921,
    "minutes": 11.7
   },
+  "vns_bharat_mata__vns_banaras_stn__driving": {
+   "km": 4.668,
+   "minutes": 5.5
+  },
+  "vns_bharat_mata__vns_ddu__driving": {
+   "km": 19.27,
+   "minutes": 17.2
+  },
+  "vns_bharat_mata__vns_harishchandra__driving": {
+   "km": 3.794,
+   "minutes": 6.1
+  },
+  "vns_bharat_mata__vns_blue_lassi__driving": {
+   "km": 3.876,
+   "minutes": 6.4
+  },
   "vns_kedar_ghat__vns_airport__driving": {
    "km": 26.885,
    "minutes": 23.7
@@ -1088,6 +1328,22 @@
   "vns_kedar_ghat__vns_bhu_museum__driving": {
    "km": 3.812,
    "minutes": 8.4
+  },
+  "vns_kedar_ghat__vns_banaras_stn__driving": {
+   "km": 5.369,
+   "minutes": 7.5
+  },
+  "vns_kedar_ghat__vns_ddu__driving": {
+   "km": 18.576,
+   "minutes": 19.1
+  },
+  "vns_kedar_ghat__vns_harishchandra__driving": {
+   "km": 0.173,
+   "minutes": 0.6
+  },
+  "vns_kedar_ghat__vns_blue_lassi__driving": {
+   "km": 2.144,
+   "minutes": 3.9
   },
   "vns_lanka__vns_airport__driving": {
    "km": 28.691,
@@ -1157,6 +1413,22 @@
    "km": 2.165,
    "minutes": 6.0
   },
+  "vns_lanka__vns_banaras_stn__driving": {
+   "km": 5.678,
+   "minutes": 8.1
+  },
+  "vns_lanka__vns_ddu__driving": {
+   "km": 20.662,
+   "minutes": 21.6
+  },
+  "vns_lanka__vns_harishchandra__driving": {
+   "km": 2.663,
+   "minutes": 4.9
+  },
+  "vns_lanka__vns_blue_lassi__driving": {
+   "km": 4.23,
+   "minutes": 6.4
+  },
   "vns_bhu_museum__vns_airport__driving": {
    "km": 30.294,
    "minutes": 29.4
@@ -1224,6 +1496,358 @@
   "vns_bhu_museum__vns_lanka__driving": {
    "km": 1.933,
    "minutes": 6.0
+  },
+  "vns_bhu_museum__vns_banaras_stn__driving": {
+   "km": 6.567,
+   "minutes": 11.1
+  },
+  "vns_bhu_museum__vns_ddu__driving": {
+   "km": 19.579,
+   "minutes": 25.3
+  },
+  "vns_bhu_museum__vns_harishchandra__driving": {
+   "km": 4.032,
+   "minutes": 8.5
+  },
+  "vns_bhu_museum__vns_blue_lassi__driving": {
+   "km": 5.833,
+   "minutes": 10.4
+  },
+  "vns_banaras_stn__vns_airport__driving": {
+   "km": 27.718,
+   "minutes": 22.6
+  },
+  "vns_banaras_stn__vns_junction__driving": {
+   "km": 6.562,
+   "minutes": 7.6
+  },
+  "vns_banaras_stn__vns_dashashwamedh__driving": {
+   "km": 5.081,
+   "minutes": 8.2
+  },
+  "vns_banaras_stn__vns_vishwanath__driving": {
+   "km": 5.487,
+   "minutes": 9.1
+  },
+  "vns_banaras_stn__vns_manikarnika__driving": {
+   "km": 6.143,
+   "minutes": 10.2
+  },
+  "vns_banaras_stn__vns_assi__driving": {
+   "km": 7.416,
+   "minutes": 13.0
+  },
+  "vns_banaras_stn__vns_bengali_tola__driving": {
+   "km": 5.311,
+   "minutes": 8.7
+  },
+  "vns_banaras_stn__vns_godowlia__driving": {
+   "km": 4.864,
+   "minutes": 7.4
+  },
+  "vns_banaras_stn__vns_sarnath__driving": {
+   "km": 12.922,
+   "minutes": 11.6
+  },
+  "vns_banaras_stn__vns_bhu__driving": {
+   "km": 7.547,
+   "minutes": 14.7
+  },
+  "vns_banaras_stn__vns_durga_kund__driving": {
+   "km": 5.879,
+   "minutes": 7.9
+  },
+  "vns_banaras_stn__vns_ramnagar__driving": {
+   "km": 8.246,
+   "minutes": 11.6
+  },
+  "vns_banaras_stn__vns_sankat_mochan__driving": {
+   "km": 5.514,
+   "minutes": 9.4
+  },
+  "vns_banaras_stn__vns_tulsi_manas__driving": {
+   "km": 6.122,
+   "minutes": 9.3
+  },
+  "vns_banaras_stn__vns_bharat_mata__driving": {
+   "km": 4.326,
+   "minutes": 5.9
+  },
+  "vns_banaras_stn__vns_kedar_ghat__driving": {
+   "km": 5.22,
+   "minutes": 8.2
+  },
+  "vns_banaras_stn__vns_lanka__driving": {
+   "km": 5.656,
+   "minutes": 9.5
+  },
+  "vns_banaras_stn__vns_bhu_museum__driving": {
+   "km": 6.553,
+   "minutes": 12.6
+  },
+  "vns_banaras_stn__vns_ddu__driving": {
+   "km": 22.929,
+   "minutes": 19.1
+  },
+  "vns_banaras_stn__vns_harishchandra__driving": {
+   "km": 5.187,
+   "minutes": 8.1
+  },
+  "vns_banaras_stn__vns_blue_lassi__driving": {
+   "km": 5.434,
+   "minutes": 8.6
+  },
+  "vns_ddu__vns_airport__driving": {
+   "km": 40.008,
+   "minutes": 33.2
+  },
+  "vns_ddu__vns_junction__driving": {
+   "km": 18.847,
+   "minutes": 17.6
+  },
+  "vns_ddu__vns_dashashwamedh__driving": {
+   "km": 17.404,
+   "minutes": 17.7
+  },
+  "vns_ddu__vns_vishwanath__driving": {
+   "km": 17.502,
+   "minutes": 18.0
+  },
+  "vns_ddu__vns_manikarnika__driving": {
+   "km": 16.399,
+   "minutes": 16.8
+  },
+  "vns_ddu__vns_assi__driving": {
+   "km": 20.54,
+   "minutes": 24.2
+  },
+  "vns_ddu__vns_bengali_tola__driving": {
+   "km": 18.08,
+   "minutes": 18.8
+  },
+  "vns_ddu__vns_godowlia__driving": {
+   "km": 16.874,
+   "minutes": 16.4
+  },
+  "vns_ddu__vns_sarnath__driving": {
+   "km": 18.954,
+   "minutes": 16.9
+  },
+  "vns_ddu__vns_bhu__driving": {
+   "km": 19.454,
+   "minutes": 24.3
+  },
+  "vns_ddu__vns_durga_kund__driving": {
+   "km": 19.535,
+   "minutes": 19.5
+  },
+  "vns_ddu__vns_ramnagar__driving": {
+   "km": 15.944,
+   "minutes": 18.3
+  },
+  "vns_ddu__vns_sankat_mochan__driving": {
+   "km": 20.718,
+   "minutes": 21.8
+  },
+  "vns_ddu__vns_tulsi_manas__driving": {
+   "km": 19.778,
+   "minutes": 20.8
+  },
+  "vns_ddu__vns_bharat_mata__driving": {
+   "km": 19.678,
+   "minutes": 17.5
+  },
+  "vns_ddu__vns_kedar_ghat__driving": {
+   "km": 18.261,
+   "minutes": 18.9
+  },
+  "vns_ddu__vns_lanka__driving": {
+   "km": 20.612,
+   "minutes": 21.6
+  },
+  "vns_ddu__vns_bhu_museum__driving": {
+   "km": 21.971,
+   "minutes": 25.1
+  },
+  "vns_ddu__vns_banaras_stn__driving": {
+   "km": 22.912,
+   "minutes": 19.3
+  },
+  "vns_ddu__vns_harishchandra__driving": {
+   "km": 18.294,
+   "minutes": 18.8
+  },
+  "vns_ddu__vns_blue_lassi__driving": {
+   "km": 16.337,
+   "minutes": 16.0
+  },
+  "vns_harishchandra__vns_airport__driving": {
+   "km": 26.852,
+   "minutes": 23.6
+  },
+  "vns_harishchandra__vns_junction__driving": {
+   "km": 5.691,
+   "minutes": 8.0
+  },
+  "vns_harishchandra__vns_dashashwamedh__driving": {
+   "km": 1.147,
+   "minutes": 2.8
+  },
+  "vns_harishchandra__vns_vishwanath__driving": {
+   "km": 2.128,
+   "minutes": 4.2
+  },
+  "vns_harishchandra__vns_manikarnika__driving": {
+   "km": 2.82,
+   "minutes": 5.3
+  },
+  "vns_harishchandra__vns_assi__driving": {
+   "km": 2.749,
+   "minutes": 6.7
+  },
+  "vns_harishchandra__vns_bengali_tola__driving": {
+   "km": 0.39,
+   "minutes": 1.0
+  },
+  "vns_harishchandra__vns_godowlia__driving": {
+   "km": 1.505,
+   "minutes": 2.5
+  },
+  "vns_harishchandra__vns_sarnath__driving": {
+   "km": 12.055,
+   "minutes": 12.6
+  },
+  "vns_harishchandra__vns_bhu__driving": {
+   "km": 4.773,
+   "minutes": 10.4
+  },
+  "vns_harishchandra__vns_durga_kund__driving": {
+   "km": 1.576,
+   "minutes": 2.7
+  },
+  "vns_harishchandra__vns_ramnagar__driving": {
+   "km": 5.472,
+   "minutes": 7.2
+  },
+  "vns_harishchandra__vns_sankat_mochan__driving": {
+   "km": 2.759,
+   "minutes": 5.1
+  },
+  "vns_harishchandra__vns_tulsi_manas__driving": {
+   "km": 1.991,
+   "minutes": 4.1
+  },
+  "vns_harishchandra__vns_bharat_mata__driving": {
+   "km": 3.638,
+   "minutes": 5.8
+  },
+  "vns_harishchandra__vns_kedar_ghat__driving": {
+   "km": 0.173,
+   "minutes": 0.5
+  },
+  "vns_harishchandra__vns_lanka__driving": {
+   "km": 2.653,
+   "minutes": 4.8
+  },
+  "vns_harishchandra__vns_bhu_museum__driving": {
+   "km": 3.779,
+   "minutes": 8.2
+  },
+  "vns_harishchandra__vns_banaras_stn__driving": {
+   "km": 5.335,
+   "minutes": 7.4
+  },
+  "vns_harishchandra__vns_ddu__driving": {
+   "km": 18.543,
+   "minutes": 19.0
+  },
+  "vns_harishchandra__vns_blue_lassi__driving": {
+   "km": 2.111,
+   "minutes": 3.8
+  },
+  "vns_blue_lassi__vns_airport__driving": {
+   "km": 25.876,
+   "minutes": 22.6
+  },
+  "vns_blue_lassi__vns_junction__driving": {
+   "km": 4.714,
+   "minutes": 7.0
+  },
+  "vns_blue_lassi__vns_dashashwamedh__driving": {
+   "km": 1.22,
+   "minutes": 2.7
+  },
+  "vns_blue_lassi__vns_vishwanath__driving": {
+   "km": 1.319,
+   "minutes": 3.0
+  },
+  "vns_blue_lassi__vns_manikarnika__driving": {
+   "km": 0.404,
+   "minutes": 1.3
+  },
+  "vns_blue_lassi__vns_assi__driving": {
+   "km": 4.356,
+   "minutes": 9.2
+  },
+  "vns_blue_lassi__vns_bengali_tola__driving": {
+   "km": 1.897,
+   "minutes": 3.8
+  },
+  "vns_blue_lassi__vns_godowlia__driving": {
+   "km": 0.691,
+   "minutes": 1.4
+  },
+  "vns_blue_lassi__vns_sarnath__driving": {
+   "km": 8.365,
+   "minutes": 9.8
+  },
+  "vns_blue_lassi__vns_bhu__driving": {
+   "km": 6.782,
+   "minutes": 12.3
+  },
+  "vns_blue_lassi__vns_durga_kund__driving": {
+   "km": 3.352,
+   "minutes": 4.5
+  },
+  "vns_blue_lassi__vns_ramnagar__driving": {
+   "km": 7.481,
+   "minutes": 9.1
+  },
+  "vns_blue_lassi__vns_sankat_mochan__driving": {
+   "km": 4.534,
+   "minutes": 6.9
+  },
+  "vns_blue_lassi__vns_tulsi_manas__driving": {
+   "km": 3.595,
+   "minutes": 5.8
+  },
+  "vns_blue_lassi__vns_bharat_mata__driving": {
+   "km": 3.701,
+   "minutes": 6.1
+  },
+  "vns_blue_lassi__vns_kedar_ghat__driving": {
+   "km": 2.077,
+   "minutes": 4.0
+  },
+  "vns_blue_lassi__vns_lanka__driving": {
+   "km": 4.428,
+   "minutes": 6.6
+  },
+  "vns_blue_lassi__vns_bhu_museum__driving": {
+   "km": 5.787,
+   "minutes": 10.1
+  },
+  "vns_blue_lassi__vns_banaras_stn__driving": {
+   "km": 5.399,
+   "minutes": 7.6
+  },
+  "vns_blue_lassi__vns_ddu__driving": {
+   "km": 16.585,
+   "minutes": 16.2
+  },
+  "vns_blue_lassi__vns_harishchandra__driving": {
+   "km": 2.111,
+   "minutes": 3.8
   }
  }
 }

@@ -57,6 +57,18 @@
    "km": 15.974,
    "minutes": 18.1
   },
+  "mys_station__mys_airport__driving": {
+   "km": 11.143,
+   "minutes": 12.9
+  },
+  "mys_station__mys_guru_sweets__driving": {
+   "km": 1.799,
+   "minutes": 3.6
+  },
+  "mys_station__mys_somanathapura__driving": {
+   "km": 34.689,
+   "minutes": 35.1
+  },
   "mys_bus_stand__mys_station__driving": {
    "km": 2.05,
    "minutes": 3.4
@@ -112,6 +124,18 @@
   "mys_bus_stand__mys_ranganathittu__driving": {
    "km": 15.841,
    "minutes": 17.5
+  },
+  "mys_bus_stand__mys_airport__driving": {
+   "km": 9.847,
+   "minutes": 10.2
+  },
+  "mys_bus_stand__mys_guru_sweets__driving": {
+   "km": 0.738,
+   "minutes": 1.5
+  },
+  "mys_bus_stand__mys_somanathapura__driving": {
+   "km": 32.971,
+   "minutes": 32.1
   },
   "mys_palace__mys_station__driving": {
    "km": 3.351,
@@ -169,6 +193,18 @@
    "km": 16.454,
    "minutes": 18.2
   },
+  "mys_palace__mys_airport__driving": {
+   "km": 10.159,
+   "minutes": 10.5
+  },
+  "mys_palace__mys_guru_sweets__driving": {
+   "km": 1.898,
+   "minutes": 2.9
+  },
+  "mys_palace__mys_somanathapura__driving": {
+   "km": 33.283,
+   "minutes": 32.4
+  },
   "mys_chamundi__mys_station__driving": {
    "km": 13.534,
    "minutes": 16.3
@@ -224,6 +260,18 @@
   "mys_chamundi__mys_ranganathittu__driving": {
    "km": 26.283,
    "minutes": 29.7
+  },
+  "mys_chamundi__mys_airport__driving": {
+   "km": 12.574,
+   "minutes": 17.7
+  },
+  "mys_chamundi__mys_guru_sweets__driving": {
+   "km": 12.081,
+   "minutes": 14.5
+  },
+  "mys_chamundi__mys_somanathapura__driving": {
+   "km": 38.737,
+   "minutes": 39.1
   },
   "mys_zoo__mys_station__driving": {
    "km": 3.33,
@@ -281,6 +329,18 @@
    "km": 16.433,
    "minutes": 17.8
   },
+  "mys_zoo__mys_airport__driving": {
+   "km": 9.129,
+   "minutes": 9.2
+  },
+  "mys_zoo__mys_guru_sweets__driving": {
+   "km": 1.877,
+   "minutes": 2.6
+  },
+  "mys_zoo__mys_somanathapura__driving": {
+   "km": 32.247,
+   "minutes": 30.6
+  },
   "mys_devaraja__mys_station__driving": {
    "km": 1.241,
    "minutes": 2.6
@@ -336,6 +396,18 @@
   "mys_devaraja__mys_ranganathittu__driving": {
    "km": 15.805,
    "minutes": 17.9
+  },
+  "mys_devaraja__mys_airport__driving": {
+   "km": 10.025,
+   "minutes": 10.8
+  },
+  "mys_devaraja__mys_guru_sweets__driving": {
+   "km": 0.201,
+   "minutes": 0.6
+  },
+  "mys_devaraja__mys_somanathapura__driving": {
+   "km": 33.571,
+   "minutes": 33.0
   },
   "mys_st_philomena__mys_station__driving": {
    "km": 2.318,
@@ -393,6 +465,18 @@
    "km": 14.097,
    "minutes": 15.3
   },
+  "mys_st_philomena__mys_airport__driving": {
+   "km": 11.034,
+   "minutes": 11.3
+  },
+  "mys_st_philomena__mys_guru_sweets__driving": {
+   "km": 2.126,
+   "minutes": 3.2
+  },
+  "mys_st_philomena__mys_somanathapura__driving": {
+   "km": 33.528,
+   "minutes": 32.4
+  },
   "mys_jaganmohan__mys_station__driving": {
    "km": 1.816,
    "minutes": 3.6
@@ -448,6 +532,18 @@
   "mys_jaganmohan__mys_ranganathittu__driving": {
    "km": 16.767,
    "minutes": 19.1
+  },
+  "mys_jaganmohan__mys_airport__driving": {
+   "km": 9.559,
+   "minutes": 10.2
+  },
+  "mys_jaganmohan__mys_guru_sweets__driving": {
+   "km": 0.989,
+   "minutes": 1.9
+  },
+  "mys_jaganmohan__mys_somanathapura__driving": {
+   "km": 34.265,
+   "minutes": 33.5
   },
   "mys_brindavan__mys_station__driving": {
    "km": 20.496,
@@ -505,6 +601,18 @@
    "km": 14.33,
    "minutes": 20.8
   },
+  "mys_brindavan__mys_airport__driving": {
+   "km": 30.532,
+   "minutes": 32.9
+  },
+  "mys_brindavan__mys_guru_sweets__driving": {
+   "km": 20.817,
+   "minutes": 23.1
+  },
+  "mys_brindavan__mys_somanathapura__driving": {
+   "km": 53.3,
+   "minutes": 52.5
+  },
   "mys_srirangapatna__mys_station__driving": {
    "km": 16.223,
    "minutes": 18.3
@@ -560,6 +668,18 @@
   "mys_srirangapatna__mys_ranganathittu__driving": {
    "km": 5.164,
    "minutes": 7.5
+  },
+  "mys_srirangapatna__mys_airport__driving": {
+   "km": 25.262,
+   "minutes": 26.0
+  },
+  "mys_srirangapatna__mys_guru_sweets__driving": {
+   "km": 16.031,
+   "minutes": 17.7
+  },
+  "mys_srirangapatna__mys_somanathapura__driving": {
+   "km": 32.872,
+   "minutes": 32.9
   },
   "mys_gokulam__mys_station__driving": {
    "km": 3.078,
@@ -617,6 +737,18 @@
    "km": 13.79,
    "minutes": 18.8
   },
+  "mys_gokulam__mys_airport__driving": {
+   "km": 13.647,
+   "minutes": 15.6
+  },
+  "mys_gokulam__mys_guru_sweets__driving": {
+   "km": 3.932,
+   "minutes": 5.9
+  },
+  "mys_gokulam__mys_somanathapura__driving": {
+   "km": 37.232,
+   "minutes": 38.1
+  },
   "mys_rail_museum__mys_station__driving": {
    "km": 0.749,
    "minutes": 1.5
@@ -672,6 +804,18 @@
   "mys_rail_museum__mys_ranganathittu__driving": {
    "km": 16.524,
    "minutes": 17.8
+  },
+  "mys_rail_museum__mys_airport__driving": {
+   "km": 11.263,
+   "minutes": 12.3
+  },
+  "mys_rail_museum__mys_guru_sweets__driving": {
+   "km": 1.419,
+   "minutes": 2.4
+  },
+  "mys_rail_museum__mys_somanathapura__driving": {
+   "km": 35.136,
+   "minutes": 34.6
   },
   "mys_karanji__mys_station__driving": {
    "km": 4.044,
@@ -729,6 +873,18 @@
    "km": 16.785,
    "minutes": 18.6
   },
+  "mys_karanji__mys_airport__driving": {
+   "km": 9.568,
+   "minutes": 9.9
+  },
+  "mys_karanji__mys_guru_sweets__driving": {
+   "km": 2.591,
+   "minutes": 3.6
+  },
+  "mys_karanji__mys_somanathapura__driving": {
+   "km": 31.653,
+   "minutes": 30.4
+  },
   "mys_lalitha_mahal__mys_station__driving": {
    "km": 6.979,
    "minutes": 8.8
@@ -785,6 +941,18 @@
    "km": 19.728,
    "minutes": 22.2
   },
+  "mys_lalitha_mahal__mys_airport__driving": {
+   "km": 11.746,
+   "minutes": 12.6
+  },
+  "mys_lalitha_mahal__mys_guru_sweets__driving": {
+   "km": 5.526,
+   "minutes": 7.0
+  },
+  "mys_lalitha_mahal__mys_somanathapura__driving": {
+   "km": 29.821,
+   "minutes": 29.5
+  },
   "mys_ranganathittu__mys_station__driving": {
    "km": 16.798,
    "minutes": 20.7
@@ -840,6 +1008,222 @@
   "mys_ranganathittu__mys_lalitha_mahal__driving": {
    "km": 20.215,
    "minutes": 23.9
+  },
+  "mys_ranganathittu__mys_airport__driving": {
+   "km": 25.837,
+   "minutes": 28.4
+  },
+  "mys_ranganathittu__mys_guru_sweets__driving": {
+   "km": 16.605,
+   "minutes": 20.1
+  },
+  "mys_ranganathittu__mys_somanathapura__driving": {
+   "km": 37.944,
+   "minutes": 40.3
+  },
+  "mys_airport__mys_station__driving": {
+   "km": 11.491,
+   "minutes": 12.1
+  },
+  "mys_airport__mys_bus_stand__driving": {
+   "km": 10.067,
+   "minutes": 10.4
+  },
+  "mys_airport__mys_palace__driving": {
+   "km": 8.814,
+   "minutes": 9.4
+  },
+  "mys_airport__mys_chamundi__driving": {
+   "km": 13.221,
+   "minutes": 18.2
+  },
+  "mys_airport__mys_zoo__driving": {
+   "km": 9.121,
+   "minutes": 9.2
+  },
+  "mys_airport__mys_devaraja__driving": {
+   "km": 9.958,
+   "minutes": 10.7
+  },
+  "mys_airport__mys_st_philomena__driving": {
+   "km": 11.065,
+   "minutes": 11.4
+  },
+  "mys_airport__mys_jaganmohan__driving": {
+   "km": 10.19,
+   "minutes": 10.7
+  },
+  "mys_airport__mys_brindavan__driving": {
+   "km": 30.655,
+   "minutes": 32.0
+  },
+  "mys_airport__mys_srirangapatna__driving": {
+   "km": 25.791,
+   "minutes": 26.7
+  },
+  "mys_airport__mys_gokulam__driving": {
+   "km": 13.839,
+   "minutes": 15.2
+  },
+  "mys_airport__mys_rail_museum__driving": {
+   "km": 11.6,
+   "minutes": 11.8
+  },
+  "mys_airport__mys_karanji__driving": {
+   "km": 9.565,
+   "minutes": 9.9
+  },
+  "mys_airport__mys_lalitha_mahal__driving": {
+   "km": 11.721,
+   "minutes": 12.5
+  },
+  "mys_airport__mys_ranganathittu__driving": {
+   "km": 25.064,
+   "minutes": 26.4
+  },
+  "mys_airport__mys_guru_sweets__driving": {
+   "km": 9.857,
+   "minutes": 10.5
+  },
+  "mys_airport__mys_somanathapura__driving": {
+   "km": 40.37,
+   "minutes": 38.9
+  },
+  "mys_guru_sweets__mys_station__driving": {
+   "km": 1.426,
+   "minutes": 2.4
+  },
+  "mys_guru_sweets__mys_bus_stand__driving": {
+   "km": 1.613,
+   "minutes": 2.2
+  },
+  "mys_guru_sweets__mys_palace__driving": {
+   "km": 2.336,
+   "minutes": 3.2
+  },
+  "mys_guru_sweets__mys_chamundi__driving": {
+   "km": 13.155,
+   "minutes": 15.5
+  },
+  "mys_guru_sweets__mys_zoo__driving": {
+   "km": 2.97,
+   "minutes": 3.6
+  },
+  "mys_guru_sweets__mys_devaraja__driving": {
+   "km": 0.497,
+   "minutes": 1.0
+  },
+  "mys_guru_sweets__mys_st_philomena__driving": {
+   "km": 2.257,
+   "minutes": 2.8
+  },
+  "mys_guru_sweets__mys_jaganmohan__driving": {
+   "km": 1.721,
+   "minutes": 2.9
+  },
+  "mys_guru_sweets__mys_brindavan__driving": {
+   "km": 21.084,
+   "minutes": 23.3
+  },
+  "mys_guru_sweets__mys_srirangapatna__driving": {
+   "km": 16.618,
+   "minutes": 18.0
+  },
+  "mys_guru_sweets__mys_gokulam__driving": {
+   "km": 3.874,
+   "minutes": 6.0
+  },
+  "mys_guru_sweets__mys_rail_museum__driving": {
+   "km": 1.587,
+   "minutes": 2.4
+  },
+  "mys_guru_sweets__mys_karanji__driving": {
+   "km": 3.685,
+   "minutes": 4.8
+  },
+  "mys_guru_sweets__mys_lalitha_mahal__driving": {
+   "km": 6.568,
+   "minutes": 7.9
+  },
+  "mys_guru_sweets__mys_ranganathittu__driving": {
+   "km": 15.891,
+   "minutes": 17.8
+  },
+  "mys_guru_sweets__mys_airport__driving": {
+   "km": 10.93,
+   "minutes": 11.6
+  },
+  "mys_guru_sweets__mys_somanathapura__driving": {
+   "km": 34.476,
+   "minutes": 33.8
+  },
+  "mys_somanathapura__mys_station__driving": {
+   "km": 34.762,
+   "minutes": 34.2
+  },
+  "mys_somanathapura__mys_bus_stand__driving": {
+   "km": 32.993,
+   "minutes": 31.9
+  },
+  "mys_somanathapura__mys_palace__driving": {
+   "km": 33.453,
+   "minutes": 32.5
+  },
+  "mys_somanathapura__mys_chamundi__driving": {
+   "km": 38.67,
+   "minutes": 39.2
+  },
+  "mys_somanathapura__mys_zoo__driving": {
+   "km": 32.273,
+   "minutes": 30.9
+  },
+  "mys_somanathapura__mys_devaraja__driving": {
+   "km": 33.534,
+   "minutes": 32.8
+  },
+  "mys_somanathapura__mys_st_philomena__driving": {
+   "km": 33.867,
+   "minutes": 32.6
+  },
+  "mys_somanathapura__mys_jaganmohan__driving": {
+   "km": 33.809,
+   "minutes": 33.5
+  },
+  "mys_somanathapura__mys_brindavan__driving": {
+   "km": 52.448,
+   "minutes": 52.0
+  },
+  "mys_somanathapura__mys_srirangapatna__driving": {
+   "km": 32.872,
+   "minutes": 33.1
+  },
+  "mys_somanathapura__mys_gokulam__driving": {
+   "km": 37.435,
+   "minutes": 37.8
+  },
+  "mys_somanathapura__mys_rail_museum__driving": {
+   "km": 35.232,
+   "minutes": 34.5
+  },
+  "mys_somanathapura__mys_karanji__driving": {
+   "km": 31.702,
+   "minutes": 30.6
+  },
+  "mys_somanathapura__mys_lalitha_mahal__driving": {
+   "km": 29.795,
+   "minutes": 29.5
+  },
+  "mys_somanathapura__mys_ranganathittu__driving": {
+   "km": 38.68,
+   "minutes": 39.9
+  },
+  "mys_somanathapura__mys_airport__driving": {
+   "km": 40.37,
+   "minutes": 39.0
+  },
+  "mys_somanathapura__mys_guru_sweets__driving": {
+   "km": 33.434,
+   "minutes": 32.6
   }
  }
 }

@@ -9,9 +9,9 @@
     "to": "05:00"
   },
   "auto": {
-    "baseFareInr": 26,
+    "baseFareInr": 30,
     "baseKm": 1.5,
-    "perKmInr": 17.14,
+    "perKmInr": 20,
     "night": {
       "from": "00:00",
       "to": "05:00",
@@ -21,9 +21,10 @@
     "estimated": true,
     "confidence": "reported",
     "sourceIds": [
+      "fpj-pune-auto-2026",
       "smartjourney-city-estimates"
     ],
-    "note": "Pune RTA auto fare reported at ₹26 for the first 1.5 km and about ₹17/km after; 25% midnight charge."
+    "note": "Pune RTA auto fare reported from 1 Sep 2026: ₹30 for the first 1.5 km, then ₹20/km. Night surcharge hours (25% midnight charge) are unverified."
   },
   "metro": {
     "activeTable": "none",
@@ -47,12 +48,13 @@
     "estimated": true,
     "confidence": "reported",
     "sourceIds": [
+      "lokmat-pune-metro",
       "smartjourney-city-estimates"
     ],
-    "note": "No metro stations are seeded for this city, so metro is never offered."
+    "note": "No metro stations are seeded for this city, so metro is never offered. Pune does have an operating Maha-Metro (₹10–₹35, reported), but stations must be seeded before it can be offered."
   },
   "bus": {
-    "baseFareInr": 6,
+    "baseFareInr": 10,
     "baseKm": 2,
     "perKmInr": 1.5,
     "capInr": 30,
@@ -62,11 +64,12 @@
     "waitMinNight": 20,
     "nightPenalty": 0.5,
     "estimated": true,
-    "confidence": "estimate",
+    "confidence": "official",
     "sourceIds": [
+      "punekarnews-pmpml-2025",
       "smartjourney-city-estimates"
     ],
-    "note": "City bus fare estimate; no primary source."
+    "note": "PMPML minimum fare ₹10 from 1 Jun 2025 (official); the base distance (2 or 5 km, sources conflict), per-km step and cap are estimates."
   },
   "airportBus": {
     "name": "City bus to the airport",
@@ -258,6 +261,24 @@
       "title": "Fare estimates compiled from published city fare notices and news reports (approximate; verify locally)",
       "publisher": "SmartJourney team",
       "url": null
+    },
+    {
+      "id": "fpj-pune-auto-2026",
+      "title": "Pune auto fare to increase from September",
+      "publisher": "Free Press Journal",
+      "url": "https://www.freepressjournal.in/pune/pune-auto-fare-to-increase-from-september-drivers-say-hike-is-long-overdue-commuters-fear-higher-travel-costs"
+    },
+    {
+      "id": "punekarnews-pmpml-2025",
+      "title": "Pune's PMPML fare hike takes effect after a decade",
+      "publisher": "Punekar News",
+      "url": "https://www.punekarnews.in/punes-pmpml-fare-hike-takes-effect-after-a-decade-commuters-divided-over-new-structure/"
+    },
+    {
+      "id": "lokmat-pune-metro",
+      "title": "Pune Metro: all you need to know about routes, timings, fares",
+      "publisher": "Lokmat Times",
+      "url": "https://www.lokmattimes.com/maharashtra/pune-metro-all-you-need-to-know-about-routes-timings-fares-and-more"
     }
   ]
 }

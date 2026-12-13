@@ -13,5 +13,10 @@
   {"id": "agr_idgah", "name": "Idgah Bus Stand", "aliases": ["bus stand", "idgah", "idgah bus stand"], "lat": 27.16607, "lon": 77.99547, "area": "Agra", "kind": "bus_stand", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
   {"id": "agr_chini_ka_rauza", "name": "Chini Ka Rauza", "aliases": ["chini ka rauza", "chini ka roza"], "lat": 27.20086, "lon": 78.03438, "area": "Agra", "kind": "attraction", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
   {"id": "agr_ram_bagh", "name": "Ram Bagh", "aliases": ["aram bagh", "ram bagh"], "lat": 27.20546, "lon": 78.03845, "area": "Agra", "kind": "park", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
-  {"id": "agr_taj_nature_walk", "name": "Taj Nature Walk", "aliases": ["taj nature walk"], "lat": 27.1703, "lon": 78.04858, "area": "Agra", "kind": "park", "publicPickup": true, "metroStation": null, "metroAccessKm": null}
+  {"id": "agr_taj_nature_walk", "name": "Taj Nature Walk", "aliases": ["taj nature walk"], "lat": 27.1703, "lon": 78.04858, "area": "Agra", "kind": "park", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "agr_fort_stn", "name": "Agra Fort Railway Station", "aliases": ["agra fort station", "af"], "lat": 27.1833, "lon": 78.0187, "area": "Rawatpara", "kind": "station", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "agr_isbt", "name": "Agra ISBT", "aliases": ["isbt agra", "agra isbt"], "lat": 27.20775, "lon": 77.97751, "area": "Transport Nagar", "kind": "bus_stand", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "agr_mariam", "name": "Mariam-uz-Zamani's Tomb, Sikandra", "aliases": ["mariam tomb", "mariam's tomb"], "lat": 27.2153, "lon": 77.94272, "area": "Sikandra", "kind": "attraction", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "agr_panchhi", "name": "Panchhi Petha (Taj Road)", "aliases": ["panchhi petha", "petha"], "lat": 27.1592, "lon": 78.01115, "area": "Taj Road", "kind": "food", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "agr_deviram", "name": "Deviram Sweets (bedai-jalebi breakfast)", "aliases": ["deviram", "bedai"], "lat": 27.1667, "lon": 78.00873, "area": "MG Road", "kind": "food", "publicPickup": true, "metroStation": null, "metroAccessKm": null}
 ]

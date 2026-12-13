@@ -1,6 +1,6 @@
 [
   {"id": "agr_pl_tajganj_stay", "landmarkId": "agr_taj_ganj", "name": "Budget guesthouse, Taj Ganj", "kind": "stay", "interests": [], "costInr": 800, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
-  {"id": "agr_pl_taj", "landmarkId": "agr_taj", "name": "Taj Mahal (sunrise entry)", "kind": "visit", "interests": ["history", "culture"], "costInr": 50, "costEstimated": true, "durationMin": 180, "bestSlots": ["early_morning", "morning_peak"]},
+  {"id": "agr_pl_taj", "landmarkId": "agr_taj", "name": "Taj Mahal (sunrise entry, incl. mausoleum)", "kind": "visit", "interests": ["history", "culture"], "costInr": 250, "costEstimated": true, "durationMin": 180, "bestSlots": ["early_morning", "morning_peak"]},
   {"id": "agr_pl_rooftop", "landmarkId": "agr_taj_ganj", "name": "Rooftop cafe with Taj view", "kind": "food", "interests": ["food", "cafes"], "costInr": 300, "costEstimated": true, "durationMin": 60, "bestSlots": ["morning_peak", "night"]},
   {"id": "agr_pl_fort", "landmarkId": "agr_fort", "name": "Agra Fort", "kind": "visit", "interests": ["history"], "costInr": 50, "costEstimated": true, "durationMin": 120, "bestSlots": ["morning_peak", "midday"]},
   {"id": "agr_pl_mehtab", "landmarkId": "agr_mehtab_bagh", "name": "Sunset Taj view from Mehtab Bagh", "kind": "visit", "interests": ["nature", "history"], "costInr": 30, "costEstimated": true, "durationMin": 60, "bestSlots": ["evening_peak"]},
@@ -11,5 +11,8 @@
   {"id": "agr_pl_fatehpur", "landmarkId": "agr_fatehpur", "name": "Fatehpur Sikri", "kind": "visit", "interests": ["history", "culture"], "costInr": 50, "costEstimated": true, "durationMin": 180, "bestSlots": ["morning_peak", "midday"]},
   {"id": "agr_chini_ka_rauza_pl", "landmarkId": "agr_chini_ka_rauza", "name": "Chini Ka Rauza", "kind": "visit", "interests": ["history"], "costInr": 0, "costEstimated": false, "durationMin": 30, "bestSlots": ["midday"]},
   {"id": "agr_ram_bagh_pl", "landmarkId": "agr_ram_bagh", "name": "Ram Bagh Mughal garden", "kind": "visit", "interests": ["history", "nature"], "costInr": 25, "costEstimated": true, "durationMin": 45, "bestSlots": ["midday", "evening_peak"]},
-  {"id": "agr_taj_nature_walk_pl", "landmarkId": "agr_taj_nature_walk", "name": "Taj Nature Walk", "kind": "visit", "interests": ["nature"], "costInr": 50, "costEstimated": true, "durationMin": 75, "bestSlots": ["early_morning", "morning_peak"]}
+  {"id": "agr_taj_nature_walk_pl", "landmarkId": "agr_taj_nature_walk", "name": "Taj Nature Walk", "kind": "visit", "interests": ["nature"], "costInr": 50, "costEstimated": true, "durationMin": 75, "bestSlots": ["early_morning", "morning_peak"]},
+  {"id": "agr_mariam_pl", "landmarkId": "agr_mariam", "name": "Mariam's Tomb", "kind": "visit", "interests": ["history"], "costInr": 25, "costEstimated": true, "durationMin": 30, "bestSlots": ["morning_peak"]},
+  {"id": "agr_deviram_pl", "landmarkId": "agr_deviram", "name": "Bedai-kachori & jalebi breakfast", "kind": "food", "interests": ["street_food"], "costInr": 80, "costEstimated": true, "durationMin": 30, "bestSlots": ["early_morning", "morning_peak"]},
+  {"id": "agr_panchhi_pl", "landmarkId": "agr_panchhi", "name": "Agra petha shopping", "kind": "food", "interests": ["shopping", "food"], "costInr": 150, "costEstimated": true, "durationMin": 20, "bestSlots": ["evening_peak"]}
 ]

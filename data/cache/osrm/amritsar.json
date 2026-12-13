@@ -49,6 +49,22 @@
    "km": 36.196,
    "minutes": 31.4
   },
+  "atq_airport__atq_ram_bagh__driving": {
+   "km": 12.43,
+   "minutes": 12.6
+  },
+  "atq_airport__atq_bharawan__driving": {
+   "km": 13.17,
+   "minutes": 12.6
+  },
+  "atq_airport__atq_mata_lal_devi__driving": {
+   "km": 11.083,
+   "minutes": 11.8
+  },
+  "atq_airport__atq_khalsa__driving": {
+   "km": 13.233,
+   "minutes": 15.3
+  },
   "atq_station__atq_airport__driving": {
    "km": 11.845,
    "minutes": 12.0
@@ -96,6 +112,22 @@
   "atq_station__atq_wagah__driving": {
    "km": 28.423,
    "minutes": 26.1
+  },
+  "atq_station__atq_ram_bagh__driving": {
+   "km": 2.617,
+   "minutes": 4.3
+  },
+  "atq_station__atq_bharawan__driving": {
+   "km": 2.336,
+   "minutes": 3.4
+  },
+  "atq_station__atq_mata_lal_devi__driving": {
+   "km": 0.952,
+   "minutes": 2.6
+  },
+  "atq_station__atq_khalsa__driving": {
+   "km": 3.379,
+   "minutes": 5.8
   },
   "atq_bus_stand__atq_airport__driving": {
    "km": 14.113,
@@ -145,6 +177,22 @@
    "km": 30.567,
    "minutes": 28.8
   },
+  "atq_bus_stand__atq_ram_bagh__driving": {
+   "km": 2.18,
+   "minutes": 3.9
+  },
+  "atq_bus_stand__atq_bharawan__driving": {
+   "km": 1.489,
+   "minutes": 3.2
+  },
+  "atq_bus_stand__atq_mata_lal_devi__driving": {
+   "km": 3.096,
+   "minutes": 5.2
+  },
+  "atq_bus_stand__atq_khalsa__driving": {
+   "km": 5.522,
+   "minutes": 8.4
+  },
   "atq_golden_temple__atq_airport__driving": {
    "km": 13.93,
    "minutes": 14.6
@@ -192,6 +240,22 @@
   "atq_golden_temple__atq_wagah__driving": {
    "km": 30.702,
    "minutes": 29.3
+  },
+  "atq_golden_temple__atq_ram_bagh__driving": {
+   "km": 3.636,
+   "minutes": 6.0
+  },
+  "atq_golden_temple__atq_bharawan__driving": {
+   "km": 1.094,
+   "minutes": 2.7
+  },
+  "atq_golden_temple__atq_mata_lal_devi__driving": {
+   "km": 3.572,
+   "minutes": 5.6
+  },
+  "atq_golden_temple__atq_khalsa__driving": {
+   "km": 5.657,
+   "minutes": 8.9
   },
   "atq_jallianwala__atq_airport__driving": {
    "km": 14.47,
@@ -241,6 +305,22 @@
    "km": 31.241,
    "minutes": 29.3
   },
+  "atq_jallianwala__atq_ram_bagh__driving": {
+   "km": 3.345,
+   "minutes": 5.4
+  },
+  "atq_jallianwala__atq_bharawan__driving": {
+   "km": 0.885,
+   "minutes": 2.2
+  },
+  "atq_jallianwala__atq_mata_lal_devi__driving": {
+   "km": 4.112,
+   "minutes": 5.5
+  },
+  "atq_jallianwala__atq_khalsa__driving": {
+   "km": 6.197,
+   "minutes": 8.9
+  },
   "atq_partition_museum__atq_airport__driving": {
    "km": 15.37,
    "minutes": 17.9
@@ -288,6 +368,22 @@
   "atq_partition_museum__atq_wagah__driving": {
    "km": 32.142,
    "minutes": 32.6
+  },
+  "atq_partition_museum__atq_ram_bagh__driving": {
+   "km": 3.546,
+   "minutes": 8.2
+  },
+  "atq_partition_museum__atq_bharawan__driving": {
+   "km": 2.52,
+   "minutes": 6.8
+  },
+  "atq_partition_museum__atq_mata_lal_devi__driving": {
+   "km": 5.012,
+   "minutes": 8.9
+  },
+  "atq_partition_museum__atq_khalsa__driving": {
+   "km": 7.097,
+   "minutes": 12.2
   },
   "atq_heritage_street__atq_airport__driving": {
    "km": 12.425,
@@ -337,6 +433,22 @@
    "km": 29.393,
    "minutes": 26.4
   },
+  "atq_heritage_street__atq_ram_bagh__driving": {
+   "km": 2.394,
+   "minutes": 3.5
+  },
+  "atq_heritage_street__atq_bharawan__driving": {
+   "km": 0.922,
+   "minutes": 1.4
+  },
+  "atq_heritage_street__atq_mata_lal_devi__driving": {
+   "km": 2.067,
+   "minutes": 2.6
+  },
+  "atq_heritage_street__atq_khalsa__driving": {
+   "km": 4.348,
+   "minutes": 6.0
+  },
   "atq_kesar_dhaba__atq_airport__driving": {
    "km": 13.835,
    "minutes": 13.4
@@ -384,6 +496,22 @@
   "atq_kesar_dhaba__atq_wagah__driving": {
    "km": 29.812,
    "minutes": 28.0
+  },
+  "atq_kesar_dhaba__atq_ram_bagh__driving": {
+   "km": 3.805,
+   "minutes": 5.3
+  },
+  "atq_kesar_dhaba__atq_bharawan__driving": {
+   "km": 0.861,
+   "minutes": 2.2
+  },
+  "atq_kesar_dhaba__atq_mata_lal_devi__driving": {
+   "km": 3.478,
+   "minutes": 4.4
+  },
+  "atq_kesar_dhaba__atq_khalsa__driving": {
+   "km": 4.892,
+   "minutes": 7.5
   },
   "atq_gobindgarh__atq_airport__driving": {
    "km": 14.136,
@@ -433,6 +561,22 @@
    "km": 28.448,
    "minutes": 28.6
   },
+  "atq_gobindgarh__atq_ram_bagh__driving": {
+   "km": 4.522,
+   "minutes": 8.4
+  },
+  "atq_gobindgarh__atq_bharawan__driving": {
+   "km": 3.497,
+   "minutes": 6.8
+  },
+  "atq_gobindgarh__atq_mata_lal_devi__driving": {
+   "km": 2.572,
+   "minutes": 5.8
+  },
+  "atq_gobindgarh__atq_khalsa__driving": {
+   "km": 3.529,
+   "minutes": 8.2
+  },
   "atq_durgiana__atq_airport__driving": {
    "km": 13.263,
    "minutes": 12.8
@@ -480,6 +624,22 @@
   "atq_durgiana__atq_wagah__driving": {
    "km": 30.035,
    "minutes": 27.5
+  },
+  "atq_durgiana__atq_ram_bagh__driving": {
+   "km": 3.232,
+   "minutes": 4.7
+  },
+  "atq_durgiana__atq_bharawan__driving": {
+   "km": 1.648,
+   "minutes": 2.5
+  },
+  "atq_durgiana__atq_mata_lal_devi__driving": {
+   "km": 2.905,
+   "minutes": 3.7
+  },
+  "atq_durgiana__atq_khalsa__driving": {
+   "km": 4.99,
+   "minutes": 7.1
   },
   "atq_ranjit_avenue__atq_airport__driving": {
    "km": 10.671,
@@ -529,6 +689,22 @@
    "km": 30.841,
    "minutes": 26.9
   },
+  "atq_ranjit_avenue__atq_ram_bagh__driving": {
+   "km": 3.909,
+   "minutes": 5.6
+  },
+  "atq_ranjit_avenue__atq_bharawan__driving": {
+   "km": 4.655,
+   "minutes": 5.8
+  },
+  "atq_ranjit_avenue__atq_mata_lal_devi__driving": {
+   "km": 2.562,
+   "minutes": 4.8
+  },
+  "atq_ranjit_avenue__atq_khalsa__driving": {
+   "km": 5.149,
+   "minutes": 8.5
+  },
   "atq_golden_temple_stay__atq_airport__driving": {
    "km": 15.495,
    "minutes": 15.9
@@ -577,6 +753,22 @@
    "km": 30.628,
    "minutes": 30.5
   },
+  "atq_golden_temple_stay__atq_ram_bagh__driving": {
+   "km": 4.371,
+   "minutes": 6.7
+  },
+  "atq_golden_temple_stay__atq_bharawan__driving": {
+   "km": 1.537,
+   "minutes": 4.0
+  },
+  "atq_golden_temple_stay__atq_mata_lal_devi__driving": {
+   "km": 5.138,
+   "minutes": 6.9
+  },
+  "atq_golden_temple_stay__atq_khalsa__driving": {
+   "km": 5.709,
+   "minutes": 10.1
+  },
   "atq_wagah__atq_airport__driving": {
    "km": 35.887,
    "minutes": 28.0
@@ -624,6 +816,278 @@
   "atq_wagah__atq_golden_temple_stay__driving": {
    "km": 30.39,
    "minutes": 27.0
+  },
+  "atq_wagah__atq_ram_bagh__driving": {
+   "km": 30.802,
+   "minutes": 24.9
+  },
+  "atq_wagah__atq_bharawan__driving": {
+   "km": 29.953,
+   "minutes": 24.0
+  },
+  "atq_wagah__atq_mata_lal_devi__driving": {
+   "km": 27.898,
+   "minutes": 22.2
+  },
+  "atq_wagah__atq_khalsa__driving": {
+   "km": 25.411,
+   "minutes": 20.8
+  },
+  "atq_ram_bagh__atq_airport__driving": {
+   "km": 12.427,
+   "minutes": 12.6
+  },
+  "atq_ram_bagh__atq_station__driving": {
+   "km": 2.177,
+   "minutes": 3.7
+  },
+  "atq_ram_bagh__atq_bus_stand__driving": {
+   "km": 2.091,
+   "minutes": 3.6
+  },
+  "atq_ram_bagh__atq_golden_temple__driving": {
+   "km": 3.651,
+   "minutes": 5.8
+  },
+  "atq_ram_bagh__atq_jallianwala__driving": {
+   "km": 3.343,
+   "minutes": 5.2
+  },
+  "atq_ram_bagh__atq_partition_museum__driving": {
+   "km": 3.636,
+   "minutes": 8.2
+  },
+  "atq_ram_bagh__atq_heritage_street__driving": {
+   "km": 1.655,
+   "minutes": 2.7
+  },
+  "atq_ram_bagh__atq_kesar_dhaba__driving": {
+   "km": 3.246,
+   "minutes": 4.8
+  },
+  "atq_ram_bagh__atq_gobindgarh__driving": {
+   "km": 4.076,
+   "minutes": 7.8
+  },
+  "atq_ram_bagh__atq_durgiana__driving": {
+   "km": 2.763,
+   "minutes": 4.3
+  },
+  "atq_ram_bagh__atq_ranjit_avenue__driving": {
+   "km": 3.458,
+   "minutes": 5.0
+  },
+  "atq_ram_bagh__atq_golden_temple_stay__driving": {
+   "km": 4.256,
+   "minutes": 6.6
+  },
+  "atq_ram_bagh__atq_wagah__driving": {
+   "km": 32.597,
+   "minutes": 28.4
+  },
+  "atq_ram_bagh__atq_bharawan__driving": {
+   "km": 2.577,
+   "minutes": 4.1
+  },
+  "atq_ram_bagh__atq_mata_lal_devi__driving": {
+   "km": 2.619,
+   "minutes": 4.2
+  },
+  "atq_ram_bagh__atq_khalsa__driving": {
+   "km": 5.419,
+   "minutes": 8.2
+  },
+  "atq_bharawan__atq_airport__driving": {
+   "km": 13.341,
+   "minutes": 12.9
+  },
+  "atq_bharawan__atq_station__driving": {
+   "km": 1.796,
+   "minutes": 2.7
+  },
+  "atq_bharawan__atq_bus_stand__driving": {
+   "km": 1.666,
+   "minutes": 3.4
+  },
+  "atq_bharawan__atq_golden_temple__driving": {
+   "km": 0.808,
+   "minutes": 1.9
+  },
+  "atq_bharawan__atq_jallianwala__driving": {
+   "km": 0.827,
+   "minutes": 2.4
+  },
+  "atq_bharawan__atq_partition_museum__driving": {
+   "km": 2.451,
+   "minutes": 7.2
+  },
+  "atq_bharawan__atq_heritage_street__driving": {
+   "km": 1.364,
+   "minutes": 1.8
+  },
+  "atq_bharawan__atq_kesar_dhaba__driving": {
+   "km": 0.617,
+   "minutes": 1.6
+  },
+  "atq_bharawan__atq_gobindgarh__driving": {
+   "km": 3.501,
+   "minutes": 6.7
+  },
+  "atq_bharawan__atq_durgiana__driving": {
+   "km": 1.576,
+   "minutes": 2.6
+  },
+  "atq_bharawan__atq_ranjit_avenue__driving": {
+   "km": 4.373,
+   "minutes": 5.2
+  },
+  "atq_bharawan__atq_golden_temple_stay__driving": {
+   "km": 1.251,
+   "minutes": 3.3
+  },
+  "atq_bharawan__atq_wagah__driving": {
+   "km": 30.113,
+   "minutes": 27.5
+  },
+  "atq_bharawan__atq_ram_bagh__driving": {
+   "km": 3.311,
+   "minutes": 4.8
+  },
+  "atq_bharawan__atq_mata_lal_devi__driving": {
+   "km": 2.984,
+   "minutes": 3.8
+  },
+  "atq_bharawan__atq_khalsa__driving": {
+   "km": 5.069,
+   "minutes": 7.2
+  },
+  "atq_mata_lal_devi__atq_airport__driving": {
+   "km": 11.244,
+   "minutes": 11.4
+  },
+  "atq_mata_lal_devi__atq_station__driving": {
+   "km": 1.153,
+   "minutes": 2.3
+  },
+  "atq_mata_lal_devi__atq_bus_stand__driving": {
+   "km": 2.925,
+   "minutes": 4.5
+  },
+  "atq_mata_lal_devi__atq_golden_temple__driving": {
+   "km": 3.516,
+   "minutes": 5.6
+  },
+  "atq_mata_lal_devi__atq_jallianwala__driving": {
+   "km": 3.968,
+   "minutes": 5.4
+  },
+  "atq_mata_lal_devi__atq_partition_museum__driving": {
+   "km": 4.657,
+   "minutes": 8.9
+  },
+  "atq_mata_lal_devi__atq_heritage_street__driving": {
+   "km": 1.786,
+   "minutes": 2.2
+  },
+  "atq_mata_lal_devi__atq_kesar_dhaba__driving": {
+   "km": 3.377,
+   "minutes": 4.4
+  },
+  "atq_mata_lal_devi__atq_gobindgarh__driving": {
+   "km": 2.461,
+   "minutes": 5.8
+  },
+  "atq_mata_lal_devi__atq_durgiana__driving": {
+   "km": 2.893,
+   "minutes": 3.9
+  },
+  "atq_mata_lal_devi__atq_ranjit_avenue__driving": {
+   "km": 2.275,
+   "minutes": 3.7
+  },
+  "atq_mata_lal_devi__atq_golden_temple_stay__driving": {
+   "km": 4.88,
+   "minutes": 6.8
+  },
+  "atq_mata_lal_devi__atq_wagah__driving": {
+   "km": 28.181,
+   "minutes": 26.2
+  },
+  "atq_mata_lal_devi__atq_ram_bagh__driving": {
+   "km": 2.588,
+   "minutes": 4.3
+  },
+  "atq_mata_lal_devi__atq_bharawan__driving": {
+   "km": 2.708,
+   "minutes": 3.6
+  },
+  "atq_mata_lal_devi__atq_khalsa__driving": {
+   "km": 3.137,
+   "minutes": 5.9
+  },
+  "atq_khalsa__atq_airport__driving": {
+   "km": 13.191,
+   "minutes": 15.3
+  },
+  "atq_khalsa__atq_station__driving": {
+   "km": 3.584,
+   "minutes": 5.5
+  },
+  "atq_khalsa__atq_bus_stand__driving": {
+   "km": 5.356,
+   "minutes": 7.7
+  },
+  "atq_khalsa__atq_golden_temple__driving": {
+   "km": 5.283,
+   "minutes": 8.6
+  },
+  "atq_khalsa__atq_jallianwala__driving": {
+   "km": 6.399,
+   "minutes": 8.7
+  },
+  "atq_khalsa__atq_partition_museum__driving": {
+   "km": 7.088,
+   "minutes": 12.1
+  },
+  "atq_khalsa__atq_heritage_street__driving": {
+   "km": 4.217,
+   "minutes": 5.5
+  },
+  "atq_khalsa__atq_kesar_dhaba__driving": {
+   "km": 4.758,
+   "minutes": 7.2
+  },
+  "atq_khalsa__atq_gobindgarh__driving": {
+   "km": 3.396,
+   "minutes": 7.9
+  },
+  "atq_khalsa__atq_durgiana__driving": {
+   "km": 5.324,
+   "minutes": 7.1
+  },
+  "atq_khalsa__atq_ranjit_avenue__driving": {
+   "km": 4.681,
+   "minutes": 7.6
+  },
+  "atq_khalsa__atq_golden_temple_stay__driving": {
+   "km": 5.576,
+   "minutes": 9.9
+  },
+  "atq_khalsa__atq_wagah__driving": {
+   "km": 25.676,
+   "minutes": 24.5
+  },
+  "atq_khalsa__atq_ram_bagh__driving": {
+   "km": 5.38,
+   "minutes": 7.8
+  },
+  "atq_khalsa__atq_bharawan__driving": {
+   "km": 5.139,
+   "minutes": 6.9
+  },
+  "atq_khalsa__atq_mata_lal_devi__driving": {
+   "km": 3.083,
+   "minutes": 5.1
   }
  }
 }

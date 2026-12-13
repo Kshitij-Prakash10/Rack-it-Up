@@ -49,6 +49,26 @@
    "km": 26.968,
    "minutes": 31.3
   },
+  "cok_airport__cok_ernakulam_town__driving": {
+   "km": 27.825,
+   "minutes": 33.3
+  },
+  "cok_airport__cok_ksrtc_ernakulam__driving": {
+   "km": 29.757,
+   "minutes": 37.2
+  },
+  "cok_airport__cok_santa_cruz__driving": {
+   "km": 37.117,
+   "minutes": 50.3
+  },
+  "cok_airport__cok_kashi__driving": {
+   "km": 36.911,
+   "minutes": 50.1
+  },
+  "cok_airport__cok_dutch_cemetery__driving": {
+   "km": 43.785,
+   "minutes": 50.5
+  },
   "cok_ernakulam__cok_airport__driving": {
    "km": 30.384,
    "minutes": 37.0
@@ -96,6 +116,26 @@
   "cok_ernakulam__cok_cherai__driving": {
    "km": 28.762,
    "minutes": 34.6
+  },
+  "cok_ernakulam__cok_ernakulam_town__driving": {
+   "km": 3.422,
+   "minutes": 5.9
+  },
+  "cok_ernakulam__cok_ksrtc_ernakulam__driving": {
+   "km": 0.9,
+   "minutes": 2.3
+  },
+  "cok_ernakulam__cok_santa_cruz__driving": {
+   "km": 12.523,
+   "minutes": 18.2
+  },
+  "cok_ernakulam__cok_kashi__driving": {
+   "km": 12.741,
+   "minutes": 18.2
+  },
+  "cok_ernakulam__cok_dutch_cemetery__driving": {
+   "km": 12.42,
+   "minutes": 17.9
   },
   "cok_ksrtc__cok_airport__driving": {
    "km": 29.058,
@@ -145,6 +185,26 @@
    "km": 30.66,
    "minutes": 33.2
   },
+  "cok_ksrtc__cok_ernakulam_town__driving": {
+   "km": 7.568,
+   "minutes": 12.1
+  },
+  "cok_ksrtc__cok_ksrtc_ernakulam__driving": {
+   "km": 5.455,
+   "minutes": 9.9
+  },
+  "cok_ksrtc__cok_santa_cruz__driving": {
+   "km": 15.786,
+   "minutes": 20.8
+  },
+  "cok_ksrtc__cok_kashi__driving": {
+   "km": 16.004,
+   "minutes": 20.8
+  },
+  "cok_ksrtc__cok_dutch_cemetery__driving": {
+   "km": 15.682,
+   "minutes": 20.6
+  },
   "cok_fort_kochi__cok_airport__driving": {
    "km": 44.353,
    "minutes": 50.6
@@ -192,6 +252,26 @@
   "cok_fort_kochi__cok_cherai__driving": {
    "km": 23.343,
    "minutes": 30.5
+  },
+  "cok_fort_kochi__cok_ernakulam_town__driving": {
+   "km": 8.863,
+   "minutes": 20.0
+  },
+  "cok_fort_kochi__cok_ksrtc_ernakulam__driving": {
+   "km": 13.469,
+   "minutes": 19.4
+  },
+  "cok_fort_kochi__cok_santa_cruz__driving": {
+   "km": 0.797,
+   "minutes": 1.4
+  },
+  "cok_fort_kochi__cok_kashi__driving": {
+   "km": 0.359,
+   "minutes": 0.5
+  },
+  "cok_fort_kochi__cok_dutch_cemetery__driving": {
+   "km": 0.451,
+   "minutes": 0.9
   },
   "cok_fishing_nets__cok_airport__driving": {
    "km": 44.327,
@@ -241,6 +321,26 @@
    "km": 23.151,
    "minutes": 30.3
   },
+  "cok_fishing_nets__cok_ernakulam_town__driving": {
+   "km": 8.671,
+   "minutes": 19.8
+  },
+  "cok_fishing_nets__cok_ksrtc_ernakulam__driving": {
+   "km": 13.444,
+   "minutes": 19.3
+  },
+  "cok_fishing_nets__cok_santa_cruz__driving": {
+   "km": 0.605,
+   "minutes": 1.2
+  },
+  "cok_fishing_nets__cok_kashi__driving": {
+   "km": 0.167,
+   "minutes": 0.3
+  },
+  "cok_fishing_nets__cok_dutch_cemetery__driving": {
+   "km": 0.643,
+   "minutes": 1.1
+  },
   "cok_st_francis__cok_airport__driving": {
    "km": 44.133,
    "minutes": 50.6
@@ -288,6 +388,26 @@
   "cok_st_francis__cok_cherai__driving": {
    "km": 23.41,
    "minutes": 30.7
+  },
+  "cok_st_francis__cok_ernakulam_town__driving": {
+   "km": 8.93,
+   "minutes": 20.2
+  },
+  "cok_st_francis__cok_ksrtc_ernakulam__driving": {
+   "km": 13.249,
+   "minutes": 19.5
+  },
+  "cok_st_francis__cok_santa_cruz__driving": {
+   "km": 0.359,
+   "minutes": 1.2
+  },
+  "cok_st_francis__cok_kashi__driving": {
+   "km": 0.427,
+   "minutes": 0.7
+  },
+  "cok_st_francis__cok_dutch_cemetery__driving": {
+   "km": 0.471,
+   "minutes": 1.0
   },
   "cok_mattancherry__cok_airport__driving": {
    "km": 41.709,
@@ -337,6 +457,26 @@
    "km": 25.317,
    "minutes": 33.7
   },
+  "cok_mattancherry__cok_ernakulam_town__driving": {
+   "km": 12.383,
+   "minutes": 18.7
+  },
+  "cok_mattancherry__cok_ksrtc_ernakulam__driving": {
+   "km": 10.826,
+   "minutes": 16.8
+  },
+  "cok_mattancherry__cok_santa_cruz__driving": {
+   "km": 2.424,
+   "minutes": 4.3
+  },
+  "cok_mattancherry__cok_kashi__driving": {
+   "km": 2.642,
+   "minutes": 4.3
+  },
+  "cok_mattancherry__cok_dutch_cemetery__driving": {
+   "km": 3.213,
+   "minutes": 5.2
+  },
   "cok_marine_drive__cok_airport__driving": {
    "km": 29.41,
    "minutes": 35.0
@@ -384,6 +524,26 @@
   "cok_marine_drive__cok_cherai__driving": {
    "km": 26.05,
    "minutes": 30.0
+  },
+  "cok_marine_drive__cok_ernakulam_town__driving": {
+   "km": 2.448,
+   "minutes": 3.9
+  },
+  "cok_marine_drive__cok_ksrtc_ernakulam__driving": {
+   "km": 3.211,
+   "minutes": 6.6
+  },
+  "cok_marine_drive__cok_santa_cruz__driving": {
+   "km": 7.435,
+   "minutes": 17.8
+  },
+  "cok_marine_drive__cok_kashi__driving": {
+   "km": 7.229,
+   "minutes": 17.5
+  },
+  "cok_marine_drive__cok_dutch_cemetery__driving": {
+   "km": 8.016,
+   "minutes": 18.6
   },
   "cok_folklore__cok_airport__driving": {
    "km": 34.121,
@@ -433,6 +593,26 @@
    "km": 35.724,
    "minutes": 38.8
   },
+  "cok_folklore__cok_ernakulam_town__driving": {
+   "km": 7.4,
+   "minutes": 13.6
+  },
+  "cok_folklore__cok_ksrtc_ernakulam__driving": {
+   "km": 5.842,
+   "minutes": 11.7
+  },
+  "cok_folklore__cok_santa_cruz__driving": {
+   "km": 9.948,
+   "minutes": 13.2
+  },
+  "cok_folklore__cok_kashi__driving": {
+   "km": 10.166,
+   "minutes": 13.2
+  },
+  "cok_folklore__cok_dutch_cemetery__driving": {
+   "km": 9.845,
+   "minutes": 13.0
+  },
   "cok_kathakali__cok_airport__driving": {
    "km": 43.863,
    "minutes": 50.1
@@ -480,6 +660,26 @@
   "cok_kathakali__cok_cherai__driving": {
    "km": 23.288,
    "minutes": 30.3
+  },
+  "cok_kathakali__cok_ernakulam_town__driving": {
+   "km": 8.808,
+   "minutes": 19.7
+  },
+  "cok_kathakali__cok_ksrtc_ernakulam__driving": {
+   "km": 12.979,
+   "minutes": 19.0
+  },
+  "cok_kathakali__cok_santa_cruz__driving": {
+   "km": 0.19,
+   "minutes": 0.6
+  },
+  "cok_kathakali__cok_kashi__driving": {
+   "km": 0.613,
+   "minutes": 1.0
+  },
+  "cok_kathakali__cok_dutch_cemetery__driving": {
+   "km": 0.747,
+   "minutes": 1.3
   },
   "cok_lulu__cok_airport__driving": {
    "km": 22.377,
@@ -529,6 +729,26 @@
    "km": 24.087,
    "minutes": 26.4
   },
+  "cok_lulu__cok_ernakulam_town__driving": {
+   "km": 6.219,
+   "minutes": 10.6
+  },
+  "cok_lulu__cok_ksrtc_ernakulam__driving": {
+   "km": 8.151,
+   "minutes": 14.6
+  },
+  "cok_lulu__cok_santa_cruz__driving": {
+   "km": 22.294,
+   "minutes": 27.8
+  },
+  "cok_lulu__cok_kashi__driving": {
+   "km": 22.512,
+   "minutes": 27.8
+  },
+  "cok_lulu__cok_dutch_cemetery__driving": {
+   "km": 22.191,
+   "minutes": 27.6
+  },
   "cok_hill_palace__cok_airport__driving": {
    "km": 34.301,
    "minutes": 37.1
@@ -577,6 +797,26 @@
    "km": 35.686,
    "minutes": 37.9
   },
+  "cok_hill_palace__cok_ernakulam_town__driving": {
+   "km": 12.593,
+   "minutes": 16.9
+  },
+  "cok_hill_palace__cok_ksrtc_ernakulam__driving": {
+   "km": 10.48,
+   "minutes": 14.7
+  },
+  "cok_hill_palace__cok_santa_cruz__driving": {
+   "km": 15.98,
+   "minutes": 21.1
+  },
+  "cok_hill_palace__cok_kashi__driving": {
+   "km": 16.198,
+   "minutes": 21.1
+  },
+  "cok_hill_palace__cok_dutch_cemetery__driving": {
+   "km": 15.877,
+   "minutes": 20.8
+  },
   "cok_cherai__cok_airport__driving": {
    "km": 26.992,
    "minutes": 31.9
@@ -624,6 +864,366 @@
   "cok_cherai__cok_hill_palace__driving": {
    "km": 35.318,
    "minutes": 38.0
+  },
+  "cok_cherai__cok_ernakulam_town__driving": {
+   "km": 27.282,
+   "minutes": 32.1
+  },
+  "cok_cherai__cok_ksrtc_ernakulam__driving": {
+   "km": 28.204,
+   "minutes": 35.2
+  },
+  "cok_cherai__cok_santa_cruz__driving": {
+   "km": 23.228,
+   "minutes": 30.6
+  },
+  "cok_cherai__cok_kashi__driving": {
+   "km": 23.022,
+   "minutes": 30.4
+  },
+  "cok_cherai__cok_dutch_cemetery__driving": {
+   "km": 23.809,
+   "minutes": 31.4
+  },
+  "cok_ernakulam_town__cok_airport__driving": {
+   "km": 28.4,
+   "minutes": 33.9
+  },
+  "cok_ernakulam_town__cok_ernakulam__driving": {
+   "km": 3.535,
+   "minutes": 6.2
+  },
+  "cok_ernakulam_town__cok_ksrtc__driving": {
+   "km": 7.63,
+   "minutes": 12.2
+  },
+  "cok_ernakulam_town__cok_fort_kochi__driving": {
+   "km": 8.948,
+   "minutes": 20.1
+  },
+  "cok_ernakulam_town__cok_fishing_nets__driving": {
+   "km": 8.756,
+   "minutes": 19.9
+  },
+  "cok_ernakulam_town__cok_st_francis__driving": {
+   "km": 9.015,
+   "minutes": 20.4
+  },
+  "cok_ernakulam_town__cok_mattancherry__driving": {
+   "km": 12.518,
+   "minutes": 19.0
+  },
+  "cok_ernakulam_town__cok_marine_drive__driving": {
+   "km": 2.614,
+   "minutes": 4.4
+  },
+  "cok_ernakulam_town__cok_folklore__driving": {
+   "km": 7.524,
+   "minutes": 14.1
+  },
+  "cok_ernakulam_town__cok_kathakali__driving": {
+   "km": 8.893,
+   "minutes": 19.9
+  },
+  "cok_ernakulam_town__cok_lulu__driving": {
+   "km": 7.381,
+   "minutes": 12.1
+  },
+  "cok_ernakulam_town__cok_hill_palace__driving": {
+   "km": 12.285,
+   "minutes": 17.3
+  },
+  "cok_ernakulam_town__cok_cherai__driving": {
+   "km": 27.433,
+   "minutes": 32.4
+  },
+  "cok_ernakulam_town__cok_ksrtc_ernakulam__driving": {
+   "km": 2.978,
+   "minutes": 6.6
+  },
+  "cok_ernakulam_town__cok_santa_cruz__driving": {
+   "km": 8.818,
+   "minutes": 20.2
+  },
+  "cok_ernakulam_town__cok_kashi__driving": {
+   "km": 8.612,
+   "minutes": 19.9
+  },
+  "cok_ernakulam_town__cok_dutch_cemetery__driving": {
+   "km": 9.399,
+   "minutes": 21.0
+  },
+  "cok_ksrtc_ernakulam__cok_airport__driving": {
+   "km": 29.855,
+   "minutes": 36.6
+  },
+  "cok_ksrtc_ernakulam__cok_ernakulam__driving": {
+   "km": 0.9,
+   "minutes": 2.3
+  },
+  "cok_ksrtc_ernakulam__cok_ksrtc__driving": {
+   "km": 5.491,
+   "minutes": 9.5
+  },
+  "cok_ksrtc_ernakulam__cok_fort_kochi__driving": {
+   "km": 13.468,
+   "minutes": 19.6
+  },
+  "cok_ksrtc_ernakulam__cok_fishing_nets__driving": {
+   "km": 13.442,
+   "minutes": 19.4
+  },
+  "cok_ksrtc_ernakulam__cok_st_francis__driving": {
+   "km": 13.488,
+   "minutes": 19.6
+  },
+  "cok_ksrtc_ernakulam__cok_mattancherry__driving": {
+   "km": 10.824,
+   "minutes": 16.8
+  },
+  "cok_ksrtc_ernakulam__cok_marine_drive__driving": {
+   "km": 3.002,
+   "minutes": 6.2
+  },
+  "cok_ksrtc_ernakulam__cok_folklore__driving": {
+   "km": 5.83,
+   "minutes": 11.9
+  },
+  "cok_ksrtc_ernakulam__cok_kathakali__driving": {
+   "km": 12.961,
+   "minutes": 19.1
+  },
+  "cok_ksrtc_ernakulam__cok_lulu__driving": {
+   "km": 8.836,
+   "minutes": 14.8
+  },
+  "cok_ksrtc_ernakulam__cok_hill_palace__driving": {
+   "km": 10.146,
+   "minutes": 14.6
+  },
+  "cok_ksrtc_ernakulam__cok_cherai__driving": {
+   "km": 28.344,
+   "minutes": 35.3
+  },
+  "cok_ksrtc_ernakulam__cok_ernakulam_town__driving": {
+   "km": 3.003,
+   "minutes": 6.5
+  },
+  "cok_ksrtc_ernakulam__cok_santa_cruz__driving": {
+   "km": 13.157,
+   "minutes": 19.4
+  },
+  "cok_ksrtc_ernakulam__cok_kashi__driving": {
+   "km": 13.375,
+   "minutes": 19.4
+  },
+  "cok_ksrtc_ernakulam__cok_dutch_cemetery__driving": {
+   "km": 13.054,
+   "minutes": 19.2
+  },
+  "cok_santa_cruz__cok_airport__driving": {
+   "km": 44.042,
+   "minutes": 50.5
+  },
+  "cok_santa_cruz__cok_ernakulam__driving": {
+   "km": 12.524,
+   "minutes": 18.0
+  },
+  "cok_santa_cruz__cok_ksrtc__driving": {
+   "km": 16.284,
+   "minutes": 21.0
+  },
+  "cok_santa_cruz__cok_fort_kochi__driving": {
+   "km": 0.426,
+   "minutes": 1.5
+  },
+  "cok_santa_cruz__cok_fishing_nets__driving": {
+   "km": 0.625,
+   "minutes": 1.3
+  },
+  "cok_santa_cruz__cok_st_francis__driving": {
+   "km": 0.359,
+   "minutes": 1.3
+  },
+  "cok_santa_cruz__cok_mattancherry__driving": {
+   "km": 2.424,
+   "minutes": 4.2
+  },
+  "cok_santa_cruz__cok_marine_drive__driving": {
+   "km": 7.587,
+   "minutes": 18.1
+  },
+  "cok_santa_cruz__cok_folklore__driving": {
+   "km": 10.075,
+   "minutes": 13.1
+  },
+  "cok_santa_cruz__cok_kathakali__driving": {
+   "km": 0.19,
+   "minutes": 0.6
+  },
+  "cok_santa_cruz__cok_lulu__driving": {
+   "km": 23.042,
+   "minutes": 28.6
+  },
+  "cok_santa_cruz__cok_hill_palace__driving": {
+   "km": 15.912,
+   "minutes": 20.3
+  },
+  "cok_santa_cruz__cok_cherai__driving": {
+   "km": 23.233,
+   "minutes": 30.6
+  },
+  "cok_santa_cruz__cok_ernakulam_town__driving": {
+   "km": 8.753,
+   "minutes": 20.0
+  },
+  "cok_santa_cruz__cok_ksrtc_ernakulam__driving": {
+   "km": 13.158,
+   "minutes": 19.3
+  },
+  "cok_santa_cruz__cok_kashi__driving": {
+   "km": 0.362,
+   "minutes": 1.2
+  },
+  "cok_santa_cruz__cok_dutch_cemetery__driving": {
+   "km": 0.719,
+   "minutes": 1.5
+  },
+  "cok_kashi__cok_airport__driving": {
+   "km": 44.26,
+   "minutes": 50.4
+  },
+  "cok_kashi__cok_ernakulam__driving": {
+   "km": 12.742,
+   "minutes": 18.0
+  },
+  "cok_kashi__cok_ksrtc__driving": {
+   "km": 16.503,
+   "minutes": 20.9
+  },
+  "cok_kashi__cok_fort_kochi__driving": {
+   "km": 0.359,
+   "minutes": 0.6
+  },
+  "cok_kashi__cok_fishing_nets__driving": {
+   "km": 0.167,
+   "minutes": 0.4
+  },
+  "cok_kashi__cok_st_francis__driving": {
+   "km": 0.258,
+   "minutes": 0.7
+  },
+  "cok_kashi__cok_mattancherry__driving": {
+   "km": 2.642,
+   "minutes": 4.3
+  },
+  "cok_kashi__cok_marine_drive__driving": {
+   "km": 7.438,
+   "minutes": 17.8
+  },
+  "cok_kashi__cok_folklore__driving": {
+   "km": 10.293,
+   "minutes": 13.0
+  },
+  "cok_kashi__cok_kathakali__driving": {
+   "km": 0.613,
+   "minutes": 0.9
+  },
+  "cok_kashi__cok_lulu__driving": {
+   "km": 23.26,
+   "minutes": 28.5
+  },
+  "cok_kashi__cok_hill_palace__driving": {
+   "km": 16.13,
+   "minutes": 20.3
+  },
+  "cok_kashi__cok_cherai__driving": {
+   "km": 23.084,
+   "minutes": 30.3
+  },
+  "cok_kashi__cok_ernakulam_town__driving": {
+   "km": 8.604,
+   "minutes": 19.7
+  },
+  "cok_kashi__cok_ksrtc_ernakulam__driving": {
+   "km": 13.376,
+   "minutes": 19.3
+  },
+  "cok_kashi__cok_santa_cruz__driving": {
+   "km": 0.538,
+   "minutes": 1.2
+  },
+  "cok_kashi__cok_dutch_cemetery__driving": {
+   "km": 0.81,
+   "minutes": 1.4
+  },
+  "cok_dutch_cemetery__cok_airport__driving": {
+   "km": 43.939,
+   "minutes": 50.2
+  },
+  "cok_dutch_cemetery__cok_ernakulam__driving": {
+   "km": 12.421,
+   "minutes": 17.8
+  },
+  "cok_dutch_cemetery__cok_ksrtc__driving": {
+   "km": 16.181,
+   "minutes": 20.7
+  },
+  "cok_dutch_cemetery__cok_fort_kochi__driving": {
+   "km": 0.451,
+   "minutes": 0.8
+  },
+  "cok_dutch_cemetery__cok_fishing_nets__driving": {
+   "km": 0.643,
+   "minutes": 1.1
+  },
+  "cok_dutch_cemetery__cok_st_francis__driving": {
+   "km": 0.471,
+   "minutes": 0.9
+  },
+  "cok_dutch_cemetery__cok_mattancherry__driving": {
+   "km": 3.213,
+   "minutes": 5.2
+  },
+  "cok_dutch_cemetery__cok_marine_drive__driving": {
+   "km": 8.148,
+   "minutes": 18.9
+  },
+  "cok_dutch_cemetery__cok_folklore__driving": {
+   "km": 9.972,
+   "minutes": 12.9
+  },
+  "cok_dutch_cemetery__cok_kathakali__driving": {
+   "km": 0.747,
+   "minutes": 1.4
+  },
+  "cok_dutch_cemetery__cok_lulu__driving": {
+   "km": 22.939,
+   "minutes": 28.3
+  },
+  "cok_dutch_cemetery__cok_hill_palace__driving": {
+   "km": 15.809,
+   "minutes": 20.1
+  },
+  "cok_dutch_cemetery__cok_cherai__driving": {
+   "km": 23.794,
+   "minutes": 31.4
+  },
+  "cok_dutch_cemetery__cok_ernakulam_town__driving": {
+   "km": 9.314,
+   "minutes": 20.8
+  },
+  "cok_dutch_cemetery__cok_ksrtc_ernakulam__driving": {
+   "km": 13.055,
+   "minutes": 19.1
+  },
+  "cok_dutch_cemetery__cok_santa_cruz__driving": {
+   "km": 0.719,
+   "minutes": 1.5
+  },
+  "cok_dutch_cemetery__cok_kashi__driving": {
+   "km": 0.81,
+   "minutes": 1.4
   }
  }
 }

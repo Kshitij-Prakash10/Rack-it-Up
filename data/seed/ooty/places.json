@@ -1,5 +1,5 @@
 [
-  {"id": "ooty_station_pl", "landmarkId": "ooty_station", "name": "Nilgiri Mountain Railway ride to Coonoor", "kind": "visit", "interests": ["nature", "history"], "costInr": 150, "costEstimated": true, "durationMin": 150, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "ooty_station_pl", "landmarkId": "ooty_station", "name": "Nilgiri Mountain Railway ride to Coonoor", "kind": "visit", "interests": ["nature", "history"], "costInr": 160, "costEstimated": true, "durationMin": 150, "bestSlots": ["morning_peak", "midday"]},
   {"id": "ooty_charing_cross_pl1", "landmarkId": "ooty_charing_cross", "name": "Budget hotel, Charing Cross", "kind": "stay", "interests": [], "costInr": 1200, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
   {"id": "ooty_charing_cross_pl2", "landmarkId": "ooty_charing_cross", "name": "Homemade chocolates & Commercial Road", "kind": "visit", "interests": ["shopping", "food"], "costInr": 200, "costEstimated": true, "durationMin": 60, "bestSlots": ["midday", "evening_peak"]},
   {"id": "ooty_charing_cross_pl3", "landmarkId": "ooty_charing_cross", "name": "Hot dinner near Charing Cross", "kind": "food", "interests": ["food"], "costInr": 350, "costEstimated": true, "durationMin": 60, "bestSlots": ["night"]},
@@ -9,5 +9,9 @@
   {"id": "ooty_doddabetta_pl", "landmarkId": "ooty_doddabetta", "name": "Doddabetta Peak viewpoint", "kind": "visit", "interests": ["nature"], "costInr": 10, "costEstimated": true, "durationMin": 75, "bestSlots": ["early_morning", "morning_peak"]},
   {"id": "ooty_tea_factory_pl", "landmarkId": "ooty_tea_factory", "name": "Tea factory tour & tasting", "kind": "visit", "interests": ["culture", "food"], "costInr": 10, "costEstimated": true, "durationMin": 60, "bestSlots": ["midday"]},
   {"id": "ooty_st_stephens_pl", "landmarkId": "ooty_st_stephens", "name": "St. Stephen's Church", "kind": "visit", "interests": ["history", "spiritual"], "costInr": 0, "costEstimated": false, "durationMin": 30, "bestSlots": ["morning_peak", "midday"]},
-  {"id": "ooty_pykara_pl", "landmarkId": "ooty_pykara", "name": "Pykara Lake & Falls", "kind": "visit", "interests": ["nature"], "costInr": 50, "costEstimated": true, "durationMin": 150, "bestSlots": ["morning_peak", "midday"]}
+  {"id": "ooty_pykara_pl", "landmarkId": "ooty_pykara", "name": "Pykara Lake & Falls", "kind": "visit", "interests": ["nature"], "costInr": 50, "costEstimated": true, "durationMin": 150, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "ooty_sims_park_pl", "landmarkId": "ooty_sims_park", "name": "Sim's Park, Coonoor", "kind": "visit", "interests": ["nature"], "costInr": 75, "costEstimated": true, "durationMin": 75, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "ooty_pine_forest_pl", "landmarkId": "ooty_pine_forest", "name": "Pine Forest walk", "kind": "visit", "interests": ["nature"], "costInr": 10, "costEstimated": true, "durationMin": 45, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "ooty_shooting_spot_pl", "landmarkId": "ooty_shooting_spot", "name": "Wenlock Downs meadows", "kind": "visit", "interests": ["nature"], "costInr": 10, "costEstimated": true, "durationMin": 45, "bestSlots": ["morning_peak"]},
+  {"id": "ooty_avalanche_pl", "landmarkId": "ooty_avalanche", "name": "Avalanche Lake eco-tour (Forest Dept bus)", "kind": "visit", "interests": ["nature"], "costInr": 300, "costEstimated": true, "durationMin": 180, "bestSlots": ["morning_peak"]}
 ]
