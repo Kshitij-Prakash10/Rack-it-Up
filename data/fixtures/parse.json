@@ -1,0 +1,62 @@
+[
+  {
+    "text": "Kal Bangalore ghoomna hai, budget 3000, raat ko safe travel chahiye",
+    "constraints": {
+      "city": "bengaluru",
+      "originText": null,
+      "destinationText": null,
+      "originLandmarkId": null,
+      "destinationLandmarkId": null,
+      "days": 2,
+      "budgetInr": 3000,
+      "partySize": 1,
+      "departAt": null,
+      "timeSlot": "night",
+      "preference": "balanced",
+      "safety": "high",
+      "language": "hinglish",
+      "interests": [],
+      "womenOnlyCompanions": false
+    }
+  },
+  {
+    "text": "Airport to Indiranagar hostel at 10 pm, cheapest safe option",
+    "constraints": {
+      "city": "bengaluru",
+      "originText": "airport",
+      "destinationText": "indiranagar hostel",
+      "originLandmarkId": "blr_airport",
+      "destinationLandmarkId": "indiranagar",
+      "days": 1,
+      "budgetInr": null,
+      "partySize": 1,
+      "departAt": "22:00",
+      "timeSlot": "night",
+      "preference": "cheapest",
+      "safety": "high",
+      "language": "en",
+      "interests": [],
+      "womenOnlyCompanions": false
+    }
+  },
+  {
+    "text": "Airport se Indiranagar hostel raat 10 baje, 2 din Bangalore ghoomna hai, budget 3000, safe travel chahiye",
+    "constraints": {
+      "city": "bengaluru",
+      "originText": "airport",
+      "destinationText": "indiranagar hostel",
+      "originLandmarkId": "blr_airport",
+      "destinationLandmarkId": "indiranagar",
+      "days": 2,
+      "budgetInr": 3000,
+      "partySize": 1,
+      "departAt": "22:00",
+      "timeSlot": "night",
+      "preference": "balanced",
+      "safety": "high",
+      "language": "hinglish",
+      "interests": [],
+      "womenOnlyCompanions": false
+    }
+  }
+]
