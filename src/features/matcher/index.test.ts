@@ -42,6 +42,7 @@ describe("findCompanions (hero query)", () => {
     expect([...scores].sort((a, b) => b - a)).toEqual(scores);
     expect(res.split.riders).toBe(1 + res.companions.length);
     expect(res.split.perHeadMaxInr).toBe(Math.ceil(res.split.totalFareMaxInr / res.split.riders));
+    expect(res.split.cheaperThanSolo).toBe(res.split.perHeadMaxInr < res.split.bestSoloInr);
   });
 
   it("a man never sees women-only profiles", async () => {
@@ -54,7 +55,7 @@ describe("findCompanions (hero query)", () => {
   it("auto caps riders at 3", async () => {
     const res = await findCompanions(hero({ sameGenderOnly: false }, { vehicle: "auto" }));
     expect(res.split.vehicle).toBe("auto");
-    expect(res.split.riders).toBeLessThanOrEqual(3);
+    expect(res.split.riders).toBe(Math.min(1 + res.companions.length, 3));
   });
 
   it("rejects unknown landmarks", async () => {

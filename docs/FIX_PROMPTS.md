@@ -155,20 +155,22 @@ Agents 1–6 have write scopes that don't overlap, so they can all **start at th
 
 ### How to run them
 
-| # | Agent | Role | Branch | Exclusive write scope | Priority | Merge order |
-|---|---|---|---|---|---|---|
-| 1 | Landing + Plan UI | B1 | `b/T50-hero-plan-ui` | `src/components/PromptBox.tsx`, `src/components/LandingPrompt.tsx`, `src/app/page.tsx`, `src/components/plan/**`, `src/components/ui/Badge.tsx` | **P0** | 2nd |
-| 2 | Planner | A2 | `a/T51-planner-fit` | `src/features/planner/**` | **P0** | 3rd (after 5) |
-| 3 | API, AI client, security | A1 | `a/T52-api-guards` | `src/app/api/**`, `src/lib/ai/**`, `src/lib/http/**`, `next.config.ts` | P1 | 4th |
-| 4 | Transport scorer + reason | C1 | `c/T53-scorer-honesty` | `src/features/transport/**` | P1 | 5th |
-| 5 | Geo + seed data | C2 | `c/T54-geo-seed` | `src/lib/geo/**`, `src/lib/seed/**`, `data/seed/bengaluru/{landmarks,places,tariffs}.json`, `data/cache/**` | **P0/P1** | 1st |
-| 6 | Move + Match UI | B2 | `b/T55-move-match-ui` | `src/components/move/**`, `src/components/match/**`, `src/components/LegPicker.tsx`, `src/components/map/**`, `src/app/move/**`, `src/app/match/**`, `src/app/globals.css` | P1 | 6th (after 1 and 4) |
-| 7 | Matcher + docs + pitch | D | `d/T56-script-docs` | `src/features/matcher/**`, `data/seed/bengaluru/profiles.json`, `docs/**` (except `docs/audit/`), `README.md`, `LICENSE` | **P0** | **7th, last**: re-captures numbers after the others merge |
+> **IDs renumbered to T60–T66.** The audit-fix tasks first reused T50–T56, which clash with the post-hackathon tasks T50–T55 in TASKS.md. Branch names keep the old numbers; the task IDs and PRs are in the table below.
+
+| # | Agent | Role | Task (PR) | Branch | Exclusive write scope | Priority | Merge order |
+|---|---|---|---|---|---|---|---|
+| 1 | Landing + Plan UI | B1 | T60 (#10) | `b/T50-hero-plan-ui` | `src/components/PromptBox.tsx`, `src/components/LandingPrompt.tsx`, `src/app/page.tsx`, `src/components/plan/**`, `src/components/ui/Badge.tsx` | **P0** | 2nd |
+| 2 | Planner | A2 | T61 (#14) | `a/T51-planner-fit` | `src/features/planner/**` | **P0** | 3rd (after 5) |
+| 3 | API, AI client, security | A1 | T62 (#13) | `a/T52-api-guards` | `src/app/api/**`, `src/lib/ai/**`, `src/lib/http/**`, `next.config.ts` | P1 | 4th |
+| 4 | Transport scorer + reason | C1 | T63 (#12) | `c/T53-scorer-honesty` | `src/features/transport/**` | P1 | 5th |
+| 5 | Geo + seed data | C2 | T64 (#11) | `c/T54-geo-seed` | `src/lib/geo/**`, `src/lib/seed/**`, `data/seed/bengaluru/{landmarks,places,tariffs}.json`, `data/cache/**` | **P0/P1** | 1st |
+| 6 | Move + Match UI | B2 | T65 (#15) | `b/T55-move-match-ui` | `src/components/move/**`, `src/components/match/**`, `src/components/LegPicker.tsx`, `src/components/map/**`, `src/app/move/**`, `src/app/match/**`, `src/app/globals.css` | P1 | 6th (after 1 and 4) |
+| 7 | Matcher + docs + pitch | D | T66 (this PR) | `d/T56-script-docs` | `src/features/matcher/**`, `data/seed/bengaluru/profiles.json`, `docs/**` (except `docs/audit/`), `README.md`, `LICENSE` | **P0** | **7th, last**: re-captures numbers after the others merge |
 
 Rules for running them:
 
 - **Schemas are frozen.** No prompt changes `src/lib/schemas/`. If an agent needs to, it writes the proposal in its PR description instead.
-- **`docs/TASKS.md`:** each agent adds only its own task line (T50–T56). Agent 7 reconciles the rest.
+- **`docs/TASKS.md`:** each agent adds only its own task line (now T60–T66). Agent 7 reconciles the rest.
 - **Hero numbers will change.** Agents 2, 4 and 5 change plan numbers (auto-fit, airport auto, place slots, distance source). That is why agent 7 runs last and re-captures every number from the merged build.
 
 ### Common header (paste it in place of `<Common header>` at the top of each prompt)
