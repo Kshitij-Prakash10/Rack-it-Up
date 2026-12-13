@@ -57,11 +57,14 @@ const RAIN_THRESHOLD = 60;
 const RAIN_PENALTY = 0.2;
 const LAST_MILE_WALK_MAX_KM = 0.8;
 const MIN_BUS_KM = 1.5;
+const AUTO_MAX_KM = 20;
+const HIGH_SAFETY_CITY_BUS_MULTIPLIER = 2;
+const AIRPORT_CAB_SURCHARGE_INR = 200; // Estimated toll and pickup fee, needs check.
 
-/** Weights for this leg: safety ×2 when safety=high or at night, then renormalized to sum 1. */
+/** Weights for this leg: safety ×2 at night, then renormalized to sum 1. */
 export function effectiveWeights(ctx: Pick<LegContext, "city" | "departAt" | "preference" | "safety">): Weights {
   const base = WEIGHTS[ctx.preference] ?? WEIGHTS.balanced;
-  const boost = ctx.safety === "high" || isNight(ctx.city, ctx.departAt) ? 2 : 1;
+  const boost = isNight(ctx.city, ctx.departAt) ? 2 : 1;
   const w = { ...base, safety: base.safety * boost };
   const sum = w.cost + w.time + w.co2 + w.walk + w.traffic + w.safety;
   return { cost: w.cost / sum, time: w.time / sum, co2: w.co2 / sum, walk: w.walk / sum, traffic: w.traffic / sum, safety: w.safety / sum };
@@ -138,7 +141,7 @@ function isAirport(e: Endpoint) {
 function buildDrafts(ctx: LegContext): Draft[] {
   const t = getTariffs(ctx.city);
   const mult = trafficMultiplier(ctx.city, ctx.departAt);
-  const night = inWindow(ctx.departAt, t.nightPenaltyWindow);
+  const night = isNight(ctx.city, ctx.departAt);
   const roadKm = Math.max(0, ctx.road.km);
   const carFree = Math.max(0, ctx.road.minutesFreeFlow);
   const party = Math.max(1, ctx.partySize);
@@ -241,23 +244,31 @@ function buildDrafts(ctx: LegContext): Draft[] {
       },
       walkSeg(t, b.accessWalkKm),
     ];
-    drafts.push({ id: "bus", label: "Bus + walk", segs, sources: b.sourceIds, nightBus: night ? b.nightPenalty : 0, excludedReason: null });
+    const nightBus = night ? b.nightPenalty : 0;
+    drafts.push({
+      id: "bus", label: "Bus + walk", segs, sources: b.sourceIds,
+      nightBus: nightBus * (ctx.safety === "high" ? HIGH_SAFETY_CITY_BUS_MULTIPLIER : 1),
+      excludedReason: null,
+    });
   }
 
-  // Auto (meter)
-  drafts.push({
-    id: "auto",
-    label: t.auto.estimated || !hasTariffs(ctx.city) ? "Auto (meter, est.)" : "Auto (meter)",
-    segs: [autoSeg(t, ctx, roadKm, carFree, mult)],
-    sources: t.auto.sourceIds,
-    nightBus: 0,
-    excludedReason: null,
-  });
+  // Auto (meter) is offered for city legs. Airport bus last-mile auto is priced separately.
+  if (!airportLeg && roadKm <= AUTO_MAX_KM) {
+    drafts.push({
+      id: "auto",
+      label: t.auto.estimated || !hasTariffs(ctx.city) ? "Auto (meter, est.)" : "Auto (meter)",
+      segs: [autoSeg(t, ctx, roadKm, carFree, mult)],
+      sources: t.auto.sourceIds,
+      nightBus: 0,
+      excludedReason: null,
+    });
+  }
 
   // Cab (app aggregator band)
   const rideMin = carFree * mult;
   const vehicles = vehiclesFor(t, "cab", party);
   const band = cabFare(t, roadKm, ctx.departAt, rideMin, mult);
+  const surcharge = airportLeg ? AIRPORT_CAB_SURCHARGE_INR : 0;
   drafts.push({
     id: "cab",
     label: "Cab (app)",
@@ -267,8 +278,8 @@ function buildDrafts(ctx: LegContext): Draft[] {
         km: roadKm,
         minutes: t.cab.pickupWaitMin + rideMin,
         minutesFreeFlow: t.cab.pickupWaitMin + carFree,
-        costMin: band.minInr * vehicles,
-        costMax: band.maxInr * vehicles,
+        costMin: (band.minInr + surcharge) * vehicles,
+        costMax: (band.maxInr + surcharge) * vehicles,
         costEstimated: true,
         road: true,
       },
@@ -304,6 +315,10 @@ function finalize(ctx: LegContext, d: Draft): TransportOption {
   const rainy = ctx.precipProbability !== null && ctx.precipProbability > RAIN_THRESHOLD;
   const rainExposed = d.segs.some((s) => s.mode === "auto") || d.id === "walk" || longWalkMeters > 0;
 
+  const excludedReason = d.excludedReason ?? (night && ctx.safety === "high" && longWalkMeters > 0
+    ? `A walk segment exceeds the ${NIGHT_WALK_SEGMENT_M} m limit after dark`
+    : null);
+
   return {
     id: d.id,
     label: d.label,
@@ -325,8 +340,8 @@ function finalize(ctx: LegContext, d: Draft): TransportOption {
     },
     score: 0,
     rank: 0,
-    excluded: d.excludedReason !== null,
-    excludedReason: d.excludedReason,
+    excluded: excludedReason !== null,
+    excludedReason,
     sources: d.sources,
   };
 }

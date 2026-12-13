@@ -1,4 +1,4 @@
-import type { LatLon, TransportRequest, TransportResponse } from "@/lib/schemas";
+import type { City, LatLon, TransportRequest, TransportResponse } from "@/lib/schemas";
 import { haversineKm } from "@/lib/geo/haversine";
 import { getRoute } from "@/lib/geo/route";
 import { precipProbability, type WeatherResult } from "@/lib/geo/weather";
@@ -10,15 +10,30 @@ import { isNight } from "./time";
 
 export { fareFor } from "./fares";
 export type { Fare } from "./fares";
-export { timeSlotFor, trafficMultiplier } from "./time";
+export { isNight, timeSlotFor, trafficMultiplier } from "./time";
 export { cabCo2g } from "./co2";
 
-/** Bad input (unknown landmark / missing endpoint) — route handlers map this to 400. */
+/** Bad input (unknown landmark, missing endpoint or out-of-range trip) — route handlers map this to 400. */
 export class TransportInputError extends Error {
   code = "invalid_leg";
 }
 
 const NEAREST_LANDMARK_KM = 0.5;
+const MAX_TRIP_KM = 80;
+// Seed landmarks define the service footprint. Include surrounding neighborhoods.
+const CITY_BOUNDS_PADDING_DEG = 0.1;
+
+function isOutsideCity(city: City, from: LatLon, to: LatLon): boolean {
+  const landmarks = getLandmarks(city);
+  if (!landmarks.length) return false;
+  const latitudes = landmarks.map((l) => l.lat);
+  const longitudes = landmarks.map((l) => l.lon);
+  const south = Math.min(...latitudes) - CITY_BOUNDS_PADDING_DEG;
+  const north = Math.max(...latitudes) + CITY_BOUNDS_PADDING_DEG;
+  const west = Math.min(...longitudes) - CITY_BOUNDS_PADDING_DEG;
+  const east = Math.max(...longitudes) + CITY_BOUNDS_PADDING_DEG;
+  return [from, to].some(({ lat, lon }) => lat < south || lat > north || lon < west || lon > east);
+}
 
 function resolveEndpoint(req: TransportRequest, which: "from" | "to"): Endpoint {
   const id = which === "from" ? req.fromLandmarkId : req.toLandmarkId;
@@ -54,13 +69,32 @@ export async function compareLeg(req: TransportRequest, opts: { network?: boolea
   const withReason = opts.withReason ?? false;
   const from = resolveEndpoint(req, "from");
   const to = resolveEndpoint(req, "to");
+  const directKm = haversineKm(from, to);
+  if (directKm > MAX_TRIP_KM) {
+    throw new TransportInputError(`Trips over ${MAX_TRIP_KM} km are outside the supported comparison range.`);
+  }
+  if (isOutsideCity(req.city, from, to)) {
+    throw new TransportInputError("Both endpoints must be within the selected city's service area.");
+  }
+  if (directKm === 0) {
+    return {
+      options: [],
+      recommendedId: "",
+      reason: "The start and destination are the same place.",
+      reasonSource: "template",
+      facts: [],
+      routingSource: "haversine",
+      weather: NO_WEATHER,
+      estTrafficLabel: "est. traffic",
+    };
+  }
   const partySize = Math.min(6, Math.max(1, Math.round(req.partySize ?? 1)));
 
   const [road, weather] = await Promise.all([
     getRoute({ city: req.city, from, to, fromId: from.landmark?.id, toId: to.landmark?.id, profile: "driving", network }),
     network && req.rainCheck ? precipProbability(from, req.departAt) : Promise.resolve(NO_WEATHER),
   ]);
-  const walkKm = Math.min(road.km, haversineKm(from, to) * getTariffs(req.city).detourFactor);
+  const walkKm = Math.min(road.km, directKm * getTariffs(req.city).detourFactor);
 
   const options = scoreLeg({
     city: req.city,
@@ -99,7 +133,7 @@ export async function compareLeg(req: TransportRequest, opts: { network?: boolea
 
   return {
     options,
-    recommendedId: recommended?.id ?? "walk",
+    recommendedId: recommended?.id ?? "",
     reason,
     reasonSource,
     facts,

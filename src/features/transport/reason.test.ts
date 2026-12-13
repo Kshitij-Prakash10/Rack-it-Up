@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TransportRequest } from "@/lib/schemas";
 import { buildFacts } from "./facts";
-import { makeValidator, numbersIn, templateReason } from "./reason";
+import { makeValidator, numbersIn } from "./reason";
 import { compareLeg } from "./index";
 
 const hero = (departAt = "22:00", preference: TransportRequest["preference"] = "balanced") =>
@@ -18,9 +18,22 @@ describe("grounded reason", () => {
   });
 
   it("validator rejects numbers not in facts and banned claims", () => {
-    const v = makeValidator(["recommended: Airport bus + auto, ₹328 est., 93 min"]);
+    const v = makeValidator([
+      "recommended: Airport bus + auto, ₹328 est., 93 min",
+      "option 2: Cab (app), ₹788–₹2,137 est., 60 min",
+      "runner-up: Cab (app) is 33 min faster and ₹1,135 more than Airport bus + auto",
+    ]);
     expect(v("Airport bus + auto costs ₹328 est. and takes 93 min.")).toBe(true);
+    expect(v("Cab takes 33 min less than the Airport bus + auto.")).toBe(true);
+    expect(v("Cab is 33 min faster than the Airport bus + auto.")).toBe(true);
+    expect(v("Cab costs ₹788–2,137 est. and takes 60 minutes.")).toBe(true);
     expect(v("Airport bus + auto costs ₹300 and takes 93 min.")).toBe(false);
+    expect(v("Cab costs ₹328.")).toBe(false);
+    expect(v("Cab takes 93 min.")).toBe(false);
+    expect(v("Cab takes 33 min.")).toBe(false);
+    expect(v("Cab is 33 min faster than Airport bus + auto, which costs ₹788.")).toBe(false);
+    expect(v("Airport bus + auto is safest.")).toBe(false);
+    expect(v("Airport bus + auto is safe.")).toBe(false);
     expect(v("Cab is guaranteed and uses live traffic.")).toBe(false);
   });
 
@@ -35,12 +48,27 @@ describe("grounded reason", () => {
     }
   });
 
-  it("night template explains skipped long walks", async () => {
+  it("night template explains only a ranked long walk and uses kilometres", async () => {
     const r = await compareLeg(TransportRequest.parse({ city: "bengaluru", fromLandmarkId: "cubbon_park", toLandmarkId: "mg_road", departAt: "22:30" }));
     const walk = r.options.find((o) => o.id === "walk")!;
+    expect(walk.excluded).toBe(false);
     expect(walk.penalties.nightWalk).toBeGreaterThan(0);
     expect(r.facts.some((f) => f.startsWith("night:") && f.includes("Walk"))).toBe(true);
-    expect(templateReason(r.options, { departAt: "22:30", preference: "balanced", night: true, precipProbability: null })).toMatch(/walk/i);
+    expect(r.reason).toMatch(/\d+\.\d km walk/i);
+
+    const excluded = await compareLeg(TransportRequest.parse({
+      city: "bengaluru", fromLandmarkId: "mg_road", toLandmarkId: "indiranagar", departAt: "22:30",
+    }));
+    expect(excluded.options.find((o) => o.id === "walk")?.excluded).toBe(true);
+    expect(excluded.reason).not.toMatch(/km walk/);
+  });
+
+  it("template identifies the requested priority without using superlatives it cannot verify", async () => {
+    const nightRules = await compareLeg(hero("22:00", "safest"));
+    expect(nightRules.reason).toContain("ranks best on the night rules");
+    expect(nightRules.reason).not.toMatch(/\bsaf(e|est|ety)\b/i);
+    const greenest = await compareLeg(hero("22:00", "greenest"));
+    expect(greenest.reason).toContain("lowest CO2");
   });
 
   it("facts mention the recommended option first-class", async () => {
