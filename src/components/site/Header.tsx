@@ -25,27 +25,27 @@ export function Header({ theme }: { theme: Theme | null }) {
         {/* Keep the transit links and account accessible on narrow screens. */}
         <nav aria-label={t.nav.main} className="relative order-last flex w-full justify-center sm:order-none sm:w-auto">
           <div className="relative">
-          <div aria-hidden className="absolute left-4 right-4 top-1/2 h-[3px] -translate-y-1/2 rounded bg-metro/25" />
-          <ol className="relative flex flex-wrap items-center justify-center gap-1.5 sm:gap-3">
-            {STOPS.map((s) => {
-              const href = `/${s}`;
-              const active = pathname === href || (s === "account" && (pathname === "/login" || pathname === "/signup"));
-              return (
-                <li key={s}>
-                  <Link
-                    href={href}
-                    aria-current={active ? "page" : undefined}
-                    className={`flex items-center gap-1.5 rounded-full border-2 px-2.5 py-1 text-[13px] font-semibold sm:px-3 sm:text-sm transition-colors ${
-                      active ? "border-ink bg-auto text-on-auto" : "border-metro/30 bg-paper text-ink-soft hover:border-metro hover:text-metro"
-                    }`}
-                  >
-                    <span aria-hidden className={`hidden h-2 w-2 shrink-0 rounded-full sm:inline-block ${active ? "bg-on-auto" : "bg-metro/50"}`} />
-                    {t.nav[s]}
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
+            <div aria-hidden className="absolute left-4 right-4 top-1/2 h-[3px] -translate-y-1/2 rounded bg-metro/25" />
+            <ol className="relative flex flex-wrap items-center justify-center gap-1.5 sm:gap-3">
+              {STOPS.map((s) => {
+                const href = `/${s}`;
+                const active = pathname === href || (s === "account" && (pathname === "/login" || pathname === "/signup"));
+                return (
+                  <li key={s}>
+                    <Link
+                      href={href}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex items-center gap-1.5 rounded-full border-2 px-2.5 py-1 text-[13px] font-semibold transition-colors sm:px-3 sm:text-sm ${
+                        active ? "border-ink bg-auto text-on-auto" : "border-metro/30 bg-paper text-ink-soft hover:border-metro hover:text-metro"
+                      }`}
+                    >
+                      <span aria-hidden className={`hidden h-2 w-2 shrink-0 rounded-full sm:inline-block ${active ? "bg-on-auto" : "bg-metro/50"}`} />
+                      {t.nav[s]}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         </nav>
 

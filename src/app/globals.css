@@ -38,8 +38,8 @@
 /* All night pairs are >= 7:1 except auto text on night panels (9.9:1). */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --sj-paper: #130e24;
-  --sj-card: #1d1634;
+  --sj-paper: #0f0b1a;
+  --sj-card: #1a132c;
   --sj-ink: #f1ecfb;
   --sj-ink-soft: #b5abcf;
   --sj-line: #352b52;
@@ -53,7 +53,7 @@
   --sj-signal-soft: #3c1623;
   --sj-bus: #ff9f66;
   --sj-on-auto: #1e1537;
-  --sj-night: #2a1e4a;
+  --sj-night: #241a3f;
   --sj-on-night: #ffffff;
   --sj-skeleton-a: #241b3f;
   --sj-skeleton-b: #2f2550;
@@ -63,8 +63,8 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --sj-paper: #130e24;
-    --sj-card: #1d1634;
+    --sj-paper: #0f0b1a;
+    --sj-card: #1a132c;
     --sj-ink: #f1ecfb;
     --sj-ink-soft: #b5abcf;
     --sj-line: #352b52;
@@ -78,7 +78,7 @@
     --sj-signal-soft: #3c1623;
     --sj-bus: #ff9f66;
     --sj-on-auto: #1e1537;
-    --sj-night: #2a1e4a;
+    --sj-night: #241a3f;
     --sj-on-night: #ffffff;
     --sj-skeleton-a: #241b3f;
     --sj-skeleton-b: #2f2550;
@@ -117,6 +117,27 @@ body {
   color: var(--color-ink);
   font-family: var(--font-instrument), var(--font-mukta), var(--font-baloo-tamma), var(--font-mukta-malar), var(--font-baloo-tammudu), system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(124, 58, 237, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(255, 201, 60, 0.06), transparent 55%);
+  background-attachment: fixed;
+}
+
+/* Keep filled dark/accent surfaces high-contrast in dark mode */
+:root[data-theme="dark"] .bg-ink.text-white,
+:root[data-theme="dark"] .bg-ink.text-auto {
+  background-color: #241a3f;
+  border-color: #3f2f66;
+}
+:root[data-theme="dark"] .bg-auto.text-ink,
+:root[data-theme="dark"] .bg-auto .text-ink {
+  color: #1e1537;
+}
+:root[data-theme="dark"] .bg-metro.text-white {
+  background-color: #6b2fa0;
 }
 
 h1,
