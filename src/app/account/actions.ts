@@ -34,7 +34,8 @@ export async function submitAccount(mode: "login" | "signup", _state: string, fo
 export async function signOut() {
   const jar = await cookies();
   const token = jar.get(sessionCookie.name)?.value;
-  if (token && accountsEnabled()) await revokeAccountSession(await accountDatabase(), token);
+  // Clear the cookie even if the database is unreachable, so signing out always works.
+  if (token && accountsEnabled()) await accountDatabase().then((db) => revokeAccountSession(db, token)).catch(() => undefined);
   jar.set(sessionCookie.name, "", { ...sessionCookie.options, maxAge: 0 });
   redirect("/");
 }
