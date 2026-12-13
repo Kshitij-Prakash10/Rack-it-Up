@@ -19,7 +19,7 @@ export interface RouteQuery {
   fromId?: string | null;
   toId?: string | null;
   profile?: OsrmProfile;
-  /** false → committed / in-memory cache or haversine only (no HTTP) */
+  /** true permits live OSRM and its process-local memo. Defaults to offline. */
   network?: boolean;
 }
 
@@ -51,26 +51,38 @@ function finish(city: City, profile: OsrmProfile, km: number, minutes: number, s
   return { km, minutesFreeFlow: mins, source };
 }
 
-/** Route distance & free-flow time: committed cache → in-memory cache → OSRM → haversine × detour. */
-export async function getRoute(q: RouteQuery): Promise<RouteResult> {
-  const profile = q.profile ?? "driving";
+function committedRoute(q: RouteQuery, profile: OsrmProfile): RouteResult | undefined {
   if (haversineKm(q.from, q.to) < 0.05) return { km: 0, minutesFreeFlow: 0, source: "haversine" };
 
   if (q.fromId && q.toId) {
-    const hit = getCachedRoute(q.city, q.fromId, q.toId, profile === "foot" ? "foot" : "driving");
+    const hit = getCachedRoute(q.city, q.fromId, q.toId, profile);
     if (hit) return finish(q.city, profile, hit.km, hit.minutes, "cache");
   }
+}
+
+/** Deterministic route distance and time from the committed cache or the haversine estimate. */
+export function offlineRoute(q: RouteQuery): RouteResult {
+  const profile = q.profile ?? "driving";
+  return committedRoute(q, profile) ?? haversineRoute(q.city, q.from, q.to, profile);
+}
+
+/** Route distance and time, optionally using OSRM after checking the committed cache. */
+export async function getRoute(q: RouteQuery): Promise<RouteResult> {
+  if (!q.network) return offlineRoute(q);
+
+  const profile = q.profile ?? "driving";
+  const committed = committedRoute(q, profile);
+  if (committed) return committed;
+
   const key = memoKey(q, profile);
   const mem = memo.get(key);
   if (mem) return finish(q.city, profile, mem.km, mem.minutes, "cache");
 
-  if (q.network) {
-    const live = await osrmRoute(q.from, q.to, profile);
-    if (live) {
-      if (memo.size >= MEMO_MAX) memo.delete(memo.keys().next().value as string);
-      memo.set(key, live);
-      return finish(q.city, profile, live.km, live.minutes, "osrm");
-    }
+  const live = await osrmRoute(q.from, q.to, profile);
+  if (live) {
+    if (memo.size >= MEMO_MAX) memo.delete(memo.keys().next().value as string);
+    memo.set(key, live);
+    return finish(q.city, profile, live.km, live.minutes, "osrm");
   }
   return haversineRoute(q.city, q.from, q.to, profile);
 }

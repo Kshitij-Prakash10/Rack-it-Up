@@ -53,6 +53,7 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 - [ ] **T13 Warm routing cache** · C · deps: T10, T12 · 45m
   - `scripts/warm-cache.ts` stores car + foot routes for 10–20 demo OD pairs in `data/cache/osrm/bengaluru/`.
   - ✅ Files committed; app uses cache with network disabled.
+- [~] **T54 (audit) Deterministic offline routes and Bengaluru seed** · C · Warm-cache CLI, OSRM recovery, landmark and meal slot fixes.
 - [x] **T14 Fare functions** · C · deps: T08 · 1h
   - Pure `fares.ts`: auto (night multiplier), metro slab, bus estimate, cab band with surge ≤ 2.0.
   - ✅ Tests 1–4 from ARCHITECTURE §4.5 pass.
