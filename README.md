@@ -175,6 +175,8 @@ Sources: [docs/DATA.md](docs/DATA.md).
 - [ ] M5 demo-ready · M6 video + deck · M7 submitted
 
 
+**AI contributor** · OpenAI Codex assisted with the Wave 1 audit fixes and verification.
+
 Data and services: Routing © OpenStreetMap contributors (OSRM) · Weather by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) · Map tiles © OpenStreetMap contributors (`tile.openstreetmap.org`) · Fare and emission sources are listed in [docs/DATA.md](docs/DATA.md).
 
 License: _TBD_ (the team hasn't picked one yet).
