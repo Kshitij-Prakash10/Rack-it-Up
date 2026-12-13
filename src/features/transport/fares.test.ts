@@ -65,6 +65,6 @@ describe("other modes", () => {
     expect(f.estimated).toBe(true);
     expect(f.minInr).toBeLessThanOrEqual(t.bus.capInr);
   });
-  it("cities without own tariffs are flagged estimated", () => expect(fareFor("delhi", "auto", 5, "12:00").estimated).toBe(true));
+  it("cities with unverified auto tariffs are flagged estimated", () => expect(fareFor("varanasi", "auto", 5, "12:00").estimated).toBe(true));
   it("bad km never yields NaN", () => expect(Number.isNaN(fareFor("bengaluru", "auto", Number.NaN, "12:00").minInr)).toBe(false));
 });

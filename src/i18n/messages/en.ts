@@ -178,6 +178,7 @@ export const en = {
   },
   move: {
     title: "Move",
+    city: "City",
     lede: "Every way to make one trip, ranked on fare, time, estimated traffic and CO2 — with the reason for our pick.",
     fewPlaces: "Couldn't load the full place list — showing the main Bengaluru stops.",
     nightRules: "Night rules",

@@ -9,9 +9,9 @@
     "to": "05:00"
   },
   "auto": {
-    "baseFareInr": 26,
+    "baseFareInr": 27,
     "baseKm": 1.5,
-    "perKmInr": 17.14,
+    "perKmInr": 18.22,
     "night": {
       "from": "00:00",
       "to": "05:00",
@@ -19,11 +19,13 @@
     },
     "maxPassengers": 3,
     "estimated": true,
-    "confidence": "reported",
+    "confidence": "official",
     "sourceIds": [
+      "bt-mumbai-auto-2026",
+      "fpj-mumbai-auto-2026",
       "smartjourney-city-estimates"
     ],
-    "note": "Mumbai MMRTA auto fare: ₹26 minimum (1.5 km), about ₹17/km after; 25% midnight charge."
+    "note": "MMRTA auto fare effective 1 Sep 2026: ₹27 for the first 1.5 km, then ₹18.22/km (meters recalibrated by 30 Nov 2026). The 25% midnight charge (00:00–05:00) was not re-verified."
   },
   "metro": {
     "activeTable": "none",
@@ -47,32 +49,34 @@
     "estimated": true,
     "confidence": "reported",
     "sourceIds": [
+      "mumbailive-metro3",
       "smartjourney-city-estimates"
     ],
-    "note": "No metro stations are seeded for this city, so metro is never offered."
+    "note": "No metro stations are seeded for this city, so metro is never offered. Mumbai does have an operating metro (e.g. Line 3 Aqua: ₹10 up to 3 km, ₹20 for 3–12 km, about ₹60 end to end; reported), but stations must be seeded before it can be offered."
   },
   "bus": {
-    "baseFareInr": 6,
-    "baseKm": 2,
-    "perKmInr": 1.5,
-    "capInr": 30,
+    "baseFareInr": 10,
+    "baseKm": 5,
+    "perKmInr": 1,
+    "capInr": 60,
     "accessWalkKm": 0.4,
     "freeFlowKmh": 18,
     "waitMinDay": 10,
     "waitMinNight": 20,
     "nightPenalty": 0.5,
     "estimated": true,
-    "confidence": "estimate",
+    "confidence": "official",
     "sourceIds": [
+      "fpj-best-fare-2025",
       "smartjourney-city-estimates"
     ],
-    "note": "City bus fare estimate; no primary source."
+    "note": "BEST non-AC fare from 9 May 2025: ₹10 up to 5 km, ₹15 up to 10 km, ₹20 up to 15 km, ₹30 up to 20 km, max ₹60 (MMRTA-approved). The ₹1/km step between slabs is an estimate fit; AC buses (₹12–₹65) not modelled."
   },
   "airportBus": {
-    "name": "BEST airport bus",
+    "name": "BEST Chalo Airport Express (premium AC)",
     "perKmInr": 8,
-    "minInr": 150,
-    "maxInr": 350,
+    "minInr": 151,
+    "maxInr": 276,
     "freeFlowKmh": 40,
     "waitMinDay": 15,
     "waitMinNight": 25,
@@ -80,11 +84,12 @@
     "defaultLastMileKm": 3,
     "dropPoints": {},
     "estimated": true,
-    "confidence": "estimate",
+    "confidence": "reported",
     "sourceIds": [
+      "curlytales-chalo-airport",
       "smartjourney-city-estimates"
     ],
-    "note": "Airport bus fare estimate; verify locally."
+    "note": "BEST Chalo Airport Express fares reported at launch (2024): Borivali ₹151, Colaba ₹176, Thane ₹201, Kharghar ₹276; current status unverified. Ordinary BEST routes to Andheri/Vile Parle are cheaper."
   },
   "cab": {
     "vehicle": "sedan",
@@ -258,6 +263,36 @@
       "title": "Fare estimates compiled from published city fare notices and news reports (approximate; verify locally)",
       "publisher": "SmartJourney team",
       "url": null
+    },
+    {
+      "id": "bt-mumbai-auto-2026",
+      "title": "Mumbai taxi, auto fares rise from today: revised per-km rates and minimum fare",
+      "publisher": "Business Today",
+      "url": "https://www.businesstoday.in/india/story/mumbai-taxi-auto-fares-rise-from-today-check-revised-per-km-rates-minimum-fare-552417-2026-09-01"
+    },
+    {
+      "id": "fpj-mumbai-auto-2026",
+      "title": "Mumbai auto, taxi fare hike: minimum fares rise to Rs 27 for autos, Rs 33 for cabs from September 1",
+      "publisher": "Free Press Journal",
+      "url": "https://www.freepressjournal.in/mumbai/mumbai-auto-taxi-fare-hike-minimum-fares-rise-to-27-for-autos-33-for-cabs-from-september-1"
+    },
+    {
+      "id": "fpj-best-fare-2025",
+      "title": "BEST doubles minimum bus fares from May 9: non-AC starts at Rs 10, AC at Rs 12",
+      "publisher": "Free Press Journal",
+      "url": "https://www.freepressjournal.in/mumbai/mumbai-news-best-doubles-minimum-bus-fares-from-may-9-non-ac-starts-at-10-ac-at-12-toll-and-pass-revisions-announced"
+    },
+    {
+      "id": "curlytales-chalo-airport",
+      "title": "Chalo launches 42 BEST Airport Express buses, fares starting Rs 151",
+      "publisher": "Curly Tales",
+      "url": "https://curlytales.com/chalo-launches-42-best-airport-express-buses-connects-intl-fares-starting-%e2%82%b9151/"
+    },
+    {
+      "id": "mumbailive-metro3",
+      "title": "Mumbai Metro 3: travel from Aarey to Cuffe Parade (Aqua Line fares)",
+      "publisher": "Mumbai Live",
+      "url": "https://www.mumbailive.com/en/transport/mumbai-metro-3-travel-from-aarey-to-cuffe-parade-in-60-nariman-point-to-airport-in-50-using-aqua-line-90050"
     }
   ]
 }

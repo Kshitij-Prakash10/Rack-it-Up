@@ -8,7 +8,7 @@ const SYSTEM = `You convert a traveller's message (English, Hindi or Hinglish) a
 Rules:
 - Only extract what the user said. Never compute prices, distances or durations.
 - originText / destinationText: copy the user's own words for the start and end place (e.g. "airport", "indiranagar hostel"); null if not mentioned. Leave originLandmarkId and destinationLandmarkId null — landmark IDs are resolved in code.
-- city: the city the trip happens in — the DESTINATION's city when the user travels between cities ("Hyderabad to Varanasi" = "varanasi"). One of bengaluru (Bangalore/BLR), delhi, mumbai, hyderabad, chennai, kolkata, jaipur, agra, varanasi, goa, mysuru (Mysore); default "bengaluru".
+- city: the city the trip happens in — the DESTINATION's city when the user travels between cities ("Hyderabad to Varanasi" = "varanasi"). One of bengaluru (Bangalore/BLR), delhi, mumbai, hyderabad, chennai, kolkata, jaipur, agra, varanasi, goa, mysuru (Mysore), pune, kochi (Cochin), udaipur, amritsar, rishikesh, puducherry (Pondicherry), ahmedabad, lucknow, chandigarh, ooty, shimla, manali, darjeeling, jodhpur, jaisalmer, hampi (Hosapete), madurai, thiruvananthapuram (Trivandrum), bhubaneswar (incl. Puri and Konark), guwahati; default "bengaluru".
 - days: trip length 1..7. "kal"/"aaj" say WHEN, not how long; "weekend" = 2; if no length is given use 2 for a sightseeing trip and 1 for a single A-to-B ride.
 - budgetInr: total budget as an integer in rupees ("3k" = 3000); null if none.
 - partySize: number of travellers including the user (1..6); default 1.
@@ -58,6 +58,16 @@ function withLandmarks(input: Constraints): Constraints {
   };
 }
 
+/**
+ * No city named and no start or end given ("Elephanta caves 1 day trip"): take the
+ * city whose landmark the message names, if exactly one city has it.
+ */
+function cityFromMessage(req: ParseRequest, c: Constraints): Constraints {
+  if (req.city || cityIn(req.text) || c.originText || c.destinationText) return c;
+  const guess = cityOfPlace(c.city, req.text);
+  return guess && guess !== c.city ? withLandmarks({ ...c, city: guess }) : c;
+}
+
 export async function parseRequest(req: ParseRequest): Promise<ParseResponse> {
   const llm = await generateStructured({
     feature: "parse",
@@ -68,12 +78,12 @@ export async function parseRequest(req: ParseRequest): Promise<ParseResponse> {
 
   if (llm) {
     const c = llm.data;
-    const constraints = withLandmarks({
+    const constraints = cityFromMessage(req, withLandmarks({
       ...c,
       interests: c.interests.map((s) => s.toLowerCase().trim()).filter(Boolean).slice(0, 6),
-    });
+    }));
     return { constraints, source: "live", provider: llm.provider };
   }
 
-  return { constraints: withLandmarks(fallbackParse(req.text, req.city)), source: "fallback", provider: null };
+  return { constraints: cityFromMessage(req, withLandmarks(fallbackParse(req.text, req.city))), source: "fallback", provider: null };
 }

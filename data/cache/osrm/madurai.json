@@ -1,0 +1,733 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "mdu_airport__mdu_junction__driving": {
+   "km": 15.909,
+   "minutes": 26.0
+  },
+  "mdu_airport__mdu_mattuthavani__driving": {
+   "km": 18.881,
+   "minutes": 27.5
+  },
+  "mdu_airport__mdu_periyar__driving": {
+   "km": 15.341,
+   "minutes": 24.9
+  },
+  "mdu_airport__mdu_meenakshi__driving": {
+   "km": 14.883,
+   "minutes": 24.0
+  },
+  "mdu_airport__mdu_town_hall__driving": {
+   "km": 16.156,
+   "minutes": 25.6
+  },
+  "mdu_airport__mdu_pudhu_mandapam__driving": {
+   "km": 14.616,
+   "minutes": 23.3
+  },
+  "mdu_airport__mdu_nayakkar_mahal__driving": {
+   "km": 13.611,
+   "minutes": 21.4
+  },
+  "mdu_airport__mdu_teppakulam__driving": {
+   "km": 12.647,
+   "minutes": 20.9
+  },
+  "mdu_airport__mdu_gandhi_museum__driving": {
+   "km": 17.634,
+   "minutes": 25.6
+  },
+  "mdu_airport__mdu_tpk__driving": {
+   "km": 11.105,
+   "minutes": 21.0
+  },
+  "mdu_airport__mdu_alagar_kovil__driving": {
+   "km": 35.118,
+   "minutes": 43.0
+  },
+  "mdu_airport__mdu_samanar__driving": {
+   "km": 21.262,
+   "minutes": 32.0
+  },
+  "mdu_airport__mdu_murugan_idli__driving": {
+   "km": 14.72,
+   "minutes": 23.2
+  },
+  "mdu_junction__mdu_airport__driving": {
+   "km": 15.147,
+   "minutes": 26.3
+  },
+  "mdu_junction__mdu_mattuthavani__driving": {
+   "km": 8.932,
+   "minutes": 12.9
+  },
+  "mdu_junction__mdu_periyar__driving": {
+   "km": 1.481,
+   "minutes": 4.0
+  },
+  "mdu_junction__mdu_meenakshi__driving": {
+   "km": 2.013,
+   "minutes": 4.7
+  },
+  "mdu_junction__mdu_town_hall__driving": {
+   "km": 1.595,
+   "minutes": 3.5
+  },
+  "mdu_junction__mdu_pudhu_mandapam__driving": {
+   "km": 2.271,
+   "minutes": 5.1
+  },
+  "mdu_junction__mdu_nayakkar_mahal__driving": {
+   "km": 2.726,
+   "minutes": 6.0
+  },
+  "mdu_junction__mdu_teppakulam__driving": {
+   "km": 5.679,
+   "minutes": 9.2
+  },
+  "mdu_junction__mdu_gandhi_museum__driving": {
+   "km": 6.392,
+   "minutes": 9.6
+  },
+  "mdu_junction__mdu_tpk__driving": {
+   "km": 7.607,
+   "minutes": 10.5
+  },
+  "mdu_junction__mdu_alagar_kovil__driving": {
+   "km": 24.183,
+   "minutes": 28.0
+  },
+  "mdu_junction__mdu_samanar__driving": {
+   "km": 9.565,
+   "minutes": 17.8
+  },
+  "mdu_junction__mdu_murugan_idli__driving": {
+   "km": 1.542,
+   "minutes": 3.5
+  },
+  "mdu_mattuthavani__mdu_airport__driving": {
+   "km": 21.31,
+   "minutes": 29.6
+  },
+  "mdu_mattuthavani__mdu_junction__driving": {
+   "km": 8.047,
+   "minutes": 13.9
+  },
+  "mdu_mattuthavani__mdu_periyar__driving": {
+   "km": 7.479,
+   "minutes": 12.8
+  },
+  "mdu_mattuthavani__mdu_meenakshi__driving": {
+   "km": 6.582,
+   "minutes": 10.7
+  },
+  "mdu_mattuthavani__mdu_town_hall__driving": {
+   "km": 6.677,
+   "minutes": 10.9
+  },
+  "mdu_mattuthavani__mdu_pudhu_mandapam__driving": {
+   "km": 5.519,
+   "minutes": 9.1
+  },
+  "mdu_mattuthavani__mdu_nayakkar_mahal__driving": {
+   "km": 6.089,
+   "minutes": 9.6
+  },
+  "mdu_mattuthavani__mdu_teppakulam__driving": {
+   "km": 5.753,
+   "minutes": 9.2
+  },
+  "mdu_mattuthavani__mdu_gandhi_museum__driving": {
+   "km": 2.717,
+   "minutes": 4.7
+  },
+  "mdu_mattuthavani__mdu_tpk__driving": {
+   "km": 16.264,
+   "minutes": 19.2
+  },
+  "mdu_mattuthavani__mdu_alagar_kovil__driving": {
+   "km": 18.43,
+   "minutes": 18.9
+  },
+  "mdu_mattuthavani__mdu_samanar__driving": {
+   "km": 16.409,
+   "minutes": 25.6
+  },
+  "mdu_mattuthavani__mdu_murugan_idli__driving": {
+   "km": 6.737,
+   "minutes": 10.7
+  },
+  "mdu_periyar__mdu_airport__driving": {
+   "km": 14.478,
+   "minutes": 24.6
+  },
+  "mdu_periyar__mdu_junction__driving": {
+   "km": 1.38,
+   "minutes": 3.4
+  },
+  "mdu_periyar__mdu_mattuthavani__driving": {
+   "km": 8.159,
+   "minutes": 11.2
+  },
+  "mdu_periyar__mdu_meenakshi__driving": {
+   "km": 1.343,
+   "minutes": 3.0
+  },
+  "mdu_periyar__mdu_town_hall__driving": {
+   "km": 0.926,
+   "minutes": 1.8
+  },
+  "mdu_periyar__mdu_pudhu_mandapam__driving": {
+   "km": 1.602,
+   "minutes": 3.4
+  },
+  "mdu_periyar__mdu_nayakkar_mahal__driving": {
+   "km": 2.057,
+   "minutes": 4.3
+  },
+  "mdu_periyar__mdu_teppakulam__driving": {
+   "km": 5.01,
+   "minutes": 7.5
+  },
+  "mdu_periyar__mdu_gandhi_museum__driving": {
+   "km": 5.619,
+   "minutes": 7.9
+  },
+  "mdu_periyar__mdu_tpk__driving": {
+   "km": 6.978,
+   "minutes": 10.8
+  },
+  "mdu_periyar__mdu_alagar_kovil__driving": {
+   "km": 23.41,
+   "minutes": 26.3
+  },
+  "mdu_periyar__mdu_samanar__driving": {
+   "km": 12.156,
+   "minutes": 19.2
+  },
+  "mdu_periyar__mdu_murugan_idli__driving": {
+   "km": 0.873,
+   "minutes": 1.8
+  },
+  "mdu_meenakshi__mdu_airport__driving": {
+   "km": 15.469,
+   "minutes": 23.9
+  },
+  "mdu_meenakshi__mdu_junction__driving": {
+   "km": 3.378,
+   "minutes": 7.1
+  },
+  "mdu_meenakshi__mdu_mattuthavani__driving": {
+   "km": 6.563,
+   "minutes": 9.3
+  },
+  "mdu_meenakshi__mdu_periyar__driving": {
+   "km": 2.811,
+   "minutes": 6.0
+  },
+  "mdu_meenakshi__mdu_town_hall__driving": {
+   "km": 2.67,
+   "minutes": 4.9
+  },
+  "mdu_meenakshi__mdu_pudhu_mandapam__driving": {
+   "km": 0.532,
+   "minutes": 1.3
+  },
+  "mdu_meenakshi__mdu_nayakkar_mahal__driving": {
+   "km": 0.987,
+   "minutes": 2.1
+  },
+  "mdu_meenakshi__mdu_teppakulam__driving": {
+   "km": 3.94,
+   "minutes": 5.4
+  },
+  "mdu_meenakshi__mdu_gandhi_museum__driving": {
+   "km": 4.024,
+   "minutes": 6.0
+  },
+  "mdu_meenakshi__mdu_tpk__driving": {
+   "km": 8.453,
+   "minutes": 13.5
+  },
+  "mdu_meenakshi__mdu_alagar_kovil__driving": {
+   "km": 22.005,
+   "minutes": 24.6
+  },
+  "mdu_meenakshi__mdu_samanar__driving": {
+   "km": 11.561,
+   "minutes": 21.4
+  },
+  "mdu_meenakshi__mdu_murugan_idli__driving": {
+   "km": 1.626,
+   "minutes": 3.3
+  },
+  "mdu_town_hall__mdu_airport__driving": {
+   "km": 15.17,
+   "minutes": 25.4
+  },
+  "mdu_town_hall__mdu_junction__driving": {
+   "km": 2.072,
+   "minutes": 4.2
+  },
+  "mdu_town_hall__mdu_mattuthavani__driving": {
+   "km": 7.935,
+   "minutes": 10.6
+  },
+  "mdu_town_hall__mdu_periyar__driving": {
+   "km": 1.504,
+   "minutes": 3.1
+  },
+  "mdu_town_hall__mdu_meenakshi__driving": {
+   "km": 2.036,
+   "minutes": 3.8
+  },
+  "mdu_town_hall__mdu_pudhu_mandapam__driving": {
+   "km": 2.294,
+   "minutes": 4.2
+  },
+  "mdu_town_hall__mdu_nayakkar_mahal__driving": {
+   "km": 2.749,
+   "minutes": 5.1
+  },
+  "mdu_town_hall__mdu_teppakulam__driving": {
+   "km": 5.376,
+   "minutes": 7.7
+  },
+  "mdu_town_hall__mdu_gandhi_museum__driving": {
+   "km": 5.395,
+   "minutes": 7.3
+  },
+  "mdu_town_hall__mdu_tpk__driving": {
+   "km": 7.671,
+   "minutes": 11.6
+  },
+  "mdu_town_hall__mdu_alagar_kovil__driving": {
+   "km": 23.186,
+   "minutes": 25.7
+  },
+  "mdu_town_hall__mdu_samanar__driving": {
+   "km": 12.848,
+   "minutes": 20.0
+  },
+  "mdu_town_hall__mdu_murugan_idli__driving": {
+   "km": 1.565,
+   "minutes": 2.6
+  },
+  "mdu_pudhu_mandapam__mdu_airport__driving": {
+   "km": 15.713,
+   "minutes": 24.3
+  },
+  "mdu_pudhu_mandapam__mdu_junction__driving": {
+   "km": 2.814,
+   "minutes": 6.1
+  },
+  "mdu_pudhu_mandapam__mdu_mattuthavani__driving": {
+   "km": 6.222,
+   "minutes": 8.3
+  },
+  "mdu_pudhu_mandapam__mdu_periyar__driving": {
+   "km": 2.247,
+   "minutes": 5.1
+  },
+  "mdu_pudhu_mandapam__mdu_meenakshi__driving": {
+   "km": 1.733,
+   "minutes": 3.6
+  },
+  "mdu_pudhu_mandapam__mdu_town_hall__driving": {
+   "km": 2.138,
+   "minutes": 3.6
+  },
+  "mdu_pudhu_mandapam__mdu_nayakkar_mahal__driving": {
+   "km": 1.231,
+   "minutes": 2.5
+  },
+  "mdu_pudhu_mandapam__mdu_teppakulam__driving": {
+   "km": 3.777,
+   "minutes": 4.9
+  },
+  "mdu_pudhu_mandapam__mdu_gandhi_museum__driving": {
+   "km": 3.683,
+   "minutes": 4.9
+  },
+  "mdu_pudhu_mandapam__mdu_tpk__driving": {
+   "km": 8.413,
+   "minutes": 13.5
+  },
+  "mdu_pudhu_mandapam__mdu_alagar_kovil__driving": {
+   "km": 21.473,
+   "minutes": 23.3
+  },
+  "mdu_pudhu_mandapam__mdu_samanar__driving": {
+   "km": 11.028,
+   "minutes": 20.1
+  },
+  "mdu_pudhu_mandapam__mdu_murugan_idli__driving": {
+   "km": 1.515,
+   "minutes": 3.3
+  },
+  "mdu_nayakkar_mahal__mdu_airport__driving": {
+   "km": 15.098,
+   "minutes": 23.1
+  },
+  "mdu_nayakkar_mahal__mdu_junction__driving": {
+   "km": 3.172,
+   "minutes": 6.6
+  },
+  "mdu_nayakkar_mahal__mdu_mattuthavani__driving": {
+   "km": 6.412,
+   "minutes": 9.0
+  },
+  "mdu_nayakkar_mahal__mdu_periyar__driving": {
+   "km": 2.604,
+   "minutes": 5.6
+  },
+  "mdu_nayakkar_mahal__mdu_meenakshi__driving": {
+   "km": 1.264,
+   "minutes": 2.9
+  },
+  "mdu_nayakkar_mahal__mdu_town_hall__driving": {
+   "km": 2.855,
+   "minutes": 5.3
+  },
+  "mdu_nayakkar_mahal__mdu_pudhu_mandapam__driving": {
+   "km": 0.996,
+   "minutes": 2.2
+  },
+  "mdu_nayakkar_mahal__mdu_teppakulam__driving": {
+   "km": 3.545,
+   "minutes": 4.8
+  },
+  "mdu_nayakkar_mahal__mdu_gandhi_museum__driving": {
+   "km": 3.872,
+   "minutes": 5.7
+  },
+  "mdu_nayakkar_mahal__mdu_tpk__driving": {
+   "km": 8.246,
+   "minutes": 13.0
+  },
+  "mdu_nayakkar_mahal__mdu_alagar_kovil__driving": {
+   "km": 22.059,
+   "minutes": 24.8
+  },
+  "mdu_nayakkar_mahal__mdu_samanar__driving": {
+   "km": 13.424,
+   "minutes": 21.4
+  },
+  "mdu_nayakkar_mahal__mdu_murugan_idli__driving": {
+   "km": 1.419,
+   "minutes": 2.9
+  },
+  "mdu_teppakulam__mdu_airport__driving": {
+   "km": 13.527,
+   "minutes": 22.1
+  },
+  "mdu_teppakulam__mdu_junction__driving": {
+   "km": 5.645,
+   "minutes": 9.1
+  },
+  "mdu_teppakulam__mdu_mattuthavani__driving": {
+   "km": 5.786,
+   "minutes": 8.4
+  },
+  "mdu_teppakulam__mdu_periyar__driving": {
+   "km": 5.077,
+   "minutes": 8.1
+  },
+  "mdu_teppakulam__mdu_meenakshi__driving": {
+   "km": 3.867,
+   "minutes": 6.2
+  },
+  "mdu_teppakulam__mdu_town_hall__driving": {
+   "km": 5.31,
+   "minutes": 7.4
+  },
+  "mdu_teppakulam__mdu_pudhu_mandapam__driving": {
+   "km": 3.599,
+   "minutes": 5.5
+  },
+  "mdu_teppakulam__mdu_nayakkar_mahal__driving": {
+   "km": 3.142,
+   "minutes": 4.2
+  },
+  "mdu_teppakulam__mdu_gandhi_museum__driving": {
+   "km": 3.591,
+   "minutes": 5.3
+  },
+  "mdu_teppakulam__mdu_tpk__driving": {
+   "km": 11.239,
+   "minutes": 14.8
+  },
+  "mdu_teppakulam__mdu_alagar_kovil__driving": {
+   "km": 22.509,
+   "minutes": 24.3
+  },
+  "mdu_teppakulam__mdu_samanar__driving": {
+   "km": 15.926,
+   "minutes": 22.7
+  },
+  "mdu_teppakulam__mdu_murugan_idli__driving": {
+   "km": 4.022,
+   "minutes": 6.2
+  },
+  "mdu_gandhi_museum__mdu_airport__driving": {
+   "km": 17.326,
+   "minutes": 26.2
+  },
+  "mdu_gandhi_museum__mdu_junction__driving": {
+   "km": 5.33,
+   "minutes": 9.2
+  },
+  "mdu_gandhi_museum__mdu_mattuthavani__driving": {
+   "km": 2.909,
+   "minutes": 4.0
+  },
+  "mdu_gandhi_museum__mdu_periyar__driving": {
+   "km": 4.762,
+   "minutes": 8.2
+  },
+  "mdu_gandhi_museum__mdu_meenakshi__driving": {
+   "km": 3.699,
+   "minutes": 6.3
+  },
+  "mdu_gandhi_museum__mdu_town_hall__driving": {
+   "km": 3.959,
+   "minutes": 6.2
+  },
+  "mdu_gandhi_museum__mdu_pudhu_mandapam__driving": {
+   "km": 2.801,
+   "minutes": 4.5
+  },
+  "mdu_gandhi_museum__mdu_nayakkar_mahal__driving": {
+   "km": 3.216,
+   "minutes": 5.1
+  },
+  "mdu_gandhi_museum__mdu_teppakulam__driving": {
+   "km": 3.807,
+   "minutes": 5.5
+  },
+  "mdu_gandhi_museum__mdu_tpk__driving": {
+   "km": 13.546,
+   "minutes": 14.6
+  },
+  "mdu_gandhi_museum__mdu_alagar_kovil__driving": {
+   "km": 19.632,
+   "minutes": 19.8
+  },
+  "mdu_gandhi_museum__mdu_samanar__driving": {
+   "km": 13.691,
+   "minutes": 20.9
+  },
+  "mdu_gandhi_museum__mdu_murugan_idli__driving": {
+   "km": 3.854,
+   "minutes": 6.3
+  },
+  "mdu_tpk__mdu_airport__driving": {
+   "km": 11.037,
+   "minutes": 21.1
+  },
+  "mdu_tpk__mdu_junction__driving": {
+   "km": 7.589,
+   "minutes": 10.2
+  },
+  "mdu_tpk__mdu_mattuthavani__driving": {
+   "km": 16.782,
+   "minutes": 17.7
+  },
+  "mdu_tpk__mdu_periyar__driving": {
+   "km": 6.885,
+   "minutes": 10.8
+  },
+  "mdu_tpk__mdu_meenakshi__driving": {
+   "km": 8.71,
+   "minutes": 12.0
+  },
+  "mdu_tpk__mdu_town_hall__driving": {
+   "km": 8.292,
+   "minutes": 10.8
+  },
+  "mdu_tpk__mdu_pudhu_mandapam__driving": {
+   "km": 8.968,
+   "minutes": 12.4
+  },
+  "mdu_tpk__mdu_nayakkar_mahal__driving": {
+   "km": 8.905,
+   "minutes": 12.3
+  },
+  "mdu_tpk__mdu_teppakulam__driving": {
+   "km": 11.738,
+   "minutes": 15.0
+  },
+  "mdu_tpk__mdu_gandhi_museum__driving": {
+   "km": 14.242,
+   "minutes": 14.3
+  },
+  "mdu_tpk__mdu_alagar_kovil__driving": {
+   "km": 32.033,
+   "minutes": 32.7
+  },
+  "mdu_tpk__mdu_samanar__driving": {
+   "km": 8.241,
+   "minutes": 12.4
+  },
+  "mdu_tpk__mdu_murugan_idli__driving": {
+   "km": 8.24,
+   "minutes": 10.8
+  },
+  "mdu_alagar_kovil__mdu_airport__driving": {
+   "km": 36.034,
+   "minutes": 42.7
+  },
+  "mdu_alagar_kovil__mdu_junction__driving": {
+   "km": 23.671,
+   "minutes": 28.3
+  },
+  "mdu_alagar_kovil__mdu_mattuthavani__driving": {
+   "km": 16.968,
+   "minutes": 16.5
+  },
+  "mdu_alagar_kovil__mdu_periyar__driving": {
+   "km": 23.104,
+   "minutes": 27.2
+  },
+  "mdu_alagar_kovil__mdu_meenakshi__driving": {
+   "km": 22.041,
+   "minutes": 25.4
+  },
+  "mdu_alagar_kovil__mdu_town_hall__driving": {
+   "km": 22.301,
+   "minutes": 25.3
+  },
+  "mdu_alagar_kovil__mdu_pudhu_mandapam__driving": {
+   "km": 21.143,
+   "minutes": 23.5
+  },
+  "mdu_alagar_kovil__mdu_nayakkar_mahal__driving": {
+   "km": 21.557,
+   "minutes": 24.2
+  },
+  "mdu_alagar_kovil__mdu_teppakulam__driving": {
+   "km": 23.999,
+   "minutes": 24.9
+  },
+  "mdu_alagar_kovil__mdu_gandhi_museum__driving": {
+   "km": 19.291,
+   "minutes": 20.5
+  },
+  "mdu_alagar_kovil__mdu_tpk__driving": {
+   "km": 31.888,
+   "minutes": 33.6
+  },
+  "mdu_alagar_kovil__mdu_samanar__driving": {
+   "km": 32.033,
+   "minutes": 40.0
+  },
+  "mdu_alagar_kovil__mdu_murugan_idli__driving": {
+   "km": 22.196,
+   "minutes": 25.4
+  },
+  "mdu_samanar__mdu_airport__driving": {
+   "km": 20.34,
+   "minutes": 29.8
+  },
+  "mdu_samanar__mdu_junction__driving": {
+   "km": 9.571,
+   "minutes": 17.9
+  },
+  "mdu_samanar__mdu_mattuthavani__driving": {
+   "km": 16.562,
+   "minutes": 23.9
+  },
+  "mdu_samanar__mdu_periyar__driving": {
+   "km": 12.048,
+   "minutes": 19.4
+  },
+  "mdu_samanar__mdu_meenakshi__driving": {
+   "km": 13.873,
+   "minutes": 20.5
+  },
+  "mdu_samanar__mdu_town_hall__driving": {
+   "km": 13.455,
+   "minutes": 19.4
+  },
+  "mdu_samanar__mdu_pudhu_mandapam__driving": {
+   "km": 12.87,
+   "minutes": 20.4
+  },
+  "mdu_samanar__mdu_nayakkar_mahal__driving": {
+   "km": 14.068,
+   "minutes": 20.8
+  },
+  "mdu_samanar__mdu_teppakulam__driving": {
+   "km": 15.666,
+   "minutes": 22.5
+  },
+  "mdu_samanar__mdu_gandhi_museum__driving": {
+   "km": 14.023,
+   "minutes": 20.6
+  },
+  "mdu_samanar__mdu_tpk__driving": {
+   "km": 9.844,
+   "minutes": 12.3
+  },
+  "mdu_samanar__mdu_alagar_kovil__driving": {
+   "km": 31.814,
+   "minutes": 39.0
+  },
+  "mdu_samanar__mdu_murugan_idli__driving": {
+   "km": 13.402,
+   "minutes": 19.4
+  },
+  "mdu_murugan_idli__mdu_airport__driving": {
+   "km": 14.271,
+   "minutes": 24.5
+  },
+  "mdu_murugan_idli__mdu_junction__driving": {
+   "km": 1.667,
+   "minutes": 3.9
+  },
+  "mdu_murugan_idli__mdu_mattuthavani__driving": {
+   "km": 7.261,
+   "minutes": 10.6
+  },
+  "mdu_murugan_idli__mdu_periyar__driving": {
+   "km": 1.099,
+   "minutes": 2.9
+  },
+  "mdu_murugan_idli__mdu_meenakshi__driving": {
+   "km": 0.972,
+   "minutes": 2.1
+  },
+  "mdu_murugan_idli__mdu_town_hall__driving": {
+   "km": 1.436,
+   "minutes": 2.4
+  },
+  "mdu_murugan_idli__mdu_pudhu_mandapam__driving": {
+   "km": 1.23,
+   "minutes": 2.5
+  },
+  "mdu_murugan_idli__mdu_nayakkar_mahal__driving": {
+   "km": 1.685,
+   "minutes": 3.4
+  },
+  "mdu_murugan_idli__mdu_teppakulam__driving": {
+   "km": 4.638,
+   "minutes": 6.6
+  },
+  "mdu_murugan_idli__mdu_gandhi_museum__driving": {
+   "km": 4.722,
+   "minutes": 7.3
+  },
+  "mdu_murugan_idli__mdu_tpk__driving": {
+   "km": 7.265,
+   "minutes": 11.3
+  },
+  "mdu_murugan_idli__mdu_alagar_kovil__driving": {
+   "km": 22.656,
+   "minutes": 25.8
+  },
+  "mdu_murugan_idli__mdu_samanar__driving": {
+   "km": 12.443,
+   "minutes": 19.7
+  }
+ }
+}

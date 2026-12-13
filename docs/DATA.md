@@ -266,3 +266,10 @@ The planetarium, Vidyarthi Bhavan, Ranga Shankara and Someshwara Temple have ded
 Rules: ~40 profiles; mix of genders/age bands/styles; ≥ 2 women students on Airport → Indiranagar within 20 min of 22:00 for the hero; legs store **time of day only** so they match on any date (incl. 20 Dec); use clearly fictional names and generic/fictional colleges (don't imply real institutions endorse the app).
 
 All seed files are validated by Zod at load (`src/lib/seed/load.ts`) and by one Vitest test, so a bad edit fails CI, not the demo.
+
+## Other cities (T71, T72)
+
+- Landmark coordinates: OpenStreetMap via Nominatim (© OpenStreetMap contributors, ODbL), Wikipedia coordinates where OSM had no match, and a hand-entered point for 11 places neither matched (listed in the T72 PR). Each match was accepted only within a few km of our own estimate.
+- Road distance and time between every landmark pair: OSRM table service on OSM data, stored in `data/cache/osrm/<city>.json`.
+- Entry fees, meal costs and stays: typical prices, marked `costEstimated`. Auto fares: published city notices where known (`confidence: reported`), otherwise estimates. Metro slabs only for Delhi, Hyderabad, Chennai and Kolkata.
+

@@ -50,7 +50,7 @@
       },
       {
         "maxKm": null,
-        "fareInr": 25,
+        "fareInr": 30,
         "estimated": true
       }
     ],
@@ -67,9 +67,10 @@
     "estimated": true,
     "confidence": "reported",
     "sourceIds": [
+      "metrofare-kolkata",
       "smartjourney-city-estimates"
     ],
-    "note": "Kolkata Metro slabs ₹5–₹25 (reported); service hours approximate."
+    "note": "Kolkata Metro ₹5–₹30 (reported by an aggregator, 7 slabs); the distance breakpoints here are approximate and unverified. Service hours approximate."
   },
   "bus": {
     "baseFareInr": 6,
@@ -278,6 +279,12 @@
       "title": "Fare estimates compiled from published city fare notices and news reports (approximate; verify locally)",
       "publisher": "SmartJourney team",
       "url": null
+    },
+    {
+      "id": "metrofare-kolkata",
+      "title": "Kolkata Metro fare calculator",
+      "publisher": "metrofare.in",
+      "url": "https://www.metrofare.in/en/india/kolkata-metro/fare-calculator/"
     }
   ]
 }

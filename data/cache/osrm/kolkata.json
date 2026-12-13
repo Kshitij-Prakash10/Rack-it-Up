@@ -2,24 +2,24 @@
  "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
  "routes": {
   "ccu_airport__ccu_howrah__driving": {
-   "km": 18.066,
-   "minutes": 26.4
+   "km": 18.21,
+   "minutes": 26.8
   },
   "ccu_airport__ccu_sealdah__driving": {
-   "km": 16.377,
-   "minutes": 23.0
+   "km": 16.084,
+   "minutes": 21.9
   },
   "ccu_airport__ccu_victoria__driving": {
    "km": 20.302,
    "minutes": 28.8
   },
   "ccu_airport__ccu_park_street__driving": {
-   "km": 19.339,
-   "minutes": 27.3
+   "km": 18.815,
+   "minutes": 25.7
   },
   "ccu_airport__ccu_sudder__driving": {
-   "km": 18.414,
-   "minutes": 25.5
+   "km": 18.667,
+   "minutes": 26.2
   },
   "ccu_airport__ccu_new_market__driving": {
    "km": 18.116,
@@ -53,129 +53,261 @@
    "km": 15.315,
    "minutes": 21.4
   },
-  "ccu_howrah__ccu_airport__driving": {
-   "km": 18.85,
-   "minutes": 25.4
+  "ccu_airport__ccu_science_city__driving": {
+   "km": 22.324,
+   "minutes": 25.6
   },
-  "ccu_howrah__ccu_sealdah__driving": {
-   "km": 5.402,
-   "minutes": 10.6
+  "ccu_airport__ccu_planetarium__driving": {
+   "km": 20.056,
+   "minutes": 27.5
   },
-  "ccu_howrah__ccu_victoria__driving": {
-   "km": 6.634,
-   "minutes": 11.2
+  "ccu_airport__ccu_marble_palace__driving": {
+   "km": 15.556,
+   "minutes": 22.0
   },
-  "ccu_howrah__ccu_park_street__driving": {
-   "km": 6.196,
-   "minutes": 10.9
+  "ccu_airport__ccu_jorasanko__driving": {
+   "km": 15.782,
+   "minutes": 22.2
   },
-  "ccu_howrah__ccu_sudder__driving": {
-   "km": 5.271,
-   "minutes": 9.0
+  "ccu_airport__ccu_prinsep__driving": {
+   "km": 20.805,
+   "minutes": 30.2
   },
-  "ccu_howrah__ccu_new_market__driving": {
-   "km": 5.225,
-   "minutes": 9.1
-  },
-  "ccu_howrah__ccu_indian_museum__driving": {
-   "km": 5.362,
-   "minutes": 9.1
-  },
-  "ccu_howrah__ccu_howrah_bridge__driving": {
-   "km": 1.282,
-   "minutes": 2.9
-  },
-  "ccu_howrah__ccu_college_street__driving": {
-   "km": 3.757,
-   "minutes": 7.6
-  },
-  "ccu_howrah__ccu_kalighat__driving": {
-   "km": 10.231,
-   "minutes": 16.3
-  },
-  "ccu_howrah__ccu_dakshineswar__driving": {
-   "km": 13.098,
-   "minutes": 18.8
-  },
-  "ccu_howrah__ccu_belur__driving": {
-   "km": 6.949,
-   "minutes": 13.7
-  },
-  "ccu_howrah__ccu_kumartuli__driving": {
-   "km": 4.094,
-   "minutes": 6.8
-  },
-  "ccu_sealdah__ccu_airport__driving": {
-   "km": 16.434,
-   "minutes": 23.2
-  },
-  "ccu_sealdah__ccu_howrah__driving": {
-   "km": 4.54,
-   "minutes": 9.1
-  },
-  "ccu_sealdah__ccu_victoria__driving": {
-   "km": 5.135,
-   "minutes": 9.7
-  },
-  "ccu_sealdah__ccu_park_street__driving": {
-   "km": 4.173,
-   "minutes": 8.3
-  },
-  "ccu_sealdah__ccu_sudder__driving": {
-   "km": 3.258,
-   "minutes": 6.4
-  },
-  "ccu_sealdah__ccu_new_market__driving": {
-   "km": 3.146,
-   "minutes": 6.2
-  },
-  "ccu_sealdah__ccu_indian_museum__driving": {
-   "km": 3.339,
-   "minutes": 6.5
-  },
-  "ccu_sealdah__ccu_howrah_bridge__driving": {
-   "km": 3.836,
-   "minutes": 7.5
-  },
-  "ccu_sealdah__ccu_college_street__driving": {
-   "km": 1.927,
-   "minutes": 4.4
-  },
-  "ccu_sealdah__ccu_kalighat__driving": {
-   "km": 7.23,
+  "ccu_airport__ccu_eco_park__driving": {
+   "km": 7.261,
    "minutes": 13.6
   },
+  "ccu_airport__ccu_esplanade_bus__driving": {
+   "km": 18.139,
+   "minutes": 25.5
+  },
+  "ccu_airport__ccu_kolkata_stn__driving": {
+   "km": 12.777,
+   "minutes": 20.4
+  },
+  "ccu_airport__ccu_st_pauls__driving": {
+   "km": 20.18,
+   "minutes": 28.1
+  },
+  "ccu_airport__ccu_mother_house__driving": {
+   "km": 17.791,
+   "minutes": 25.0
+  },
+  "ccu_airport__ccu_botanic__driving": {
+   "km": 39.117,
+   "minutes": 34.1
+  },
+  "ccu_howrah__ccu_airport__driving": {
+   "km": 18.991,
+   "minutes": 25.8
+  },
+  "ccu_howrah__ccu_sealdah__driving": {
+   "km": 5.455,
+   "minutes": 9.8
+  },
+  "ccu_howrah__ccu_victoria__driving": {
+   "km": 6.775,
+   "minutes": 11.6
+  },
+  "ccu_howrah__ccu_park_street__driving": {
+   "km": 5.813,
+   "minutes": 9.6
+  },
+  "ccu_howrah__ccu_sudder__driving": {
+   "km": 5.666,
+   "minutes": 10.1
+  },
+  "ccu_howrah__ccu_new_market__driving": {
+   "km": 5.367,
+   "minutes": 9.5
+  },
+  "ccu_howrah__ccu_indian_museum__driving": {
+   "km": 5.504,
+   "minutes": 9.5
+  },
+  "ccu_howrah__ccu_howrah_bridge__driving": {
+   "km": 1.423,
+   "minutes": 3.3
+  },
+  "ccu_howrah__ccu_college_street__driving": {
+   "km": 3.899,
+   "minutes": 8.0
+  },
+  "ccu_howrah__ccu_kalighat__driving": {
+   "km": 10.373,
+   "minutes": 16.6
+  },
+  "ccu_howrah__ccu_dakshineswar__driving": {
+   "km": 13.24,
+   "minutes": 19.2
+  },
+  "ccu_howrah__ccu_belur__driving": {
+   "km": 7.09,
+   "minutes": 14.1
+  },
+  "ccu_howrah__ccu_kumartuli__driving": {
+   "km": 4.236,
+   "minutes": 7.2
+  },
+  "ccu_howrah__ccu_science_city__driving": {
+   "km": 10.999,
+   "minutes": 17.8
+  },
+  "ccu_howrah__ccu_planetarium__driving": {
+   "km": 7.055,
+   "minutes": 11.4
+  },
+  "ccu_howrah__ccu_marble_palace__driving": {
+   "km": 3.133,
+   "minutes": 6.8
+  },
+  "ccu_howrah__ccu_jorasanko__driving": {
+   "km": 3.061,
+   "minutes": 6.5
+  },
+  "ccu_howrah__ccu_prinsep__driving": {
+   "km": 6.465,
+   "minutes": 12.3
+  },
+  "ccu_howrah__ccu_eco_park__driving": {
+   "km": 20.931,
+   "minutes": 28.8
+  },
+  "ccu_howrah__ccu_esplanade_bus__driving": {
+   "km": 5.07,
+   "minutes": 9.2
+  },
+  "ccu_howrah__ccu_kolkata_stn__driving": {
+   "km": 7.633,
+   "minutes": 11.2
+  },
+  "ccu_howrah__ccu_st_pauls__driving": {
+   "km": 7.178,
+   "minutes": 12.0
+  },
+  "ccu_howrah__ccu_mother_house__driving": {
+   "km": 6.865,
+   "minutes": 12.4
+  },
+  "ccu_howrah__ccu_botanic__driving": {
+   "km": 8.259,
+   "minutes": 12.5
+  },
+  "ccu_sealdah__ccu_airport__driving": {
+   "km": 16.085,
+   "minutes": 21.7
+  },
+  "ccu_sealdah__ccu_howrah__driving": {
+   "km": 4.587,
+   "minutes": 7.9
+  },
+  "ccu_sealdah__ccu_victoria__driving": {
+   "km": 4.851,
+   "minutes": 8.3
+  },
+  "ccu_sealdah__ccu_park_street__driving": {
+   "km": 3.364,
+   "minutes": 5.4
+  },
+  "ccu_sealdah__ccu_sudder__driving": {
+   "km": 2.76,
+   "minutes": 5.0
+  },
+  "ccu_sealdah__ccu_new_market__driving": {
+   "km": 2.575,
+   "minutes": 4.8
+  },
+  "ccu_sealdah__ccu_indian_museum__driving": {
+   "km": 3.055,
+   "minutes": 5.3
+  },
+  "ccu_sealdah__ccu_howrah_bridge__driving": {
+   "km": 3.739,
+   "minutes": 5.9
+  },
+  "ccu_sealdah__ccu_college_street__driving": {
+   "km": 2.135,
+   "minutes": 4.1
+  },
+  "ccu_sealdah__ccu_kalighat__driving": {
+   "km": 6.927,
+   "minutes": 12.2
+  },
   "ccu_sealdah__ccu_dakshineswar__driving": {
-   "km": 12.774,
-   "minutes": 18.3
+   "km": 12.677,
+   "minutes": 16.7
   },
   "ccu_sealdah__ccu_belur__driving": {
-   "km": 10.932,
-   "minutes": 20.7
+   "km": 10.835,
+   "minutes": 19.1
   },
   "ccu_sealdah__ccu_kumartuli__driving": {
-   "km": 5.452,
-   "minutes": 8.1
+   "km": 5.355,
+   "minutes": 6.5
+  },
+  "ccu_sealdah__ccu_science_city__driving": {
+   "km": 5.544,
+   "minutes": 8.0
+  },
+  "ccu_sealdah__ccu_planetarium__driving": {
+   "km": 4.606,
+   "minutes": 7.2
+  },
+  "ccu_sealdah__ccu_marble_palace__driving": {
+   "km": 2.666,
+   "minutes": 4.1
+  },
+  "ccu_sealdah__ccu_jorasanko__driving": {
+   "km": 3.192,
+   "minutes": 4.7
+  },
+  "ccu_sealdah__ccu_prinsep__driving": {
+   "km": 5.354,
+   "minutes": 9.7
+  },
+  "ccu_sealdah__ccu_eco_park__driving": {
+   "km": 17.535,
+   "minutes": 21.1
+  },
+  "ccu_sealdah__ccu_esplanade_bus__driving": {
+   "km": 2.688,
+   "minutes": 5.0
+  },
+  "ccu_sealdah__ccu_kolkata_stn__driving": {
+   "km": 5.802,
+   "minutes": 8.3
+  },
+  "ccu_sealdah__ccu_st_pauls__driving": {
+   "km": 4.729,
+   "minutes": 7.8
+  },
+  "ccu_sealdah__ccu_mother_house__driving": {
+   "km": 1.707,
+   "minutes": 3.1
+  },
+  "ccu_sealdah__ccu_botanic__driving": {
+   "km": 12.349,
+   "minutes": 16.8
   },
   "ccu_victoria__ccu_airport__driving": {
    "km": 22.401,
    "minutes": 28.9
   },
   "ccu_victoria__ccu_howrah__driving": {
-   "km": 7.033,
-   "minutes": 11.3
+   "km": 7.177,
+   "minutes": 11.7
   },
   "ccu_victoria__ccu_sealdah__driving": {
-   "km": 6.567,
-   "minutes": 10.7
+   "km": 5.377,
+   "minutes": 9.4
   },
   "ccu_victoria__ccu_park_street__driving": {
-   "km": 3.589,
-   "minutes": 5.8
+   "km": 4.867,
+   "minutes": 7.0
   },
   "ccu_victoria__ccu_sudder__driving": {
-   "km": 3.952,
-   "minutes": 6.4
+   "km": 3.69,
+   "minutes": 6.0
   },
   "ccu_victoria__ccu_new_market__driving": {
    "km": 3.84,
@@ -209,133 +341,265 @@
    "km": 8.325,
    "minutes": 12.0
   },
+  "ccu_victoria__ccu_science_city__driving": {
+   "km": 7.389,
+   "minutes": 13.4
+  },
+  "ccu_victoria__ccu_planetarium__driving": {
+   "km": 1.322,
+   "minutes": 2.8
+  },
+  "ccu_victoria__ccu_marble_palace__driving": {
+   "km": 6.638,
+   "minutes": 9.9
+  },
+  "ccu_victoria__ccu_jorasanko__driving": {
+   "km": 7.164,
+   "minutes": 10.4
+  },
+  "ccu_victoria__ccu_prinsep__driving": {
+   "km": 3.146,
+   "minutes": 5.6
+  },
+  "ccu_victoria__ccu_eco_park__driving": {
+   "km": 23.134,
+   "minutes": 30.0
+  },
+  "ccu_victoria__ccu_esplanade_bus__driving": {
+   "km": 4.124,
+   "minutes": 6.7
+  },
+  "ccu_victoria__ccu_kolkata_stn__driving": {
+   "km": 11.042,
+   "minutes": 14.4
+  },
+  "ccu_victoria__ccu_st_pauls__driving": {
+   "km": 1.351,
+   "minutes": 3.5
+  },
+  "ccu_victoria__ccu_mother_house__driving": {
+   "km": 3.699,
+   "minutes": 6.3
+  },
+  "ccu_victoria__ccu_botanic__driving": {
+   "km": 8.821,
+   "minutes": 11.2
+  },
   "ccu_park_street__ccu_airport__driving": {
-   "km": 19.438,
-   "minutes": 27.8
+   "km": 21.321,
+   "minutes": 27.6
   },
   "ccu_park_street__ccu_howrah__driving": {
-   "km": 6.402,
-   "minutes": 11.7
+   "km": 6.678,
+   "minutes": 11.5
   },
   "ccu_park_street__ccu_sealdah__driving": {
-   "km": 4.43,
-   "minutes": 8.5
+   "km": 4.528,
+   "minutes": 8.3
   },
   "ccu_park_street__ccu_victoria__driving": {
-   "km": 2.031,
-   "minutes": 3.9
+   "km": 2.059,
+   "minutes": 3.0
   },
   "ccu_park_street__ccu_sudder__driving": {
-   "km": 2.107,
+   "km": 2.562,
    "minutes": 4.6
   },
   "ccu_park_street__ccu_new_market__driving": {
-   "km": 2.156,
-   "minutes": 4.8
+   "km": 2.708,
+   "minutes": 4.7
   },
   "ccu_park_street__ccu_indian_museum__driving": {
-   "km": 2.031,
-   "minutes": 4.6
+   "km": 2.712,
+   "minutes": 4.9
   },
   "ccu_park_street__ccu_howrah_bridge__driving": {
-   "km": 5.698,
-   "minutes": 10.1
+   "km": 5.83,
+   "minutes": 9.5
   },
   "ccu_park_street__ccu_college_street__driving": {
-   "km": 3.805,
-   "minutes": 6.8
+   "km": 4.962,
+   "minutes": 7.5
   },
   "ccu_park_street__ccu_kalighat__driving": {
-   "km": 5.416,
-   "minutes": 9.9
+   "km": 4.323,
+   "minutes": 7.3
   },
   "ccu_park_street__ccu_dakshineswar__driving": {
-   "km": 15.073,
-   "minutes": 21.5
+   "km": 15.569,
+   "minutes": 21.1
   },
   "ccu_park_street__ccu_belur__driving": {
-   "km": 12.794,
-   "minutes": 23.4
+   "km": 12.927,
+   "minutes": 22.7
   },
   "ccu_park_street__ccu_kumartuli__driving": {
-   "km": 7.751,
-   "minutes": 11.3
+   "km": 8.247,
+   "minutes": 10.9
+  },
+  "ccu_park_street__ccu_science_city__driving": {
+   "km": 7.04,
+   "minutes": 13.4
+  },
+  "ccu_park_street__ccu_planetarium__driving": {
+   "km": 1.242,
+   "minutes": 1.8
+  },
+  "ccu_park_street__ccu_marble_palace__driving": {
+   "km": 5.558,
+   "minutes": 8.5
+  },
+  "ccu_park_street__ccu_jorasanko__driving": {
+   "km": 6.084,
+   "minutes": 9.1
+  },
+  "ccu_park_street__ccu_prinsep__driving": {
+   "km": 5.055,
+   "minutes": 7.4
+  },
+  "ccu_park_street__ccu_eco_park__driving": {
+   "km": 22.063,
+   "minutes": 29.4
+  },
+  "ccu_park_street__ccu_esplanade_bus__driving": {
+   "km": 3.048,
+   "minutes": 5.6
+  },
+  "ccu_park_street__ccu_kolkata_stn__driving": {
+   "km": 9.962,
+   "minutes": 13.1
+  },
+  "ccu_park_street__ccu_st_pauls__driving": {
+   "km": 1.365,
+   "minutes": 2.4
+  },
+  "ccu_park_street__ccu_mother_house__driving": {
+   "km": 2.85,
+   "minutes": 5.3
+  },
+  "ccu_park_street__ccu_botanic__driving": {
+   "km": 10.228,
+   "minutes": 12.4
   },
   "ccu_sudder__ccu_airport__driving": {
-   "km": 19.105,
-   "minutes": 24.1
+   "km": 19.295,
+   "minutes": 24.6
   },
   "ccu_sudder__ccu_howrah__driving": {
-   "km": 4.674,
-   "minutes": 7.9
+   "km": 5.007,
+   "minutes": 8.8
   },
   "ccu_sudder__ccu_sealdah__driving": {
-   "km": 3.272,
-   "minutes": 5.8
+   "km": 2.767,
+   "minutes": 5.4
   },
   "ccu_sudder__ccu_victoria__driving": {
-   "km": 2.947,
+   "km": 2.966,
    "minutes": 5.0
   },
   "ccu_sudder__ccu_park_street__driving": {
-   "km": 1.141,
-   "minutes": 2.4
+   "km": 0.87,
+   "minutes": 1.4
   },
   "ccu_sudder__ccu_new_market__driving": {
-   "km": 0.112,
-   "minutes": 0.3
+   "km": 0.302,
+   "minutes": 0.8
   },
   "ccu_sudder__ccu_indian_museum__driving": {
-   "km": 0.307,
-   "minutes": 0.7
+   "km": 0.15,
+   "minutes": 0.3
   },
   "ccu_sudder__ccu_howrah_bridge__driving": {
-   "km": 3.969,
-   "minutes": 6.3
+   "km": 4.16,
+   "minutes": 6.8
   },
   "ccu_sudder__ccu_college_street__driving": {
-   "km": 2.746,
-   "minutes": 4.0
+   "km": 2.937,
+   "minutes": 4.5
   },
   "ccu_sudder__ccu_kalighat__driving": {
-   "km": 4.94,
-   "minutes": 8.1
+   "km": 6.563,
+   "minutes": 10.0
   },
   "ccu_sudder__ccu_dakshineswar__driving": {
-   "km": 13.354,
-   "minutes": 17.5
+   "km": 13.544,
+   "minutes": 18.0
   },
   "ccu_sudder__ccu_belur__driving": {
-   "km": 11.066,
-   "minutes": 19.6
+   "km": 11.256,
+   "minutes": 20.0
   },
   "ccu_sudder__ccu_kumartuli__driving": {
-   "km": 6.031,
-   "minutes": 7.4
+   "km": 6.221,
+   "minutes": 7.8
+  },
+  "ccu_sudder__ccu_science_city__driving": {
+   "km": 7.171,
+   "minutes": 12.6
+  },
+  "ccu_sudder__ccu_planetarium__driving": {
+   "km": 2.111,
+   "minutes": 3.2
+  },
+  "ccu_sudder__ccu_marble_palace__driving": {
+   "km": 3.532,
+   "minutes": 5.5
+  },
+  "ccu_sudder__ccu_jorasanko__driving": {
+   "km": 4.058,
+   "minutes": 6.1
+  },
+  "ccu_sudder__ccu_prinsep__driving": {
+   "km": 3.689,
+   "minutes": 7.2
+  },
+  "ccu_sudder__ccu_eco_park__driving": {
+   "km": 20.302,
+   "minutes": 26.5
+  },
+  "ccu_sudder__ccu_esplanade_bus__driving": {
+   "km": 1.023,
+   "minutes": 2.5
+  },
+  "ccu_sudder__ccu_kolkata_stn__driving": {
+   "km": 7.937,
+   "minutes": 10.0
+  },
+  "ccu_sudder__ccu_st_pauls__driving": {
+   "km": 2.235,
+   "minutes": 3.8
+  },
+  "ccu_sudder__ccu_mother_house__driving": {
+   "km": 1.649,
+   "minutes": 3.5
+  },
+  "ccu_sudder__ccu_botanic__driving": {
+   "km": 10.463,
+   "minutes": 13.4
   },
   "ccu_new_market__ccu_airport__driving": {
    "km": 18.993,
    "minutes": 23.8
   },
   "ccu_new_market__ccu_howrah__driving": {
-   "km": 4.561,
-   "minutes": 7.6
+   "km": 4.705,
+   "minutes": 8.0
   },
   "ccu_new_market__ccu_sealdah__driving": {
-   "km": 3.159,
-   "minutes": 5.5
+   "km": 2.638,
+   "minutes": 5.3
   },
   "ccu_new_market__ccu_victoria__driving": {
    "km": 2.884,
    "minutes": 5.0
   },
   "ccu_new_market__ccu_park_street__driving": {
-   "km": 1.253,
-   "minutes": 2.7
+   "km": 0.729,
+   "minutes": 1.0
   },
   "ccu_new_market__ccu_sudder__driving": {
-   "km": 0.112,
-   "minutes": 0.3
+   "km": 0.302,
+   "minutes": 0.8
   },
   "ccu_new_market__ccu_indian_museum__driving": {
    "km": 0.42,
@@ -365,29 +629,73 @@
    "km": 5.919,
    "minutes": 7.0
   },
+  "ccu_new_market__ccu_science_city__driving": {
+   "km": 7.397,
+   "minutes": 13.1
+  },
+  "ccu_new_market__ccu_planetarium__driving": {
+   "km": 1.97,
+   "minutes": 2.8
+  },
+  "ccu_new_market__ccu_marble_palace__driving": {
+   "km": 3.23,
+   "minutes": 4.7
+  },
+  "ccu_new_market__ccu_jorasanko__driving": {
+   "km": 3.756,
+   "minutes": 5.3
+  },
+  "ccu_new_market__ccu_prinsep__driving": {
+   "km": 3.386,
+   "minutes": 6.4
+  },
+  "ccu_new_market__ccu_eco_park__driving": {
+   "km": 20.172,
+   "minutes": 26.4
+  },
+  "ccu_new_market__ccu_esplanade_bus__driving": {
+   "km": 0.72,
+   "minutes": 1.7
+  },
+  "ccu_new_market__ccu_kolkata_stn__driving": {
+   "km": 7.634,
+   "minutes": 9.2
+  },
+  "ccu_new_market__ccu_st_pauls__driving": {
+   "km": 2.094,
+   "minutes": 3.4
+  },
+  "ccu_new_market__ccu_mother_house__driving": {
+   "km": 1.874,
+   "minutes": 4.0
+  },
+  "ccu_new_market__ccu_botanic__driving": {
+   "km": 10.381,
+   "minutes": 13.5
+  },
   "ccu_indian_museum__ccu_airport__driving": {
    "km": 19.407,
    "minutes": 24.8
   },
   "ccu_indian_museum__ccu_howrah__driving": {
-   "km": 4.916,
-   "minutes": 8.5
+   "km": 5.06,
+   "minutes": 8.9
   },
   "ccu_indian_museum__ccu_sealdah__driving": {
-   "km": 3.332,
-   "minutes": 6.6
+   "km": 2.879,
+   "minutes": 5.7
   },
   "ccu_indian_museum__ccu_victoria__driving": {
    "km": 2.777,
    "minutes": 4.8
   },
   "ccu_indian_museum__ccu_park_street__driving": {
-   "km": 0.971,
-   "minutes": 2.2
+   "km": 0.982,
+   "minutes": 1.7
   },
   "ccu_indian_museum__ccu_sudder__driving": {
-   "km": 0.365,
-   "minutes": 0.9
+   "km": 0.15,
+   "minutes": 0.3
   },
   "ccu_indian_museum__ccu_new_market__driving": {
    "km": 0.414,
@@ -417,29 +725,73 @@
    "km": 6.333,
    "minutes": 8.1
   },
+  "ccu_indian_museum__ccu_science_city__driving": {
+   "km": 7.321,
+   "minutes": 12.9
+  },
+  "ccu_indian_museum__ccu_planetarium__driving": {
+   "km": 1.693,
+   "minutes": 3.2
+  },
+  "ccu_indian_museum__ccu_marble_palace__driving": {
+   "km": 3.644,
+   "minutes": 5.8
+  },
+  "ccu_indian_museum__ccu_jorasanko__driving": {
+   "km": 4.17,
+   "minutes": 6.3
+  },
+  "ccu_indian_museum__ccu_prinsep__driving": {
+   "km": 3.741,
+   "minutes": 7.3
+  },
+  "ccu_indian_museum__ccu_eco_park__driving": {
+   "km": 20.414,
+   "minutes": 26.8
+  },
+  "ccu_indian_museum__ccu_esplanade_bus__driving": {
+   "km": 1.135,
+   "minutes": 2.8
+  },
+  "ccu_indian_museum__ccu_kolkata_stn__driving": {
+   "km": 8.049,
+   "minutes": 10.3
+  },
+  "ccu_indian_museum__ccu_st_pauls__driving": {
+   "km": 1.816,
+   "minutes": 3.8
+  },
+  "ccu_indian_museum__ccu_mother_house__driving": {
+   "km": 1.798,
+   "minutes": 3.8
+  },
+  "ccu_indian_museum__ccu_botanic__driving": {
+   "km": 10.275,
+   "minutes": 13.3
+  },
   "ccu_howrah_bridge__ccu_airport__driving": {
    "km": 17.568,
    "minutes": 22.5
   },
   "ccu_howrah_bridge__ccu_howrah__driving": {
-   "km": 0.704,
-   "minutes": 1.6
+   "km": 0.848,
+   "minutes": 2.0
   },
   "ccu_howrah_bridge__ccu_sealdah__driving": {
-   "km": 4.121,
-   "minutes": 7.7
+   "km": 4.031,
+   "minutes": 6.6
   },
   "ccu_howrah_bridge__ccu_victoria__driving": {
    "km": 5.352,
    "minutes": 8.3
   },
   "ccu_howrah_bridge__ccu_park_street__driving": {
-   "km": 4.914,
-   "minutes": 8.0
+   "km": 4.39,
+   "minutes": 6.3
   },
   "ccu_howrah_bridge__ccu_sudder__driving": {
-   "km": 3.989,
-   "minutes": 6.1
+   "km": 4.242,
+   "minutes": 6.8
   },
   "ccu_howrah_bridge__ccu_new_market__driving": {
    "km": 3.944,
@@ -469,29 +821,73 @@
    "km": 2.812,
    "minutes": 3.9
   },
+  "ccu_howrah_bridge__ccu_science_city__driving": {
+   "km": 9.575,
+   "minutes": 14.5
+  },
+  "ccu_howrah_bridge__ccu_planetarium__driving": {
+   "km": 5.631,
+   "minutes": 8.1
+  },
+  "ccu_howrah_bridge__ccu_marble_palace__driving": {
+   "km": 1.709,
+   "minutes": 3.6
+  },
+  "ccu_howrah_bridge__ccu_jorasanko__driving": {
+   "km": 1.638,
+   "minutes": 3.2
+  },
+  "ccu_howrah_bridge__ccu_prinsep__driving": {
+   "km": 5.042,
+   "minutes": 9.0
+  },
+  "ccu_howrah_bridge__ccu_eco_park__driving": {
+   "km": 19.508,
+   "minutes": 25.6
+  },
+  "ccu_howrah_bridge__ccu_esplanade_bus__driving": {
+   "km": 3.647,
+   "minutes": 6.0
+  },
+  "ccu_howrah_bridge__ccu_kolkata_stn__driving": {
+   "km": 6.209,
+   "minutes": 7.9
+  },
+  "ccu_howrah_bridge__ccu_st_pauls__driving": {
+   "km": 5.755,
+   "minutes": 8.7
+  },
+  "ccu_howrah_bridge__ccu_mother_house__driving": {
+   "km": 5.441,
+   "minutes": 9.2
+  },
+  "ccu_howrah_bridge__ccu_botanic__driving": {
+   "km": 8.378,
+   "minutes": 11.2
+  },
   "ccu_college_street__ccu_airport__driving": {
    "km": 15.902,
    "minutes": 21.9
   },
   "ccu_college_street__ccu_howrah__driving": {
-   "km": 3.35,
-   "minutes": 6.6
+   "km": 3.494,
+   "minutes": 7.0
   },
   "ccu_college_street__ccu_sealdah__driving": {
-   "km": 1.621,
-   "minutes": 3.6
+   "km": 1.457,
+   "minutes": 2.3
   },
   "ccu_college_street__ccu_victoria__driving": {
    "km": 5.425,
    "minutes": 8.9
   },
   "ccu_college_street__ccu_park_street__driving": {
-   "km": 4.462,
-   "minutes": 7.5
+   "km": 3.938,
+   "minutes": 5.8
   },
   "ccu_college_street__ccu_sudder__driving": {
-   "km": 3.537,
-   "minutes": 5.6
+   "km": 3.575,
+   "minutes": 6.2
   },
   "ccu_college_street__ccu_new_market__driving": {
    "km": 3.247,
@@ -521,29 +917,73 @@
    "km": 4.262,
    "minutes": 5.6
   },
+  "ccu_college_street__ccu_science_city__driving": {
+   "km": 7.001,
+   "minutes": 10.3
+  },
+  "ccu_college_street__ccu_planetarium__driving": {
+   "km": 5.179,
+   "minutes": 7.6
+  },
+  "ccu_college_street__ccu_marble_palace__driving": {
+   "km": 1.573,
+   "minutes": 3.3
+  },
+  "ccu_college_street__ccu_jorasanko__driving": {
+   "km": 2.099,
+   "minutes": 3.8
+  },
+  "ccu_college_street__ccu_prinsep__driving": {
+   "km": 5.928,
+   "minutes": 10.3
+  },
+  "ccu_college_street__ccu_eco_park__driving": {
+   "km": 18.991,
+   "minutes": 23.4
+  },
+  "ccu_college_street__ccu_esplanade_bus__driving": {
+   "km": 3.261,
+   "minutes": 5.6
+  },
+  "ccu_college_street__ccu_kolkata_stn__driving": {
+   "km": 4.623,
+   "minutes": 7.4
+  },
+  "ccu_college_street__ccu_st_pauls__driving": {
+   "km": 5.303,
+   "minutes": 8.2
+  },
+  "ccu_college_street__ccu_mother_house__driving": {
+   "km": 2.867,
+   "minutes": 4.9
+  },
+  "ccu_college_street__ccu_botanic__driving": {
+   "km": 11.023,
+   "minutes": 16.2
+  },
   "ccu_kalighat__ccu_airport__driving": {
    "km": 23.361,
    "minutes": 33.7
   },
   "ccu_kalighat__ccu_howrah__driving": {
-   "km": 9.264,
-   "minutes": 16.1
+   "km": 9.408,
+   "minutes": 16.5
   },
   "ccu_kalighat__ccu_sealdah__driving": {
-   "km": 7.134,
-   "minutes": 13.2
+   "km": 6.92,
+   "minutes": 12.2
   },
   "ccu_kalighat__ccu_victoria__driving": {
    "km": 5.635,
    "minutes": 9.6
   },
   "ccu_kalighat__ccu_park_street__driving": {
-   "km": 5.819,
-   "minutes": 10.5
+   "km": 7.097,
+   "minutes": 11.8
   },
   "ccu_kalighat__ccu_sudder__driving": {
-   "km": 6.183,
-   "minutes": 11.1
+   "km": 5.92,
+   "minutes": 10.7
   },
   "ccu_kalighat__ccu_new_market__driving": {
    "km": 6.07,
@@ -573,29 +1013,73 @@
    "km": 10.556,
    "minutes": 16.8
   },
+  "ccu_kalighat__ccu_science_city__driving": {
+   "km": 8.508,
+   "minutes": 14.3
+  },
+  "ccu_kalighat__ccu_planetarium__driving": {
+   "km": 3.166,
+   "minutes": 6.7
+  },
+  "ccu_kalighat__ccu_marble_palace__driving": {
+   "km": 8.868,
+   "minutes": 14.6
+  },
+  "ccu_kalighat__ccu_jorasanko__driving": {
+   "km": 9.394,
+   "minutes": 15.2
+  },
+  "ccu_kalighat__ccu_prinsep__driving": {
+   "km": 5.513,
+   "minutes": 8.6
+  },
+  "ccu_kalighat__ccu_eco_park__driving": {
+   "km": 24.673,
+   "minutes": 32.9
+  },
+  "ccu_kalighat__ccu_esplanade_bus__driving": {
+   "km": 6.354,
+   "minutes": 11.4
+  },
+  "ccu_kalighat__ccu_kolkata_stn__driving": {
+   "km": 13.273,
+   "minutes": 19.1
+  },
+  "ccu_kalighat__ccu_st_pauls__driving": {
+   "km": 3.196,
+   "minutes": 7.3
+  },
+  "ccu_kalighat__ccu_mother_house__driving": {
+   "km": 5.242,
+   "minutes": 9.1
+  },
+  "ccu_kalighat__ccu_botanic__driving": {
+   "km": 11.189,
+   "minutes": 14.2
+  },
   "ccu_dakshineswar__ccu_airport__driving": {
    "km": 16.621,
    "minutes": 19.1
   },
   "ccu_dakshineswar__ccu_howrah__driving": {
-   "km": 12.726,
-   "minutes": 19.8
+   "km": 12.87,
+   "minutes": 20.2
   },
   "ccu_dakshineswar__ccu_sealdah__driving": {
-   "km": 12.892,
-   "minutes": 19.4
+   "km": 12.677,
+   "minutes": 18.1
   },
   "ccu_dakshineswar__ccu_victoria__driving": {
    "km": 15.174,
    "minutes": 22.3
   },
   "ccu_dakshineswar__ccu_park_street__driving": {
-   "km": 14.211,
-   "minutes": 20.8
+   "km": 13.687,
+   "minutes": 19.2
   },
   "ccu_dakshineswar__ccu_sudder__driving": {
-   "km": 13.286,
-   "minutes": 19.0
+   "km": 13.54,
+   "minutes": 19.7
   },
   "ccu_dakshineswar__ccu_new_market__driving": {
    "km": 12.989,
@@ -625,29 +1109,73 @@
    "km": 9.178,
    "minutes": 14.3
   },
+  "ccu_dakshineswar__ccu_science_city__driving": {
+   "km": 17.602,
+   "minutes": 25.7
+  },
+  "ccu_dakshineswar__ccu_planetarium__driving": {
+   "km": 14.928,
+   "minutes": 21.0
+  },
+  "ccu_dakshineswar__ccu_marble_palace__driving": {
+   "km": 10.428,
+   "minutes": 15.5
+  },
+  "ccu_dakshineswar__ccu_jorasanko__driving": {
+   "km": 10.654,
+   "minutes": 15.7
+  },
+  "ccu_dakshineswar__ccu_prinsep__driving": {
+   "km": 15.677,
+   "minutes": 23.7
+  },
+  "ccu_dakshineswar__ccu_eco_park__driving": {
+   "km": 17.427,
+   "minutes": 23.6
+  },
+  "ccu_dakshineswar__ccu_esplanade_bus__driving": {
+   "km": 13.011,
+   "minutes": 19.0
+  },
+  "ccu_dakshineswar__ccu_kolkata_stn__driving": {
+   "km": 8.987,
+   "minutes": 14.7
+  },
+  "ccu_dakshineswar__ccu_st_pauls__driving": {
+   "km": 15.052,
+   "minutes": 21.6
+  },
+  "ccu_dakshineswar__ccu_mother_house__driving": {
+   "km": 14.087,
+   "minutes": 20.7
+  },
+  "ccu_dakshineswar__ccu_botanic__driving": {
+   "km": 24.899,
+   "minutes": 21.0
+  },
   "ccu_belur__ccu_airport__driving": {
    "km": 20.286,
    "minutes": 24.0
   },
   "ccu_belur__ccu_howrah__driving": {
-   "km": 6.402,
-   "minutes": 11.9
+   "km": 6.737,
+   "minutes": 12.3
   },
   "ccu_belur__ccu_sealdah__driving": {
-   "km": 10.526,
-   "minutes": 18.9
+   "km": 10.436,
+   "minutes": 17.8
   },
   "ccu_belur__ccu_victoria__driving": {
    "km": 11.757,
    "minutes": 19.6
   },
   "ccu_belur__ccu_park_street__driving": {
-   "km": 11.319,
-   "minutes": 19.2
+   "km": 10.795,
+   "minutes": 17.5
   },
   "ccu_belur__ccu_sudder__driving": {
-   "km": 10.394,
-   "minutes": 17.4
+   "km": 10.647,
+   "minutes": 18.0
   },
   "ccu_belur__ccu_new_market__driving": {
    "km": 10.349,
@@ -677,29 +1205,73 @@
    "km": 9.218,
    "minutes": 15.1
   },
+  "ccu_belur__ccu_science_city__driving": {
+   "km": 15.98,
+   "minutes": 25.7
+  },
+  "ccu_belur__ccu_planetarium__driving": {
+   "km": 12.036,
+   "minutes": 19.3
+  },
+  "ccu_belur__ccu_marble_palace__driving": {
+   "km": 8.114,
+   "minutes": 14.8
+  },
+  "ccu_belur__ccu_jorasanko__driving": {
+   "km": 8.043,
+   "minutes": 14.4
+  },
+  "ccu_belur__ccu_prinsep__driving": {
+   "km": 11.447,
+   "minutes": 20.3
+  },
+  "ccu_belur__ccu_eco_park__driving": {
+   "km": 21.092,
+   "minutes": 28.5
+  },
+  "ccu_belur__ccu_esplanade_bus__driving": {
+   "km": 10.052,
+   "minutes": 17.2
+  },
+  "ccu_belur__ccu_kolkata_stn__driving": {
+   "km": 12.614,
+   "minutes": 19.2
+  },
+  "ccu_belur__ccu_st_pauls__driving": {
+   "km": 12.16,
+   "minutes": 20.0
+  },
+  "ccu_belur__ccu_mother_house__driving": {
+   "km": 11.846,
+   "minutes": 20.4
+  },
+  "ccu_belur__ccu_botanic__driving": {
+   "km": 13.92,
+   "minutes": 19.3
+  },
   "ccu_kumartuli__ccu_airport__driving": {
    "km": 14.899,
    "minutes": 19.6
   },
   "ccu_kumartuli__ccu_howrah__driving": {
-   "km": 4.036,
-   "minutes": 6.4
+   "km": 4.18,
+   "minutes": 6.8
   },
   "ccu_kumartuli__ccu_sealdah__driving": {
-   "km": 5.55,
-   "minutes": 8.0
+   "km": 5.335,
+   "minutes": 6.6
   },
   "ccu_kumartuli__ccu_victoria__driving": {
    "km": 7.341,
    "minutes": 10.8
   },
   "ccu_kumartuli__ccu_park_street__driving": {
-   "km": 6.869,
-   "minutes": 9.4
+   "km": 6.345,
+   "minutes": 7.7
   },
   "ccu_kumartuli__ccu_sudder__driving": {
-   "km": 5.944,
-   "minutes": 7.5
+   "km": 6.198,
+   "minutes": 8.2
   },
   "ccu_kumartuli__ccu_new_market__driving": {
    "km": 5.647,
@@ -728,6 +1300,1106 @@
   "ccu_kumartuli__ccu_belur__driving": {
    "km": 10.428,
    "minutes": 18.0
+  },
+  "ccu_kumartuli__ccu_science_city__driving": {
+   "km": 10.88,
+   "minutes": 14.5
+  },
+  "ccu_kumartuli__ccu_planetarium__driving": {
+   "km": 7.587,
+   "minutes": 9.5
+  },
+  "ccu_kumartuli__ccu_marble_palace__driving": {
+   "km": 3.086,
+   "minutes": 4.0
+  },
+  "ccu_kumartuli__ccu_jorasanko__driving": {
+   "km": 3.312,
+   "minutes": 4.2
+  },
+  "ccu_kumartuli__ccu_prinsep__driving": {
+   "km": 7.031,
+   "minutes": 11.5
+  },
+  "ccu_kumartuli__ccu_eco_park__driving": {
+   "km": 14.781,
+   "minutes": 22.7
+  },
+  "ccu_kumartuli__ccu_esplanade_bus__driving": {
+   "km": 5.669,
+   "minutes": 7.5
+  },
+  "ccu_kumartuli__ccu_kolkata_stn__driving": {
+   "km": 3.54,
+   "minutes": 5.0
+  },
+  "ccu_kumartuli__ccu_st_pauls__driving": {
+   "km": 7.71,
+   "minutes": 10.1
+  },
+  "ccu_kumartuli__ccu_mother_house__driving": {
+   "km": 6.745,
+   "minutes": 9.2
+  },
+  "ccu_kumartuli__ccu_botanic__driving": {
+   "km": 11.71,
+   "minutes": 16.0
+  },
+  "ccu_science_city__ccu_airport__driving": {
+   "km": 20.478,
+   "minutes": 23.9
+  },
+  "ccu_science_city__ccu_howrah__driving": {
+   "km": 9.877,
+   "minutes": 15.9
+  },
+  "ccu_science_city__ccu_sealdah__driving": {
+   "km": 5.29,
+   "minutes": 8.0
+  },
+  "ccu_science_city__ccu_victoria__driving": {
+   "km": 9.84,
+   "minutes": 15.9
+  },
+  "ccu_science_city__ccu_park_street__driving": {
+   "km": 8.353,
+   "minutes": 13.0
+  },
+  "ccu_science_city__ccu_sudder__driving": {
+   "km": 7.748,
+   "minutes": 12.6
+  },
+  "ccu_science_city__ccu_new_market__driving": {
+   "km": 7.563,
+   "minutes": 12.4
+  },
+  "ccu_science_city__ccu_indian_museum__driving": {
+   "km": 8.043,
+   "minutes": 12.9
+  },
+  "ccu_science_city__ccu_howrah_bridge__driving": {
+   "km": 9.029,
+   "minutes": 13.9
+  },
+  "ccu_science_city__ccu_college_street__driving": {
+   "km": 7.424,
+   "minutes": 12.1
+  },
+  "ccu_science_city__ccu_kalighat__driving": {
+   "km": 9.197,
+   "minutes": 15.7
+  },
+  "ccu_science_city__ccu_dakshineswar__driving": {
+   "km": 16.661,
+   "minutes": 24.4
+  },
+  "ccu_science_city__ccu_belur__driving": {
+   "km": 16.125,
+   "minutes": 27.2
+  },
+  "ccu_science_city__ccu_kumartuli__driving": {
+   "km": 10.645,
+   "minutes": 14.5
+  },
+  "ccu_science_city__ccu_planetarium__driving": {
+   "km": 6.563,
+   "minutes": 13.5
+  },
+  "ccu_science_city__ccu_marble_palace__driving": {
+   "km": 7.955,
+   "minutes": 12.2
+  },
+  "ccu_science_city__ccu_jorasanko__driving": {
+   "km": 8.482,
+   "minutes": 12.8
+  },
+  "ccu_science_city__ccu_prinsep__driving": {
+   "km": 9.255,
+   "minutes": 17.2
+  },
+  "ccu_science_city__ccu_eco_park__driving": {
+   "km": 15.87,
+   "minutes": 21.0
+  },
+  "ccu_science_city__ccu_esplanade_bus__driving": {
+   "km": 7.676,
+   "minutes": 12.6
+  },
+  "ccu_science_city__ccu_kolkata_stn__driving": {
+   "km": 9.408,
+   "minutes": 14.0
+  },
+  "ccu_science_city__ccu_st_pauls__driving": {
+   "km": 7.48,
+   "minutes": 14.9
+  },
+  "ccu_science_city__ccu_mother_house__driving": {
+   "km": 5.301,
+   "minutes": 9.6
+  },
+  "ccu_science_city__ccu_botanic__driving": {
+   "km": 14.931,
+   "minutes": 22.9
+  },
+  "ccu_planetarium__ccu_airport__driving": {
+   "km": 20.661,
+   "minutes": 27.0
+  },
+  "ccu_planetarium__ccu_howrah__driving": {
+   "km": 6.019,
+   "minutes": 10.8
+  },
+  "ccu_planetarium__ccu_sealdah__driving": {
+   "km": 4.354,
+   "minutes": 8.5
+  },
+  "ccu_planetarium__ccu_victoria__driving": {
+   "km": 1.149,
+   "minutes": 2.5
+  },
+  "ccu_planetarium__ccu_park_street__driving": {
+   "km": 2.777,
+   "minutes": 5.1
+  },
+  "ccu_planetarium__ccu_sudder__driving": {
+   "km": 1.902,
+   "minutes": 4.0
+  },
+  "ccu_planetarium__ccu_new_market__driving": {
+   "km": 2.049,
+   "minutes": 4.1
+  },
+  "ccu_planetarium__ccu_indian_museum__driving": {
+   "km": 2.052,
+   "minutes": 4.3
+  },
+  "ccu_planetarium__ccu_howrah_bridge__driving": {
+   "km": 5.171,
+   "minutes": 8.8
+  },
+  "ccu_planetarium__ccu_college_street__driving": {
+   "km": 4.303,
+   "minutes": 6.9
+  },
+  "ccu_planetarium__ccu_kalighat__driving": {
+   "km": 3.118,
+   "minutes": 6.5
+  },
+  "ccu_planetarium__ccu_dakshineswar__driving": {
+   "km": 14.91,
+   "minutes": 20.4
+  },
+  "ccu_planetarium__ccu_belur__driving": {
+   "km": 12.267,
+   "minutes": 22.1
+  },
+  "ccu_planetarium__ccu_kumartuli__driving": {
+   "km": 7.587,
+   "minutes": 10.2
+  },
+  "ccu_planetarium__ccu_science_city__driving": {
+   "km": 6.899,
+   "minutes": 13.8
+  },
+  "ccu_planetarium__ccu_marble_palace__driving": {
+   "km": 4.898,
+   "minutes": 7.9
+  },
+  "ccu_planetarium__ccu_jorasanko__driving": {
+   "km": 5.424,
+   "minutes": 8.5
+  },
+  "ccu_planetarium__ccu_prinsep__driving": {
+   "km": 3.715,
+   "minutes": 7.1
+  },
+  "ccu_planetarium__ccu_eco_park__driving": {
+   "km": 21.889,
+   "minutes": 29.6
+  },
+  "ccu_planetarium__ccu_esplanade_bus__driving": {
+   "km": 2.389,
+   "minutes": 4.9
+  },
+  "ccu_planetarium__ccu_kolkata_stn__driving": {
+   "km": 9.303,
+   "minutes": 12.4
+  },
+  "ccu_planetarium__ccu_st_pauls__driving": {
+   "km": 0.244,
+   "minutes": 1.2
+  },
+  "ccu_planetarium__ccu_mother_house__driving": {
+   "km": 2.708,
+   "minutes": 5.7
+  },
+  "ccu_planetarium__ccu_botanic__driving": {
+   "km": 9.318,
+   "minutes": 11.8
+  },
+  "ccu_marble_palace__ccu_airport__driving": {
+   "km": 16.149,
+   "minutes": 20.7
+  },
+  "ccu_marble_palace__ccu_howrah__driving": {
+   "km": 2.77,
+   "minutes": 6.0
+  },
+  "ccu_marble_palace__ccu_sealdah__driving": {
+   "km": 2.661,
+   "minutes": 4.1
+  },
+  "ccu_marble_palace__ccu_victoria__driving": {
+   "km": 5.158,
+   "minutes": 8.3
+  },
+  "ccu_marble_palace__ccu_park_street__driving": {
+   "km": 3.671,
+   "minutes": 5.2
+  },
+  "ccu_marble_palace__ccu_sudder__driving": {
+   "km": 3.523,
+   "minutes": 5.7
+  },
+  "ccu_marble_palace__ccu_new_market__driving": {
+   "km": 2.972,
+   "minutes": 5.1
+  },
+  "ccu_marble_palace__ccu_indian_museum__driving": {
+   "km": 3.361,
+   "minutes": 5.1
+  },
+  "ccu_marble_palace__ccu_howrah_bridge__driving": {
+   "km": 1.923,
+   "minutes": 4.1
+  },
+  "ccu_marble_palace__ccu_college_street__driving": {
+   "km": 1.446,
+   "minutes": 2.7
+  },
+  "ccu_marble_palace__ccu_kalighat__driving": {
+   "km": 8.755,
+   "minutes": 13.4
+  },
+  "ccu_marble_palace__ccu_dakshineswar__driving": {
+   "km": 10.398,
+   "minutes": 14.2
+  },
+  "ccu_marble_palace__ccu_belur__driving": {
+   "km": 9.019,
+   "minutes": 17.3
+  },
+  "ccu_marble_palace__ccu_kumartuli__driving": {
+   "km": 3.075,
+   "minutes": 4.0
+  },
+  "ccu_marble_palace__ccu_science_city__driving": {
+   "km": 8.205,
+   "minutes": 12.1
+  },
+  "ccu_marble_palace__ccu_planetarium__driving": {
+   "km": 4.912,
+   "minutes": 7.0
+  },
+  "ccu_marble_palace__ccu_jorasanko__driving": {
+   "km": 0.643,
+   "minutes": 1.7
+  },
+  "ccu_marble_palace__ccu_prinsep__driving": {
+   "km": 5.66,
+   "minutes": 9.7
+  },
+  "ccu_marble_palace__ccu_eco_park__driving": {
+   "km": 16.032,
+   "minutes": 23.8
+  },
+  "ccu_marble_palace__ccu_esplanade_bus__driving": {
+   "km": 2.994,
+   "minutes": 5.0
+  },
+  "ccu_marble_palace__ccu_kolkata_stn__driving": {
+   "km": 4.791,
+   "minutes": 6.1
+  },
+  "ccu_marble_palace__ccu_st_pauls__driving": {
+   "km": 5.035,
+   "minutes": 7.7
+  },
+  "ccu_marble_palace__ccu_mother_house__driving": {
+   "km": 4.071,
+   "minutes": 6.7
+  },
+  "ccu_marble_palace__ccu_botanic__driving": {
+   "km": 10.3,
+   "minutes": 15.3
+  },
+  "ccu_jorasanko__ccu_airport__driving": {
+   "km": 16.214,
+   "minutes": 20.7
+  },
+  "ccu_jorasanko__ccu_howrah__driving": {
+   "km": 2.755,
+   "minutes": 5.6
+  },
+  "ccu_jorasanko__ccu_sealdah__driving": {
+   "km": 3.557,
+   "minutes": 5.0
+  },
+  "ccu_jorasanko__ccu_victoria__driving": {
+   "km": 6.054,
+   "minutes": 9.2
+  },
+  "ccu_jorasanko__ccu_park_street__driving": {
+   "km": 4.567,
+   "minutes": 6.1
+  },
+  "ccu_jorasanko__ccu_sudder__driving": {
+   "km": 4.419,
+   "minutes": 6.6
+  },
+  "ccu_jorasanko__ccu_new_market__driving": {
+   "km": 3.868,
+   "minutes": 5.9
+  },
+  "ccu_jorasanko__ccu_indian_museum__driving": {
+   "km": 4.257,
+   "minutes": 6.0
+  },
+  "ccu_jorasanko__ccu_howrah_bridge__driving": {
+   "km": 1.907,
+   "minutes": 3.6
+  },
+  "ccu_jorasanko__ccu_college_street__driving": {
+   "km": 2.342,
+   "minutes": 3.5
+  },
+  "ccu_jorasanko__ccu_kalighat__driving": {
+   "km": 9.651,
+   "minutes": 14.2
+  },
+  "ccu_jorasanko__ccu_dakshineswar__driving": {
+   "km": 10.463,
+   "minutes": 14.1
+  },
+  "ccu_jorasanko__ccu_belur__driving": {
+   "km": 9.004,
+   "minutes": 16.8
+  },
+  "ccu_jorasanko__ccu_kumartuli__driving": {
+   "km": 3.14,
+   "minutes": 4.0
+  },
+  "ccu_jorasanko__ccu_science_city__driving": {
+   "km": 9.101,
+   "minutes": 12.9
+  },
+  "ccu_jorasanko__ccu_planetarium__driving": {
+   "km": 5.808,
+   "minutes": 7.9
+  },
+  "ccu_jorasanko__ccu_marble_palace__driving": {
+   "km": 1.307,
+   "minutes": 2.4
+  },
+  "ccu_jorasanko__ccu_prinsep__driving": {
+   "km": 5.606,
+   "minutes": 10.3
+  },
+  "ccu_jorasanko__ccu_eco_park__driving": {
+   "km": 18.154,
+   "minutes": 23.8
+  },
+  "ccu_jorasanko__ccu_esplanade_bus__driving": {
+   "km": 3.89,
+   "minutes": 5.9
+  },
+  "ccu_jorasanko__ccu_kolkata_stn__driving": {
+   "km": 4.856,
+   "minutes": 6.1
+  },
+  "ccu_jorasanko__ccu_st_pauls__driving": {
+   "km": 5.932,
+   "minutes": 8.5
+  },
+  "ccu_jorasanko__ccu_mother_house__driving": {
+   "km": 4.967,
+   "minutes": 7.6
+  },
+  "ccu_jorasanko__ccu_botanic__driving": {
+   "km": 10.285,
+   "minutes": 14.8
+  },
+  "ccu_prinsep__ccu_airport__driving": {
+   "km": 21.05,
+   "minutes": 27.3
+  },
+  "ccu_prinsep__ccu_howrah__driving": {
+   "km": 4.825,
+   "minutes": 9.1
+  },
+  "ccu_prinsep__ccu_sealdah__driving": {
+   "km": 5.185,
+   "minutes": 9.1
+  },
+  "ccu_prinsep__ccu_victoria__driving": {
+   "km": 4.479,
+   "minutes": 7.4
+  },
+  "ccu_prinsep__ccu_park_street__driving": {
+   "km": 3.516,
+   "minutes": 5.4
+  },
+  "ccu_prinsep__ccu_sudder__driving": {
+   "km": 3.369,
+   "minutes": 5.9
+  },
+  "ccu_prinsep__ccu_new_market__driving": {
+   "km": 3.07,
+   "minutes": 5.3
+  },
+  "ccu_prinsep__ccu_indian_museum__driving": {
+   "km": 3.207,
+   "minutes": 5.3
+  },
+  "ccu_prinsep__ccu_howrah_bridge__driving": {
+   "km": 3.978,
+   "minutes": 7.2
+  },
+  "ccu_prinsep__ccu_college_street__driving": {
+   "km": 4.692,
+   "minutes": 7.2
+  },
+  "ccu_prinsep__ccu_kalighat__driving": {
+   "km": 6.326,
+   "minutes": 9.6
+  },
+  "ccu_prinsep__ccu_dakshineswar__driving": {
+   "km": 15.299,
+   "minutes": 20.8
+  },
+  "ccu_prinsep__ccu_belur__driving": {
+   "km": 11.074,
+   "minutes": 20.4
+  },
+  "ccu_prinsep__ccu_kumartuli__driving": {
+   "km": 5.973,
+   "minutes": 9.4
+  },
+  "ccu_prinsep__ccu_science_city__driving": {
+   "km": 10.487,
+   "minutes": 17.0
+  },
+  "ccu_prinsep__ccu_planetarium__driving": {
+   "km": 4.758,
+   "minutes": 7.2
+  },
+  "ccu_prinsep__ccu_marble_palace__driving": {
+   "km": 5.287,
+   "minutes": 8.2
+  },
+  "ccu_prinsep__ccu_jorasanko__driving": {
+   "km": 5.125,
+   "minutes": 8.7
+  },
+  "ccu_prinsep__ccu_eco_park__driving": {
+   "km": 22.72,
+   "minutes": 30.2
+  },
+  "ccu_prinsep__ccu_esplanade_bus__driving": {
+   "km": 2.774,
+   "minutes": 5.0
+  },
+  "ccu_prinsep__ccu_kolkata_stn__driving": {
+   "km": 9.692,
+   "minutes": 12.8
+  },
+  "ccu_prinsep__ccu_st_pauls__driving": {
+   "km": 4.881,
+   "minutes": 7.8
+  },
+  "ccu_prinsep__ccu_mother_house__driving": {
+   "km": 4.941,
+   "minutes": 9.1
+  },
+  "ccu_prinsep__ccu_botanic__driving": {
+   "km": 9.733,
+   "minutes": 13.1
+  },
+  "ccu_eco_park__ccu_airport__driving": {
+   "km": 7.484,
+   "minutes": 12.4
+  },
+  "ccu_eco_park__ccu_howrah__driving": {
+   "km": 18.588,
+   "minutes": 27.1
+  },
+  "ccu_eco_park__ccu_sealdah__driving": {
+   "km": 16.462,
+   "minutes": 22.2
+  },
+  "ccu_eco_park__ccu_victoria__driving": {
+   "km": 20.681,
+   "minutes": 29.0
+  },
+  "ccu_eco_park__ccu_park_street__driving": {
+   "km": 19.193,
+   "minutes": 26.0
+  },
+  "ccu_eco_park__ccu_sudder__driving": {
+   "km": 19.046,
+   "minutes": 26.4
+  },
+  "ccu_eco_park__ccu_new_market__driving": {
+   "km": 18.495,
+   "minutes": 25.8
+  },
+  "ccu_eco_park__ccu_indian_museum__driving": {
+   "km": 18.884,
+   "minutes": 25.8
+  },
+  "ccu_eco_park__ccu_howrah_bridge__driving": {
+   "km": 17.74,
+   "minutes": 25.1
+  },
+  "ccu_eco_park__ccu_college_street__driving": {
+   "km": 16.968,
+   "minutes": 23.4
+  },
+  "ccu_eco_park__ccu_kalighat__driving": {
+   "km": 23.415,
+   "minutes": 33.5
+  },
+  "ccu_eco_park__ccu_dakshineswar__driving": {
+   "km": 17.661,
+   "minutes": 21.0
+  },
+  "ccu_eco_park__ccu_belur__driving": {
+   "km": 21.199,
+   "minutes": 26.4
+  },
+  "ccu_eco_park__ccu_kumartuli__driving": {
+   "km": 15.693,
+   "minutes": 21.7
+  },
+  "ccu_eco_park__ccu_science_city__driving": {
+   "km": 14.499,
+   "minutes": 22.7
+  },
+  "ccu_eco_park__ccu_planetarium__driving": {
+   "km": 20.435,
+   "minutes": 27.8
+  },
+  "ccu_eco_park__ccu_marble_palace__driving": {
+   "km": 15.934,
+   "minutes": 22.3
+  },
+  "ccu_eco_park__ccu_jorasanko__driving": {
+   "km": 16.16,
+   "minutes": 22.5
+  },
+  "ccu_eco_park__ccu_prinsep__driving": {
+   "km": 21.183,
+   "minutes": 30.4
+  },
+  "ccu_eco_park__ccu_esplanade_bus__driving": {
+   "km": 18.517,
+   "minutes": 25.7
+  },
+  "ccu_eco_park__ccu_kolkata_stn__driving": {
+   "km": 13.156,
+   "minutes": 20.6
+  },
+  "ccu_eco_park__ccu_st_pauls__driving": {
+   "km": 20.558,
+   "minutes": 28.4
+  },
+  "ccu_eco_park__ccu_mother_house__driving": {
+   "km": 18.169,
+   "minutes": 25.3
+  },
+  "ccu_eco_park__ccu_botanic__driving": {
+   "km": 26.118,
+   "minutes": 36.3
+  },
+  "ccu_esplanade_bus__ccu_airport__driving": {
+   "km": 18.847,
+   "minutes": 23.7
+  },
+  "ccu_esplanade_bus__ccu_howrah__driving": {
+   "km": 4.195,
+   "minutes": 7.4
+  },
+  "ccu_esplanade_bus__ccu_sealdah__driving": {
+   "km": 2.982,
+   "minutes": 5.5
+  },
+  "ccu_esplanade_bus__ccu_victoria__driving": {
+   "km": 2.259,
+   "minutes": 3.8
+  },
+  "ccu_esplanade_bus__ccu_park_street__driving": {
+   "km": 1.313,
+   "minutes": 1.8
+  },
+  "ccu_esplanade_bus__ccu_sudder__driving": {
+   "km": 1.165,
+   "minutes": 2.3
+  },
+  "ccu_esplanade_bus__ccu_new_market__driving": {
+   "km": 0.867,
+   "minutes": 1.7
+  },
+  "ccu_esplanade_bus__ccu_indian_museum__driving": {
+   "km": 1.004,
+   "minutes": 1.7
+  },
+  "ccu_esplanade_bus__ccu_howrah_bridge__driving": {
+   "km": 3.347,
+   "minutes": 5.4
+  },
+  "ccu_esplanade_bus__ccu_college_street__driving": {
+   "km": 2.488,
+   "minutes": 3.6
+  },
+  "ccu_esplanade_bus__ccu_kalighat__driving": {
+   "km": 5.857,
+   "minutes": 8.8
+  },
+  "ccu_esplanade_bus__ccu_dakshineswar__driving": {
+   "km": 13.095,
+   "minutes": 17.2
+  },
+  "ccu_esplanade_bus__ccu_belur__driving": {
+   "km": 10.443,
+   "minutes": 18.6
+  },
+  "ccu_esplanade_bus__ccu_kumartuli__driving": {
+   "km": 5.773,
+   "minutes": 7.0
+  },
+  "ccu_esplanade_bus__ccu_science_city__driving": {
+   "km": 8.283,
+   "minutes": 13.5
+  },
+  "ccu_esplanade_bus__ccu_planetarium__driving": {
+   "km": 2.554,
+   "minutes": 3.6
+  },
+  "ccu_esplanade_bus__ccu_marble_palace__driving": {
+   "km": 3.084,
+   "minutes": 4.7
+  },
+  "ccu_esplanade_bus__ccu_jorasanko__driving": {
+   "km": 3.61,
+   "minutes": 5.2
+  },
+  "ccu_esplanade_bus__ccu_prinsep__driving": {
+   "km": 2.876,
+   "minutes": 5.8
+  },
+  "ccu_esplanade_bus__ccu_eco_park__driving": {
+   "km": 20.516,
+   "minutes": 26.6
+  },
+  "ccu_esplanade_bus__ccu_kolkata_stn__driving": {
+   "km": 7.488,
+   "minutes": 9.2
+  },
+  "ccu_esplanade_bus__ccu_st_pauls__driving": {
+   "km": 2.678,
+   "minutes": 4.2
+  },
+  "ccu_esplanade_bus__ccu_mother_house__driving": {
+   "km": 2.737,
+   "minutes": 5.5
+  },
+  "ccu_esplanade_bus__ccu_botanic__driving": {
+   "km": 9.757,
+   "minutes": 12.3
+  },
+  "ccu_kolkata_stn__ccu_airport__driving": {
+   "km": 12.661,
+   "minutes": 17.9
+  },
+  "ccu_kolkata_stn__ccu_howrah__driving": {
+   "km": 7.051,
+   "minutes": 11.8
+  },
+  "ccu_kolkata_stn__ccu_sealdah__driving": {
+   "km": 6.226,
+   "minutes": 8.0
+  },
+  "ccu_kolkata_stn__ccu_victoria__driving": {
+   "km": 9.356,
+   "minutes": 13.9
+  },
+  "ccu_kolkata_stn__ccu_park_street__driving": {
+   "km": 7.869,
+   "minutes": 10.8
+  },
+  "ccu_kolkata_stn__ccu_sudder__driving": {
+   "km": 7.721,
+   "minutes": 11.3
+  },
+  "ccu_kolkata_stn__ccu_new_market__driving": {
+   "km": 7.17,
+   "minutes": 10.7
+  },
+  "ccu_kolkata_stn__ccu_indian_museum__driving": {
+   "km": 7.559,
+   "minutes": 10.7
+  },
+  "ccu_kolkata_stn__ccu_howrah_bridge__driving": {
+   "km": 6.204,
+   "minutes": 9.9
+  },
+  "ccu_kolkata_stn__ccu_college_street__driving": {
+   "km": 5.644,
+   "minutes": 8.2
+  },
+  "ccu_kolkata_stn__ccu_kalighat__driving": {
+   "km": 12.953,
+   "minutes": 18.9
+  },
+  "ccu_kolkata_stn__ccu_dakshineswar__driving": {
+   "km": 9.104,
+   "minutes": 14.5
+  },
+  "ccu_kolkata_stn__ccu_belur__driving": {
+   "km": 12.642,
+   "minutes": 19.9
+  },
+  "ccu_kolkata_stn__ccu_kumartuli__driving": {
+   "km": 3.36,
+   "minutes": 6.0
+  },
+  "ccu_kolkata_stn__ccu_science_city__driving": {
+   "km": 9.637,
+   "minutes": 13.8
+  },
+  "ccu_kolkata_stn__ccu_planetarium__driving": {
+   "km": 9.11,
+   "minutes": 12.6
+  },
+  "ccu_kolkata_stn__ccu_marble_palace__driving": {
+   "km": 4.609,
+   "minutes": 7.1
+  },
+  "ccu_kolkata_stn__ccu_jorasanko__driving": {
+   "km": 4.835,
+   "minutes": 7.4
+  },
+  "ccu_kolkata_stn__ccu_prinsep__driving": {
+   "km": 9.858,
+   "minutes": 15.3
+  },
+  "ccu_kolkata_stn__ccu_eco_park__driving": {
+   "km": 12.544,
+   "minutes": 21.0
+  },
+  "ccu_kolkata_stn__ccu_esplanade_bus__driving": {
+   "km": 7.192,
+   "minutes": 10.6
+  },
+  "ccu_kolkata_stn__ccu_st_pauls__driving": {
+   "km": 9.233,
+   "minutes": 13.2
+  },
+  "ccu_kolkata_stn__ccu_mother_house__driving": {
+   "km": 6.756,
+   "minutes": 10.7
+  },
+  "ccu_kolkata_stn__ccu_botanic__driving": {
+   "km": 14.581,
+   "minutes": 21.1
+  },
+  "ccu_st_pauls__ccu_airport__driving": {
+   "km": 20.715,
+   "minutes": 27.2
+  },
+  "ccu_st_pauls__ccu_howrah__driving": {
+   "km": 6.072,
+   "minutes": 11.1
+  },
+  "ccu_st_pauls__ccu_sealdah__driving": {
+   "km": 4.407,
+   "minutes": 8.8
+  },
+  "ccu_st_pauls__ccu_victoria__driving": {
+   "km": 1.202,
+   "minutes": 2.7
+  },
+  "ccu_st_pauls__ccu_park_street__driving": {
+   "km": 2.831,
+   "minutes": 5.4
+  },
+  "ccu_st_pauls__ccu_sudder__driving": {
+   "km": 1.956,
+   "minutes": 4.3
+  },
+  "ccu_st_pauls__ccu_new_market__driving": {
+   "km": 2.102,
+   "minutes": 4.4
+  },
+  "ccu_st_pauls__ccu_indian_museum__driving": {
+   "km": 2.105,
+   "minutes": 4.5
+  },
+  "ccu_st_pauls__ccu_howrah_bridge__driving": {
+   "km": 5.224,
+   "minutes": 9.1
+  },
+  "ccu_st_pauls__ccu_college_street__driving": {
+   "km": 4.356,
+   "minutes": 7.1
+  },
+  "ccu_st_pauls__ccu_kalighat__driving": {
+   "km": 3.045,
+   "minutes": 6.9
+  },
+  "ccu_st_pauls__ccu_dakshineswar__driving": {
+   "km": 14.963,
+   "minutes": 20.7
+  },
+  "ccu_st_pauls__ccu_belur__driving": {
+   "km": 12.32,
+   "minutes": 22.3
+  },
+  "ccu_st_pauls__ccu_kumartuli__driving": {
+   "km": 7.641,
+   "minutes": 10.5
+  },
+  "ccu_st_pauls__ccu_science_city__driving": {
+   "km": 6.952,
+   "minutes": 14.0
+  },
+  "ccu_st_pauls__ccu_planetarium__driving": {
+   "km": 0.174,
+   "minutes": 0.7
+  },
+  "ccu_st_pauls__ccu_marble_palace__driving": {
+   "km": 4.952,
+   "minutes": 8.2
+  },
+  "ccu_st_pauls__ccu_jorasanko__driving": {
+   "km": 5.478,
+   "minutes": 8.8
+  },
+  "ccu_st_pauls__ccu_prinsep__driving": {
+   "km": 3.642,
+   "minutes": 7.4
+  },
+  "ccu_st_pauls__ccu_eco_park__driving": {
+   "km": 21.942,
+   "minutes": 29.8
+  },
+  "ccu_st_pauls__ccu_esplanade_bus__driving": {
+   "km": 2.442,
+   "minutes": 5.2
+  },
+  "ccu_st_pauls__ccu_kolkata_stn__driving": {
+   "km": 9.356,
+   "minutes": 12.7
+  },
+  "ccu_st_pauls__ccu_mother_house__driving": {
+   "km": 2.762,
+   "minutes": 6.0
+  },
+  "ccu_st_pauls__ccu_botanic__driving": {
+   "km": 9.317,
+   "minutes": 13.0
+  },
+  "ccu_mother_house__ccu_airport__driving": {
+   "km": 17.763,
+   "minutes": 24.8
+  },
+  "ccu_mother_house__ccu_howrah__driving": {
+   "km": 5.939,
+   "minutes": 10.5
+  },
+  "ccu_mother_house__ccu_sealdah__driving": {
+   "km": 1.678,
+   "minutes": 3.1
+  },
+  "ccu_mother_house__ccu_victoria__driving": {
+   "km": 4.166,
+   "minutes": 7.5
+  },
+  "ccu_mother_house__ccu_park_street__driving": {
+   "km": 2.385,
+   "minutes": 4.4
+  },
+  "ccu_mother_house__ccu_sudder__driving": {
+   "km": 1.592,
+   "minutes": 3.4
+  },
+  "ccu_mother_house__ccu_new_market__driving": {
+   "km": 1.817,
+   "minutes": 3.8
+  },
+  "ccu_mother_house__ccu_indian_museum__driving": {
+   "km": 1.742,
+   "minutes": 3.6
+  },
+  "ccu_mother_house__ccu_howrah_bridge__driving": {
+   "km": 5.091,
+   "minutes": 8.5
+  },
+  "ccu_mother_house__ccu_college_street__driving": {
+   "km": 2.979,
+   "minutes": 4.9
+  },
+  "ccu_mother_house__ccu_kalighat__driving": {
+   "km": 5.744,
+   "minutes": 10.6
+  },
+  "ccu_mother_house__ccu_dakshineswar__driving": {
+   "km": 14.03,
+   "minutes": 19.3
+  },
+  "ccu_mother_house__ccu_belur__driving": {
+   "km": 12.187,
+   "minutes": 21.7
+  },
+  "ccu_mother_house__ccu_kumartuli__driving": {
+   "km": 6.707,
+   "minutes": 9.1
+  },
+  "ccu_mother_house__ccu_science_city__driving": {
+   "km": 6.168,
+   "minutes": 10.2
+  },
+  "ccu_mother_house__ccu_planetarium__driving": {
+   "km": 3.081,
+   "minutes": 6.0
+  },
+  "ccu_mother_house__ccu_marble_palace__driving": {
+   "km": 4.018,
+   "minutes": 6.7
+  },
+  "ccu_mother_house__ccu_jorasanko__driving": {
+   "km": 4.544,
+   "minutes": 7.3
+  },
+  "ccu_mother_house__ccu_prinsep__driving": {
+   "km": 5.101,
+   "minutes": 9.5
+  },
+  "ccu_mother_house__ccu_eco_park__driving": {
+   "km": 19.213,
+   "minutes": 24.2
+  },
+  "ccu_mother_house__ccu_esplanade_bus__driving": {
+   "km": 2.435,
+   "minutes": 4.8
+  },
+  "ccu_mother_house__ccu_kolkata_stn__driving": {
+   "km": 7.154,
+   "minutes": 10.9
+  },
+  "ccu_mother_house__ccu_st_pauls__driving": {
+   "km": 3.204,
+   "minutes": 6.6
+  },
+  "ccu_mother_house__ccu_botanic__driving": {
+   "km": 11.663,
+   "minutes": 16.0
+  },
+  "ccu_botanic__ccu_airport__driving": {
+   "km": 26.637,
+   "minutes": 33.6
+  },
+  "ccu_botanic__ccu_howrah__driving": {
+   "km": 9.107,
+   "minutes": 11.6
+  },
+  "ccu_botanic__ccu_sealdah__driving": {
+   "km": 12.339,
+   "minutes": 16.6
+  },
+  "ccu_botanic__ccu_victoria__driving": {
+   "km": 9.602,
+   "minutes": 11.0
+  },
+  "ccu_botanic__ccu_park_street__driving": {
+   "km": 11.064,
+   "minutes": 13.2
+  },
+  "ccu_botanic__ccu_sudder__driving": {
+   "km": 9.887,
+   "minutes": 12.1
+  },
+  "ccu_botanic__ccu_new_market__driving": {
+   "km": 10.037,
+   "minutes": 12.3
+  },
+  "ccu_botanic__ccu_indian_museum__driving": {
+   "km": 10.037,
+   "minutes": 12.4
+  },
+  "ccu_botanic__ccu_howrah_bridge__driving": {
+   "km": 9.069,
+   "minutes": 11.1
+  },
+  "ccu_botanic__ccu_college_street__driving": {
+   "km": 12.24,
+   "minutes": 15.0
+  },
+  "ccu_botanic__ccu_kalighat__driving": {
+   "km": 11.211,
+   "minutes": 13.6
+  },
+  "ccu_botanic__ccu_dakshineswar__driving": {
+   "km": 23.103,
+   "minutes": 21.2
+  },
+  "ccu_botanic__ccu_belur__driving": {
+   "km": 13.49,
+   "minutes": 17.3
+  },
+  "ccu_botanic__ccu_kumartuli__driving": {
+   "km": 11.881,
+   "minutes": 15.0
+  },
+  "ccu_botanic__ccu_science_city__driving": {
+   "km": 15.405,
+   "minutes": 23.3
+  },
+  "ccu_botanic__ccu_planetarium__driving": {
+   "km": 10.508,
+   "minutes": 12.9
+  },
+  "ccu_botanic__ccu_marble_palace__driving": {
+   "km": 10.778,
+   "minutes": 14.6
+  },
+  "ccu_botanic__ccu_jorasanko__driving": {
+   "km": 10.706,
+   "minutes": 14.3
+  },
+  "ccu_botanic__ccu_prinsep__driving": {
+   "km": 8.813,
+   "minutes": 11.4
+  },
+  "ccu_botanic__ccu_eco_park__driving": {
+   "km": 28.576,
+   "minutes": 36.7
+  },
+  "ccu_botanic__ccu_esplanade_bus__driving": {
+   "km": 10.322,
+   "minutes": 12.8
+  },
+  "ccu_botanic__ccu_kolkata_stn__driving": {
+   "km": 15.278,
+   "minutes": 19.0
+  },
+  "ccu_botanic__ccu_st_pauls__driving": {
+   "km": 9.367,
+   "minutes": 13.3
+  },
+  "ccu_botanic__ccu_mother_house__driving": {
+   "km": 11.139,
+   "minutes": 14.5
   }
  }
 }

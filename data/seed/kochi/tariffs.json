@@ -1,0 +1,284 @@
+{
+  "city": "kochi",
+  "accessed": "2026-12-13",
+  "bikeTaxiAllowed": false,
+  "bikeTaxiNote": "Bike taxis are not offered in this app.",
+  "detourFactor": 1.35,
+  "nightPenaltyWindow": {
+    "from": "21:00",
+    "to": "05:00"
+  },
+  "auto": {
+    "baseFareInr": 30,
+    "baseKm": 1.5,
+    "perKmInr": 15,
+    "night": {
+      "from": "22:00",
+      "to": "05:00",
+      "multiplier": 1.5
+    },
+    "maxPassengers": 3,
+    "estimated": true,
+    "confidence": "official",
+    "sourceIds": [
+      "keralacm-cabinet-2022",
+      "smartjourney-city-estimates"
+    ],
+    "note": "Kerala auto fare (Cabinet decision, effective 1 May 2022): ₹30 for the first 1.5 km, then ₹15/km. The 1.5× night charge from 22:00 is unverified; meters often not used."
+  },
+  "metro": {
+    "activeTable": "none",
+    "slabs": [
+      {
+        "maxKm": null,
+        "fareInr": 30,
+        "estimated": true
+      }
+    ],
+    "inVehicleKmh": 33,
+    "waitMinDay": 6,
+    "waitMinNight": 10,
+    "serviceHours": {
+      "from": "05:00",
+      "to": "23:00"
+    },
+    "routeFactor": 1.2,
+    "minUsefulKm": 2,
+    "walkAccessMaxKm": 1.0,
+    "estimated": true,
+    "confidence": "reported",
+    "sourceIds": [
+      "indiametroroute-kochi",
+      "smartjourney-city-estimates"
+    ],
+    "note": "No metro stations are seeded for this city, so metro is never offered. Kochi Metro operates at ₹10–₹60 (reported), but stations must be seeded before it can be offered."
+  },
+  "bus": {
+    "baseFareInr": 10,
+    "baseKm": 2,
+    "perKmInr": 1.5,
+    "capInr": 30,
+    "accessWalkKm": 0.4,
+    "freeFlowKmh": 18,
+    "waitMinDay": 10,
+    "waitMinNight": 20,
+    "nightPenalty": 0.5,
+    "estimated": true,
+    "confidence": "official",
+    "sourceIds": [
+      "onmanorama-kerala-fare-2022",
+      "smartjourney-city-estimates"
+    ],
+    "note": "Kerala bus minimum fare ₹10 (official, 1 May 2022); per-km step and cap are estimates."
+  },
+  "airportBus": {
+    "name": "KSRTC airport bus",
+    "perKmInr": 8,
+    "minInr": 150,
+    "maxInr": 350,
+    "freeFlowKmh": 40,
+    "waitMinDay": 15,
+    "waitMinNight": 25,
+    "nightPenalty": 0.2,
+    "defaultLastMileKm": 3,
+    "dropPoints": {},
+    "estimated": true,
+    "confidence": "estimate",
+    "sourceIds": [
+      "smartjourney-city-estimates"
+    ],
+    "note": "Airport bus fare estimate; verify locally."
+  },
+  "cab": {
+    "vehicle": "sedan",
+    "baseInr": [
+      50,
+      100
+    ],
+    "perKmInr": [
+      14,
+      22
+    ],
+    "perMinInr": [
+      1,
+      2
+    ],
+    "surge": {
+      "min": 1.0,
+      "max": 2.0,
+      "peakAndNight": 2.0,
+      "offPeak": 1.3
+    },
+    "pickupWaitMin": 5,
+    "maxPassengers": 4,
+    "estimated": true,
+    "confidence": "estimate",
+    "sourceIds": [
+      "bs-mvag-2025",
+      "morth-mvag-2025"
+    ],
+    "note": "No published aggregator rate cards. MoRTH MVAG 2025 caps surge at 2× the base fare."
+  },
+  "speeds": {
+    "walkKmh": 4.8,
+    "carFreeFlow": {
+      "baseKmh": 25,
+      "perKmKmh": 0.6,
+      "maxKmh": 45
+    },
+    "autoSpeedFactor": 0.95,
+    "autoMaxKmh": 35,
+    "autoHailWaitMin": 3,
+    "estimated": true,
+    "sourceIds": [
+      "dte-tomtom-2025"
+    ],
+    "note": "Free-flow car speed used only when road routes are unavailable."
+  },
+  "traffic": {
+    "label": "est. traffic",
+    "slots": {
+      "early_morning": {
+        "from": "05:00",
+        "to": "08:00",
+        "multiplier": 1.1
+      },
+      "morning_peak": {
+        "from": "08:00",
+        "to": "11:00",
+        "multiplier": 1.4
+      },
+      "midday": {
+        "from": "11:00",
+        "to": "17:00",
+        "multiplier": 1.16
+      },
+      "evening_peak": {
+        "from": "17:00",
+        "to": "21:00",
+        "multiplier": 1.4
+      },
+      "night": {
+        "from": "21:00",
+        "to": "23:00",
+        "multiplier": 1.2
+      },
+      "late_night": {
+        "from": "23:00",
+        "to": "05:00",
+        "multiplier": 1.0
+      }
+    },
+    "estimated": true,
+    "sourceIds": [
+      "dte-tomtom-2025"
+    ],
+    "note": "Multiplier on free-flow car time; city-level estimate, not live traffic."
+  },
+  "co2": {
+    "unit": "gCO2_per_pkm",
+    "factors": {
+      "walk": {
+        "value": 0,
+        "estimated": false,
+        "sourceIds": []
+      },
+      "bus": {
+        "value": 15,
+        "estimated": false,
+        "sourceIds": [
+          "indiaghgp-road-2015"
+        ]
+      },
+      "auto": {
+        "value": 78,
+        "estimated": false,
+        "sourceIds": [
+          "springer-lca-2019"
+        ]
+      },
+      "cab": {
+        "value": 85,
+        "estimated": false,
+        "sourceIds": [
+          "springer-lca-2019"
+        ]
+      },
+      "metro": {
+        "value": 25,
+        "estimated": true,
+        "sourceIds": [
+          "itf-oecd-india-lca"
+        ]
+      },
+      "two_wheeler": {
+        "value": 40,
+        "estimated": true,
+        "sourceIds": []
+      }
+    },
+    "note": "Metro 20–30 g/pkm and two-wheeler 35–45 g/pkm are estimates (no sourced India figure). Auto/cab are per-vehicle at typical occupancy; shared rides count per vehicle."
+  },
+  "sources": [
+    {
+      "id": "bs-mvag-2025",
+      "title": "Cab aggregators surge pricing — MoRTH guidelines",
+      "publisher": "Business Standard",
+      "url": "https://www.business-standard.com/india-news/cab-aggregators-surge-pricing-rapido-uber-ola-125070200228_1.html"
+    },
+    {
+      "id": "morth-mvag-2025",
+      "title": "Motor Vehicle Aggregator Guidelines 2025",
+      "publisher": "MoRTH",
+      "url": "https://morth.gov.in/sites/default/files/circulars_document/MV-Aggregators-Guidelines-2025%20-%20English%20and%20Hindi.pdf"
+    },
+    {
+      "id": "dte-tomtom-2025",
+      "title": "Bengaluru, Kolkata among world's slowest cities",
+      "publisher": "Down To Earth",
+      "url": "https://www.downtoearth.org.in/urbanisation/bengaluru-kolkata-among-worlds-slowest-cities-as-india-ranks-high-on-congestion-index"
+    },
+    {
+      "id": "indiaghgp-road-2015",
+      "title": "India GHG Program — Road Transport Technical Paper",
+      "publisher": "India GHG Program",
+      "url": "https://indiaghgp.org/sites/default/files/Road%20Transport%20Technical%20Paper.pdf"
+    },
+    {
+      "id": "springer-lca-2019",
+      "title": "Life cycle assessment of passenger transport modes (Mumbai)",
+      "publisher": "Clean Technologies and Environmental Policy (Springer)",
+      "url": "https://link.springer.com/doi/10.1007/s10098-018-01661-1"
+    },
+    {
+      "id": "itf-oecd-india-lca",
+      "title": "Life-cycle assessment of passenger transport in India",
+      "publisher": "ITF-OECD",
+      "url": "https://www.itf-oecd.org/sites/default/files/docs/life-cycle-assessment-passenger-transport-india.pdf"
+    },
+    {
+      "id": "smartjourney-city-estimates",
+      "title": "Fare estimates compiled from published city fare notices and news reports (approximate; verify locally)",
+      "publisher": "SmartJourney team",
+      "url": null
+    },
+    {
+      "id": "keralacm-cabinet-2022",
+      "title": "Cabinet decisions 20-04-2022 (auto and bus fare revision)",
+      "publisher": "Kerala Chief Minister's Office",
+      "url": "https://keralacm.gov.in/?p=2059"
+    },
+    {
+      "id": "onmanorama-kerala-fare-2022",
+      "title": "Rs 10, Rs 30 minimum fare for bus, auto: Cabinet gives nod for hike",
+      "publisher": "Onmanorama",
+      "url": "https://www.onmanorama.com/news/kerala/2022/04/20/rs-10-rs-30-minimum-fare-for-bus-auto-cabinet-gives-nod-for-hike.html"
+    },
+    {
+      "id": "indiametroroute-kochi",
+      "title": "Kochi Metro fare",
+      "publisher": "IndiaMetroRoute",
+      "url": "https://indiametroroute.com/kochi-metro-fare"
+    }
+  ]
+}

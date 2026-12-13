@@ -1,0 +1,1093 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "hmp_vidyanagar_airport__hmp_hubballi_airport__driving": {
+   "km": 192.364,
+   "minutes": 149.3
+  },
+  "hmp_vidyanagar_airport__hmp_hosapete_station__driving": {
+   "km": 39.139,
+   "minutes": 34.7
+  },
+  "hmp_vidyanagar_airport__hmp_hosapete_bus__driving": {
+   "km": 37.921,
+   "minutes": 33.2
+  },
+  "hmp_vidyanagar_airport__hmp_bus_stand__driving": {
+   "km": 38.344,
+   "minutes": 34.7
+  },
+  "hmp_vidyanagar_airport__hmp_virupaksha__driving": {
+   "km": 38.993,
+   "minutes": 36.4
+  },
+  "hmp_vidyanagar_airport__hmp_hampi_bazaar__driving": {
+   "km": 38.357,
+   "minutes": 34.7
+  },
+  "hmp_vidyanagar_airport__hmp_virupapur__driving": {
+   "km": 55.277,
+   "minutes": 51.4
+  },
+  "hmp_vidyanagar_airport__hmp_hemakuta__driving": {
+   "km": 38.059,
+   "minutes": 34.2
+  },
+  "hmp_vidyanagar_airport__hmp_matanga__driving": {
+   "km": 38.305,
+   "minutes": 34.6
+  },
+  "hmp_vidyanagar_airport__hmp_kodandarama__driving": {
+   "km": 38.372,
+   "minutes": 34.8
+  },
+  "hmp_vidyanagar_airport__hmp_vittala__driving": {
+   "km": 53.171,
+   "minutes": 48.8
+  },
+  "hmp_vidyanagar_airport__hmp_royal_centre__driving": {
+   "km": 35.612,
+   "minutes": 32.8
+  },
+  "hmp_vidyanagar_airport__hmp_lotus_mahal__driving": {
+   "km": 36.193,
+   "minutes": 35.6
+  },
+  "hmp_vidyanagar_airport__hmp_mango_tree__driving": {
+   "km": 34.413,
+   "minutes": 29.9
+  },
+  "hmp_vidyanagar_airport__hmp_anegundi__driving": {
+   "km": 49.278,
+   "minutes": 44.4
+  },
+  "hmp_vidyanagar_airport__hmp_kamalapur__driving": {
+   "km": 33.762,
+   "minutes": 30.3
+  },
+  "hmp_hubballi_airport__hmp_vidyanagar_airport__driving": {
+   "km": 192.69,
+   "minutes": 150.5
+  },
+  "hmp_hubballi_airport__hmp_hosapete_station__driving": {
+   "km": 157.54,
+   "minutes": 125.0
+  },
+  "hmp_hubballi_airport__hmp_hosapete_bus__driving": {
+   "km": 156.322,
+   "minutes": 123.6
+  },
+  "hmp_hubballi_airport__hmp_bus_stand__driving": {
+   "km": 167.798,
+   "minutes": 135.2
+  },
+  "hmp_hubballi_airport__hmp_virupaksha__driving": {
+   "km": 167.486,
+   "minutes": 135.8
+  },
+  "hmp_hubballi_airport__hmp_hampi_bazaar__driving": {
+   "km": 167.811,
+   "minutes": 135.2
+  },
+  "hmp_hubballi_airport__hmp_virupapur__driving": {
+   "km": 161.048,
+   "minutes": 130.6
+  },
+  "hmp_hubballi_airport__hmp_hemakuta__driving": {
+   "km": 167.513,
+   "minutes": 134.6
+  },
+  "hmp_hubballi_airport__hmp_matanga__driving": {
+   "km": 167.758,
+   "minutes": 135.1
+  },
+  "hmp_hubballi_airport__hmp_kodandarama__driving": {
+   "km": 167.825,
+   "minutes": 135.3
+  },
+  "hmp_hubballi_airport__hmp_vittala__driving": {
+   "km": 162.37,
+   "minutes": 131.3
+  },
+  "hmp_hubballi_airport__hmp_royal_centre__driving": {
+   "km": 168.07,
+   "minutes": 135.9
+  },
+  "hmp_hubballi_airport__hmp_lotus_mahal__driving": {
+   "km": 168.651,
+   "minutes": 138.7
+  },
+  "hmp_hubballi_airport__hmp_mango_tree__driving": {
+   "km": 166.872,
+   "minutes": 133.1
+  },
+  "hmp_hubballi_airport__hmp_anegundi__driving": {
+   "km": 165.381,
+   "minutes": 133.4
+  },
+  "hmp_hubballi_airport__hmp_kamalapur__driving": {
+   "km": 166.563,
+   "minutes": 133.3
+  },
+  "hmp_hosapete_station__hmp_vidyanagar_airport__driving": {
+   "km": 39.155,
+   "minutes": 34.7
+  },
+  "hmp_hosapete_station__hmp_hubballi_airport__driving": {
+   "km": 157.16,
+   "minutes": 123.5
+  },
+  "hmp_hosapete_station__hmp_hosapete_bus__driving": {
+   "km": 1.322,
+   "minutes": 2.0
+  },
+  "hmp_hosapete_station__hmp_bus_stand__driving": {
+   "km": 12.787,
+   "minutes": 13.8
+  },
+  "hmp_hosapete_station__hmp_virupaksha__driving": {
+   "km": 12.475,
+   "minutes": 14.4
+  },
+  "hmp_hosapete_station__hmp_hampi_bazaar__driving": {
+   "km": 12.8,
+   "minutes": 13.9
+  },
+  "hmp_hosapete_station__hmp_virupapur__driving": {
+   "km": 32.725,
+   "minutes": 33.2
+  },
+  "hmp_hosapete_station__hmp_hemakuta__driving": {
+   "km": 12.502,
+   "minutes": 13.3
+  },
+  "hmp_hosapete_station__hmp_matanga__driving": {
+   "km": 12.747,
+   "minutes": 13.7
+  },
+  "hmp_hosapete_station__hmp_kodandarama__driving": {
+   "km": 12.814,
+   "minutes": 13.9
+  },
+  "hmp_hosapete_station__hmp_vittala__driving": {
+   "km": 30.619,
+   "minutes": 30.6
+  },
+  "hmp_hosapete_station__hmp_royal_centre__driving": {
+   "km": 13.059,
+   "minutes": 14.6
+  },
+  "hmp_hosapete_station__hmp_lotus_mahal__driving": {
+   "km": 13.64,
+   "minutes": 17.4
+  },
+  "hmp_hosapete_station__hmp_mango_tree__driving": {
+   "km": 11.861,
+   "minutes": 11.7
+  },
+  "hmp_hosapete_station__hmp_anegundi__driving": {
+   "km": 26.725,
+   "minutes": 26.2
+  },
+  "hmp_hosapete_station__hmp_kamalapur__driving": {
+   "km": 11.552,
+   "minutes": 11.9
+  },
+  "hmp_hosapete_bus__hmp_vidyanagar_airport__driving": {
+   "km": 37.938,
+   "minutes": 33.2
+  },
+  "hmp_hosapete_bus__hmp_hubballi_airport__driving": {
+   "km": 155.943,
+   "minutes": 122.1
+  },
+  "hmp_hosapete_bus__hmp_hosapete_station__driving": {
+   "km": 1.323,
+   "minutes": 2.0
+  },
+  "hmp_hosapete_bus__hmp_bus_stand__driving": {
+   "km": 12.045,
+   "minutes": 12.7
+  },
+  "hmp_hosapete_bus__hmp_virupaksha__driving": {
+   "km": 11.733,
+   "minutes": 13.3
+  },
+  "hmp_hosapete_bus__hmp_hampi_bazaar__driving": {
+   "km": 12.058,
+   "minutes": 12.8
+  },
+  "hmp_hosapete_bus__hmp_virupapur__driving": {
+   "km": 31.983,
+   "minutes": 32.1
+  },
+  "hmp_hosapete_bus__hmp_hemakuta__driving": {
+   "km": 11.76,
+   "minutes": 12.2
+  },
+  "hmp_hosapete_bus__hmp_matanga__driving": {
+   "km": 12.005,
+   "minutes": 12.6
+  },
+  "hmp_hosapete_bus__hmp_kodandarama__driving": {
+   "km": 12.072,
+   "minutes": 12.8
+  },
+  "hmp_hosapete_bus__hmp_vittala__driving": {
+   "km": 29.877,
+   "minutes": 29.5
+  },
+  "hmp_hosapete_bus__hmp_royal_centre__driving": {
+   "km": 12.317,
+   "minutes": 13.5
+  },
+  "hmp_hosapete_bus__hmp_lotus_mahal__driving": {
+   "km": 12.898,
+   "minutes": 16.3
+  },
+  "hmp_hosapete_bus__hmp_mango_tree__driving": {
+   "km": 11.119,
+   "minutes": 10.6
+  },
+  "hmp_hosapete_bus__hmp_anegundi__driving": {
+   "km": 25.983,
+   "minutes": 25.1
+  },
+  "hmp_hosapete_bus__hmp_kamalapur__driving": {
+   "km": 10.81,
+   "minutes": 10.8
+  },
+  "hmp_bus_stand__hmp_vidyanagar_airport__driving": {
+   "km": 38.317,
+   "minutes": 34.7
+  },
+  "hmp_bus_stand__hmp_hubballi_airport__driving": {
+   "km": 167.431,
+   "minutes": 133.7
+  },
+  "hmp_bus_stand__hmp_hosapete_station__driving": {
+   "km": 12.891,
+   "minutes": 14.0
+  },
+  "hmp_bus_stand__hmp_hosapete_bus__driving": {
+   "km": 12.207,
+   "minutes": 12.9
+  },
+  "hmp_bus_stand__hmp_virupaksha__driving": {
+   "km": 1.393,
+   "minutes": 3.4
+  },
+  "hmp_bus_stand__hmp_hampi_bazaar__driving": {
+   "km": 0.013,
+   "minutes": 0.1
+  },
+  "hmp_bus_stand__hmp_virupapur__driving": {
+   "km": 24.881,
+   "minutes": 26.5
+  },
+  "hmp_bus_stand__hmp_hemakuta__driving": {
+   "km": 0.452,
+   "minutes": 1.3
+  },
+  "hmp_bus_stand__hmp_matanga__driving": {
+   "km": 0.04,
+   "minutes": 0.1
+  },
+  "hmp_bus_stand__hmp_kodandarama__driving": {
+   "km": 0.028,
+   "minutes": 0.1
+  },
+  "hmp_bus_stand__hmp_vittala__driving": {
+   "km": 22.775,
+   "minutes": 23.9
+  },
+  "hmp_bus_stand__hmp_royal_centre__driving": {
+   "km": 3.773,
+   "minutes": 6.2
+  },
+  "hmp_bus_stand__hmp_lotus_mahal__driving": {
+   "km": 3.045,
+   "minutes": 7.3
+  },
+  "hmp_bus_stand__hmp_mango_tree__driving": {
+   "km": 3.931,
+   "minutes": 4.8
+  },
+  "hmp_bus_stand__hmp_anegundi__driving": {
+   "km": 18.881,
+   "minutes": 19.5
+  },
+  "hmp_bus_stand__hmp_kamalapur__driving": {
+   "km": 4.591,
+   "minutes": 6.0
+  },
+  "hmp_virupaksha__hmp_vidyanagar_airport__driving": {
+   "km": 38.966,
+   "minutes": 36.4
+  },
+  "hmp_virupaksha__hmp_hubballi_airport__driving": {
+   "km": 167.119,
+   "minutes": 134.2
+  },
+  "hmp_virupaksha__hmp_hosapete_station__driving": {
+   "km": 12.579,
+   "minutes": 14.5
+  },
+  "hmp_virupaksha__hmp_hosapete_bus__driving": {
+   "km": 11.896,
+   "minutes": 13.5
+  },
+  "hmp_virupaksha__hmp_bus_stand__driving": {
+   "km": 1.393,
+   "minutes": 3.4
+  },
+  "hmp_virupaksha__hmp_hampi_bazaar__driving": {
+   "km": 1.406,
+   "minutes": 3.5
+  },
+  "hmp_virupaksha__hmp_virupapur__driving": {
+   "km": 25.529,
+   "minutes": 28.1
+  },
+  "hmp_virupaksha__hmp_hemakuta__driving": {
+   "km": 1.108,
+   "minutes": 2.9
+  },
+  "hmp_virupaksha__hmp_matanga__driving": {
+   "km": 1.353,
+   "minutes": 3.3
+  },
+  "hmp_virupaksha__hmp_kodandarama__driving": {
+   "km": 1.42,
+   "minutes": 3.5
+  },
+  "hmp_virupaksha__hmp_vittala__driving": {
+   "km": 23.423,
+   "minutes": 25.5
+  },
+  "hmp_virupaksha__hmp_royal_centre__driving": {
+   "km": 4.422,
+   "minutes": 7.9
+  },
+  "hmp_virupaksha__hmp_lotus_mahal__driving": {
+   "km": 3.694,
+   "minutes": 8.9
+  },
+  "hmp_virupaksha__hmp_mango_tree__driving": {
+   "km": 4.579,
+   "minutes": 6.4
+  },
+  "hmp_virupaksha__hmp_anegundi__driving": {
+   "km": 19.53,
+   "minutes": 21.1
+  },
+  "hmp_virupaksha__hmp_kamalapur__driving": {
+   "km": 5.24,
+   "minutes": 7.6
+  },
+  "hmp_hampi_bazaar__hmp_vidyanagar_airport__driving": {
+   "km": 38.33,
+   "minutes": 34.8
+  },
+  "hmp_hampi_bazaar__hmp_hubballi_airport__driving": {
+   "km": 167.444,
+   "minutes": 133.7
+  },
+  "hmp_hampi_bazaar__hmp_hosapete_station__driving": {
+   "km": 12.904,
+   "minutes": 14.0
+  },
+  "hmp_hampi_bazaar__hmp_hosapete_bus__driving": {
+   "km": 12.22,
+   "minutes": 13.0
+  },
+  "hmp_hampi_bazaar__hmp_bus_stand__driving": {
+   "km": 0.013,
+   "minutes": 0.1
+  },
+  "hmp_hampi_bazaar__hmp_virupaksha__driving": {
+   "km": 1.406,
+   "minutes": 3.4
+  },
+  "hmp_hampi_bazaar__hmp_virupapur__driving": {
+   "km": 24.894,
+   "minutes": 26.5
+  },
+  "hmp_hampi_bazaar__hmp_hemakuta__driving": {
+   "km": 0.465,
+   "minutes": 1.3
+  },
+  "hmp_hampi_bazaar__hmp_matanga__driving": {
+   "km": 0.053,
+   "minutes": 0.1
+  },
+  "hmp_hampi_bazaar__hmp_kodandarama__driving": {
+   "km": 0.015,
+   "minutes": 0.1
+  },
+  "hmp_hampi_bazaar__hmp_vittala__driving": {
+   "km": 22.788,
+   "minutes": 23.9
+  },
+  "hmp_hampi_bazaar__hmp_royal_centre__driving": {
+   "km": 3.786,
+   "minutes": 6.2
+  },
+  "hmp_hampi_bazaar__hmp_lotus_mahal__driving": {
+   "km": 3.058,
+   "minutes": 7.3
+  },
+  "hmp_hampi_bazaar__hmp_mango_tree__driving": {
+   "km": 3.944,
+   "minutes": 4.8
+  },
+  "hmp_hampi_bazaar__hmp_anegundi__driving": {
+   "km": 18.894,
+   "minutes": 19.5
+  },
+  "hmp_hampi_bazaar__hmp_kamalapur__driving": {
+   "km": 4.604,
+   "minutes": 6.0
+  },
+  "hmp_virupapur__hmp_vidyanagar_airport__driving": {
+   "km": 55.275,
+   "minutes": 51.5
+  },
+  "hmp_virupapur__hmp_hubballi_airport__driving": {
+   "km": 161.005,
+   "minutes": 129.9
+  },
+  "hmp_virupapur__hmp_hosapete_station__driving": {
+   "km": 32.915,
+   "minutes": 33.4
+  },
+  "hmp_virupapur__hmp_hosapete_bus__driving": {
+   "km": 31.697,
+   "minutes": 32.0
+  },
+  "hmp_virupapur__hmp_bus_stand__driving": {
+   "km": 24.929,
+   "minutes": 26.6
+  },
+  "hmp_virupapur__hmp_virupaksha__driving": {
+   "km": 25.577,
+   "minutes": 28.2
+  },
+  "hmp_virupapur__hmp_hampi_bazaar__driving": {
+   "km": 24.942,
+   "minutes": 26.6
+  },
+  "hmp_virupapur__hmp_hemakuta__driving": {
+   "km": 24.644,
+   "minutes": 26.0
+  },
+  "hmp_virupapur__hmp_matanga__driving": {
+   "km": 24.889,
+   "minutes": 26.5
+  },
+  "hmp_virupapur__hmp_kodandarama__driving": {
+   "km": 24.957,
+   "minutes": 26.7
+  },
+  "hmp_virupapur__hmp_vittala__driving": {
+   "km": 3.308,
+   "minutes": 5.6
+  },
+  "hmp_virupapur__hmp_royal_centre__driving": {
+   "km": 22.196,
+   "minutes": 24.7
+  },
+  "hmp_virupapur__hmp_lotus_mahal__driving": {
+   "km": 22.777,
+   "minutes": 27.4
+  },
+  "hmp_virupapur__hmp_mango_tree__driving": {
+   "km": 20.998,
+   "minutes": 21.8
+  },
+  "hmp_virupapur__hmp_anegundi__driving": {
+   "km": 6.318,
+   "minutes": 7.7
+  },
+  "hmp_virupapur__hmp_kamalapur__driving": {
+   "km": 21.549,
+   "minutes": 22.8
+  },
+  "hmp_hemakuta__hmp_vidyanagar_airport__driving": {
+   "km": 38.032,
+   "minutes": 34.2
+  },
+  "hmp_hemakuta__hmp_hubballi_airport__driving": {
+   "km": 167.146,
+   "minutes": 133.1
+  },
+  "hmp_hemakuta__hmp_hosapete_station__driving": {
+   "km": 12.606,
+   "minutes": 13.4
+  },
+  "hmp_hemakuta__hmp_hosapete_bus__driving": {
+   "km": 11.922,
+   "minutes": 12.4
+  },
+  "hmp_hemakuta__hmp_bus_stand__driving": {
+   "km": 0.452,
+   "minutes": 1.3
+  },
+  "hmp_hemakuta__hmp_virupaksha__driving": {
+   "km": 1.108,
+   "minutes": 2.8
+  },
+  "hmp_hemakuta__hmp_hampi_bazaar__driving": {
+   "km": 0.465,
+   "minutes": 1.4
+  },
+  "hmp_hemakuta__hmp_virupapur__driving": {
+   "km": 24.596,
+   "minutes": 25.9
+  },
+  "hmp_hemakuta__hmp_matanga__driving": {
+   "km": 0.412,
+   "minutes": 1.2
+  },
+  "hmp_hemakuta__hmp_kodandarama__driving": {
+   "km": 0.48,
+   "minutes": 1.4
+  },
+  "hmp_hemakuta__hmp_vittala__driving": {
+   "km": 22.49,
+   "minutes": 23.3
+  },
+  "hmp_hemakuta__hmp_royal_centre__driving": {
+   "km": 3.488,
+   "minutes": 5.7
+  },
+  "hmp_hemakuta__hmp_lotus_mahal__driving": {
+   "km": 2.76,
+   "minutes": 6.7
+  },
+  "hmp_hemakuta__hmp_mango_tree__driving": {
+   "km": 3.646,
+   "minutes": 4.2
+  },
+  "hmp_hemakuta__hmp_anegundi__driving": {
+   "km": 18.596,
+   "minutes": 18.9
+  },
+  "hmp_hemakuta__hmp_kamalapur__driving": {
+   "km": 4.306,
+   "minutes": 5.4
+  },
+  "hmp_matanga__hmp_vidyanagar_airport__driving": {
+   "km": 38.278,
+   "minutes": 34.6
+  },
+  "hmp_matanga__hmp_hubballi_airport__driving": {
+   "km": 167.391,
+   "minutes": 133.6
+  },
+  "hmp_matanga__hmp_hosapete_station__driving": {
+   "km": 12.851,
+   "minutes": 13.9
+  },
+  "hmp_matanga__hmp_hosapete_bus__driving": {
+   "km": 12.168,
+   "minutes": 12.8
+  },
+  "hmp_matanga__hmp_bus_stand__driving": {
+   "km": 0.04,
+   "minutes": 0.1
+  },
+  "hmp_matanga__hmp_virupaksha__driving": {
+   "km": 1.353,
+   "minutes": 3.3
+  },
+  "hmp_matanga__hmp_hampi_bazaar__driving": {
+   "km": 0.053,
+   "minutes": 0.1
+  },
+  "hmp_matanga__hmp_virupapur__driving": {
+   "km": 24.841,
+   "minutes": 26.4
+  },
+  "hmp_matanga__hmp_hemakuta__driving": {
+   "km": 0.412,
+   "minutes": 1.2
+  },
+  "hmp_matanga__hmp_kodandarama__driving": {
+   "km": 0.067,
+   "minutes": 0.2
+  },
+  "hmp_matanga__hmp_vittala__driving": {
+   "km": 22.735,
+   "minutes": 23.8
+  },
+  "hmp_matanga__hmp_royal_centre__driving": {
+   "km": 3.734,
+   "minutes": 6.1
+  },
+  "hmp_matanga__hmp_lotus_mahal__driving": {
+   "km": 3.006,
+   "minutes": 7.2
+  },
+  "hmp_matanga__hmp_mango_tree__driving": {
+   "km": 3.891,
+   "minutes": 4.7
+  },
+  "hmp_matanga__hmp_anegundi__driving": {
+   "km": 18.842,
+   "minutes": 19.4
+  },
+  "hmp_matanga__hmp_kamalapur__driving": {
+   "km": 4.552,
+   "minutes": 5.9
+  },
+  "hmp_kodandarama__hmp_vidyanagar_airport__driving": {
+   "km": 38.345,
+   "minutes": 34.8
+  },
+  "hmp_kodandarama__hmp_hubballi_airport__driving": {
+   "km": 167.458,
+   "minutes": 133.7
+  },
+  "hmp_kodandarama__hmp_hosapete_station__driving": {
+   "km": 12.918,
+   "minutes": 14.0
+  },
+  "hmp_kodandarama__hmp_hosapete_bus__driving": {
+   "km": 12.235,
+   "minutes": 13.0
+  },
+  "hmp_kodandarama__hmp_bus_stand__driving": {
+   "km": 0.028,
+   "minutes": 0.1
+  },
+  "hmp_kodandarama__hmp_virupaksha__driving": {
+   "km": 1.42,
+   "minutes": 3.4
+  },
+  "hmp_kodandarama__hmp_hampi_bazaar__driving": {
+   "km": 0.015,
+   "minutes": 0.1
+  },
+  "hmp_kodandarama__hmp_virupapur__driving": {
+   "km": 24.908,
+   "minutes": 26.6
+  },
+  "hmp_kodandarama__hmp_hemakuta__driving": {
+   "km": 0.48,
+   "minutes": 1.4
+  },
+  "hmp_kodandarama__hmp_matanga__driving": {
+   "km": 0.067,
+   "minutes": 0.2
+  },
+  "hmp_kodandarama__hmp_vittala__driving": {
+   "km": 22.802,
+   "minutes": 24.0
+  },
+  "hmp_kodandarama__hmp_royal_centre__driving": {
+   "km": 3.801,
+   "minutes": 6.3
+  },
+  "hmp_kodandarama__hmp_lotus_mahal__driving": {
+   "km": 3.073,
+   "minutes": 7.3
+  },
+  "hmp_kodandarama__hmp_mango_tree__driving": {
+   "km": 3.958,
+   "minutes": 4.9
+  },
+  "hmp_kodandarama__hmp_anegundi__driving": {
+   "km": 18.909,
+   "minutes": 19.6
+  },
+  "hmp_kodandarama__hmp_kamalapur__driving": {
+   "km": 4.619,
+   "minutes": 6.1
+  },
+  "hmp_vittala__hmp_vidyanagar_airport__driving": {
+   "km": 53.169,
+   "minutes": 48.9
+  },
+  "hmp_vittala__hmp_hubballi_airport__driving": {
+   "km": 162.327,
+   "minutes": 130.6
+  },
+  "hmp_vittala__hmp_hosapete_station__driving": {
+   "km": 30.76,
+   "minutes": 30.9
+  },
+  "hmp_vittala__hmp_hosapete_bus__driving": {
+   "km": 30.076,
+   "minutes": 29.8
+  },
+  "hmp_vittala__hmp_bus_stand__driving": {
+   "km": 22.823,
+   "minutes": 24.0
+  },
+  "hmp_vittala__hmp_virupaksha__driving": {
+   "km": 23.471,
+   "minutes": 25.6
+  },
+  "hmp_vittala__hmp_hampi_bazaar__driving": {
+   "km": 22.836,
+   "minutes": 24.0
+  },
+  "hmp_vittala__hmp_virupapur__driving": {
+   "km": 3.308,
+   "minutes": 5.6
+  },
+  "hmp_vittala__hmp_hemakuta__driving": {
+   "km": 22.538,
+   "minutes": 23.4
+  },
+  "hmp_vittala__hmp_matanga__driving": {
+   "km": 22.783,
+   "minutes": 23.9
+  },
+  "hmp_vittala__hmp_kodandarama__driving": {
+   "km": 22.851,
+   "minutes": 24.0
+  },
+  "hmp_vittala__hmp_royal_centre__driving": {
+   "km": 20.09,
+   "minutes": 22.0
+  },
+  "hmp_vittala__hmp_lotus_mahal__driving": {
+   "km": 20.672,
+   "minutes": 24.8
+  },
+  "hmp_vittala__hmp_mango_tree__driving": {
+   "km": 18.892,
+   "minutes": 19.2
+  },
+  "hmp_vittala__hmp_anegundi__driving": {
+   "km": 4.212,
+   "minutes": 5.0
+  },
+  "hmp_vittala__hmp_kamalapur__driving": {
+   "km": 19.443,
+   "minutes": 20.1
+  },
+  "hmp_royal_centre__hmp_vidyanagar_airport__driving": {
+   "km": 35.585,
+   "minutes": 32.9
+  },
+  "hmp_royal_centre__hmp_hubballi_airport__driving": {
+   "km": 167.716,
+   "minutes": 134.6
+  },
+  "hmp_royal_centre__hmp_hosapete_station__driving": {
+   "km": 13.176,
+   "minutes": 14.9
+  },
+  "hmp_royal_centre__hmp_hosapete_bus__driving": {
+   "km": 12.492,
+   "minutes": 13.8
+  },
+  "hmp_royal_centre__hmp_bus_stand__driving": {
+   "km": 3.773,
+   "minutes": 6.2
+  },
+  "hmp_royal_centre__hmp_virupaksha__driving": {
+   "km": 4.422,
+   "minutes": 7.8
+  },
+  "hmp_royal_centre__hmp_hampi_bazaar__driving": {
+   "km": 3.786,
+   "minutes": 6.2
+  },
+  "hmp_royal_centre__hmp_virupapur__driving": {
+   "km": 22.148,
+   "minutes": 24.6
+  },
+  "hmp_royal_centre__hmp_hemakuta__driving": {
+   "km": 3.488,
+   "minutes": 5.6
+  },
+  "hmp_royal_centre__hmp_matanga__driving": {
+   "km": 3.734,
+   "minutes": 6.1
+  },
+  "hmp_royal_centre__hmp_kodandarama__driving": {
+   "km": 3.801,
+   "minutes": 6.2
+  },
+  "hmp_royal_centre__hmp_vittala__driving": {
+   "km": 20.042,
+   "minutes": 22.0
+  },
+  "hmp_royal_centre__hmp_lotus_mahal__driving": {
+   "km": 0.581,
+   "minutes": 2.8
+  },
+  "hmp_royal_centre__hmp_mango_tree__driving": {
+   "km": 1.198,
+   "minutes": 2.9
+  },
+  "hmp_royal_centre__hmp_anegundi__driving": {
+   "km": 16.149,
+   "minutes": 17.6
+  },
+  "hmp_royal_centre__hmp_kamalapur__driving": {
+   "km": 1.859,
+   "minutes": 4.1
+  },
+  "hmp_lotus_mahal__hmp_vidyanagar_airport__driving": {
+   "km": 36.166,
+   "minutes": 35.6
+  },
+  "hmp_lotus_mahal__hmp_hubballi_airport__driving": {
+   "km": 168.297,
+   "minutes": 137.4
+  },
+  "hmp_lotus_mahal__hmp_hosapete_station__driving": {
+   "km": 13.757,
+   "minutes": 17.6
+  },
+  "hmp_lotus_mahal__hmp_hosapete_bus__driving": {
+   "km": 13.073,
+   "minutes": 16.6
+  },
+  "hmp_lotus_mahal__hmp_bus_stand__driving": {
+   "km": 3.045,
+   "minutes": 7.2
+  },
+  "hmp_lotus_mahal__hmp_virupaksha__driving": {
+   "km": 3.694,
+   "minutes": 8.9
+  },
+  "hmp_lotus_mahal__hmp_hampi_bazaar__driving": {
+   "km": 3.058,
+   "minutes": 7.3
+  },
+  "hmp_lotus_mahal__hmp_virupapur__driving": {
+   "km": 22.729,
+   "minutes": 27.4
+  },
+  "hmp_lotus_mahal__hmp_hemakuta__driving": {
+   "km": 2.76,
+   "minutes": 6.7
+  },
+  "hmp_lotus_mahal__hmp_matanga__driving": {
+   "km": 3.006,
+   "minutes": 7.1
+  },
+  "hmp_lotus_mahal__hmp_kodandarama__driving": {
+   "km": 3.073,
+   "minutes": 7.3
+  },
+  "hmp_lotus_mahal__hmp_vittala__driving": {
+   "km": 20.623,
+   "minutes": 24.8
+  },
+  "hmp_lotus_mahal__hmp_royal_centre__driving": {
+   "km": 0.581,
+   "minutes": 2.8
+  },
+  "hmp_lotus_mahal__hmp_mango_tree__driving": {
+   "km": 1.78,
+   "minutes": 5.7
+  },
+  "hmp_lotus_mahal__hmp_anegundi__driving": {
+   "km": 16.73,
+   "minutes": 20.4
+  },
+  "hmp_lotus_mahal__hmp_kamalapur__driving": {
+   "km": 2.44,
+   "minutes": 6.9
+  },
+  "hmp_mango_tree__hmp_vidyanagar_airport__driving": {
+   "km": 34.386,
+   "minutes": 29.9
+  },
+  "hmp_mango_tree__hmp_hubballi_airport__driving": {
+   "km": 166.517,
+   "minutes": 131.7
+  },
+  "hmp_mango_tree__hmp_hosapete_station__driving": {
+   "km": 11.977,
+   "minutes": 11.9
+  },
+  "hmp_mango_tree__hmp_hosapete_bus__driving": {
+   "km": 11.294,
+   "minutes": 10.9
+  },
+  "hmp_mango_tree__hmp_bus_stand__driving": {
+   "km": 3.931,
+   "minutes": 4.8
+  },
+  "hmp_mango_tree__hmp_virupaksha__driving": {
+   "km": 4.579,
+   "minutes": 6.4
+  },
+  "hmp_mango_tree__hmp_hampi_bazaar__driving": {
+   "km": 3.944,
+   "minutes": 4.8
+  },
+  "hmp_mango_tree__hmp_virupapur__driving": {
+   "km": 20.95,
+   "minutes": 21.7
+  },
+  "hmp_mango_tree__hmp_hemakuta__driving": {
+   "km": 3.646,
+   "minutes": 4.2
+  },
+  "hmp_mango_tree__hmp_matanga__driving": {
+   "km": 3.891,
+   "minutes": 4.7
+  },
+  "hmp_mango_tree__hmp_kodandarama__driving": {
+   "km": 3.958,
+   "minutes": 4.8
+  },
+  "hmp_mango_tree__hmp_vittala__driving": {
+   "km": 18.844,
+   "minutes": 19.1
+  },
+  "hmp_mango_tree__hmp_royal_centre__driving": {
+   "km": 1.198,
+   "minutes": 2.9
+  },
+  "hmp_mango_tree__hmp_lotus_mahal__driving": {
+   "km": 1.78,
+   "minutes": 5.6
+  },
+  "hmp_mango_tree__hmp_anegundi__driving": {
+   "km": 14.95,
+   "minutes": 14.7
+  },
+  "hmp_mango_tree__hmp_kamalapur__driving": {
+   "km": 0.66,
+   "minutes": 1.2
+  },
+  "hmp_anegundi__hmp_vidyanagar_airport__driving": {
+   "km": 49.275,
+   "minutes": 44.5
+  },
+  "hmp_anegundi__hmp_hubballi_airport__driving": {
+   "km": 165.338,
+   "minutes": 132.7
+  },
+  "hmp_anegundi__hmp_hosapete_station__driving": {
+   "km": 26.866,
+   "minutes": 26.5
+  },
+  "hmp_anegundi__hmp_hosapete_bus__driving": {
+   "km": 26.183,
+   "minutes": 25.5
+  },
+  "hmp_anegundi__hmp_bus_stand__driving": {
+   "km": 18.929,
+   "minutes": 19.6
+  },
+  "hmp_anegundi__hmp_virupaksha__driving": {
+   "km": 19.578,
+   "minutes": 21.3
+  },
+  "hmp_anegundi__hmp_hampi_bazaar__driving": {
+   "km": 18.942,
+   "minutes": 19.6
+  },
+  "hmp_anegundi__hmp_virupapur__driving": {
+   "km": 6.318,
+   "minutes": 7.7
+  },
+  "hmp_anegundi__hmp_hemakuta__driving": {
+   "km": 18.644,
+   "minutes": 19.1
+  },
+  "hmp_anegundi__hmp_matanga__driving": {
+   "km": 18.89,
+   "minutes": 19.5
+  },
+  "hmp_anegundi__hmp_kodandarama__driving": {
+   "km": 18.957,
+   "minutes": 19.7
+  },
+  "hmp_anegundi__hmp_vittala__driving": {
+   "km": 4.212,
+   "minutes": 5.1
+  },
+  "hmp_anegundi__hmp_royal_centre__driving": {
+   "km": 16.197,
+   "minutes": 17.7
+  },
+  "hmp_anegundi__hmp_lotus_mahal__driving": {
+   "km": 16.778,
+   "minutes": 20.5
+  },
+  "hmp_anegundi__hmp_mango_tree__driving": {
+   "km": 14.998,
+   "minutes": 14.8
+  },
+  "hmp_anegundi__hmp_kamalapur__driving": {
+   "km": 15.549,
+   "minutes": 15.8
+  },
+  "hmp_kamalapur__hmp_vidyanagar_airport__driving": {
+   "km": 33.912,
+   "minutes": 30.1
+  },
+  "hmp_kamalapur__hmp_hubballi_airport__driving": {
+   "km": 166.196,
+   "minutes": 131.8
+  },
+  "hmp_kamalapur__hmp_hosapete_station__driving": {
+   "km": 11.656,
+   "minutes": 12.1
+  },
+  "hmp_kamalapur__hmp_hosapete_bus__driving": {
+   "km": 10.973,
+   "minutes": 11.0
+  },
+  "hmp_kamalapur__hmp_bus_stand__driving": {
+   "km": 4.579,
+   "minutes": 6.0
+  },
+  "hmp_kamalapur__hmp_virupaksha__driving": {
+   "km": 5.228,
+   "minutes": 7.6
+  },
+  "hmp_kamalapur__hmp_hampi_bazaar__driving": {
+   "km": 4.592,
+   "minutes": 6.0
+  },
+  "hmp_kamalapur__hmp_virupapur__driving": {
+   "km": 21.512,
+   "minutes": 22.7
+  },
+  "hmp_kamalapur__hmp_hemakuta__driving": {
+   "km": 4.294,
+   "minutes": 5.4
+  },
+  "hmp_kamalapur__hmp_matanga__driving": {
+   "km": 4.539,
+   "minutes": 5.9
+  },
+  "hmp_kamalapur__hmp_kodandarama__driving": {
+   "km": 4.607,
+   "minutes": 6.0
+  },
+  "hmp_kamalapur__hmp_vittala__driving": {
+   "km": 19.406,
+   "minutes": 20.1
+  },
+  "hmp_kamalapur__hmp_royal_centre__driving": {
+   "km": 1.846,
+   "minutes": 4.0
+  },
+  "hmp_kamalapur__hmp_lotus_mahal__driving": {
+   "km": 2.428,
+   "minutes": 6.8
+  },
+  "hmp_kamalapur__hmp_mango_tree__driving": {
+   "km": 0.648,
+   "minutes": 1.2
+  },
+  "hmp_kamalapur__hmp_anegundi__driving": {
+   "km": 15.512,
+   "minutes": 15.7
+  }
+ }
+}

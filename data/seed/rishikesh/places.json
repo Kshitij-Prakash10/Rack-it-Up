@@ -1,0 +1,13 @@
+[
+  {"id": "rsk_laxman_jhula_pl", "landmarkId": "rsk_laxman_jhula", "name": "Laxman Jhula & Tera Manzil temple", "kind": "visit", "interests": ["spiritual", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 60, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "rsk_tapovan_pl1", "landmarkId": "rsk_tapovan", "name": "Hostel dorm bed, Tapovan", "kind": "stay", "interests": [], "costInr": 500, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
+  {"id": "rsk_tapovan_pl2", "landmarkId": "rsk_tapovan", "name": "Cafe lunch with river view, Tapovan", "kind": "food", "interests": ["food", "cafes"], "costInr": 350, "costEstimated": true, "durationMin": 60, "bestSlots": ["midday"]},
+  {"id": "rsk_tapovan_pl3", "landmarkId": "rsk_tapovan", "name": "Drop-in yoga class", "kind": "visit", "interests": ["spiritual"], "costInr": 300, "costEstimated": true, "durationMin": 90, "bestSlots": ["early_morning", "morning_peak"]},
+  {"id": "rsk_ram_jhula_pl", "landmarkId": "rsk_ram_jhula", "name": "Ram Jhula walk", "kind": "visit", "interests": ["spiritual"], "costInr": 0, "costEstimated": false, "durationMin": 30, "bestSlots": ["morning_peak", "evening_peak"]},
+  {"id": "rsk_parmarth_pl", "landmarkId": "rsk_parmarth", "name": "Ganga Aarti at Parmarth Niketan", "kind": "visit", "interests": ["spiritual", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 75, "bestSlots": ["evening_peak"]},
+  {"id": "rsk_beatles_pl", "landmarkId": "rsk_beatles", "name": "Beatles Ashram (Chaurasi Kutia)", "kind": "visit", "interests": ["history", "culture"], "costInr": 150, "costEstimated": true, "durationMin": 90, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "rsk_triveni_pl", "landmarkId": "rsk_triveni", "name": "Evening aarti at Triveni Ghat", "kind": "visit", "interests": ["spiritual"], "costInr": 0, "costEstimated": false, "durationMin": 60, "bestSlots": ["evening_peak"]},
+  {"id": "rsk_shivpuri_pl", "landmarkId": "rsk_shivpuri", "name": "White-water rafting, Shivpuri to Rishikesh (16 km)", "kind": "visit", "interests": ["nature"], "costInr": 600, "costEstimated": true, "durationMin": 180, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "rsk_neelkanth_pl", "landmarkId": "rsk_neelkanth", "name": "Neelkanth Mahadev Temple", "kind": "visit", "interests": ["spiritual", "nature"], "costInr": 0, "costEstimated": false, "durationMin": 120, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "rsk_janki_setu_pl", "landmarkId": "rsk_janki_setu", "name": "Janki Setu & Swarg Ashram ghats walk", "kind": "visit", "interests": ["spiritual", "nature"], "costInr": 0, "costEstimated": true, "durationMin": 60, "bestSlots": ["early_morning", "evening_peak"]}
+]

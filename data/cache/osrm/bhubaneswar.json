@@ -1,0 +1,1229 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "bbi_airport__bbi_station__driving": {
+   "km": 4.234,
+   "minutes": 7.8
+  },
+  "bbi_airport__bbi_baramunda__driving": {
+   "km": 6.224,
+   "minutes": 11.9
+  },
+  "bbi_airport__bbi_master_canteen__driving": {
+   "km": 3.827,
+   "minutes": 6.4
+  },
+  "bbi_airport__bbi_lingaraj__driving": {
+   "km": 3.888,
+   "minutes": 8.5
+  },
+  "bbi_airport__bbi_mukteswar__driving": {
+   "km": 4.744,
+   "minutes": 7.6
+  },
+  "bbi_airport__bbi_udayagiri__driving": {
+   "km": 7.071,
+   "minutes": 11.6
+  },
+  "bbi_airport__bbi_dhauli__driving": {
+   "km": 11.973,
+   "minutes": 16.9
+  },
+  "bbi_airport__bbi_nandankanan__driving": {
+   "km": 22.254,
+   "minutes": 26.5
+  },
+  "bbi_airport__bbi_museum__driving": {
+   "km": 3.61,
+   "minutes": 7.0
+  },
+  "bbi_airport__bbi_ekamra_haat__driving": {
+   "km": 5.25,
+   "minutes": 8.6
+  },
+  "bbi_airport__bbi_dalma__driving": {
+   "km": 4.691,
+   "minutes": 8.3
+  },
+  "bbi_airport__bbi_puri_jagannath__driving": {
+   "km": 59.48,
+   "minutes": 55.1
+  },
+  "bbi_airport__bbi_puri_swargadwar__driving": {
+   "km": 61.72,
+   "minutes": 56.7
+  },
+  "bbi_airport__bbi_puri_station__driving": {
+   "km": 60.242,
+   "minutes": 57.0
+  },
+  "bbi_airport__bbi_raghurajpur__driving": {
+   "km": 49.13,
+   "minutes": 49.9
+  },
+  "bbi_airport__bbi_konark__driving": {
+   "km": 63.064,
+   "minutes": 63.3
+  },
+  "bbi_airport__bbi_chandrabhaga__driving": {
+   "km": 65.997,
+   "minutes": 65.1
+  },
+  "bbi_station__bbi_airport__driving": {
+   "km": 4.253,
+   "minutes": 7.6
+  },
+  "bbi_station__bbi_baramunda__driving": {
+   "km": 7.302,
+   "minutes": 11.2
+  },
+  "bbi_station__bbi_master_canteen__driving": {
+   "km": 0.866,
+   "minutes": 1.6
+  },
+  "bbi_station__bbi_lingaraj__driving": {
+   "km": 5.019,
+   "minutes": 6.4
+  },
+  "bbi_station__bbi_mukteswar__driving": {
+   "km": 3.754,
+   "minutes": 4.5
+  },
+  "bbi_station__bbi_udayagiri__driving": {
+   "km": 8.321,
+   "minutes": 11.2
+  },
+  "bbi_station__bbi_dhauli__driving": {
+   "km": 10.982,
+   "minutes": 13.7
+  },
+  "bbi_station__bbi_nandankanan__driving": {
+   "km": 20.864,
+   "minutes": 23.4
+  },
+  "bbi_station__bbi_museum__driving": {
+   "km": 2.045,
+   "minutes": 3.1
+  },
+  "bbi_station__bbi_ekamra_haat__driving": {
+   "km": 1.635,
+   "minutes": 3.8
+  },
+  "bbi_station__bbi_dalma__driving": {
+   "km": 2.753,
+   "minutes": 4.9
+  },
+  "bbi_station__bbi_puri_jagannath__driving": {
+   "km": 58.489,
+   "minutes": 51.9
+  },
+  "bbi_station__bbi_puri_swargadwar__driving": {
+   "km": 60.73,
+   "minutes": 53.5
+  },
+  "bbi_station__bbi_puri_station__driving": {
+   "km": 59.251,
+   "minutes": 53.8
+  },
+  "bbi_station__bbi_raghurajpur__driving": {
+   "km": 48.139,
+   "minutes": 46.8
+  },
+  "bbi_station__bbi_konark__driving": {
+   "km": 62.073,
+   "minutes": 60.1
+  },
+  "bbi_station__bbi_chandrabhaga__driving": {
+   "km": 65.007,
+   "minutes": 62.0
+  },
+  "bbi_baramunda__bbi_airport__driving": {
+   "km": 5.79,
+   "minutes": 11.0
+  },
+  "bbi_baramunda__bbi_station__driving": {
+   "km": 6.89,
+   "minutes": 11.2
+  },
+  "bbi_baramunda__bbi_master_canteen__driving": {
+   "km": 6.483,
+   "minutes": 9.7
+  },
+  "bbi_baramunda__bbi_lingaraj__driving": {
+   "km": 9.798,
+   "minutes": 13.4
+  },
+  "bbi_baramunda__bbi_mukteswar__driving": {
+   "km": 8.533,
+   "minutes": 11.5
+  },
+  "bbi_baramunda__bbi_udayagiri__driving": {
+   "km": 2.2,
+   "minutes": 5.3
+  },
+  "bbi_baramunda__bbi_dhauli__driving": {
+   "km": 15.761,
+   "minutes": 20.8
+  },
+  "bbi_baramunda__bbi_nandankanan__driving": {
+   "km": 20.358,
+   "minutes": 22.7
+  },
+  "bbi_baramunda__bbi_museum__driving": {
+   "km": 6.824,
+   "minutes": 10.2
+  },
+  "bbi_baramunda__bbi_ekamra_haat__driving": {
+   "km": 8.464,
+   "minutes": 9.6
+  },
+  "bbi_baramunda__bbi_dalma__driving": {
+   "km": 7.069,
+   "minutes": 7.6
+  },
+  "bbi_baramunda__bbi_puri_jagannath__driving": {
+   "km": 63.268,
+   "minutes": 59.0
+  },
+  "bbi_baramunda__bbi_puri_swargadwar__driving": {
+   "km": 65.508,
+   "minutes": 60.6
+  },
+  "bbi_baramunda__bbi_puri_station__driving": {
+   "km": 64.03,
+   "minutes": 60.9
+  },
+  "bbi_baramunda__bbi_raghurajpur__driving": {
+   "km": 52.918,
+   "minutes": 53.8
+  },
+  "bbi_baramunda__bbi_konark__driving": {
+   "km": 66.852,
+   "minutes": 67.2
+  },
+  "bbi_baramunda__bbi_chandrabhaga__driving": {
+   "km": 69.785,
+   "minutes": 69.0
+  },
+  "bbi_master_canteen__bbi_airport__driving": {
+   "km": 4.398,
+   "minutes": 7.3
+  },
+  "bbi_master_canteen__bbi_station__driving": {
+   "km": 0.859,
+   "minutes": 1.7
+  },
+  "bbi_master_canteen__bbi_baramunda__driving": {
+   "km": 8.883,
+   "minutes": 9.8
+  },
+  "bbi_master_canteen__bbi_lingaraj__driving": {
+   "km": 5.165,
+   "minutes": 6.1
+  },
+  "bbi_master_canteen__bbi_mukteswar__driving": {
+   "km": 3.899,
+   "minutes": 4.2
+  },
+  "bbi_master_canteen__bbi_udayagiri__driving": {
+   "km": 10.367,
+   "minutes": 10.3
+  },
+  "bbi_master_canteen__bbi_dhauli__driving": {
+   "km": 11.128,
+   "minutes": 13.4
+  },
+  "bbi_master_canteen__bbi_nandankanan__driving": {
+   "km": 20.576,
+   "minutes": 21.8
+  },
+  "bbi_master_canteen__bbi_museum__driving": {
+   "km": 2.191,
+   "minutes": 2.8
+  },
+  "bbi_master_canteen__bbi_ekamra_haat__driving": {
+   "km": 1.423,
+   "minutes": 2.3
+  },
+  "bbi_master_canteen__bbi_dalma__driving": {
+   "km": 2.466,
+   "minutes": 3.3
+  },
+  "bbi_master_canteen__bbi_puri_jagannath__driving": {
+   "km": 58.634,
+   "minutes": 51.6
+  },
+  "bbi_master_canteen__bbi_puri_swargadwar__driving": {
+   "km": 60.875,
+   "minutes": 53.2
+  },
+  "bbi_master_canteen__bbi_puri_station__driving": {
+   "km": 59.397,
+   "minutes": 53.5
+  },
+  "bbi_master_canteen__bbi_raghurajpur__driving": {
+   "km": 48.285,
+   "minutes": 46.5
+  },
+  "bbi_master_canteen__bbi_konark__driving": {
+   "km": 62.219,
+   "minutes": 59.8
+  },
+  "bbi_master_canteen__bbi_chandrabhaga__driving": {
+   "km": 65.152,
+   "minutes": 61.7
+  },
+  "bbi_lingaraj__bbi_airport__driving": {
+   "km": 3.875,
+   "minutes": 8.8
+  },
+  "bbi_lingaraj__bbi_station__driving": {
+   "km": 5.062,
+   "minutes": 6.8
+  },
+  "bbi_lingaraj__bbi_baramunda__driving": {
+   "km": 10.123,
+   "minutes": 13.9
+  },
+  "bbi_lingaraj__bbi_master_canteen__driving": {
+   "km": 4.655,
+   "minutes": 5.3
+  },
+  "bbi_lingaraj__bbi_mukteswar__driving": {
+   "km": 1.535,
+   "minutes": 2.3
+  },
+  "bbi_lingaraj__bbi_udayagiri__driving": {
+   "km": 7.795,
+   "minutes": 10.5
+  },
+  "bbi_lingaraj__bbi_dhauli__driving": {
+   "km": 7.736,
+   "minutes": 10.7
+  },
+  "bbi_lingaraj__bbi_nandankanan__driving": {
+   "km": 24.5,
+   "minutes": 26.5
+  },
+  "bbi_lingaraj__bbi_museum__driving": {
+   "km": 3.194,
+   "minutes": 4.2
+  },
+  "bbi_lingaraj__bbi_ekamra_haat__driving": {
+   "km": 6.078,
+   "minutes": 7.6
+  },
+  "bbi_lingaraj__bbi_dalma__driving": {
+   "km": 6.923,
+   "minutes": 8.4
+  },
+  "bbi_lingaraj__bbi_puri_jagannath__driving": {
+   "km": 55.243,
+   "minutes": 48.8
+  },
+  "bbi_lingaraj__bbi_puri_swargadwar__driving": {
+   "km": 57.483,
+   "minutes": 50.5
+  },
+  "bbi_lingaraj__bbi_puri_station__driving": {
+   "km": 56.005,
+   "minutes": 50.7
+  },
+  "bbi_lingaraj__bbi_raghurajpur__driving": {
+   "km": 44.893,
+   "minutes": 43.7
+  },
+  "bbi_lingaraj__bbi_konark__driving": {
+   "km": 58.827,
+   "minutes": 57.0
+  },
+  "bbi_lingaraj__bbi_chandrabhaga__driving": {
+   "km": 61.761,
+   "minutes": 58.9
+  },
+  "bbi_mukteswar__bbi_airport__driving": {
+   "km": 4.414,
+   "minutes": 7.4
+  },
+  "bbi_mukteswar__bbi_station__driving": {
+   "km": 3.527,
+   "minutes": 4.6
+  },
+  "bbi_mukteswar__bbi_baramunda__driving": {
+   "km": 8.587,
+   "minutes": 11.7
+  },
+  "bbi_mukteswar__bbi_master_canteen__driving": {
+   "km": 3.12,
+   "minutes": 3.1
+  },
+  "bbi_mukteswar__bbi_lingaraj__driving": {
+   "km": 1.988,
+   "minutes": 2.8
+  },
+  "bbi_mukteswar__bbi_udayagiri__driving": {
+   "km": 9.607,
+   "minutes": 11.6
+  },
+  "bbi_mukteswar__bbi_dhauli__driving": {
+   "km": 7.951,
+   "minutes": 10.1
+  },
+  "bbi_mukteswar__bbi_nandankanan__driving": {
+   "km": 22.965,
+   "minutes": 24.3
+  },
+  "bbi_mukteswar__bbi_museum__driving": {
+   "km": 1.658,
+   "minutes": 2.0
+  },
+  "bbi_mukteswar__bbi_ekamra_haat__driving": {
+   "km": 4.543,
+   "minutes": 5.4
+  },
+  "bbi_mukteswar__bbi_dalma__driving": {
+   "km": 5.388,
+   "minutes": 6.2
+  },
+  "bbi_mukteswar__bbi_puri_jagannath__driving": {
+   "km": 55.458,
+   "minutes": 48.3
+  },
+  "bbi_mukteswar__bbi_puri_swargadwar__driving": {
+   "km": 57.698,
+   "minutes": 49.9
+  },
+  "bbi_mukteswar__bbi_puri_station__driving": {
+   "km": 56.22,
+   "minutes": 50.2
+  },
+  "bbi_mukteswar__bbi_raghurajpur__driving": {
+   "km": 45.108,
+   "minutes": 43.1
+  },
+  "bbi_mukteswar__bbi_konark__driving": {
+   "km": 59.042,
+   "minutes": 56.5
+  },
+  "bbi_mukteswar__bbi_chandrabhaga__driving": {
+   "km": 61.975,
+   "minutes": 58.4
+  },
+  "bbi_udayagiri__bbi_airport__driving": {
+   "km": 7.093,
+   "minutes": 11.4
+  },
+  "bbi_udayagiri__bbi_station__driving": {
+   "km": 8.193,
+   "minutes": 11.6
+  },
+  "bbi_udayagiri__bbi_baramunda__driving": {
+   "km": 2.174,
+   "minutes": 4.1
+  },
+  "bbi_udayagiri__bbi_master_canteen__driving": {
+   "km": 7.786,
+   "minutes": 10.1
+  },
+  "bbi_udayagiri__bbi_lingaraj__driving": {
+   "km": 7.833,
+   "minutes": 10.6
+  },
+  "bbi_udayagiri__bbi_mukteswar__driving": {
+   "km": 9.836,
+   "minutes": 12.0
+  },
+  "bbi_udayagiri__bbi_dhauli__driving": {
+   "km": 14.224,
+   "minutes": 19.3
+  },
+  "bbi_udayagiri__bbi_nandankanan__driving": {
+   "km": 22.976,
+   "minutes": 22.8
+  },
+  "bbi_udayagiri__bbi_museum__driving": {
+   "km": 8.127,
+   "minutes": 10.6
+  },
+  "bbi_udayagiri__bbi_ekamra_haat__driving": {
+   "km": 9.974,
+   "minutes": 9.8
+  },
+  "bbi_udayagiri__bbi_dalma__driving": {
+   "km": 8.579,
+   "minutes": 7.8
+  },
+  "bbi_udayagiri__bbi_puri_jagannath__driving": {
+   "km": 61.73,
+   "minutes": 57.5
+  },
+  "bbi_udayagiri__bbi_puri_swargadwar__driving": {
+   "km": 63.971,
+   "minutes": 59.1
+  },
+  "bbi_udayagiri__bbi_puri_station__driving": {
+   "km": 62.493,
+   "minutes": 59.4
+  },
+  "bbi_udayagiri__bbi_raghurajpur__driving": {
+   "km": 51.381,
+   "minutes": 52.3
+  },
+  "bbi_udayagiri__bbi_konark__driving": {
+   "km": 65.315,
+   "minutes": 65.7
+  },
+  "bbi_udayagiri__bbi_chandrabhaga__driving": {
+   "km": 68.248,
+   "minutes": 67.5
+  },
+  "bbi_dhauli__bbi_airport__driving": {
+   "km": 11.9,
+   "minutes": 17.2
+  },
+  "bbi_dhauli__bbi_station__driving": {
+   "km": 11.012,
+   "minutes": 14.3
+  },
+  "bbi_dhauli__bbi_baramunda__driving": {
+   "km": 16.073,
+   "minutes": 21.4
+  },
+  "bbi_dhauli__bbi_master_canteen__driving": {
+   "km": 10.606,
+   "minutes": 12.8
+  },
+  "bbi_dhauli__bbi_lingaraj__driving": {
+   "km": 7.422,
+   "minutes": 10.8
+  },
+  "bbi_dhauli__bbi_mukteswar__driving": {
+   "km": 7.486,
+   "minutes": 9.7
+  },
+  "bbi_dhauli__bbi_udayagiri__driving": {
+   "km": 14.15,
+   "minutes": 19.3
+  },
+  "bbi_dhauli__bbi_nandankanan__driving": {
+   "km": 30.45,
+   "minutes": 34.0
+  },
+  "bbi_dhauli__bbi_museum__driving": {
+   "km": 9.144,
+   "minutes": 11.7
+  },
+  "bbi_dhauli__bbi_ekamra_haat__driving": {
+   "km": 12.028,
+   "minutes": 15.1
+  },
+  "bbi_dhauli__bbi_dalma__driving": {
+   "km": 12.874,
+   "minutes": 15.9
+  },
+  "bbi_dhauli__bbi_puri_jagannath__driving": {
+   "km": 52.906,
+   "minutes": 48.9
+  },
+  "bbi_dhauli__bbi_puri_swargadwar__driving": {
+   "km": 55.146,
+   "minutes": 50.5
+  },
+  "bbi_dhauli__bbi_puri_station__driving": {
+   "km": 53.668,
+   "minutes": 50.8
+  },
+  "bbi_dhauli__bbi_raghurajpur__driving": {
+   "km": 42.556,
+   "minutes": 43.8
+  },
+  "bbi_dhauli__bbi_konark__driving": {
+   "km": 56.49,
+   "minutes": 57.1
+  },
+  "bbi_dhauli__bbi_chandrabhaga__driving": {
+   "km": 59.423,
+   "minutes": 59.0
+  },
+  "bbi_nandankanan__bbi_airport__driving": {
+   "km": 25.733,
+   "minutes": 27.7
+  },
+  "bbi_nandankanan__bbi_station__driving": {
+   "km": 24.023,
+   "minutes": 25.0
+  },
+  "bbi_nandankanan__bbi_baramunda__driving": {
+   "km": 20.646,
+   "minutes": 21.8
+  },
+  "bbi_nandankanan__bbi_master_canteen__driving": {
+   "km": 24.655,
+   "minutes": 24.1
+  },
+  "bbi_nandankanan__bbi_lingaraj__driving": {
+   "km": 27.97,
+   "minutes": 27.8
+  },
+  "bbi_nandankanan__bbi_mukteswar__driving": {
+   "km": 26.704,
+   "minutes": 25.9
+  },
+  "bbi_nandankanan__bbi_udayagiri__driving": {
+   "km": 21.792,
+   "minutes": 22.9
+  },
+  "bbi_nandankanan__bbi_dhauli__driving": {
+   "km": 33.933,
+   "minutes": 35.2
+  },
+  "bbi_nandankanan__bbi_museum__driving": {
+   "km": 24.996,
+   "minutes": 24.6
+  },
+  "bbi_nandankanan__bbi_ekamra_haat__driving": {
+   "km": 22.901,
+   "minutes": 23.6
+  },
+  "bbi_nandankanan__bbi_dalma__driving": {
+   "km": 21.715,
+   "minutes": 22.1
+  },
+  "bbi_nandankanan__bbi_puri_jagannath__driving": {
+   "km": 81.44,
+   "minutes": 73.4
+  },
+  "bbi_nandankanan__bbi_puri_swargadwar__driving": {
+   "km": 83.68,
+   "minutes": 75.0
+  },
+  "bbi_nandankanan__bbi_puri_station__driving": {
+   "km": 82.202,
+   "minutes": 75.3
+  },
+  "bbi_nandankanan__bbi_raghurajpur__driving": {
+   "km": 71.09,
+   "minutes": 68.2
+  },
+  "bbi_nandankanan__bbi_konark__driving": {
+   "km": 85.024,
+   "minutes": 81.6
+  },
+  "bbi_nandankanan__bbi_chandrabhaga__driving": {
+   "km": 87.957,
+   "minutes": 83.4
+  },
+  "bbi_museum__bbi_airport__driving": {
+   "km": 3.995,
+   "minutes": 7.6
+  },
+  "bbi_museum__bbi_station__driving": {
+   "km": 2.517,
+   "minutes": 4.1
+  },
+  "bbi_museum__bbi_baramunda__driving": {
+   "km": 7.577,
+   "minutes": 11.2
+  },
+  "bbi_museum__bbi_master_canteen__driving": {
+   "km": 2.11,
+   "minutes": 2.6
+  },
+  "bbi_museum__bbi_lingaraj__driving": {
+   "km": 3.145,
+   "minutes": 4.1
+  },
+  "bbi_museum__bbi_mukteswar__driving": {
+   "km": 1.88,
+   "minutes": 2.2
+  },
+  "bbi_museum__bbi_udayagiri__driving": {
+   "km": 8.597,
+   "minutes": 11.1
+  },
+  "bbi_museum__bbi_dhauli__driving": {
+   "km": 9.108,
+   "minutes": 11.5
+  },
+  "bbi_museum__bbi_nandankanan__driving": {
+   "km": 21.955,
+   "minutes": 23.8
+  },
+  "bbi_museum__bbi_ekamra_haat__driving": {
+   "km": 3.533,
+   "minutes": 4.9
+  },
+  "bbi_museum__bbi_dalma__driving": {
+   "km": 4.378,
+   "minutes": 5.7
+  },
+  "bbi_museum__bbi_puri_jagannath__driving": {
+   "km": 56.615,
+   "minutes": 49.7
+  },
+  "bbi_museum__bbi_puri_swargadwar__driving": {
+   "km": 58.855,
+   "minutes": 51.3
+  },
+  "bbi_museum__bbi_puri_station__driving": {
+   "km": 57.377,
+   "minutes": 51.5
+  },
+  "bbi_museum__bbi_raghurajpur__driving": {
+   "km": 46.265,
+   "minutes": 44.5
+  },
+  "bbi_museum__bbi_konark__driving": {
+   "km": 60.199,
+   "minutes": 57.9
+  },
+  "bbi_museum__bbi_chandrabhaga__driving": {
+   "km": 63.133,
+   "minutes": 59.7
+  },
+  "bbi_ekamra_haat__bbi_airport__driving": {
+   "km": 4.588,
+   "minutes": 8.8
+  },
+  "bbi_ekamra_haat__bbi_station__driving": {
+   "km": 2.14,
+   "minutes": 3.8
+  },
+  "bbi_ekamra_haat__bbi_baramunda__driving": {
+   "km": 8.469,
+   "minutes": 9.7
+  },
+  "bbi_ekamra_haat__bbi_master_canteen__driving": {
+   "km": 2.293,
+   "minutes": 3.4
+  },
+  "bbi_ekamra_haat__bbi_lingaraj__driving": {
+   "km": 6.446,
+   "minutes": 8.2
+  },
+  "bbi_ekamra_haat__bbi_mukteswar__driving": {
+   "km": 5.181,
+   "minutes": 6.3
+  },
+  "bbi_ekamra_haat__bbi_udayagiri__driving": {
+   "km": 9.953,
+   "minutes": 10.1
+  },
+  "bbi_ekamra_haat__bbi_dhauli__driving": {
+   "km": 12.409,
+   "minutes": 15.6
+  },
+  "bbi_ekamra_haat__bbi_nandankanan__driving": {
+   "km": 19.573,
+   "minutes": 20.8
+  },
+  "bbi_ekamra_haat__bbi_museum__driving": {
+   "km": 3.472,
+   "minutes": 5.0
+  },
+  "bbi_ekamra_haat__bbi_dalma__driving": {
+   "km": 1.462,
+   "minutes": 2.3
+  },
+  "bbi_ekamra_haat__bbi_puri_jagannath__driving": {
+   "km": 59.916,
+   "minutes": 53.7
+  },
+  "bbi_ekamra_haat__bbi_puri_swargadwar__driving": {
+   "km": 62.157,
+   "minutes": 55.4
+  },
+  "bbi_ekamra_haat__bbi_puri_station__driving": {
+   "km": 60.678,
+   "minutes": 55.6
+  },
+  "bbi_ekamra_haat__bbi_raghurajpur__driving": {
+   "km": 49.566,
+   "minutes": 48.6
+  },
+  "bbi_ekamra_haat__bbi_konark__driving": {
+   "km": 63.5,
+   "minutes": 61.9
+  },
+  "bbi_ekamra_haat__bbi_chandrabhaga__driving": {
+   "km": 66.434,
+   "minutes": 63.8
+  },
+  "bbi_dalma__bbi_airport__driving": {
+   "km": 4.695,
+   "minutes": 8.2
+  },
+  "bbi_dalma__bbi_station__driving": {
+   "km": 3.118,
+   "minutes": 4.3
+  },
+  "bbi_dalma__bbi_baramunda__driving": {
+   "km": 7.098,
+   "minutes": 7.8
+  },
+  "bbi_dalma__bbi_master_canteen__driving": {
+   "km": 3.271,
+   "minutes": 4.0
+  },
+  "bbi_dalma__bbi_lingaraj__driving": {
+   "km": 6.917,
+   "minutes": 8.4
+  },
+  "bbi_dalma__bbi_mukteswar__driving": {
+   "km": 5.651,
+   "minutes": 6.5
+  },
+  "bbi_dalma__bbi_udayagiri__driving": {
+   "km": 8.581,
+   "minutes": 8.3
+  },
+  "bbi_dalma__bbi_dhauli__driving": {
+   "km": 12.88,
+   "minutes": 15.8
+  },
+  "bbi_dalma__bbi_nandankanan__driving": {
+   "km": 18.201,
+   "minutes": 18.9
+  },
+  "bbi_dalma__bbi_museum__driving": {
+   "km": 3.943,
+   "minutes": 5.1
+  },
+  "bbi_dalma__bbi_ekamra_haat__driving": {
+   "km": 1.498,
+   "minutes": 2.4
+  },
+  "bbi_dalma__bbi_puri_jagannath__driving": {
+   "km": 60.386,
+   "minutes": 53.9
+  },
+  "bbi_dalma__bbi_puri_swargadwar__driving": {
+   "km": 62.627,
+   "minutes": 55.5
+  },
+  "bbi_dalma__bbi_puri_station__driving": {
+   "km": 61.149,
+   "minutes": 55.8
+  },
+  "bbi_dalma__bbi_raghurajpur__driving": {
+   "km": 50.037,
+   "minutes": 48.8
+  },
+  "bbi_dalma__bbi_konark__driving": {
+   "km": 63.971,
+   "minutes": 62.1
+  },
+  "bbi_dalma__bbi_chandrabhaga__driving": {
+   "km": 66.904,
+   "minutes": 64.0
+  },
+  "bbi_puri_jagannath__bbi_airport__driving": {
+   "km": 59.421,
+   "minutes": 48.4
+  },
+  "bbi_puri_jagannath__bbi_station__driving": {
+   "km": 58.534,
+   "minutes": 45.6
+  },
+  "bbi_puri_jagannath__bbi_baramunda__driving": {
+   "km": 63.594,
+   "minutes": 52.7
+  },
+  "bbi_puri_jagannath__bbi_master_canteen__driving": {
+   "km": 58.127,
+   "minutes": 44.1
+  },
+  "bbi_puri_jagannath__bbi_lingaraj__driving": {
+   "km": 54.943,
+   "minutes": 42.0
+  },
+  "bbi_puri_jagannath__bbi_mukteswar__driving": {
+   "km": 55.007,
+   "minutes": 41.0
+  },
+  "bbi_puri_jagannath__bbi_udayagiri__driving": {
+   "km": 61.672,
+   "minutes": 50.6
+  },
+  "bbi_puri_jagannath__bbi_dhauli__driving": {
+   "km": 52.899,
+   "minutes": 42.1
+  },
+  "bbi_puri_jagannath__bbi_nandankanan__driving": {
+   "km": 77.972,
+   "minutes": 65.3
+  },
+  "bbi_puri_jagannath__bbi_museum__driving": {
+   "km": 56.665,
+   "minutes": 43.0
+  },
+  "bbi_puri_jagannath__bbi_ekamra_haat__driving": {
+   "km": 59.55,
+   "minutes": 46.4
+  },
+  "bbi_puri_jagannath__bbi_dalma__driving": {
+   "km": 60.395,
+   "minutes": 47.2
+  },
+  "bbi_puri_jagannath__bbi_puri_swargadwar__driving": {
+   "km": 2.127,
+   "minutes": 2.5
+  },
+  "bbi_puri_jagannath__bbi_puri_station__driving": {
+   "km": 4.566,
+   "minutes": 5.2
+  },
+  "bbi_puri_jagannath__bbi_raghurajpur__driving": {
+   "km": 12.527,
+   "minutes": 12.1
+  },
+  "bbi_puri_jagannath__bbi_konark__driving": {
+   "km": 35.912,
+   "minutes": 26.6
+  },
+  "bbi_puri_jagannath__bbi_chandrabhaga__driving": {
+   "km": 33.151,
+   "minutes": 24.3
+  },
+  "bbi_puri_swargadwar__bbi_airport__driving": {
+   "km": 61.663,
+   "minutes": 50.0
+  },
+  "bbi_puri_swargadwar__bbi_station__driving": {
+   "km": 60.776,
+   "minutes": 47.1
+  },
+  "bbi_puri_swargadwar__bbi_baramunda__driving": {
+   "km": 65.836,
+   "minutes": 54.2
+  },
+  "bbi_puri_swargadwar__bbi_master_canteen__driving": {
+   "km": 60.369,
+   "minutes": 45.6
+  },
+  "bbi_puri_swargadwar__bbi_lingaraj__driving": {
+   "km": 57.185,
+   "minutes": 43.6
+  },
+  "bbi_puri_swargadwar__bbi_mukteswar__driving": {
+   "km": 57.249,
+   "minutes": 42.6
+  },
+  "bbi_puri_swargadwar__bbi_udayagiri__driving": {
+   "km": 63.914,
+   "minutes": 52.1
+  },
+  "bbi_puri_swargadwar__bbi_dhauli__driving": {
+   "km": 55.141,
+   "minutes": 43.6
+  },
+  "bbi_puri_swargadwar__bbi_nandankanan__driving": {
+   "km": 80.214,
+   "minutes": 66.8
+  },
+  "bbi_puri_swargadwar__bbi_museum__driving": {
+   "km": 58.907,
+   "minutes": 44.5
+  },
+  "bbi_puri_swargadwar__bbi_ekamra_haat__driving": {
+   "km": 61.792,
+   "minutes": 47.9
+  },
+  "bbi_puri_swargadwar__bbi_dalma__driving": {
+   "km": 62.637,
+   "minutes": 48.7
+  },
+  "bbi_puri_swargadwar__bbi_puri_jagannath__driving": {
+   "km": 2.127,
+   "minutes": 2.5
+  },
+  "bbi_puri_swargadwar__bbi_puri_station__driving": {
+   "km": 4.203,
+   "minutes": 4.1
+  },
+  "bbi_puri_swargadwar__bbi_raghurajpur__driving": {
+   "km": 14.769,
+   "minutes": 13.7
+  },
+  "bbi_puri_swargadwar__bbi_konark__driving": {
+   "km": 37.934,
+   "minutes": 27.8
+  },
+  "bbi_puri_swargadwar__bbi_chandrabhaga__driving": {
+   "km": 35.172,
+   "minutes": 25.6
+  },
+  "bbi_puri_station__bbi_airport__driving": {
+   "km": 60.213,
+   "minutes": 50.6
+  },
+  "bbi_puri_station__bbi_station__driving": {
+   "km": 59.325,
+   "minutes": 47.7
+  },
+  "bbi_puri_station__bbi_baramunda__driving": {
+   "km": 64.386,
+   "minutes": 54.8
+  },
+  "bbi_puri_station__bbi_master_canteen__driving": {
+   "km": 58.919,
+   "minutes": 46.2
+  },
+  "bbi_puri_station__bbi_lingaraj__driving": {
+   "km": 55.735,
+   "minutes": 44.2
+  },
+  "bbi_puri_station__bbi_mukteswar__driving": {
+   "km": 55.799,
+   "minutes": 43.1
+  },
+  "bbi_puri_station__bbi_udayagiri__driving": {
+   "km": 62.463,
+   "minutes": 52.7
+  },
+  "bbi_puri_station__bbi_dhauli__driving": {
+   "km": 53.691,
+   "minutes": 44.2
+  },
+  "bbi_puri_station__bbi_nandankanan__driving": {
+   "km": 78.763,
+   "minutes": 67.4
+  },
+  "bbi_puri_station__bbi_museum__driving": {
+   "km": 57.457,
+   "minutes": 45.1
+  },
+  "bbi_puri_station__bbi_ekamra_haat__driving": {
+   "km": 60.341,
+   "minutes": 48.5
+  },
+  "bbi_puri_station__bbi_dalma__driving": {
+   "km": 61.187,
+   "minutes": 49.3
+  },
+  "bbi_puri_station__bbi_puri_jagannath__driving": {
+   "km": 4.551,
+   "minutes": 5.1
+  },
+  "bbi_puri_station__bbi_puri_swargadwar__driving": {
+   "km": 4.177,
+   "minutes": 3.9
+  },
+  "bbi_puri_station__bbi_raghurajpur__driving": {
+   "km": 13.318,
+   "minutes": 14.3
+  },
+  "bbi_puri_station__bbi_konark__driving": {
+   "km": 34.554,
+   "minutes": 25.8
+  },
+  "bbi_puri_station__bbi_chandrabhaga__driving": {
+   "km": 31.793,
+   "minutes": 23.6
+  },
+  "bbi_raghurajpur__bbi_airport__driving": {
+   "km": 49.085,
+   "minutes": 43.2
+  },
+  "bbi_raghurajpur__bbi_station__driving": {
+   "km": 48.198,
+   "minutes": 40.3
+  },
+  "bbi_raghurajpur__bbi_baramunda__driving": {
+   "km": 53.258,
+   "minutes": 47.4
+  },
+  "bbi_raghurajpur__bbi_master_canteen__driving": {
+   "km": 47.791,
+   "minutes": 38.9
+  },
+  "bbi_raghurajpur__bbi_lingaraj__driving": {
+   "km": 44.607,
+   "minutes": 36.8
+  },
+  "bbi_raghurajpur__bbi_mukteswar__driving": {
+   "km": 44.671,
+   "minutes": 35.8
+  },
+  "bbi_raghurajpur__bbi_udayagiri__driving": {
+   "km": 51.336,
+   "minutes": 45.4
+  },
+  "bbi_raghurajpur__bbi_dhauli__driving": {
+   "km": 42.563,
+   "minutes": 36.8
+  },
+  "bbi_raghurajpur__bbi_nandankanan__driving": {
+   "km": 67.636,
+   "minutes": 60.0
+  },
+  "bbi_raghurajpur__bbi_museum__driving": {
+   "km": 46.329,
+   "minutes": 37.7
+  },
+  "bbi_raghurajpur__bbi_ekamra_haat__driving": {
+   "km": 49.213,
+   "minutes": 41.1
+  },
+  "bbi_raghurajpur__bbi_dalma__driving": {
+   "km": 50.059,
+   "minutes": 41.9
+  },
+  "bbi_raghurajpur__bbi_puri_jagannath__driving": {
+   "km": 10.636,
+   "minutes": 12.0
+  },
+  "bbi_raghurajpur__bbi_puri_swargadwar__driving": {
+   "km": 12.876,
+   "minutes": 13.6
+  },
+  "bbi_raghurajpur__bbi_puri_station__driving": {
+   "km": 11.398,
+   "minutes": 13.9
+  },
+  "bbi_raghurajpur__bbi_konark__driving": {
+   "km": 38.227,
+   "minutes": 31.5
+  },
+  "bbi_raghurajpur__bbi_chandrabhaga__driving": {
+   "km": 35.465,
+   "minutes": 29.3
+  },
+  "bbi_konark__bbi_airport__driving": {
+   "km": 63.897,
+   "minutes": 61.6
+  },
+  "bbi_konark__bbi_station__driving": {
+   "km": 63.01,
+   "minutes": 58.7
+  },
+  "bbi_konark__bbi_baramunda__driving": {
+   "km": 68.07,
+   "minutes": 65.8
+  },
+  "bbi_konark__bbi_master_canteen__driving": {
+   "km": 62.603,
+   "minutes": 57.2
+  },
+  "bbi_konark__bbi_lingaraj__driving": {
+   "km": 59.419,
+   "minutes": 55.2
+  },
+  "bbi_konark__bbi_mukteswar__driving": {
+   "km": 59.483,
+   "minutes": 54.1
+  },
+  "bbi_konark__bbi_udayagiri__driving": {
+   "km": 66.148,
+   "minutes": 63.7
+  },
+  "bbi_konark__bbi_dhauli__driving": {
+   "km": 57.375,
+   "minutes": 55.2
+  },
+  "bbi_konark__bbi_nandankanan__driving": {
+   "km": 82.448,
+   "minutes": 78.4
+  },
+  "bbi_konark__bbi_museum__driving": {
+   "km": 61.141,
+   "minutes": 56.1
+  },
+  "bbi_konark__bbi_ekamra_haat__driving": {
+   "km": 64.025,
+   "minutes": 59.5
+  },
+  "bbi_konark__bbi_dalma__driving": {
+   "km": 64.871,
+   "minutes": 60.3
+  },
+  "bbi_konark__bbi_puri_jagannath__driving": {
+   "km": 35.904,
+   "minutes": 26.6
+  },
+  "bbi_konark__bbi_puri_swargadwar__driving": {
+   "km": 37.922,
+   "minutes": 27.9
+  },
+  "bbi_konark__bbi_puri_station__driving": {
+   "km": 34.541,
+   "minutes": 25.6
+  },
+  "bbi_konark__bbi_raghurajpur__driving": {
+   "km": 40.825,
+   "minutes": 32.2
+  },
+  "bbi_konark__bbi_chandrabhaga__driving": {
+   "km": 2.924,
+   "minutes": 2.7
+  },
+  "bbi_chandrabhaga__bbi_airport__driving": {
+   "km": 66.82,
+   "minutes": 63.4
+  },
+  "bbi_chandrabhaga__bbi_station__driving": {
+   "km": 65.933,
+   "minutes": 60.5
+  },
+  "bbi_chandrabhaga__bbi_baramunda__driving": {
+   "km": 70.994,
+   "minutes": 67.6
+  },
+  "bbi_chandrabhaga__bbi_master_canteen__driving": {
+   "km": 65.526,
+   "minutes": 59.0
+  },
+  "bbi_chandrabhaga__bbi_lingaraj__driving": {
+   "km": 62.343,
+   "minutes": 57.0
+  },
+  "bbi_chandrabhaga__bbi_mukteswar__driving": {
+   "km": 62.407,
+   "minutes": 55.9
+  },
+  "bbi_chandrabhaga__bbi_udayagiri__driving": {
+   "km": 69.071,
+   "minutes": 65.5
+  },
+  "bbi_chandrabhaga__bbi_dhauli__driving": {
+   "km": 60.298,
+   "minutes": 57.0
+  },
+  "bbi_chandrabhaga__bbi_nandankanan__driving": {
+   "km": 85.371,
+   "minutes": 80.2
+  },
+  "bbi_chandrabhaga__bbi_museum__driving": {
+   "km": 64.065,
+   "minutes": 57.9
+  },
+  "bbi_chandrabhaga__bbi_ekamra_haat__driving": {
+   "km": 66.949,
+   "minutes": 61.3
+  },
+  "bbi_chandrabhaga__bbi_dalma__driving": {
+   "km": 67.795,
+   "minutes": 62.1
+  },
+  "bbi_chandrabhaga__bbi_puri_jagannath__driving": {
+   "km": 33.139,
+   "minutes": 24.3
+  },
+  "bbi_chandrabhaga__bbi_puri_swargadwar__driving": {
+   "km": 35.156,
+   "minutes": 25.6
+  },
+  "bbi_chandrabhaga__bbi_puri_station__driving": {
+   "km": 31.775,
+   "minutes": 23.4
+  },
+  "bbi_chandrabhaga__bbi_raghurajpur__driving": {
+   "km": 38.06,
+   "minutes": 30.0
+  },
+  "bbi_chandrabhaga__bbi_konark__driving": {
+   "km": 2.92,
+   "minutes": 2.6
+  }
+ }
+}

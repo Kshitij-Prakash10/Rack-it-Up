@@ -11,19 +11,20 @@
   "auto": {
     "baseFareInr": 50,
     "baseKm": 1.8,
-    "perKmInr": 18,
+    "perKmInr": 25,
     "night": {
-      "from": "23:00",
+      "from": "22:00",
       "to": "05:00",
       "multiplier": 1.5
     },
     "maxPassengers": 3,
-    "estimated": true,
-    "confidence": "reported",
+    "estimated": false,
+    "confidence": "official",
     "sourceIds": [
-      "smartjourney-city-estimates"
+      "dtnext-tn-auto-2026",
+      "dc-tn-auto-2026"
     ],
-    "note": "Tamil Nadu 2025 revision reported at ₹50 for 1.8 km and ₹18/km; meters often not used."
+    "note": "Tamil Nadu government auto fare order (Oct 2026): ₹50 for the first 1.8 km, then ₹25/km; 1.5× night fare 22:00–05:00. Meters are often not used in practice."
   },
   "metro": {
     "activeTable": "2025",
@@ -72,7 +73,7 @@
     "note": "CMRL slabs ₹10–₹50 (reported)."
   },
   "bus": {
-    "baseFareInr": 6,
+    "baseFareInr": 5,
     "baseKm": 2,
     "perKmInr": 1.5,
     "capInr": 30,
@@ -82,11 +83,12 @@
     "waitMinNight": 20,
     "nightPenalty": 0.5,
     "estimated": true,
-    "confidence": "estimate",
+    "confidence": "reported",
     "sourceIds": [
+      "wiki-mtc-chennai",
       "smartjourney-city-estimates"
     ],
-    "note": "City bus fare estimate; no primary source."
+    "note": "MTC ordinary minimum ₹5 (2018 revision, reported; no newer table found); per-km step and cap are estimates. Ordinary buses are free for women (not applied)."
   },
   "airportBus": {
     "name": "MTC airport bus",
@@ -278,6 +280,24 @@
       "title": "Fare estimates compiled from published city fare notices and news reports (approximate; verify locally)",
       "publisher": "SmartJourney team",
       "url": null
+    },
+    {
+      "id": "dtnext-tn-auto-2026",
+      "title": "Tamil Nadu revises auto fares after 13 years; minimum charge fixed at Rs 50",
+      "publisher": "DT Next",
+      "url": "https://www.dtnext.in/news/tamilnadu/tamil-nadu-revises-auto-fares-after-13-years-minimum-charge-fixed-at-rs-50"
+    },
+    {
+      "id": "dc-tn-auto-2026",
+      "title": "Auto fares fixed at Rs 50 minimum, Rs 25 for each additional km",
+      "publisher": "Deccan Chronicle",
+      "url": "https://www.deccanchronicle.com/amp/southern-states/tamil-nadu/auto-fares-fixed-at-rs-50-minimum-rs-25-for-each-additional-km-1999848"
+    },
+    {
+      "id": "wiki-mtc-chennai",
+      "title": "Metropolitan Transport Corporation (Chennai)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Metropolitan_Transport_Corporation_(Chennai)"
     }
   ]
 }

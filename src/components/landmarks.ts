@@ -49,7 +49,7 @@ function load(): Promise<LandmarkLite[]> {
   return inflight;
 }
 
-export function useLandmarks(): { landmarks: LandmarkLite[]; loading: boolean; offline: boolean; nameOf: (id: string) => string; byId: (id: string) => LandmarkLite | undefined } {
+export function useLandmarks(): { landmarks: LandmarkLite[]; all: LandmarkLite[]; loading: boolean; offline: boolean; nameOf: (id: string) => string; byId: (id: string) => LandmarkLite | undefined } {
   const [state, setState] = useState<{ list: LandmarkLite[]; loading: boolean; offline: boolean }>(() =>
     cache ? { list: cache, loading: false, offline: false } : { list: FALLBACK, loading: true, offline: false },
   );
@@ -67,7 +67,14 @@ export function useLandmarks(): { landmarks: LandmarkLite[]; loading: boolean; o
 
   const byId = (id: string) => state.list.find((l) => l.id === id);
   const nameOf = (id: string) => byId(id)?.name ?? prettifyId(id);
-  // Pickers (Move, Match) work in Bengaluru; names resolve for every city's plan.
+  // `landmarks`: Bengaluru (Match works there); `all`: every city (Move filters by its city picker). Names resolve for every city.
   const pickable = state.list.filter((l) => (l.city ?? "bengaluru") === "bengaluru");
-  return { landmarks: pickable, loading: state.loading, offline: state.offline, nameOf, byId };
+  return { landmarks: pickable, all: state.list, loading: state.loading, offline: state.offline, nameOf, byId };
+}
+
+/** Sensible first leg for a city: its airport (or station) to its first stay area. */
+export function defaultLeg(list: LandmarkLite[]): { from: string; to: string } | null {
+  const start = list.find((l) => l.kind === "airport") ?? list.find((l) => l.kind === "station") ?? list[0];
+  const end = list.find((l) => l.kind === "hostel_area" && l.id !== start?.id) ?? list.find((l) => l.id !== start?.id);
+  return start && end ? { from: start.id, to: end.id } : null;
 }

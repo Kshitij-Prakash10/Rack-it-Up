@@ -264,7 +264,9 @@ function pickPlace(
   sp: SlotPlan,
   ctx: { used: Set<string>; tags: Set<string>; dayTags: Set<string>; prev: PlannerLandmark | undefined; remaining: number | null; stay: PlannerLandmark | undefined },
 ): PlannerPlace | null {
-  const pool = seed.places.filter((p) => p.kind !== "stay" && !ctx.used.has(p.id));
+  // Only places that suit this time of day (or the slot next to it): no breakfast at night, no sunset at 9 am.
+  const fits = (p: PlannerPlace) => p.bestSlots.includes(sp.slot) || p.bestSlots.some((b) => NEIGHBOUR_SLOTS[sp.slot].includes(b));
+  const pool = seed.places.filter((p) => p.kind !== "stay" && !ctx.used.has(p.id) && fits(p));
   if (pool.length === 0) return null;
   const scored = pool.map((p) => {
     let s = 0;

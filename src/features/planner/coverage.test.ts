@@ -12,7 +12,8 @@ const base = async (text: string) => (await parseRequest({ text, city: null })).
 describe("coverage", () => {
   it("names unsupported cities and states but not supported cities or local places", () => {
     expect(otherCityIn("Surat")).toBe("Surat");
-    expect(otherCityIn("trip to Pune!")).toBe("Pune");
+    expect(otherCityIn("trip to Lonavala via Nagpur!")).toBe("Nagpur");
+    expect(otherCityIn("trip to Pune!")).toBeNull();
     expect(otherCityIn("Varanasi ghats")).toBeNull();
     expect(otherCityIn("Hyderabad")).toBeNull();
     expect(otherCityIn("Bengaluru")).toBeNull();
@@ -41,6 +42,14 @@ describe("coverage", () => {
     ["Charminar to Golconda Fort, 1 day, ₹1500", "hyderabad", "hyd_golconda"],
     ["2 days in Jaipur, history, ₹4000", "jaipur", null],
     ["Agra Cantt to Taj Mahal, 1 day, ₹2000", "agra", "agr_taj"],
+    ["Elephanta caves 1 day trip", "mumbai", null],
+    ["Konark Sun Temple, 1 day", "bhubaneswar", null],
+    ["Golden Temple to Wagah border, 1 day, ₹1500", "amritsar", "atq_wagah"],
+    ["2 days in Udaipur, culture, ₹5000", "udaipur", null],
+    ["Fort Kochi to Mattancherry, 1 day, history", "kochi", "cok_mattancherry"],
+    ["Mehrangarh Fort to Jaswant Thada, 1 day", "jodhpur", "jdh_jaswant_thada"],
+    ["2 days in Hampi, history, ₹3000", "hampi", null],
+    ["Shimla 2 days nature ₹4000", "shimla", null],
   ])("finds the city from the text: %s", async (text, city, mustVisit) => {
     const c = await base(text);
     expect(c.city).toBe(city);

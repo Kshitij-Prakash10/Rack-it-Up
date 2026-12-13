@@ -1,8 +1,9 @@
-import { Preference, SafetyPref } from "@/lib/schemas";
+import { City, Preference, SafetyPref } from "@/lib/schemas";
 import { isHHMM } from "../format";
 
 /** Initial Move state, read from the Plan "Compare" link (from, to, at, party, pref, safety). */
 export interface MoveInitial {
+  city: City;
   from: string;
   to: string;
   at: string;
@@ -12,6 +13,7 @@ export interface MoveInitial {
 }
 
 export const MOVE_DEFAULTS: MoveInitial = {
+  city: "bengaluru",
   from: "blr_airport",
   to: "indiranagar",
   at: "22:00",
@@ -23,11 +25,13 @@ export const MOVE_DEFAULTS: MoveInitial = {
 const ID = /^[a-z0-9_-]{1,64}$/;
 
 /** Parse Move query params. Any missing or bad value falls back to its default. */
-export function parseMoveParams(p: Partial<Record<"from" | "to" | "at" | "party" | "pref" | "safety", string | undefined>>): MoveInitial {
+export function parseMoveParams(p: Partial<Record<"city" | "from" | "to" | "at" | "party" | "pref" | "safety", string | undefined>>): MoveInitial {
   const party = p.party !== undefined && /^\d{1,2}$/.test(p.party) ? Number(p.party) : NaN;
   const pref = Preference.safeParse(p.pref);
   const safety = SafetyPref.safeParse(p.safety);
+  const city = City.safeParse(p.city);
   return {
+    city: city.success ? city.data : MOVE_DEFAULTS.city,
     from: p.from && ID.test(p.from) ? p.from : MOVE_DEFAULTS.from,
     to: p.to && ID.test(p.to) ? p.to : MOVE_DEFAULTS.to,
     at: isHHMM(p.at) ? p.at : MOVE_DEFAULTS.at,

@@ -1,0 +1,733 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "shm_airport__shm_station__driving": {
+   "km": 18.607,
+   "minutes": 21.4
+  },
+  "shm_airport__shm_isbt__driving": {
+   "km": 18.262,
+   "minutes": 21.7
+  },
+  "shm_airport__shm_old_bus_stand__driving": {
+   "km": 19.639,
+   "minutes": 22.2
+  },
+  "shm_airport__shm_ridge__driving": {
+   "km": 28.249,
+   "minutes": 36.4
+  },
+  "shm_airport__shm_mall__driving": {
+   "km": 18.78,
+   "minutes": 21.3
+  },
+  "shm_airport__shm_christ_church__driving": {
+   "km": 28.216,
+   "minutes": 35.8
+  },
+  "shm_airport__shm_jakhoo__driving": {
+   "km": 26.362,
+   "minutes": 34.7
+  },
+  "shm_airport__shm_viceregal__driving": {
+   "km": 17.466,
+   "minutes": 22.2
+  },
+  "shm_airport__shm_museum__driving": {
+   "km": 17.232,
+   "minutes": 21.5
+  },
+  "shm_airport__shm_lakkar__driving": {
+   "km": 27.986,
+   "minutes": 35.3
+  },
+  "shm_airport__shm_lower_bazaar__driving": {
+   "km": 20.068,
+   "minutes": 23.8
+  },
+  "shm_airport__shm_summer_hill__driving": {
+   "km": 17.114,
+   "minutes": 21.5
+  },
+  "shm_airport__shm_kufri__driving": {
+   "km": 32.852,
+   "minutes": 33.2
+  },
+  "shm_station__shm_airport__driving": {
+   "km": 18.542,
+   "minutes": 21.8
+  },
+  "shm_station__shm_isbt__driving": {
+   "km": 3.514,
+   "minutes": 4.8
+  },
+  "shm_station__shm_old_bus_stand__driving": {
+   "km": 1.514,
+   "minutes": 2.3
+  },
+  "shm_station__shm_ridge__driving": {
+   "km": 10.124,
+   "minutes": 16.4
+  },
+  "shm_station__shm_mall__driving": {
+   "km": 0.655,
+   "minutes": 1.4
+  },
+  "shm_station__shm_christ_church__driving": {
+   "km": 10.091,
+   "minutes": 15.9
+  },
+  "shm_station__shm_jakhoo__driving": {
+   "km": 8.237,
+   "minutes": 14.8
+  },
+  "shm_station__shm_viceregal__driving": {
+   "km": 4.049,
+   "minutes": 7.1
+  },
+  "shm_station__shm_museum__driving": {
+   "km": 3.815,
+   "minutes": 6.4
+  },
+  "shm_station__shm_lakkar__driving": {
+   "km": 9.861,
+   "minutes": 15.3
+  },
+  "shm_station__shm_lower_bazaar__driving": {
+   "km": 1.943,
+   "minutes": 3.9
+  },
+  "shm_station__shm_summer_hill__driving": {
+   "km": 3.965,
+   "minutes": 6.5
+  },
+  "shm_station__shm_kufri__driving": {
+   "km": 14.727,
+   "minutes": 13.2
+  },
+  "shm_isbt__shm_airport__driving": {
+   "km": 18.262,
+   "minutes": 21.8
+  },
+  "shm_isbt__shm_station__driving": {
+   "km": 3.58,
+   "minutes": 4.4
+  },
+  "shm_isbt__shm_old_bus_stand__driving": {
+   "km": 4.611,
+   "minutes": 5.2
+  },
+  "shm_isbt__shm_ridge__driving": {
+   "km": 13.222,
+   "minutes": 19.4
+  },
+  "shm_isbt__shm_mall__driving": {
+   "km": 3.753,
+   "minutes": 4.3
+  },
+  "shm_isbt__shm_christ_church__driving": {
+   "km": 13.188,
+   "minutes": 18.8
+  },
+  "shm_isbt__shm_jakhoo__driving": {
+   "km": 11.334,
+   "minutes": 17.7
+  },
+  "shm_isbt__shm_viceregal__driving": {
+   "km": 3.77,
+   "minutes": 7.0
+  },
+  "shm_isbt__shm_museum__driving": {
+   "km": 3.535,
+   "minutes": 6.3
+  },
+  "shm_isbt__shm_lakkar__driving": {
+   "km": 12.959,
+   "minutes": 18.3
+  },
+  "shm_isbt__shm_lower_bazaar__driving": {
+   "km": 5.041,
+   "minutes": 6.8
+  },
+  "shm_isbt__shm_summer_hill__driving": {
+   "km": 3.685,
+   "minutes": 6.5
+  },
+  "shm_isbt__shm_kufri__driving": {
+   "km": 17.825,
+   "minutes": 16.2
+  },
+  "shm_old_bus_stand__shm_airport__driving": {
+   "km": 19.639,
+   "minutes": 22.3
+  },
+  "shm_old_bus_stand__shm_station__driving": {
+   "km": 1.108,
+   "minutes": 1.3
+  },
+  "shm_old_bus_stand__shm_isbt__driving": {
+   "km": 4.611,
+   "minutes": 5.3
+  },
+  "shm_old_bus_stand__shm_ridge__driving": {
+   "km": 9.92,
+   "minutes": 15.6
+  },
+  "shm_old_bus_stand__shm_mall__driving": {
+   "km": 0.904,
+   "minutes": 1.1
+  },
+  "shm_old_bus_stand__shm_christ_church__driving": {
+   "km": 9.887,
+   "minutes": 15.1
+  },
+  "shm_old_bus_stand__shm_jakhoo__driving": {
+   "km": 8.033,
+   "minutes": 14.0
+  },
+  "shm_old_bus_stand__shm_viceregal__driving": {
+   "km": 5.146,
+   "minutes": 7.5
+  },
+  "shm_old_bus_stand__shm_museum__driving": {
+   "km": 4.912,
+   "minutes": 6.8
+  },
+  "shm_old_bus_stand__shm_lakkar__driving": {
+   "km": 9.657,
+   "minutes": 14.5
+  },
+  "shm_old_bus_stand__shm_lower_bazaar__driving": {
+   "km": 0.795,
+   "minutes": 1.9
+  },
+  "shm_old_bus_stand__shm_summer_hill__driving": {
+   "km": 5.062,
+   "minutes": 7.0
+  },
+  "shm_old_bus_stand__shm_kufri__driving": {
+   "km": 14.524,
+   "minutes": 12.5
+  },
+  "shm_ridge__shm_airport__driving": {
+   "km": 28.249,
+   "minutes": 36.5
+  },
+  "shm_ridge__shm_station__driving": {
+   "km": 9.718,
+   "minutes": 15.5
+  },
+  "shm_ridge__shm_isbt__driving": {
+   "km": 13.222,
+   "minutes": 19.5
+  },
+  "shm_ridge__shm_old_bus_stand__driving": {
+   "km": 9.92,
+   "minutes": 15.8
+  },
+  "shm_ridge__shm_mall__driving": {
+   "km": 9.515,
+   "minutes": 15.4
+  },
+  "shm_ridge__shm_christ_church__driving": {
+   "km": 0.189,
+   "minutes": 0.6
+  },
+  "shm_ridge__shm_jakhoo__driving": {
+   "km": 2.116,
+   "minutes": 6.7
+  },
+  "shm_ridge__shm_viceregal__driving": {
+   "km": 13.756,
+   "minutes": 21.7
+  },
+  "shm_ridge__shm_museum__driving": {
+   "km": 13.522,
+   "minutes": 21.1
+  },
+  "shm_ridge__shm_lakkar__driving": {
+   "km": 0.263,
+   "minutes": 1.1
+  },
+  "shm_ridge__shm_lower_bazaar__driving": {
+   "km": 10.35,
+   "minutes": 17.4
+  },
+  "shm_ridge__shm_summer_hill__driving": {
+   "km": 13.672,
+   "minutes": 21.2
+  },
+  "shm_ridge__shm_kufri__driving": {
+   "km": 14.323,
+   "minutes": 18.2
+  },
+  "shm_mall__shm_airport__driving": {
+   "km": 18.78,
+   "minutes": 21.4
+  },
+  "shm_mall__shm_station__driving": {
+   "km": 0.249,
+   "minutes": 0.4
+  },
+  "shm_mall__shm_isbt__driving": {
+   "km": 3.753,
+   "minutes": 4.4
+  },
+  "shm_mall__shm_old_bus_stand__driving": {
+   "km": 0.904,
+   "minutes": 1.1
+  },
+  "shm_mall__shm_ridge__driving": {
+   "km": 9.515,
+   "minutes": 15.3
+  },
+  "shm_mall__shm_christ_church__driving": {
+   "km": 9.482,
+   "minutes": 14.8
+  },
+  "shm_mall__shm_jakhoo__driving": {
+   "km": 7.628,
+   "minutes": 13.6
+  },
+  "shm_mall__shm_viceregal__driving": {
+   "km": 4.287,
+   "minutes": 6.6
+  },
+  "shm_mall__shm_museum__driving": {
+   "km": 4.053,
+   "minutes": 5.9
+  },
+  "shm_mall__shm_lakkar__driving": {
+   "km": 9.252,
+   "minutes": 14.2
+  },
+  "shm_mall__shm_lower_bazaar__driving": {
+   "km": 1.334,
+   "minutes": 2.7
+  },
+  "shm_mall__shm_summer_hill__driving": {
+   "km": 4.203,
+   "minutes": 6.1
+  },
+  "shm_mall__shm_kufri__driving": {
+   "km": 14.118,
+   "minutes": 12.1
+  },
+  "shm_christ_church__shm_airport__driving": {
+   "km": 28.216,
+   "minutes": 35.9
+  },
+  "shm_christ_church__shm_station__driving": {
+   "km": 9.685,
+   "minutes": 15.0
+  },
+  "shm_christ_church__shm_isbt__driving": {
+   "km": 13.188,
+   "minutes": 19.0
+  },
+  "shm_christ_church__shm_old_bus_stand__driving": {
+   "km": 9.887,
+   "minutes": 15.2
+  },
+  "shm_christ_church__shm_ridge__driving": {
+   "km": 0.189,
+   "minutes": 0.6
+  },
+  "shm_christ_church__shm_mall__driving": {
+   "km": 9.482,
+   "minutes": 14.8
+  },
+  "shm_christ_church__shm_jakhoo__driving": {
+   "km": 2.082,
+   "minutes": 6.2
+  },
+  "shm_christ_church__shm_viceregal__driving": {
+   "km": 13.723,
+   "minutes": 21.2
+  },
+  "shm_christ_church__shm_museum__driving": {
+   "km": 13.489,
+   "minutes": 20.5
+  },
+  "shm_christ_church__shm_lakkar__driving": {
+   "km": 0.23,
+   "minutes": 0.6
+  },
+  "shm_christ_church__shm_lower_bazaar__driving": {
+   "km": 10.316,
+   "minutes": 16.8
+  },
+  "shm_christ_church__shm_summer_hill__driving": {
+   "km": 13.639,
+   "minutes": 20.7
+  },
+  "shm_christ_church__shm_kufri__driving": {
+   "km": 14.29,
+   "minutes": 17.6
+  },
+  "shm_jakhoo__shm_airport__driving": {
+   "km": 26.362,
+   "minutes": 34.9
+  },
+  "shm_jakhoo__shm_station__driving": {
+   "km": 7.831,
+   "minutes": 13.9
+  },
+  "shm_jakhoo__shm_isbt__driving": {
+   "km": 11.334,
+   "minutes": 17.9
+  },
+  "shm_jakhoo__shm_old_bus_stand__driving": {
+   "km": 8.033,
+   "minutes": 14.1
+  },
+  "shm_jakhoo__shm_ridge__driving": {
+   "km": 2.116,
+   "minutes": 6.6
+  },
+  "shm_jakhoo__shm_mall__driving": {
+   "km": 7.628,
+   "minutes": 13.7
+  },
+  "shm_jakhoo__shm_christ_church__driving": {
+   "km": 2.082,
+   "minutes": 6.0
+  },
+  "shm_jakhoo__shm_viceregal__driving": {
+   "km": 11.869,
+   "minutes": 20.1
+  },
+  "shm_jakhoo__shm_museum__driving": {
+   "km": 11.635,
+   "minutes": 19.4
+  },
+  "shm_jakhoo__shm_lakkar__driving": {
+   "km": 1.853,
+   "minutes": 5.5
+  },
+  "shm_jakhoo__shm_lower_bazaar__driving": {
+   "km": 8.463,
+   "minutes": 15.7
+  },
+  "shm_jakhoo__shm_summer_hill__driving": {
+   "km": 11.785,
+   "minutes": 19.6
+  },
+  "shm_jakhoo__shm_kufri__driving": {
+   "km": 12.436,
+   "minutes": 16.5
+  },
+  "shm_viceregal__shm_airport__driving": {
+   "km": 17.466,
+   "minutes": 22.2
+  },
+  "shm_viceregal__shm_station__driving": {
+   "km": 4.115,
+   "minutes": 6.7
+  },
+  "shm_viceregal__shm_isbt__driving": {
+   "km": 3.77,
+   "minutes": 7.0
+  },
+  "shm_viceregal__shm_old_bus_stand__driving": {
+   "km": 5.146,
+   "minutes": 7.5
+  },
+  "shm_viceregal__shm_ridge__driving": {
+   "km": 13.756,
+   "minutes": 21.7
+  },
+  "shm_viceregal__shm_mall__driving": {
+   "km": 4.287,
+   "minutes": 6.6
+  },
+  "shm_viceregal__shm_christ_church__driving": {
+   "km": 13.723,
+   "minutes": 21.1
+  },
+  "shm_viceregal__shm_jakhoo__driving": {
+   "km": 11.869,
+   "minutes": 20.0
+  },
+  "shm_viceregal__shm_museum__driving": {
+   "km": 0.935,
+   "minutes": 2.3
+  },
+  "shm_viceregal__shm_lakkar__driving": {
+   "km": 13.493,
+   "minutes": 20.6
+  },
+  "shm_viceregal__shm_lower_bazaar__driving": {
+   "km": 5.576,
+   "minutes": 9.1
+  },
+  "shm_viceregal__shm_summer_hill__driving": {
+   "km": 1.846,
+   "minutes": 4.6
+  },
+  "shm_viceregal__shm_kufri__driving": {
+   "km": 18.36,
+   "minutes": 18.5
+  },
+  "shm_museum__shm_airport__driving": {
+   "km": 17.232,
+   "minutes": 21.5
+  },
+  "shm_museum__shm_station__driving": {
+   "km": 3.881,
+   "minutes": 6.0
+  },
+  "shm_museum__shm_isbt__driving": {
+   "km": 3.535,
+   "minutes": 6.3
+  },
+  "shm_museum__shm_old_bus_stand__driving": {
+   "km": 4.912,
+   "minutes": 6.9
+  },
+  "shm_museum__shm_ridge__driving": {
+   "km": 13.522,
+   "minutes": 21.0
+  },
+  "shm_museum__shm_mall__driving": {
+   "km": 4.053,
+   "minutes": 6.0
+  },
+  "shm_museum__shm_christ_church__driving": {
+   "km": 13.489,
+   "minutes": 20.5
+  },
+  "shm_museum__shm_jakhoo__driving": {
+   "km": 11.635,
+   "minutes": 19.4
+  },
+  "shm_museum__shm_viceregal__driving": {
+   "km": 0.935,
+   "minutes": 2.2
+  },
+  "shm_museum__shm_lakkar__driving": {
+   "km": 13.259,
+   "minutes": 19.9
+  },
+  "shm_museum__shm_lower_bazaar__driving": {
+   "km": 5.341,
+   "minutes": 8.5
+  },
+  "shm_museum__shm_summer_hill__driving": {
+   "km": 1.593,
+   "minutes": 3.9
+  },
+  "shm_museum__shm_kufri__driving": {
+   "km": 18.125,
+   "minutes": 17.8
+  },
+  "shm_lakkar__shm_airport__driving": {
+   "km": 27.986,
+   "minutes": 35.4
+  },
+  "shm_lakkar__shm_station__driving": {
+   "km": 9.455,
+   "minutes": 14.4
+  },
+  "shm_lakkar__shm_isbt__driving": {
+   "km": 12.959,
+   "minutes": 18.4
+  },
+  "shm_lakkar__shm_old_bus_stand__driving": {
+   "km": 9.657,
+   "minutes": 14.7
+  },
+  "shm_lakkar__shm_ridge__driving": {
+   "km": 0.263,
+   "minutes": 1.1
+  },
+  "shm_lakkar__shm_mall__driving": {
+   "km": 9.252,
+   "minutes": 14.2
+  },
+  "shm_lakkar__shm_christ_church__driving": {
+   "km": 0.23,
+   "minutes": 0.6
+  },
+  "shm_lakkar__shm_jakhoo__driving": {
+   "km": 1.853,
+   "minutes": 5.6
+  },
+  "shm_lakkar__shm_viceregal__driving": {
+   "km": 13.493,
+   "minutes": 20.6
+  },
+  "shm_lakkar__shm_museum__driving": {
+   "km": 13.259,
+   "minutes": 19.9
+  },
+  "shm_lakkar__shm_lower_bazaar__driving": {
+   "km": 10.087,
+   "minutes": 16.3
+  },
+  "shm_lakkar__shm_summer_hill__driving": {
+   "km": 13.409,
+   "minutes": 20.1
+  },
+  "shm_lakkar__shm_kufri__driving": {
+   "km": 14.06,
+   "minutes": 17.0
+  },
+  "shm_lower_bazaar__shm_airport__driving": {
+   "km": 20.068,
+   "minutes": 23.9
+  },
+  "shm_lower_bazaar__shm_station__driving": {
+   "km": 1.537,
+   "minutes": 2.9
+  },
+  "shm_lower_bazaar__shm_isbt__driving": {
+   "km": 5.041,
+   "minutes": 6.9
+  },
+  "shm_lower_bazaar__shm_old_bus_stand__driving": {
+   "km": 0.795,
+   "minutes": 1.9
+  },
+  "shm_lower_bazaar__shm_ridge__driving": {
+   "km": 10.35,
+   "minutes": 17.2
+  },
+  "shm_lower_bazaar__shm_mall__driving": {
+   "km": 1.334,
+   "minutes": 2.7
+  },
+  "shm_lower_bazaar__shm_christ_church__driving": {
+   "km": 10.316,
+   "minutes": 16.7
+  },
+  "shm_lower_bazaar__shm_jakhoo__driving": {
+   "km": 8.463,
+   "minutes": 15.6
+  },
+  "shm_lower_bazaar__shm_viceregal__driving": {
+   "km": 5.576,
+   "minutes": 9.1
+  },
+  "shm_lower_bazaar__shm_museum__driving": {
+   "km": 5.341,
+   "minutes": 8.4
+  },
+  "shm_lower_bazaar__shm_lakkar__driving": {
+   "km": 10.087,
+   "minutes": 16.1
+  },
+  "shm_lower_bazaar__shm_summer_hill__driving": {
+   "km": 5.491,
+   "minutes": 8.6
+  },
+  "shm_lower_bazaar__shm_kufri__driving": {
+   "km": 14.953,
+   "minutes": 14.1
+  },
+  "shm_summer_hill__shm_airport__driving": {
+   "km": 17.114,
+   "minutes": 21.4
+  },
+  "shm_summer_hill__shm_station__driving": {
+   "km": 4.03,
+   "minutes": 6.2
+  },
+  "shm_summer_hill__shm_isbt__driving": {
+   "km": 3.685,
+   "minutes": 6.5
+  },
+  "shm_summer_hill__shm_old_bus_stand__driving": {
+   "km": 5.062,
+   "minutes": 7.0
+  },
+  "shm_summer_hill__shm_ridge__driving": {
+   "km": 13.672,
+   "minutes": 21.2
+  },
+  "shm_summer_hill__shm_mall__driving": {
+   "km": 4.203,
+   "minutes": 6.1
+  },
+  "shm_summer_hill__shm_christ_church__driving": {
+   "km": 13.639,
+   "minutes": 20.6
+  },
+  "shm_summer_hill__shm_jakhoo__driving": {
+   "km": 11.785,
+   "minutes": 19.5
+  },
+  "shm_summer_hill__shm_viceregal__driving": {
+   "km": 1.846,
+   "minutes": 4.6
+  },
+  "shm_summer_hill__shm_museum__driving": {
+   "km": 1.593,
+   "minutes": 3.9
+  },
+  "shm_summer_hill__shm_lakkar__driving": {
+   "km": 13.409,
+   "minutes": 20.1
+  },
+  "shm_summer_hill__shm_lower_bazaar__driving": {
+   "km": 5.491,
+   "minutes": 8.6
+  },
+  "shm_summer_hill__shm_kufri__driving": {
+   "km": 18.275,
+   "minutes": 18.0
+  },
+  "shm_kufri__shm_airport__driving": {
+   "km": 32.852,
+   "minutes": 33.3
+  },
+  "shm_kufri__shm_station__driving": {
+   "km": 14.321,
+   "minutes": 12.3
+  },
+  "shm_kufri__shm_isbt__driving": {
+   "km": 17.825,
+   "minutes": 16.3
+  },
+  "shm_kufri__shm_old_bus_stand__driving": {
+   "km": 14.524,
+   "minutes": 12.5
+  },
+  "shm_kufri__shm_ridge__driving": {
+   "km": 14.323,
+   "minutes": 18.2
+  },
+  "shm_kufri__shm_mall__driving": {
+   "km": 14.118,
+   "minutes": 12.1
+  },
+  "shm_kufri__shm_christ_church__driving": {
+   "km": 14.29,
+   "minutes": 17.6
+  },
+  "shm_kufri__shm_jakhoo__driving": {
+   "km": 12.436,
+   "minutes": 16.5
+  },
+  "shm_kufri__shm_viceregal__driving": {
+   "km": 18.36,
+   "minutes": 18.5
+  },
+  "shm_kufri__shm_museum__driving": {
+   "km": 18.125,
+   "minutes": 17.8
+  },
+  "shm_kufri__shm_lakkar__driving": {
+   "km": 14.06,
+   "minutes": 17.1
+  },
+  "shm_kufri__shm_lower_bazaar__driving": {
+   "km": 14.953,
+   "minutes": 14.1
+  },
+  "shm_kufri__shm_summer_hill__driving": {
+   "km": 18.275,
+   "minutes": 18.0
+  }
+ }
+}

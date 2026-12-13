@@ -1,0 +1,965 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "pdy_bus_stand__pdy_station__driving": {
+   "km": 1.723,
+   "minutes": 4.9
+  },
+  "pdy_bus_stand__pdy_promenade__driving": {
+   "km": 2.814,
+   "minutes": 7.2
+  },
+  "pdy_bus_stand__pdy_white_town__driving": {
+   "km": 1.885,
+   "minutes": 4.7
+  },
+  "pdy_bus_stand__pdy_ashram__driving": {
+   "km": 2.599,
+   "minutes": 6.7
+  },
+  "pdy_bus_stand__pdy_sacred_heart__driving": {
+   "km": 1.91,
+   "minutes": 5.1
+  },
+  "pdy_bus_stand__pdy_museum__driving": {
+   "km": 2.811,
+   "minutes": 7.1
+  },
+  "pdy_bus_stand__pdy_mission_street__driving": {
+   "km": 2.358,
+   "minutes": 6.0
+  },
+  "pdy_bus_stand__pdy_paradise_beach__driving": {
+   "km": 12.576,
+   "minutes": 21.1
+  },
+  "pdy_bus_stand__pdy_auroville__driving": {
+   "km": 14.0,
+   "minutes": 25.1
+  },
+  "pdy_bus_stand__pdy_serenity__driving": {
+   "km": 7.012,
+   "minutes": 14.2
+  },
+  "pdy_bus_stand__pdy_airport__driving": {
+   "km": 5.221,
+   "minutes": 12.0
+  },
+  "pdy_bus_stand__pdy_manakula__driving": {
+   "km": 2.667,
+   "minutes": 7.0
+  },
+  "pdy_bus_stand__pdy_botanical__driving": {
+   "km": 1.116,
+   "minutes": 3.3
+  },
+  "pdy_bus_stand__pdy_ousteri__driving": {
+   "km": 10.22,
+   "minutes": 18.9
+  },
+  "pdy_bus_stand__pdy_le_cafe__driving": {
+   "km": 2.754,
+   "minutes": 7.0
+  },
+  "pdy_station__pdy_bus_stand__driving": {
+   "km": 2.839,
+   "minutes": 6.6
+  },
+  "pdy_station__pdy_promenade__driving": {
+   "km": 1.783,
+   "minutes": 4.4
+  },
+  "pdy_station__pdy_white_town__driving": {
+   "km": 0.734,
+   "minutes": 2.0
+  },
+  "pdy_station__pdy_ashram__driving": {
+   "km": 1.971,
+   "minutes": 4.3
+  },
+  "pdy_station__pdy_sacred_heart__driving": {
+   "km": 0.183,
+   "minutes": 0.7
+  },
+  "pdy_station__pdy_museum__driving": {
+   "km": 1.78,
+   "minutes": 4.3
+  },
+  "pdy_station__pdy_mission_street__driving": {
+   "km": 1.392,
+   "minutes": 3.6
+  },
+  "pdy_station__pdy_paradise_beach__driving": {
+   "km": 11.64,
+   "minutes": 21.1
+  },
+  "pdy_station__pdy_auroville__driving": {
+   "km": 15.61,
+   "minutes": 27.2
+  },
+  "pdy_station__pdy_serenity__driving": {
+   "km": 6.41,
+   "minutes": 13.1
+  },
+  "pdy_station__pdy_airport__driving": {
+   "km": 6.541,
+   "minutes": 14.6
+  },
+  "pdy_station__pdy_manakula__driving": {
+   "km": 1.951,
+   "minutes": 4.5
+  },
+  "pdy_station__pdy_botanical__driving": {
+   "km": 0.607,
+   "minutes": 1.5
+  },
+  "pdy_station__pdy_ousteri__driving": {
+   "km": 11.83,
+   "minutes": 21.0
+  },
+  "pdy_station__pdy_le_cafe__driving": {
+   "km": 1.723,
+   "minutes": 4.2
+  },
+  "pdy_promenade__pdy_bus_stand__driving": {
+   "km": 2.946,
+   "minutes": 7.7
+  },
+  "pdy_promenade__pdy_station__driving": {
+   "km": 1.598,
+   "minutes": 4.6
+  },
+  "pdy_promenade__pdy_white_town__driving": {
+   "km": 0.863,
+   "minutes": 2.6
+  },
+  "pdy_promenade__pdy_ashram__driving": {
+   "km": 0.734,
+   "minutes": 2.3
+  },
+  "pdy_promenade__pdy_sacred_heart__driving": {
+   "km": 1.619,
+   "minutes": 4.4
+  },
+  "pdy_promenade__pdy_museum__driving": {
+   "km": 0.338,
+   "minutes": 1.1
+  },
+  "pdy_promenade__pdy_mission_street__driving": {
+   "km": 0.756,
+   "minutes": 2.3
+  },
+  "pdy_promenade__pdy_paradise_beach__driving": {
+   "km": 13.21,
+   "minutes": 25.0
+  },
+  "pdy_promenade__pdy_auroville__driving": {
+   "km": 15.437,
+   "minutes": 29.2
+  },
+  "pdy_promenade__pdy_serenity__driving": {
+   "km": 5.449,
+   "minutes": 11.7
+  },
+  "pdy_promenade__pdy_airport__driving": {
+   "km": 5.62,
+   "minutes": 14.2
+  },
+  "pdy_promenade__pdy_manakula__driving": {
+   "km": 0.655,
+   "minutes": 2.1
+  },
+  "pdy_promenade__pdy_botanical__driving": {
+   "km": 1.748,
+   "minutes": 4.3
+  },
+  "pdy_promenade__pdy_ousteri__driving": {
+   "km": 11.658,
+   "minutes": 23.0
+  },
+  "pdy_promenade__pdy_le_cafe__driving": {
+   "km": 0.06,
+   "minutes": 0.1
+  },
+  "pdy_white_town__pdy_bus_stand__driving": {
+   "km": 3.026,
+   "minutes": 6.6
+  },
+  "pdy_white_town__pdy_station__driving": {
+   "km": 0.734,
+   "minutes": 2.0
+  },
+  "pdy_white_town__pdy_promenade__driving": {
+   "km": 0.93,
+   "minutes": 2.5
+  },
+  "pdy_white_town__pdy_ashram__driving": {
+   "km": 1.117,
+   "minutes": 2.4
+  },
+  "pdy_white_town__pdy_sacred_heart__driving": {
+   "km": 0.755,
+   "minutes": 1.8
+  },
+  "pdy_white_town__pdy_museum__driving": {
+   "km": 0.926,
+   "minutes": 2.4
+  },
+  "pdy_white_town__pdy_mission_street__driving": {
+   "km": 0.863,
+   "minutes": 1.9
+  },
+  "pdy_white_town__pdy_paradise_beach__driving": {
+   "km": 12.347,
+   "minutes": 22.4
+  },
+  "pdy_white_town__pdy_auroville__driving": {
+   "km": 15.797,
+   "minutes": 27.3
+  },
+  "pdy_white_town__pdy_serenity__driving": {
+   "km": 5.556,
+   "minutes": 11.2
+  },
+  "pdy_white_town__pdy_airport__driving": {
+   "km": 5.727,
+   "minutes": 13.7
+  },
+  "pdy_white_town__pdy_manakula__driving": {
+   "km": 1.098,
+   "minutes": 2.6
+  },
+  "pdy_white_town__pdy_botanical__driving": {
+   "km": 0.885,
+   "minutes": 1.8
+  },
+  "pdy_white_town__pdy_ousteri__driving": {
+   "km": 12.018,
+   "minutes": 21.1
+  },
+  "pdy_white_town__pdy_le_cafe__driving": {
+   "km": 0.869,
+   "minutes": 2.3
+  },
+  "pdy_ashram__pdy_bus_stand__driving": {
+   "km": 2.59,
+   "minutes": 6.6
+  },
+  "pdy_ashram__pdy_station__driving": {
+   "km": 1.848,
+   "minutes": 5.0
+  },
+  "pdy_ashram__pdy_promenade__driving": {
+   "km": 0.734,
+   "minutes": 2.2
+  },
+  "pdy_ashram__pdy_white_town__driving": {
+   "km": 1.114,
+   "minutes": 3.0
+  },
+  "pdy_ashram__pdy_sacred_heart__driving": {
+   "km": 1.869,
+   "minutes": 4.8
+  },
+  "pdy_ashram__pdy_museum__driving": {
+   "km": 0.405,
+   "minutes": 1.3
+  },
+  "pdy_ashram__pdy_mission_street__driving": {
+   "km": 0.584,
+   "minutes": 1.7
+  },
+  "pdy_ashram__pdy_paradise_beach__driving": {
+   "km": 14.108,
+   "minutes": 24.8
+  },
+  "pdy_ashram__pdy_auroville__driving": {
+   "km": 13.489,
+   "minutes": 27.6
+  },
+  "pdy_ashram__pdy_serenity__driving": {
+   "km": 4.742,
+   "minutes": 9.9
+  },
+  "pdy_ashram__pdy_airport__driving": {
+   "km": 4.913,
+   "minutes": 12.4
+  },
+  "pdy_ashram__pdy_manakula__driving": {
+   "km": 0.176,
+   "minutes": 0.6
+  },
+  "pdy_ashram__pdy_botanical__driving": {
+   "km": 1.936,
+   "minutes": 4.7
+  },
+  "pdy_ashram__pdy_ousteri__driving": {
+   "km": 11.673,
+   "minutes": 21.7
+  },
+  "pdy_ashram__pdy_le_cafe__driving": {
+   "km": 0.814,
+   "minutes": 2.7
+  },
+  "pdy_sacred_heart__pdy_bus_stand__driving": {
+   "km": 2.85,
+   "minutes": 6.9
+  },
+  "pdy_sacred_heart__pdy_station__driving": {
+   "km": 0.183,
+   "minutes": 0.6
+  },
+  "pdy_sacred_heart__pdy_promenade__driving": {
+   "km": 1.685,
+   "minutes": 4.3
+  },
+  "pdy_sacred_heart__pdy_white_town__driving": {
+   "km": 0.755,
+   "minutes": 1.8
+  },
+  "pdy_sacred_heart__pdy_ashram__driving": {
+   "km": 1.873,
+   "minutes": 4.2
+  },
+  "pdy_sacred_heart__pdy_museum__driving": {
+   "km": 1.681,
+   "minutes": 4.2
+  },
+  "pdy_sacred_heart__pdy_mission_street__driving": {
+   "km": 1.286,
+   "minutes": 3.3
+  },
+  "pdy_sacred_heart__pdy_paradise_beach__driving": {
+   "km": 11.652,
+   "minutes": 21.5
+  },
+  "pdy_sacred_heart__pdy_auroville__driving": {
+   "km": 15.621,
+   "minutes": 27.5
+  },
+  "pdy_sacred_heart__pdy_serenity__driving": {
+   "km": 6.312,
+   "minutes": 13.0
+  },
+  "pdy_sacred_heart__pdy_airport__driving": {
+   "km": 5.816,
+   "minutes": 14.9
+  },
+  "pdy_sacred_heart__pdy_manakula__driving": {
+   "km": 1.853,
+   "minutes": 4.4
+  },
+  "pdy_sacred_heart__pdy_botanical__driving": {
+   "km": 0.619,
+   "minutes": 1.8
+  },
+  "pdy_sacred_heart__pdy_ousteri__driving": {
+   "km": 11.842,
+   "minutes": 21.3
+  },
+  "pdy_sacred_heart__pdy_le_cafe__driving": {
+   "km": 1.625,
+   "minutes": 4.1
+  },
+  "pdy_museum__pdy_bus_stand__driving": {
+   "km": 2.678,
+   "minutes": 6.8
+  },
+  "pdy_museum__pdy_station__driving": {
+   "km": 1.667,
+   "minutes": 4.6
+  },
+  "pdy_museum__pdy_promenade__driving": {
+   "km": 0.338,
+   "minutes": 1.1
+  },
+  "pdy_museum__pdy_white_town__driving": {
+   "km": 0.933,
+   "minutes": 2.6
+  },
+  "pdy_museum__pdy_ashram__driving": {
+   "km": 0.405,
+   "minutes": 1.3
+  },
+  "pdy_museum__pdy_sacred_heart__driving": {
+   "km": 1.623,
+   "minutes": 4.4
+  },
+  "pdy_museum__pdy_mission_street__driving": {
+   "km": 0.488,
+   "minutes": 1.4
+  },
+  "pdy_museum__pdy_paradise_beach__driving": {
+   "km": 14.196,
+   "minutes": 25.0
+  },
+  "pdy_museum__pdy_auroville__driving": {
+   "km": 15.17,
+   "minutes": 28.3
+  },
+  "pdy_museum__pdy_serenity__driving": {
+   "km": 5.182,
+   "minutes": 10.8
+  },
+  "pdy_museum__pdy_airport__driving": {
+   "km": 5.352,
+   "minutes": 13.3
+  },
+  "pdy_museum__pdy_manakula__driving": {
+   "km": 0.322,
+   "minutes": 1.0
+  },
+  "pdy_museum__pdy_botanical__driving": {
+   "km": 1.753,
+   "minutes": 4.4
+  },
+  "pdy_museum__pdy_ousteri__driving": {
+   "km": 11.39,
+   "minutes": 22.1
+  },
+  "pdy_museum__pdy_le_cafe__driving": {
+   "km": 0.418,
+   "minutes": 1.5
+  },
+  "pdy_mission_street__pdy_bus_stand__driving": {
+   "km": 2.272,
+   "minutes": 5.7
+  },
+  "pdy_mission_street__pdy_station__driving": {
+   "km": 1.392,
+   "minutes": 3.5
+  },
+  "pdy_mission_street__pdy_promenade__driving": {
+   "km": 0.893,
+   "minutes": 2.8
+  },
+  "pdy_mission_street__pdy_white_town__driving": {
+   "km": 0.835,
+   "minutes": 2.1
+  },
+  "pdy_mission_street__pdy_ashram__driving": {
+   "km": 0.584,
+   "minutes": 1.6
+  },
+  "pdy_mission_street__pdy_sacred_heart__driving": {
+   "km": 1.286,
+   "minutes": 3.3
+  },
+  "pdy_mission_street__pdy_museum__driving": {
+   "km": 0.569,
+   "minutes": 1.9
+  },
+  "pdy_mission_street__pdy_paradise_beach__driving": {
+   "km": 13.79,
+   "minutes": 23.9
+  },
+  "pdy_mission_street__pdy_auroville__driving": {
+   "km": 14.763,
+   "minutes": 27.2
+  },
+  "pdy_mission_street__pdy_serenity__driving": {
+   "km": 4.902,
+   "minutes": 10.5
+  },
+  "pdy_mission_street__pdy_airport__driving": {
+   "km": 4.92,
+   "minutes": 12.6
+  },
+  "pdy_mission_street__pdy_manakula__driving": {
+   "km": 0.651,
+   "minutes": 1.9
+  },
+  "pdy_mission_street__pdy_botanical__driving": {
+   "km": 1.416,
+   "minutes": 3.3
+  },
+  "pdy_mission_street__pdy_ousteri__driving": {
+   "km": 10.984,
+   "minutes": 21.0
+  },
+  "pdy_mission_street__pdy_le_cafe__driving": {
+   "km": 0.833,
+   "minutes": 2.6
+  },
+  "pdy_paradise_beach__pdy_bus_stand__driving": {
+   "km": 12.23,
+   "minutes": 21.8
+  },
+  "pdy_paradise_beach__pdy_station__driving": {
+   "km": 11.645,
+   "minutes": 22.6
+  },
+  "pdy_paradise_beach__pdy_promenade__driving": {
+   "km": 12.966,
+   "minutes": 26.1
+  },
+  "pdy_paradise_beach__pdy_white_town__driving": {
+   "km": 12.072,
+   "minutes": 23.9
+  },
+  "pdy_paradise_beach__pdy_ashram__driving": {
+   "km": 13.153,
+   "minutes": 26.1
+  },
+  "pdy_paradise_beach__pdy_sacred_heart__driving": {
+   "km": 11.657,
+   "minutes": 23.0
+  },
+  "pdy_paradise_beach__pdy_museum__driving": {
+   "km": 12.962,
+   "minutes": 26.1
+  },
+  "pdy_paradise_beach__pdy_mission_street__driving": {
+   "km": 12.883,
+   "minutes": 25.5
+  },
+  "pdy_paradise_beach__pdy_auroville__driving": {
+   "km": 23.967,
+   "minutes": 40.5
+  },
+  "pdy_paradise_beach__pdy_serenity__driving": {
+   "km": 17.517,
+   "minutes": 30.8
+  },
+  "pdy_paradise_beach__pdy_airport__driving": {
+   "km": 15.726,
+   "minutes": 28.7
+  },
+  "pdy_paradise_beach__pdy_manakula__driving": {
+   "km": 13.134,
+   "minutes": 26.3
+  },
+  "pdy_paradise_beach__pdy_botanical__driving": {
+   "km": 11.581,
+   "minutes": 22.5
+  },
+  "pdy_paradise_beach__pdy_ousteri__driving": {
+   "km": 19.48,
+   "minutes": 30.2
+  },
+  "pdy_paradise_beach__pdy_le_cafe__driving": {
+   "km": 12.905,
+   "minutes": 26.0
+  },
+  "pdy_auroville__pdy_bus_stand__driving": {
+   "km": 14.412,
+   "minutes": 21.6
+  },
+  "pdy_auroville__pdy_station__driving": {
+   "km": 15.597,
+   "minutes": 24.6
+  },
+  "pdy_auroville__pdy_promenade__driving": {
+   "km": 16.689,
+   "minutes": 26.9
+  },
+  "pdy_auroville__pdy_white_town__driving": {
+   "km": 15.759,
+   "minutes": 24.4
+  },
+  "pdy_auroville__pdy_ashram__driving": {
+   "km": 15.419,
+   "minutes": 25.5
+  },
+  "pdy_auroville__pdy_sacred_heart__driving": {
+   "km": 15.785,
+   "minutes": 24.8
+  },
+  "pdy_auroville__pdy_museum__driving": {
+   "km": 15.804,
+   "minutes": 26.6
+  },
+  "pdy_auroville__pdy_mission_street__driving": {
+   "km": 15.378,
+   "minutes": 25.2
+  },
+  "pdy_auroville__pdy_paradise_beach__driving": {
+   "km": 23.98,
+   "minutes": 36.4
+  },
+  "pdy_auroville__pdy_serenity__driving": {
+   "km": 9.761,
+   "minutes": 22.1
+  },
+  "pdy_auroville__pdy_airport__driving": {
+   "km": 12.285,
+   "minutes": 23.4
+  },
+  "pdy_auroville__pdy_manakula__driving": {
+   "km": 15.487,
+   "minutes": 25.6
+  },
+  "pdy_auroville__pdy_botanical__driving": {
+   "km": 14.99,
+   "minutes": 23.1
+  },
+  "pdy_auroville__pdy_ousteri__driving": {
+   "km": 11.671,
+   "minutes": 22.0
+  },
+  "pdy_auroville__pdy_le_cafe__driving": {
+   "km": 16.629,
+   "minutes": 26.8
+  },
+  "pdy_serenity__pdy_bus_stand__driving": {
+   "km": 6.993,
+   "minutes": 14.5
+  },
+  "pdy_serenity__pdy_station__driving": {
+   "km": 6.294,
+   "minutes": 14.1
+  },
+  "pdy_serenity__pdy_promenade__driving": {
+   "km": 5.438,
+   "minutes": 12.0
+  },
+  "pdy_serenity__pdy_white_town__driving": {
+   "km": 5.597,
+   "minutes": 12.2
+  },
+  "pdy_serenity__pdy_ashram__driving": {
+   "km": 4.785,
+   "minutes": 10.1
+  },
+  "pdy_serenity__pdy_sacred_heart__driving": {
+   "km": 6.189,
+   "minutes": 13.9
+  },
+  "pdy_serenity__pdy_museum__driving": {
+   "km": 5.08,
+   "minutes": 11.0
+  },
+  "pdy_serenity__pdy_mission_street__driving": {
+   "km": 4.902,
+   "minutes": 10.6
+  },
+  "pdy_serenity__pdy_paradise_beach__driving": {
+   "km": 17.511,
+   "minutes": 29.4
+  },
+  "pdy_serenity__pdy_auroville__driving": {
+   "km": 9.742,
+   "minutes": 22.1
+  },
+  "pdy_serenity__pdy_airport__driving": {
+   "km": 4.582,
+   "minutes": 11.5
+  },
+  "pdy_serenity__pdy_manakula__driving": {
+   "km": 4.805,
+   "minutes": 10.3
+  },
+  "pdy_serenity__pdy_botanical__driving": {
+   "km": 6.141,
+   "minutes": 12.7
+  },
+  "pdy_serenity__pdy_ousteri__driving": {
+   "km": 13.759,
+   "minutes": 23.5
+  },
+  "pdy_serenity__pdy_le_cafe__driving": {
+   "km": 5.515,
+   "minutes": 12.4
+  },
+  "pdy_airport__pdy_bus_stand__driving": {
+   "km": 5.2,
+   "minutes": 12.1
+  },
+  "pdy_airport__pdy_station__driving": {
+   "km": 6.024,
+   "minutes": 14.6
+  },
+  "pdy_airport__pdy_promenade__driving": {
+   "km": 5.594,
+   "minutes": 14.3
+  },
+  "pdy_airport__pdy_white_town__driving": {
+   "km": 6.186,
+   "minutes": 14.4
+  },
+  "pdy_airport__pdy_ashram__driving": {
+   "km": 4.941,
+   "minutes": 12.4
+  },
+  "pdy_airport__pdy_sacred_heart__driving": {
+   "km": 6.212,
+   "minutes": 14.8
+  },
+  "pdy_airport__pdy_museum__driving": {
+   "km": 5.237,
+   "minutes": 13.3
+  },
+  "pdy_airport__pdy_mission_street__driving": {
+   "km": 4.906,
+   "minutes": 12.4
+  },
+  "pdy_airport__pdy_paradise_beach__driving": {
+   "km": 15.719,
+   "minutes": 27.0
+  },
+  "pdy_airport__pdy_auroville__driving": {
+   "km": 12.306,
+   "minutes": 23.9
+  },
+  "pdy_airport__pdy_serenity__driving": {
+   "km": 4.701,
+   "minutes": 11.5
+  },
+  "pdy_airport__pdy_manakula__driving": {
+   "km": 4.961,
+   "minutes": 12.6
+  },
+  "pdy_airport__pdy_botanical__driving": {
+   "km": 5.417,
+   "minutes": 13.1
+  },
+  "pdy_airport__pdy_ousteri__driving": {
+   "km": 11.967,
+   "minutes": 21.1
+  },
+  "pdy_airport__pdy_le_cafe__driving": {
+   "km": 5.672,
+   "minutes": 14.7
+  },
+  "pdy_manakula__pdy_bus_stand__driving": {
+   "km": 2.462,
+   "minutes": 6.2
+  },
+  "pdy_manakula__pdy_station__driving": {
+   "km": 1.669,
+   "minutes": 4.5
+  },
+  "pdy_manakula__pdy_promenade__driving": {
+   "km": 0.655,
+   "minutes": 2.0
+  },
+  "pdy_manakula__pdy_white_town__driving": {
+   "km": 0.935,
+   "minutes": 2.5
+  },
+  "pdy_manakula__pdy_ashram__driving": {
+   "km": 0.176,
+   "minutes": 0.6
+  },
+  "pdy_manakula__pdy_sacred_heart__driving": {
+   "km": 1.69,
+   "minutes": 4.3
+  },
+  "pdy_manakula__pdy_museum__driving": {
+   "km": 0.322,
+   "minutes": 1.0
+  },
+  "pdy_manakula__pdy_mission_street__driving": {
+   "km": 0.407,
+   "minutes": 1.1
+  },
+  "pdy_manakula__pdy_paradise_beach__driving": {
+   "km": 13.979,
+   "minutes": 24.4
+  },
+  "pdy_manakula__pdy_auroville__driving": {
+   "km": 13.555,
+   "minutes": 27.6
+  },
+  "pdy_manakula__pdy_serenity__driving": {
+   "km": 4.808,
+   "minutes": 9.9
+  },
+  "pdy_manakula__pdy_airport__driving": {
+   "km": 4.979,
+   "minutes": 12.4
+  },
+  "pdy_manakula__pdy_botanical__driving": {
+   "km": 1.786,
+   "minutes": 4.3
+  },
+  "pdy_manakula__pdy_ousteri__driving": {
+   "km": 11.174,
+   "minutes": 21.5
+  },
+  "pdy_manakula__pdy_le_cafe__driving": {
+   "km": 0.735,
+   "minutes": 2.4
+  },
+  "pdy_botanical__pdy_bus_stand__driving": {
+   "km": 2.231,
+   "minutes": 5.1
+  },
+  "pdy_botanical__pdy_station__driving": {
+   "km": 0.607,
+   "minutes": 1.5
+  },
+  "pdy_botanical__pdy_promenade__driving": {
+   "km": 1.862,
+   "minutes": 4.5
+  },
+  "pdy_botanical__pdy_white_town__driving": {
+   "km": 0.933,
+   "minutes": 2.1
+  },
+  "pdy_botanical__pdy_ashram__driving": {
+   "km": 2.05,
+   "minutes": 4.5
+  },
+  "pdy_botanical__pdy_sacred_heart__driving": {
+   "km": 0.619,
+   "minutes": 1.9
+  },
+  "pdy_botanical__pdy_museum__driving": {
+   "km": 1.858,
+   "minutes": 4.5
+  },
+  "pdy_botanical__pdy_mission_street__driving": {
+   "km": 1.464,
+   "minutes": 3.6
+  },
+  "pdy_botanical__pdy_paradise_beach__driving": {
+   "km": 11.576,
+   "minutes": 20.9
+  },
+  "pdy_botanical__pdy_auroville__driving": {
+   "km": 15.002,
+   "minutes": 25.7
+  },
+  "pdy_botanical__pdy_serenity__driving": {
+   "km": 6.161,
+   "minutes": 12.7
+  },
+  "pdy_botanical__pdy_airport__driving": {
+   "km": 5.934,
+   "minutes": 13.1
+  },
+  "pdy_botanical__pdy_manakula__driving": {
+   "km": 2.03,
+   "minutes": 4.7
+  },
+  "pdy_botanical__pdy_ousteri__driving": {
+   "km": 11.223,
+   "minutes": 19.5
+  },
+  "pdy_botanical__pdy_le_cafe__driving": {
+   "km": 1.802,
+   "minutes": 4.4
+  },
+  "pdy_ousteri__pdy_bus_stand__driving": {
+   "km": 10.661,
+   "minutes": 18.1
+  },
+  "pdy_ousteri__pdy_station__driving": {
+   "km": 11.846,
+   "minutes": 21.1
+  },
+  "pdy_ousteri__pdy_promenade__driving": {
+   "km": 12.938,
+   "minutes": 23.3
+  },
+  "pdy_ousteri__pdy_white_town__driving": {
+   "km": 12.008,
+   "minutes": 20.9
+  },
+  "pdy_ousteri__pdy_ashram__driving": {
+   "km": 11.668,
+   "minutes": 21.9
+  },
+  "pdy_ousteri__pdy_sacred_heart__driving": {
+   "km": 12.033,
+   "minutes": 21.3
+  },
+  "pdy_ousteri__pdy_museum__driving": {
+   "km": 12.053,
+   "minutes": 23.0
+  },
+  "pdy_ousteri__pdy_mission_street__driving": {
+   "km": 11.627,
+   "minutes": 21.7
+  },
+  "pdy_ousteri__pdy_paradise_beach__driving": {
+   "km": 19.259,
+   "minutes": 30.5
+  },
+  "pdy_ousteri__pdy_auroville__driving": {
+   "km": 11.671,
+   "minutes": 22.1
+  },
+  "pdy_ousteri__pdy_serenity__driving": {
+   "km": 13.725,
+   "minutes": 23.2
+  },
+  "pdy_ousteri__pdy_airport__driving": {
+   "km": 11.934,
+   "minutes": 21.0
+  },
+  "pdy_ousteri__pdy_manakula__driving": {
+   "km": 11.736,
+   "minutes": 22.1
+  },
+  "pdy_ousteri__pdy_botanical__driving": {
+   "km": 11.239,
+   "minutes": 19.5
+  },
+  "pdy_ousteri__pdy_le_cafe__driving": {
+   "km": 12.877,
+   "minutes": 23.2
+  },
+  "pdy_le_cafe__pdy_bus_stand__driving": {
+   "km": 3.043,
+   "minutes": 7.9
+  },
+  "pdy_le_cafe__pdy_station__driving": {
+   "km": 1.537,
+   "minutes": 4.4
+  },
+  "pdy_le_cafe__pdy_promenade__driving": {
+   "km": 0.06,
+   "minutes": 0.1
+  },
+  "pdy_le_cafe__pdy_white_town__driving": {
+   "km": 0.803,
+   "minutes": 2.4
+  },
+  "pdy_le_cafe__pdy_ashram__driving": {
+   "km": 0.814,
+   "minutes": 2.6
+  },
+  "pdy_le_cafe__pdy_sacred_heart__driving": {
+   "km": 1.558,
+   "minutes": 4.2
+  },
+  "pdy_le_cafe__pdy_museum__driving": {
+   "km": 0.418,
+   "minutes": 1.4
+  },
+  "pdy_le_cafe__pdy_mission_street__driving": {
+   "km": 0.853,
+   "minutes": 2.5
+  },
+  "pdy_le_cafe__pdy_paradise_beach__driving": {
+   "km": 13.15,
+   "minutes": 24.8
+  },
+  "pdy_le_cafe__pdy_auroville__driving": {
+   "km": 15.534,
+   "minutes": 29.4
+  },
+  "pdy_le_cafe__pdy_serenity__driving": {
+   "km": 5.551,
+   "minutes": 11.8
+  },
+  "pdy_le_cafe__pdy_airport__driving": {
+   "km": 5.722,
+   "minutes": 14.3
+  },
+  "pdy_le_cafe__pdy_manakula__driving": {
+   "km": 0.735,
+   "minutes": 2.4
+  },
+  "pdy_le_cafe__pdy_botanical__driving": {
+   "km": 1.688,
+   "minutes": 4.2
+  },
+  "pdy_le_cafe__pdy_ousteri__driving": {
+   "km": 11.755,
+   "minutes": 23.2
+  }
+ }
+}

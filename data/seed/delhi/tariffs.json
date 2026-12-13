@@ -18,12 +18,13 @@
       "multiplier": 1.25
     },
     "maxPassengers": 3,
-    "estimated": true,
-    "confidence": "reported",
+    "estimated": false,
+    "confidence": "official",
     "sourceIds": [
-      "smartjourney-city-estimates"
+      "dna-delhi-auto-2023",
+      "bt-delhi-auto-2023"
     ],
-    "note": "Delhi auto meter fare (2022 revision): ₹30 for the first 1.5 km, then ₹11/km; 25% night charge."
+    "note": "Delhi auto meter fare notified Jan 2023: ₹30 for the first 1.5 km, then ₹11/km; 25% night charge 23:00–05:00."
   },
   "metro": {
     "activeTable": "2025",
@@ -31,32 +32,32 @@
       {
         "maxKm": 2,
         "fareInr": 11,
-        "estimated": true
+        "estimated": false
       },
       {
         "maxKm": 5,
         "fareInr": 21,
-        "estimated": true
+        "estimated": false
       },
       {
         "maxKm": 12,
         "fareInr": 32,
-        "estimated": true
+        "estimated": false
       },
       {
         "maxKm": 21,
         "fareInr": 43,
-        "estimated": true
+        "estimated": false
       },
       {
         "maxKm": 32,
         "fareInr": 54,
-        "estimated": true
+        "estimated": false
       },
       {
         "maxKm": null,
         "fareInr": 64,
-        "estimated": true
+        "estimated": false
       }
     ],
     "inVehicleKmh": 35,
@@ -69,29 +70,31 @@
     "routeFactor": 1.2,
     "minUsefulKm": 2,
     "walkAccessMaxKm": 1.0,
-    "estimated": true,
-    "confidence": "reported",
+    "estimated": false,
+    "confidence": "official",
     "sourceIds": [
-      "smartjourney-city-estimates"
+      "bt-dmrc-fare-2025",
+      "outlook-dmrc-fare-2025"
     ],
-    "note": "DMRC fare slabs (2025 revision, reported). Airport Express Line not modelled."
+    "note": "DMRC token fare slabs (Mon–Sat), effective 25 Aug 2025; Sunday and national-holiday slabs are lower and smart cards get a discount. Airport Express Line not modelled. Service hours approximate."
   },
   "bus": {
-    "baseFareInr": 6,
+    "baseFareInr": 5,
     "baseKm": 2,
     "perKmInr": 1.5,
-    "capInr": 30,
+    "capInr": 15,
     "accessWalkKm": 0.4,
     "freeFlowKmh": 18,
     "waitMinDay": 10,
     "waitMinNight": 20,
     "nightPenalty": 0.5,
     "estimated": true,
-    "confidence": "estimate",
+    "confidence": "reported",
     "sourceIds": [
+      "buspe-delhi-bus",
       "smartjourney-city-estimates"
     ],
-    "note": "City bus fare estimate; no primary source."
+    "note": "DTC/cluster non-AC fare ₹5–₹15 by distance (reported, 2026 guides); AC buses (₹10–₹25) not modelled; per-km step is an estimate. Free for Delhi-resident women and transgender persons (Pink Saheli card), not applied."
   },
   "airportBus": {
     "name": "DTC airport bus",
@@ -283,6 +286,36 @@
       "title": "Fare estimates compiled from published city fare notices and news reports (approximate; verify locally)",
       "publisher": "SmartJourney team",
       "url": null
+    },
+    {
+      "id": "dna-delhi-auto-2023",
+      "title": "Delhi auto, taxi fares hiked as govt notifies new rates",
+      "publisher": "DNA India",
+      "url": "https://www.dnaindia.com/delhi/report-delhi-auto-taxi-fares-hiked-as-govt-notifies-new-rates-delhi-auto-new-fare-check-new-details-3016354"
+    },
+    {
+      "id": "bt-delhi-auto-2023",
+      "title": "Auto and taxi fares hiked in Delhi: check new rates",
+      "publisher": "Business Today",
+      "url": "https://www.businesstoday.in/latest/story/auto-and-taxi-fares-hiked-in-delhi-check-new-rates-359828-2023-01-11"
+    },
+    {
+      "id": "bt-dmrc-fare-2025",
+      "title": "Delhi Metro fare hike: DMRC increases prices by up to Rs 4 from Aug 25",
+      "publisher": "Business Today",
+      "url": "https://www.businesstoday.in/india/story/delhi-metro-fare-hike-dmrc-increases-prices-by-up-to-rs-4-from-aug-25-check-details-490867-2025-08-25"
+    },
+    {
+      "id": "outlook-dmrc-fare-2025",
+      "title": "Delhi Metro fare hike 2025: new minimum and maximum ticket prices",
+      "publisher": "Outlook",
+      "url": "https://www.outlookindia.com/national/delhi-metro-fare-hike-2025-new-minimum-and-maximum-ticket-prices-effective-25-august"
+    },
+    {
+      "id": "buspe-delhi-bus",
+      "title": "Delhi bus fares and passes guide",
+      "publisher": "BusPe",
+      "url": "https://buspe.app/guides/delhi-bus-fares-passes"
     }
   ]
 }

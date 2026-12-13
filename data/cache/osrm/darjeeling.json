@@ -1,0 +1,733 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "djl_airport__djl_njp__driving": {
+   "km": 21.121,
+   "minutes": 22.7
+  },
+  "djl_airport__djl_station__driving": {
+   "km": 72.526,
+   "minutes": 67.2
+  },
+  "djl_airport__djl_chowrasta__driving": {
+   "km": 80.972,
+   "minutes": 76.8
+  },
+  "djl_airport__djl_glenarys__driving": {
+   "km": 72.351,
+   "minutes": 66.6
+  },
+  "djl_airport__djl_kunga__driving": {
+   "km": 72.213,
+   "minutes": 66.4
+  },
+  "djl_airport__djl_mahakal__driving": {
+   "km": 73.484,
+   "minutes": 69.1
+  },
+  "djl_airport__djl_happy_valley__driving": {
+   "km": 74.465,
+   "minutes": 71.4
+  },
+  "djl_airport__djl_zoo__driving": {
+   "km": 74.561,
+   "minutes": 69.0
+  },
+  "djl_airport__djl_ropeway__driving": {
+   "km": 78.422,
+   "minutes": 73.4
+  },
+  "djl_airport__djl_pagoda__driving": {
+   "km": 72.702,
+   "minutes": 68.9
+  },
+  "djl_airport__djl_batasia__driving": {
+   "km": 67.811,
+   "minutes": 63.8
+  },
+  "djl_airport__djl_ghum__driving": {
+   "km": 66.597,
+   "minutes": 60.8
+  },
+  "djl_airport__djl_tiger_hill__driving": {
+   "km": 69.811,
+   "minutes": 69.7
+  },
+  "djl_njp__djl_airport__driving": {
+   "km": 19.821,
+   "minutes": 21.1
+  },
+  "djl_njp__djl_station__driving": {
+   "km": 72.974,
+   "minutes": 69.1
+  },
+  "djl_njp__djl_chowrasta__driving": {
+   "km": 81.42,
+   "minutes": 78.6
+  },
+  "djl_njp__djl_glenarys__driving": {
+   "km": 72.799,
+   "minutes": 68.4
+  },
+  "djl_njp__djl_kunga__driving": {
+   "km": 72.661,
+   "minutes": 68.3
+  },
+  "djl_njp__djl_mahakal__driving": {
+   "km": 73.933,
+   "minutes": 71.0
+  },
+  "djl_njp__djl_happy_valley__driving": {
+   "km": 74.914,
+   "minutes": 73.3
+  },
+  "djl_njp__djl_zoo__driving": {
+   "km": 75.01,
+   "minutes": 70.8
+  },
+  "djl_njp__djl_ropeway__driving": {
+   "km": 78.87,
+   "minutes": 75.3
+  },
+  "djl_njp__djl_pagoda__driving": {
+   "km": 73.15,
+   "minutes": 70.7
+  },
+  "djl_njp__djl_batasia__driving": {
+   "km": 68.259,
+   "minutes": 65.7
+  },
+  "djl_njp__djl_ghum__driving": {
+   "km": 67.045,
+   "minutes": 62.6
+  },
+  "djl_njp__djl_tiger_hill__driving": {
+   "km": 70.259,
+   "minutes": 71.5
+  },
+  "djl_station__djl_airport__driving": {
+   "km": 70.44,
+   "minutes": 61.4
+  },
+  "djl_station__djl_njp__driving": {
+   "km": 73.335,
+   "minutes": 66.8
+  },
+  "djl_station__djl_chowrasta__driving": {
+   "km": 8.745,
+   "minutes": 9.6
+  },
+  "djl_station__djl_glenarys__driving": {
+   "km": 0.903,
+   "minutes": 1.2
+  },
+  "djl_station__djl_kunga__driving": {
+   "km": 0.765,
+   "minutes": 1.1
+  },
+  "djl_station__djl_mahakal__driving": {
+   "km": 2.036,
+   "minutes": 3.7
+  },
+  "djl_station__djl_happy_valley__driving": {
+   "km": 2.238,
+   "minutes": 4.3
+  },
+  "djl_station__djl_zoo__driving": {
+   "km": 2.718,
+   "minutes": 2.1
+  },
+  "djl_station__djl_ropeway__driving": {
+   "km": 6.194,
+   "minutes": 6.3
+  },
+  "djl_station__djl_pagoda__driving": {
+   "km": 2.432,
+   "minutes": 4.9
+  },
+  "djl_station__djl_batasia__driving": {
+   "km": 3.778,
+   "minutes": 9.3
+  },
+  "djl_station__djl_ghum__driving": {
+   "km": 8.199,
+   "minutes": 10.4
+  },
+  "djl_station__djl_tiger_hill__driving": {
+   "km": 11.644,
+   "minutes": 19.3
+  },
+  "djl_chowrasta__djl_airport__driving": {
+   "km": 78.472,
+   "minutes": 71.2
+  },
+  "djl_chowrasta__djl_njp__driving": {
+   "km": 81.367,
+   "minutes": 76.6
+  },
+  "djl_chowrasta__djl_station__driving": {
+   "km": 8.892,
+   "minutes": 10.5
+  },
+  "djl_chowrasta__djl_glenarys__driving": {
+   "km": 8.206,
+   "minutes": 10.4
+  },
+  "djl_chowrasta__djl_kunga__driving": {
+   "km": 8.345,
+   "minutes": 10.6
+  },
+  "djl_chowrasta__djl_mahakal__driving": {
+   "km": 7.974,
+   "minutes": 11.6
+  },
+  "djl_chowrasta__djl_happy_valley__driving": {
+   "km": 6.902,
+   "minutes": 10.2
+  },
+  "djl_chowrasta__djl_zoo__driving": {
+   "km": 5.996,
+   "minutes": 8.0
+  },
+  "djl_chowrasta__djl_ropeway__driving": {
+   "km": 7.951,
+   "minutes": 11.1
+  },
+  "djl_chowrasta__djl_pagoda__driving": {
+   "km": 10.463,
+   "minutes": 14.7
+  },
+  "djl_chowrasta__djl_batasia__driving": {
+   "km": 12.67,
+   "minutes": 19.8
+  },
+  "djl_chowrasta__djl_ghum__driving": {
+   "km": 16.23,
+   "minutes": 20.2
+  },
+  "djl_chowrasta__djl_tiger_hill__driving": {
+   "km": 19.676,
+   "minutes": 29.1
+  },
+  "djl_glenarys__djl_airport__driving": {
+   "km": 70.265,
+   "minutes": 60.7
+  },
+  "djl_glenarys__djl_njp__driving": {
+   "km": 73.16,
+   "minutes": 66.2
+  },
+  "djl_glenarys__djl_station__driving": {
+   "km": 0.903,
+   "minutes": 1.2
+  },
+  "djl_glenarys__djl_chowrasta__driving": {
+   "km": 8.206,
+   "minutes": 10.4
+  },
+  "djl_glenarys__djl_kunga__driving": {
+   "km": 0.138,
+   "minutes": 0.1
+  },
+  "djl_glenarys__djl_mahakal__driving": {
+   "km": 1.133,
+   "minutes": 2.5
+  },
+  "djl_glenarys__djl_happy_valley__driving": {
+   "km": 3.28,
+   "minutes": 5.1
+  },
+  "djl_glenarys__djl_zoo__driving": {
+   "km": 2.21,
+   "minutes": 2.4
+  },
+  "djl_glenarys__djl_ropeway__driving": {
+   "km": 5.656,
+   "minutes": 7.0
+  },
+  "djl_glenarys__djl_pagoda__driving": {
+   "km": 2.257,
+   "minutes": 4.3
+  },
+  "djl_glenarys__djl_batasia__driving": {
+   "km": 4.566,
+   "minutes": 9.8
+  },
+  "djl_glenarys__djl_ghum__driving": {
+   "km": 8.024,
+   "minutes": 9.7
+  },
+  "djl_glenarys__djl_tiger_hill__driving": {
+   "km": 11.47,
+   "minutes": 18.6
+  },
+  "djl_kunga__djl_airport__driving": {
+   "km": 70.127,
+   "minutes": 60.6
+  },
+  "djl_kunga__djl_njp__driving": {
+   "km": 73.022,
+   "minutes": 66.0
+  },
+  "djl_kunga__djl_station__driving": {
+   "km": 0.765,
+   "minutes": 1.0
+  },
+  "djl_kunga__djl_chowrasta__driving": {
+   "km": 8.345,
+   "minutes": 10.5
+  },
+  "djl_kunga__djl_glenarys__driving": {
+   "km": 0.138,
+   "minutes": 0.1
+  },
+  "djl_kunga__djl_mahakal__driving": {
+   "km": 1.272,
+   "minutes": 2.7
+  },
+  "djl_kunga__djl_happy_valley__driving": {
+   "km": 2.704,
+   "minutes": 5.2
+  },
+  "djl_kunga__djl_zoo__driving": {
+   "km": 2.348,
+   "minutes": 2.6
+  },
+  "djl_kunga__djl_ropeway__driving": {
+   "km": 5.794,
+   "minutes": 7.2
+  },
+  "djl_kunga__djl_pagoda__driving": {
+   "km": 2.119,
+   "minutes": 4.1
+  },
+  "djl_kunga__djl_batasia__driving": {
+   "km": 4.428,
+   "minutes": 9.6
+  },
+  "djl_kunga__djl_ghum__driving": {
+   "km": 7.886,
+   "minutes": 9.6
+  },
+  "djl_kunga__djl_tiger_hill__driving": {
+   "km": 11.332,
+   "minutes": 18.5
+  },
+  "djl_mahakal__djl_airport__driving": {
+   "km": 71.399,
+   "minutes": 63.3
+  },
+  "djl_mahakal__djl_njp__driving": {
+   "km": 74.294,
+   "minutes": 68.7
+  },
+  "djl_mahakal__djl_station__driving": {
+   "km": 2.036,
+   "minutes": 3.7
+  },
+  "djl_mahakal__djl_chowrasta__driving": {
+   "km": 7.974,
+   "minutes": 11.5
+  },
+  "djl_mahakal__djl_glenarys__driving": {
+   "km": 1.133,
+   "minutes": 2.5
+  },
+  "djl_mahakal__djl_kunga__driving": {
+   "km": 1.272,
+   "minutes": 2.7
+  },
+  "djl_mahakal__djl_happy_valley__driving": {
+   "km": 3.048,
+   "minutes": 6.3
+  },
+  "djl_mahakal__djl_zoo__driving": {
+   "km": 1.978,
+   "minutes": 3.6
+  },
+  "djl_mahakal__djl_ropeway__driving": {
+   "km": 5.424,
+   "minutes": 8.2
+  },
+  "djl_mahakal__djl_pagoda__driving": {
+   "km": 3.39,
+   "minutes": 6.8
+  },
+  "djl_mahakal__djl_batasia__driving": {
+   "km": 5.7,
+   "minutes": 12.3
+  },
+  "djl_mahakal__djl_ghum__driving": {
+   "km": 9.158,
+   "minutes": 12.3
+  },
+  "djl_mahakal__djl_tiger_hill__driving": {
+   "km": 12.603,
+   "minutes": 21.2
+  },
+  "djl_happy_valley__djl_airport__driving": {
+   "km": 73.546,
+   "minutes": 65.8
+  },
+  "djl_happy_valley__djl_njp__driving": {
+   "km": 76.441,
+   "minutes": 71.3
+  },
+  "djl_happy_valley__djl_station__driving": {
+   "km": 2.385,
+   "minutes": 5.0
+  },
+  "djl_happy_valley__djl_chowrasta__driving": {
+   "km": 6.902,
+   "minutes": 10.1
+  },
+  "djl_happy_valley__djl_glenarys__driving": {
+   "km": 3.28,
+   "minutes": 5.1
+  },
+  "djl_happy_valley__djl_kunga__driving": {
+   "km": 3.419,
+   "minutes": 5.2
+  },
+  "djl_happy_valley__djl_mahakal__driving": {
+   "km": 3.048,
+   "minutes": 6.3
+  },
+  "djl_happy_valley__djl_zoo__driving": {
+   "km": 1.376,
+   "minutes": 2.9
+  },
+  "djl_happy_valley__djl_ropeway__driving": {
+   "km": 4.351,
+   "minutes": 6.7
+  },
+  "djl_happy_valley__djl_pagoda__driving": {
+   "km": 5.538,
+   "minutes": 9.4
+  },
+  "djl_happy_valley__djl_batasia__driving": {
+   "km": 6.163,
+   "minutes": 14.3
+  },
+  "djl_happy_valley__djl_ghum__driving": {
+   "km": 11.305,
+   "minutes": 14.8
+  },
+  "djl_happy_valley__djl_tiger_hill__driving": {
+   "km": 14.751,
+   "minutes": 23.7
+  },
+  "djl_zoo__djl_airport__driving": {
+   "km": 72.475,
+   "minutes": 63.1
+  },
+  "djl_zoo__djl_njp__driving": {
+   "km": 75.37,
+   "minutes": 68.6
+  },
+  "djl_zoo__djl_station__driving": {
+   "km": 2.865,
+   "minutes": 2.8
+  },
+  "djl_zoo__djl_chowrasta__driving": {
+   "km": 5.996,
+   "minutes": 7.9
+  },
+  "djl_zoo__djl_glenarys__driving": {
+   "km": 2.21,
+   "minutes": 2.4
+  },
+  "djl_zoo__djl_kunga__driving": {
+   "km": 2.348,
+   "minutes": 2.6
+  },
+  "djl_zoo__djl_mahakal__driving": {
+   "km": 1.978,
+   "minutes": 3.6
+  },
+  "djl_zoo__djl_happy_valley__driving": {
+   "km": 1.376,
+   "minutes": 2.9
+  },
+  "djl_zoo__djl_ropeway__driving": {
+   "km": 3.446,
+   "minutes": 4.6
+  },
+  "djl_zoo__djl_pagoda__driving": {
+   "km": 4.467,
+   "minutes": 6.7
+  },
+  "djl_zoo__djl_batasia__driving": {
+   "km": 6.643,
+   "minutes": 12.1
+  },
+  "djl_zoo__djl_ghum__driving": {
+   "km": 10.234,
+   "minutes": 12.2
+  },
+  "djl_zoo__djl_tiger_hill__driving": {
+   "km": 13.68,
+   "minutes": 21.1
+  },
+  "djl_ropeway__djl_airport__driving": {
+   "km": 75.921,
+   "minutes": 67.8
+  },
+  "djl_ropeway__djl_njp__driving": {
+   "km": 78.816,
+   "minutes": 73.3
+  },
+  "djl_ropeway__djl_station__driving": {
+   "km": 6.341,
+   "minutes": 7.1
+  },
+  "djl_ropeway__djl_chowrasta__driving": {
+   "km": 7.951,
+   "minutes": 11.1
+  },
+  "djl_ropeway__djl_glenarys__driving": {
+   "km": 5.656,
+   "minutes": 7.1
+  },
+  "djl_ropeway__djl_kunga__driving": {
+   "km": 5.794,
+   "minutes": 7.3
+  },
+  "djl_ropeway__djl_mahakal__driving": {
+   "km": 5.424,
+   "minutes": 8.3
+  },
+  "djl_ropeway__djl_happy_valley__driving": {
+   "km": 4.351,
+   "minutes": 6.9
+  },
+  "djl_ropeway__djl_zoo__driving": {
+   "km": 3.446,
+   "minutes": 4.7
+  },
+  "djl_ropeway__djl_pagoda__driving": {
+   "km": 7.913,
+   "minutes": 11.4
+  },
+  "djl_ropeway__djl_batasia__driving": {
+   "km": 10.12,
+   "minutes": 16.5
+  },
+  "djl_ropeway__djl_ghum__driving": {
+   "km": 13.68,
+   "minutes": 16.9
+  },
+  "djl_ropeway__djl_tiger_hill__driving": {
+   "km": 17.126,
+   "minutes": 25.8
+  },
+  "djl_pagoda__djl_airport__driving": {
+   "km": 70.616,
+   "minutes": 63.0
+  },
+  "djl_pagoda__djl_njp__driving": {
+   "km": 73.511,
+   "minutes": 68.5
+  },
+  "djl_pagoda__djl_station__driving": {
+   "km": 2.432,
+   "minutes": 4.9
+  },
+  "djl_pagoda__djl_chowrasta__driving": {
+   "km": 10.878,
+   "minutes": 14.5
+  },
+  "djl_pagoda__djl_glenarys__driving": {
+   "km": 2.257,
+   "minutes": 4.3
+  },
+  "djl_pagoda__djl_kunga__driving": {
+   "km": 2.119,
+   "minutes": 4.1
+  },
+  "djl_pagoda__djl_mahakal__driving": {
+   "km": 3.39,
+   "minutes": 6.8
+  },
+  "djl_pagoda__djl_happy_valley__driving": {
+   "km": 4.371,
+   "minutes": 9.1
+  },
+  "djl_pagoda__djl_zoo__driving": {
+   "km": 4.467,
+   "minutes": 6.7
+  },
+  "djl_pagoda__djl_ropeway__driving": {
+   "km": 8.328,
+   "minutes": 11.1
+  },
+  "djl_pagoda__djl_batasia__driving": {
+   "km": 4.917,
+   "minutes": 12.1
+  },
+  "djl_pagoda__djl_ghum__driving": {
+   "km": 8.375,
+   "minutes": 12.0
+  },
+  "djl_pagoda__djl_tiger_hill__driving": {
+   "km": 11.821,
+   "minutes": 21.0
+  },
+  "djl_batasia__djl_airport__driving": {
+   "km": 65.725,
+   "minutes": 58.0
+  },
+  "djl_batasia__djl_njp__driving": {
+   "km": 68.62,
+   "minutes": 63.5
+  },
+  "djl_batasia__djl_station__driving": {
+   "km": 3.778,
+   "minutes": 9.3
+  },
+  "djl_batasia__djl_chowrasta__driving": {
+   "km": 12.523,
+   "minutes": 18.9
+  },
+  "djl_batasia__djl_glenarys__driving": {
+   "km": 4.566,
+   "minutes": 9.8
+  },
+  "djl_batasia__djl_kunga__driving": {
+   "km": 4.428,
+   "minutes": 9.6
+  },
+  "djl_batasia__djl_mahakal__driving": {
+   "km": 5.7,
+   "minutes": 12.3
+  },
+  "djl_batasia__djl_happy_valley__driving": {
+   "km": 6.016,
+   "minutes": 13.6
+  },
+  "djl_batasia__djl_zoo__driving": {
+   "km": 6.496,
+   "minutes": 11.4
+  },
+  "djl_batasia__djl_ropeway__driving": {
+   "km": 9.973,
+   "minutes": 15.6
+  },
+  "djl_batasia__djl_pagoda__driving": {
+   "km": 4.917,
+   "minutes": 12.1
+  },
+  "djl_batasia__djl_ghum__driving": {
+   "km": 1.214,
+   "minutes": 3.0
+  },
+  "djl_batasia__djl_tiger_hill__driving": {
+   "km": 6.929,
+   "minutes": 15.9
+  },
+  "djl_ghum__djl_airport__driving": {
+   "km": 64.511,
+   "minutes": 54.9
+  },
+  "djl_ghum__djl_njp__driving": {
+   "km": 67.406,
+   "minutes": 60.4
+  },
+  "djl_ghum__djl_station__driving": {
+   "km": 8.199,
+   "minutes": 10.5
+  },
+  "djl_ghum__djl_chowrasta__driving": {
+   "km": 16.645,
+   "minutes": 20.0
+  },
+  "djl_ghum__djl_glenarys__driving": {
+   "km": 8.024,
+   "minutes": 9.8
+  },
+  "djl_ghum__djl_kunga__driving": {
+   "km": 7.886,
+   "minutes": 9.7
+  },
+  "djl_ghum__djl_mahakal__driving": {
+   "km": 9.158,
+   "minutes": 12.4
+  },
+  "djl_ghum__djl_happy_valley__driving": {
+   "km": 10.139,
+   "minutes": 14.7
+  },
+  "djl_ghum__djl_zoo__driving": {
+   "km": 10.234,
+   "minutes": 12.2
+  },
+  "djl_ghum__djl_ropeway__driving": {
+   "km": 14.095,
+   "minutes": 16.7
+  },
+  "djl_ghum__djl_pagoda__driving": {
+   "km": 8.375,
+   "minutes": 12.1
+  },
+  "djl_ghum__djl_batasia__driving": {
+   "km": 1.214,
+   "minutes": 3.0
+  },
+  "djl_ghum__djl_tiger_hill__driving": {
+   "km": 5.716,
+   "minutes": 12.9
+  },
+  "djl_tiger_hill__djl_airport__driving": {
+   "km": 67.725,
+   "minutes": 63.9
+  },
+  "djl_tiger_hill__djl_njp__driving": {
+   "km": 70.62,
+   "minutes": 69.3
+  },
+  "djl_tiger_hill__djl_station__driving": {
+   "km": 11.644,
+   "minutes": 19.4
+  },
+  "djl_tiger_hill__djl_chowrasta__driving": {
+   "km": 20.091,
+   "minutes": 28.9
+  },
+  "djl_tiger_hill__djl_glenarys__driving": {
+   "km": 11.47,
+   "minutes": 18.7
+  },
+  "djl_tiger_hill__djl_kunga__driving": {
+   "km": 11.332,
+   "minutes": 18.5
+  },
+  "djl_tiger_hill__djl_mahakal__driving": {
+   "km": 12.603,
+   "minutes": 21.2
+  },
+  "djl_tiger_hill__djl_happy_valley__driving": {
+   "km": 13.584,
+   "minutes": 23.5
+  },
+  "djl_tiger_hill__djl_zoo__driving": {
+   "km": 13.68,
+   "minutes": 21.1
+  },
+  "djl_tiger_hill__djl_ropeway__driving": {
+   "km": 17.541,
+   "minutes": 25.5
+  },
+  "djl_tiger_hill__djl_pagoda__driving": {
+   "km": 11.821,
+   "minutes": 21.0
+  },
+  "djl_tiger_hill__djl_batasia__driving": {
+   "km": 6.929,
+   "minutes": 15.9
+  },
+  "djl_tiger_hill__djl_ghum__driving": {
+   "km": 5.716,
+   "minutes": 12.9
+  }
+ }
+}

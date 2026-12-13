@@ -2,291 +2,547 @@
  "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
  "routes": {
   "del_airport__del_ndls__driving": {
-   "km": 18.708,
-   "minutes": 23.3
+   "km": 20.124,
+   "minutes": 26.1
   },
   "del_airport__del_paharganj__driving": {
-   "km": 18.808,
-   "minutes": 23.9
+   "km": 19.824,
+   "minutes": 25.7
   },
   "del_airport__del_connaught__driving": {
-   "km": 18.066,
-   "minutes": 22.0
+   "km": 20.144,
+   "minutes": 25.2
   },
   "del_airport__del_india_gate__driving": {
-   "km": 17.645,
-   "minutes": 21.5
+   "km": 19.276,
+   "minutes": 23.8
   },
   "del_airport__del_red_fort__driving": {
-   "km": 23.393,
-   "minutes": 29.7
+   "km": 25.025,
+   "minutes": 32.1
   },
   "del_airport__del_chandni_chowk__driving": {
-   "km": 20.587,
-   "minutes": 25.9
+   "km": 23.94,
+   "minutes": 30.2
   },
   "del_airport__del_jama_masjid__driving": {
-   "km": 21.102,
-   "minutes": 27.1
+   "km": 22.733,
+   "minutes": 29.4
   },
   "del_airport__del_qutub__driving": {
-   "km": 11.642,
-   "minutes": 17.4
+   "km": 13.273,
+   "minutes": 19.8
   },
   "del_airport__del_humayun__driving": {
-   "km": 20.848,
-   "minutes": 27.2
+   "km": 22.479,
+   "minutes": 29.5
   },
   "del_airport__del_lotus__driving": {
-   "km": 20.242,
-   "minutes": 26.0
+   "km": 21.873,
+   "minutes": 28.3
   },
   "del_airport__del_akshardham__driving": {
-   "km": 26.549,
-   "minutes": 33.4
+   "km": 28.18,
+   "minutes": 35.8
   },
   "del_airport__del_hauz_khas__driving": {
-   "km": 16.078,
-   "minutes": 21.6
-  },
-  "del_airport__del_lodhi__driving": {
-   "km": 17.381,
-   "minutes": 21.8
-  },
-  "del_airport__del_dilli_haat__driving": {
-   "km": 14.633,
-   "minutes": 20.0
-  },
-  "del_airport__del_karol_bagh__driving": {
-   "km": 17.953,
-   "minutes": 22.7
-  },
-  "del_airport__del_majnu__driving": {
-   "km": 27.416,
-   "minutes": 34.0
-  },
-  "del_airport__del_isbt__driving": {
-   "km": 22.3,
-   "minutes": 28.1
-  },
-  "del_ndls__del_airport__driving": {
-   "km": 20.996,
-   "minutes": 26.3
-  },
-  "del_ndls__del_paharganj__driving": {
-   "km": 0.882,
-   "minutes": 2.4
-  },
-  "del_ndls__del_connaught__driving": {
-   "km": 2.621,
-   "minutes": 3.7
-  },
-  "del_ndls__del_india_gate__driving": {
-   "km": 5.307,
-   "minutes": 7.0
-  },
-  "del_ndls__del_red_fort__driving": {
-   "km": 4.822,
-   "minutes": 7.7
-  },
-  "del_ndls__del_chandni_chowk__driving": {
-   "km": 2.668,
-   "minutes": 5.1
-  },
-  "del_ndls__del_jama_masjid__driving": {
-   "km": 3.183,
-   "minutes": 6.3
-  },
-  "del_ndls__del_qutub__driving": {
-   "km": 15.446,
-   "minutes": 18.5
-  },
-  "del_ndls__del_humayun__driving": {
-   "km": 8.108,
-   "minutes": 12.5
-  },
-  "del_ndls__del_lotus__driving": {
-   "km": 14.844,
-   "minutes": 18.1
-  },
-  "del_ndls__del_akshardham__driving": {
-   "km": 10.407,
-   "minutes": 14.1
-  },
-  "del_ndls__del_hauz_khas__driving": {
-   "km": 12.904,
-   "minutes": 17.5
-  },
-  "del_ndls__del_lodhi__driving": {
-   "km": 6.62,
-   "minutes": 9.2
-  },
-  "del_ndls__del_dilli_haat__driving": {
-   "km": 11.089,
-   "minutes": 14.2
-  },
-  "del_ndls__del_karol_bagh__driving": {
-   "km": 3.368,
-   "minutes": 6.1
-  },
-  "del_ndls__del_majnu__driving": {
-   "km": 9.831,
-   "minutes": 13.3
-  },
-  "del_ndls__del_isbt__driving": {
-   "km": 4.265,
-   "minutes": 6.5
-  },
-  "del_paharganj__del_airport__driving": {
-   "km": 20.374,
-   "minutes": 25.8
-  },
-  "del_paharganj__del_ndls__driving": {
-   "km": 1.194,
-   "minutes": 2.9
-  },
-  "del_paharganj__del_connaught__driving": {
-   "km": 3.257,
-   "minutes": 4.9
-  },
-  "del_paharganj__del_india_gate__driving": {
-   "km": 5.943,
-   "minutes": 8.2
-  },
-  "del_paharganj__del_red_fort__driving": {
-   "km": 5.002,
-   "minutes": 8.4
-  },
-  "del_paharganj__del_chandni_chowk__driving": {
-   "km": 2.716,
-   "minutes": 4.2
-  },
-  "del_paharganj__del_jama_masjid__driving": {
-   "km": 3.231,
-   "minutes": 5.4
-  },
-  "del_paharganj__del_qutub__driving": {
-   "km": 16.082,
-   "minutes": 19.7
-  },
-  "del_paharganj__del_humayun__driving": {
-   "km": 8.744,
-   "minutes": 13.7
-  },
-  "del_paharganj__del_lotus__driving": {
-   "km": 15.48,
-   "minutes": 19.4
-  },
-  "del_paharganj__del_akshardham__driving": {
-   "km": 11.468,
-   "minutes": 15.3
-  },
-  "del_paharganj__del_hauz_khas__driving": {
-   "km": 13.54,
-   "minutes": 18.8
-  },
-  "del_paharganj__del_lodhi__driving": {
-   "km": 7.257,
-   "minutes": 10.4
-  },
-  "del_paharganj__del_dilli_haat__driving": {
-   "km": 11.725,
-   "minutes": 15.4
-  },
-  "del_paharganj__del_karol_bagh__driving": {
-   "km": 2.603,
-   "minutes": 4.5
-  },
-  "del_paharganj__del_majnu__driving": {
-   "km": 10.985,
-   "minutes": 13.4
-  },
-  "del_paharganj__del_isbt__driving": {
-   "km": 4.555,
-   "minutes": 7.5
-  },
-  "del_connaught__del_airport__driving": {
-   "km": 19.751,
-   "minutes": 24.2
-  },
-  "del_connaught__del_ndls__driving": {
-   "km": 1.374,
-   "minutes": 2.0
-  },
-  "del_connaught__del_paharganj__driving": {
-   "km": 2.119,
-   "minutes": 3.1
-  },
-  "del_connaught__del_india_gate__driving": {
-   "km": 4.697,
-   "minutes": 5.7
-  },
-  "del_connaught__del_red_fort__driving": {
-   "km": 6.059,
-   "minutes": 8.4
-  },
-  "del_connaught__del_chandni_chowk__driving": {
-   "km": 3.253,
-   "minutes": 4.6
-  },
-  "del_connaught__del_jama_masjid__driving": {
-   "km": 3.768,
-   "minutes": 5.8
-  },
-  "del_connaught__del_qutub__driving": {
-   "km": 14.836,
-   "minutes": 17.2
-  },
-  "del_connaught__del_humayun__driving": {
-   "km": 7.498,
-   "minutes": 11.2
-  },
-  "del_connaught__del_lotus__driving": {
-   "km": 14.234,
-   "minutes": 16.9
-  },
-  "del_connaught__del_akshardham__driving": {
-   "km": 9.797,
-   "minutes": 12.8
-  },
-  "del_connaught__del_hauz_khas__driving": {
-   "km": 12.294,
-   "minutes": 16.3
-  },
-  "del_connaught__del_lodhi__driving": {
-   "km": 6.011,
-   "minutes": 7.9
-  },
-  "del_connaught__del_dilli_haat__driving": {
-   "km": 10.479,
-   "minutes": 12.9
-  },
-  "del_connaught__del_karol_bagh__driving": {
-   "km": 3.772,
-   "minutes": 5.2
-  },
-  "del_connaught__del_majnu__driving": {
-   "km": 11.067,
-   "minutes": 14.1
-  },
-  "del_connaught__del_isbt__driving": {
-   "km": 5.501,
-   "minutes": 7.2
-  },
-  "del_india_gate__del_airport__driving": {
-   "km": 19.969,
+   "km": 17.71,
    "minutes": 24.0
   },
-  "del_india_gate__del_ndls__driving": {
-   "km": 4.196,
+  "del_airport__del_lodhi__driving": {
+   "km": 19.005,
+   "minutes": 23.6
+  },
+  "del_airport__del_dilli_haat__driving": {
+   "km": 16.264,
+   "minutes": 22.4
+  },
+  "del_airport__del_karol_bagh__driving": {
+   "km": 19.879,
+   "minutes": 25.7
+  },
+  "del_airport__del_majnu__driving": {
+   "km": 26.832,
+   "minutes": 35.3
+  },
+  "del_airport__del_isbt__driving": {
+   "km": 29.643,
+   "minutes": 37.9
+  },
+  "del_airport__del_bangla_sahib__driving": {
+   "km": 19.209,
+   "minutes": 23.8
+  },
+  "del_airport__del_khan_market__driving": {
+   "km": 19.217,
+   "minutes": 23.9
+  },
+  "del_airport__del_agrasen__driving": {
+   "km": 20.367,
+   "minutes": 25.7
+  },
+  "del_airport__del_national_museum__driving": {
+   "km": 19.386,
+   "minutes": 24.6
+  },
+  "del_airport__del_raj_ghat__driving": {
+   "km": 24.271,
+   "minutes": 32.1
+  },
+  "del_airport__del_sarojini__driving": {
+   "km": 16.102,
+   "minutes": 22.8
+  },
+  "del_airport__del_purana_qila__driving": {
+   "km": 23.109,
+   "minutes": 29.6
+  },
+  "del_airport__del_safdarjung__driving": {
+   "km": 19.863,
+   "minutes": 25.3
+  },
+  "del_airport__del_nizamuddin_stn__driving": {
+   "km": 24.482,
+   "minutes": 31.6
+  },
+  "del_airport__del_old_delhi_stn__driving": {
+   "km": 23.538,
+   "minutes": 30.2
+  },
+  "del_airport__del_anand_vihar_isbt__driving": {
+   "km": 31.239,
+   "minutes": 36.8
+  },
+  "del_airport__del_sarai_kale_khan__driving": {
+   "km": 23.032,
+   "minutes": 31.3
+  },
+  "del_airport__del_karims__driving": {
+   "km": 22.638,
+   "minutes": 28.8
+  },
+  "del_airport__del_sunder_nursery__driving": {
+   "km": 23.184,
+   "minutes": 30.5
+  },
+  "del_airport__del_mehrauli_park__driving": {
+   "km": 13.292,
+   "minutes": 19.9
+  },
+  "del_airport__del_nizamuddin_dargah__driving": {
+   "km": 21.92,
+   "minutes": 27.5
+  },
+  "del_ndls__del_airport__driving": {
+   "km": 20.369,
+   "minutes": 27.1
+  },
+  "del_ndls__del_paharganj__driving": {
+   "km": 1.479,
+   "minutes": 3.3
+  },
+  "del_ndls__del_connaught__driving": {
+   "km": 1.119,
+   "minutes": 2.7
+  },
+  "del_ndls__del_india_gate__driving": {
+   "km": 4.535,
+   "minutes": 6.7
+  },
+  "del_ndls__del_red_fort__driving": {
+   "km": 5.875,
+   "minutes": 9.4
+  },
+  "del_ndls__del_chandni_chowk__driving": {
+   "km": 4.79,
+   "minutes": 7.5
+  },
+  "del_ndls__del_jama_masjid__driving": {
+   "km": 3.605,
+   "minutes": 6.7
+  },
+  "del_ndls__del_qutub__driving": {
+   "km": 14.673,
+   "minutes": 18.1
+  },
+  "del_ndls__del_humayun__driving": {
+   "km": 7.335,
+   "minutes": 12.1
+  },
+  "del_ndls__del_lotus__driving": {
+   "km": 14.071,
+   "minutes": 17.8
+  },
+  "del_ndls__del_akshardham__driving": {
+   "km": 9.634,
+   "minutes": 13.8
+  },
+  "del_ndls__del_hauz_khas__driving": {
+   "km": 12.132,
+   "minutes": 17.2
+  },
+  "del_ndls__del_lodhi__driving": {
+   "km": 5.841,
+   "minutes": 8.3
+  },
+  "del_ndls__del_dilli_haat__driving": {
+   "km": 10.316,
+   "minutes": 13.9
+  },
+  "del_ndls__del_karol_bagh__driving": {
+   "km": 4.469,
+   "minutes": 7.8
+  },
+  "del_ndls__del_majnu__driving": {
+   "km": 9.408,
+   "minutes": 14.0
+  },
+  "del_ndls__del_isbt__driving": {
+   "km": 11.478,
+   "minutes": 16.6
+  },
+  "del_ndls__del_bangla_sahib__driving": {
+   "km": 3.053,
+   "minutes": 4.7
+  },
+  "del_ndls__del_khan_market__driving": {
+   "km": 5.474,
+   "minutes": 8.3
+  },
+  "del_ndls__del_agrasen__driving": {
+   "km": 2.19,
+   "minutes": 4.2
+  },
+  "del_ndls__del_national_museum__driving": {
+   "km": 4.942,
+   "minutes": 7.5
+  },
+  "del_ndls__del_raj_ghat__driving": {
+   "km": 5.143,
+   "minutes": 9.4
+  },
+  "del_ndls__del_sarojini__driving": {
+   "km": 10.021,
+   "minutes": 14.5
+  },
+  "del_ndls__del_purana_qila__driving": {
+   "km": 5.298,
+   "minutes": 8.6
+  },
+  "del_ndls__del_safdarjung__driving": {
+   "km": 7.468,
+   "minutes": 10.9
+  },
+  "del_ndls__del_nizamuddin_stn__driving": {
+   "km": 8.512,
+   "minutes": 12.4
+  },
+  "del_ndls__del_old_delhi_stn__driving": {
+   "km": 4.388,
+   "minutes": 7.5
+  },
+  "del_ndls__del_anand_vihar_isbt__driving": {
+   "km": 12.693,
+   "minutes": 14.8
+  },
+  "del_ndls__del_sarai_kale_khan__driving": {
+   "km": 8.821,
+   "minutes": 13.1
+  },
+  "del_ndls__del_karims__driving": {
+   "km": 3.509,
+   "minutes": 6.2
+  },
+  "del_ndls__del_sunder_nursery__driving": {
+   "km": 6.536,
+   "minutes": 10.8
+  },
+  "del_ndls__del_mehrauli_park__driving": {
+   "km": 15.321,
+   "minutes": 19.8
+  },
+  "del_ndls__del_nizamuddin_dargah__driving": {
+   "km": 7.114,
+   "minutes": 10.3
+  },
+  "del_paharganj__del_airport__driving": {
+   "km": 20.052,
+   "minutes": 25.9
+  },
+  "del_paharganj__del_ndls__driving": {
+   "km": 1.507,
+   "minutes": 3.5
+  },
+  "del_paharganj__del_connaught__driving": {
+   "km": 1.952,
+   "minutes": 3.2
+  },
+  "del_paharganj__del_india_gate__driving": {
+   "km": 5.367,
+   "minutes": 7.1
+  },
+  "del_paharganj__del_red_fort__driving": {
+   "km": 5.304,
+   "minutes": 8.1
+  },
+  "del_paharganj__del_chandni_chowk__driving": {
+   "km": 4.219,
+   "minutes": 6.2
+  },
+  "del_paharganj__del_jama_masjid__driving": {
+   "km": 3.664,
+   "minutes": 6.7
+  },
+  "del_paharganj__del_qutub__driving": {
+   "km": 15.506,
+   "minutes": 18.5
+  },
+  "del_paharganj__del_humayun__driving": {
+   "km": 8.168,
+   "minutes": 12.5
+  },
+  "del_paharganj__del_lotus__driving": {
+   "km": 14.904,
+   "minutes": 18.2
+  },
+  "del_paharganj__del_akshardham__driving": {
+   "km": 10.467,
+   "minutes": 14.2
+  },
+  "del_paharganj__del_hauz_khas__driving": {
+   "km": 12.964,
+   "minutes": 17.6
+  },
+  "del_paharganj__del_lodhi__driving": {
+   "km": 6.674,
+   "minutes": 8.7
+  },
+  "del_paharganj__del_dilli_haat__driving": {
+   "km": 11.149,
+   "minutes": 14.3
+  },
+  "del_paharganj__del_karol_bagh__driving": {
+   "km": 3.409,
    "minutes": 5.5
   },
+  "del_paharganj__del_majnu__driving": {
+   "km": 8.837,
+   "minutes": 12.8
+  },
+  "del_paharganj__del_isbt__driving": {
+   "km": 10.907,
+   "minutes": 15.3
+  },
+  "del_paharganj__del_bangla_sahib__driving": {
+   "km": 3.143,
+   "minutes": 4.6
+  },
+  "del_paharganj__del_khan_market__driving": {
+   "km": 6.306,
+   "minutes": 8.7
+  },
+  "del_paharganj__del_agrasen__driving": {
+   "km": 3.023,
+   "minutes": 4.6
+  },
+  "del_paharganj__del_national_museum__driving": {
+   "km": 5.774,
+   "minutes": 8.0
+  },
+  "del_paharganj__del_raj_ghat__driving": {
+   "km": 5.975,
+   "minutes": 9.8
+  },
+  "del_paharganj__del_sarojini__driving": {
+   "km": 10.193,
+   "minutes": 14.6
+  },
+  "del_paharganj__del_purana_qila__driving": {
+   "km": 6.13,
+   "minutes": 9.0
+  },
+  "del_paharganj__del_safdarjung__driving": {
+   "km": 8.3,
+   "minutes": 11.3
+  },
+  "del_paharganj__del_nizamuddin_stn__driving": {
+   "km": 9.345,
+   "minutes": 12.8
+  },
+  "del_paharganj__del_old_delhi_stn__driving": {
+   "km": 3.817,
+   "minutes": 6.3
+  },
+  "del_paharganj__del_anand_vihar_isbt__driving": {
+   "km": 13.525,
+   "minutes": 15.2
+  },
+  "del_paharganj__del_sarai_kale_khan__driving": {
+   "km": 9.653,
+   "minutes": 13.5
+  },
+  "del_paharganj__del_karims__driving": {
+   "km": 3.568,
+   "minutes": 6.1
+  },
+  "del_paharganj__del_sunder_nursery__driving": {
+   "km": 7.369,
+   "minutes": 11.2
+  },
+  "del_paharganj__del_mehrauli_park__driving": {
+   "km": 16.153,
+   "minutes": 20.2
+  },
+  "del_paharganj__del_nizamuddin_dargah__driving": {
+   "km": 7.946,
+   "minutes": 10.7
+  },
+  "del_connaught__del_airport__driving": {
+   "km": 19.495,
+   "minutes": 24.5
+  },
+  "del_connaught__del_ndls__driving": {
+   "km": 1.25,
+   "minutes": 2.9
+  },
+  "del_connaught__del_paharganj__driving": {
+   "km": 1.632,
+   "minutes": 2.6
+  },
+  "del_connaught__del_india_gate__driving": {
+   "km": 4.19,
+   "minutes": 5.5
+  },
+  "del_connaught__del_red_fort__driving": {
+   "km": 6.15,
+   "minutes": 8.8
+  },
+  "del_connaught__del_chandni_chowk__driving": {
+   "km": 5.066,
+   "minutes": 6.9
+  },
+  "del_connaught__del_jama_masjid__driving": {
+   "km": 3.859,
+   "minutes": 6.2
+  },
+  "del_connaught__del_qutub__driving": {
+   "km": 14.329,
+   "minutes": 17.0
+  },
+  "del_connaught__del_humayun__driving": {
+   "km": 7.005,
+   "minutes": 11.0
+  },
+  "del_connaught__del_lotus__driving": {
+   "km": 13.741,
+   "minutes": 16.6
+  },
+  "del_connaught__del_akshardham__driving": {
+   "km": 9.888,
+   "minutes": 13.2
+  },
+  "del_connaught__del_hauz_khas__driving": {
+   "km": 11.787,
+   "minutes": 16.1
+  },
+  "del_connaught__del_lodhi__driving": {
+   "km": 5.497,
+   "minutes": 7.2
+  },
+  "del_connaught__del_dilli_haat__driving": {
+   "km": 9.972,
+   "minutes": 12.7
+  },
+  "del_connaught__del_karol_bagh__driving": {
+   "km": 4.159,
+   "minutes": 6.1
+  },
+  "del_connaught__del_majnu__driving": {
+   "km": 9.684,
+   "minutes": 13.4
+  },
+  "del_connaught__del_isbt__driving": {
+   "km": 11.754,
+   "minutes": 16.0
+  },
+  "del_connaught__del_bangla_sahib__driving": {
+   "km": 2.585,
+   "minutes": 3.2
+  },
+  "del_connaught__del_khan_market__driving": {
+   "km": 5.129,
+   "minutes": 7.2
+  },
+  "del_connaught__del_agrasen__driving": {
+   "km": 1.846,
+   "minutes": 3.0
+  },
+  "del_connaught__del_national_museum__driving": {
+   "km": 4.597,
+   "minutes": 6.4
+  },
+  "del_connaught__del_raj_ghat__driving": {
+   "km": 5.397,
+   "minutes": 8.9
+  },
+  "del_connaught__del_sarojini__driving": {
+   "km": 9.636,
+   "minutes": 13.2
+  },
+  "del_connaught__del_purana_qila__driving": {
+   "km": 4.968,
+   "minutes": 7.5
+  },
+  "del_connaught__del_safdarjung__driving": {
+   "km": 7.123,
+   "minutes": 9.7
+  },
+  "del_connaught__del_nizamuddin_stn__driving": {
+   "km": 8.766,
+   "minutes": 11.8
+  },
+  "del_connaught__del_old_delhi_stn__driving": {
+   "km": 4.664,
+   "minutes": 7.0
+  },
+  "del_connaught__del_anand_vihar_isbt__driving": {
+   "km": 12.947,
+   "minutes": 14.2
+  },
+  "del_connaught__del_sarai_kale_khan__driving": {
+   "km": 9.075,
+   "minutes": 12.5
+  },
+  "del_connaught__del_karims__driving": {
+   "km": 3.763,
+   "minutes": 5.6
+  },
+  "del_connaught__del_sunder_nursery__driving": {
+   "km": 6.206,
+   "minutes": 9.6
+  },
+  "del_connaught__del_mehrauli_park__driving": {
+   "km": 14.976,
+   "minutes": 18.7
+  },
+  "del_connaught__del_nizamuddin_dargah__driving": {
+   "km": 6.784,
+   "minutes": 9.1
+  },
+  "del_india_gate__del_airport__driving": {
+   "km": 20.114,
+   "minutes": 25.3
+  },
+  "del_india_gate__del_ndls__driving": {
+   "km": 3.981,
+   "minutes": 5.9
+  },
   "del_india_gate__del_paharganj__driving": {
-   "km": 4.941,
-   "minutes": 6.6
+   "km": 4.486,
+   "minutes": 5.8
   },
   "del_india_gate__del_connaught__driving": {
-   "km": 2.822,
+   "km": 2.701,
    "minutes": 3.4
   },
   "del_india_gate__del_red_fort__driving": {
@@ -294,8 +550,8 @@
    "minutes": 9.6
   },
   "del_india_gate__del_chandni_chowk__driving": {
-   "km": 5.722,
-   "minutes": 7.7
+   "km": 6.023,
+   "minutes": 8.3
   },
   "del_india_gate__del_jama_masjid__driving": {
    "km": 5.914,
@@ -322,48 +578,112 @@
    "minutes": 13.4
   },
   "del_india_gate__del_lodhi__driving": {
-   "km": 3.357,
-   "minutes": 5.0
+   "km": 3.34,
+   "minutes": 4.5
   },
   "del_india_gate__del_dilli_haat__driving": {
    "km": 7.826,
    "minutes": 10.0
   },
   "del_india_gate__del_karol_bagh__driving": {
-   "km": 6.595,
-   "minutes": 8.6
+   "km": 6.89,
+   "minutes": 9.3
   },
   "del_india_gate__del_majnu__driving": {
-   "km": 17.416,
-   "minutes": 16.7
+   "km": 12.415,
+   "minutes": 16.5
   },
   "del_india_gate__del_isbt__driving": {
-   "km": 7.233,
-   "minutes": 9.0
+   "km": 12.478,
+   "minutes": 17.2
   },
-  "del_red_fort__del_airport__driving": {
-   "km": 24.583,
-   "minutes": 30.9
+  "del_india_gate__del_bangla_sahib__driving": {
+   "km": 2.446,
+   "minutes": 2.8
   },
-  "del_red_fort__del_ndls__driving": {
-   "km": 6.242,
-   "minutes": 8.9
+  "del_india_gate__del_khan_market__driving": {
+   "km": 2.536,
+   "minutes": 4.2
   },
-  "del_red_fort__del_paharganj__driving": {
-   "km": 3.97,
+  "del_india_gate__del_agrasen__driving": {
+   "km": 1.744,
+   "minutes": 3.0
+  },
+  "del_india_gate__del_national_museum__driving": {
+   "km": 1.951,
+   "minutes": 3.3
+  },
+  "del_india_gate__del_raj_ghat__driving": {
+   "km": 5.205,
+   "minutes": 8.6
+  },
+  "del_india_gate__del_sarojini__driving": {
+   "km": 7.784,
+   "minutes": 10.9
+  },
+  "del_india_gate__del_purana_qila__driving": {
+   "km": 4.245,
+   "minutes": 5.8
+  },
+  "del_india_gate__del_safdarjung__driving": {
+   "km": 4.966,
    "minutes": 7.1
   },
+  "del_india_gate__del_nizamuddin_stn__driving": {
+   "km": 6.321,
+   "minutes": 9.0
+  },
+  "del_india_gate__del_old_delhi_stn__driving": {
+   "km": 7.395,
+   "minutes": 10.1
+  },
+  "del_india_gate__del_anand_vihar_isbt__driving": {
+   "km": 11.962,
+   "minutes": 13.0
+  },
+  "del_india_gate__del_sarai_kale_khan__driving": {
+   "km": 6.63,
+   "minutes": 9.7
+  },
+  "del_india_gate__del_karims__driving": {
+   "km": 5.349,
+   "minutes": 7.1
+  },
+  "del_india_gate__del_sunder_nursery__driving": {
+   "km": 5.483,
+   "minutes": 8.0
+  },
+  "del_india_gate__del_mehrauli_park__driving": {
+   "km": 12.83,
+   "minutes": 16.0
+  },
+  "del_india_gate__del_nizamuddin_dargah__driving": {
+   "km": 4.111,
+   "minutes": 5.6
+  },
+  "del_red_fort__del_airport__driving": {
+   "km": 24.728,
+   "minutes": 32.2
+  },
+  "del_red_fort__del_ndls__driving": {
+   "km": 7.132,
+   "minutes": 10.6
+  },
+  "del_red_fort__del_paharganj__driving": {
+   "km": 4.518,
+   "minutes": 8.5
+  },
   "del_red_fort__del_connaught__driving": {
-   "km": 5.543,
-   "minutes": 8.2
+   "km": 5.098,
+   "minutes": 8.0
   },
   "del_red_fort__del_india_gate__driving": {
    "km": 6.537,
    "minutes": 9.7
   },
   "del_red_fort__del_chandni_chowk__driving": {
-   "km": 1.782,
-   "minutes": 3.8
+   "km": 1.675,
+   "minutes": 4.0
   },
   "del_red_fort__del_jama_masjid__driving": {
    "km": 1.566,
@@ -390,108 +710,236 @@
    "minutes": 20.6
   },
   "del_red_fort__del_lodhi__driving": {
-   "km": 8.462,
-   "minutes": 12.2
+   "km": 8.078,
+   "minutes": 11.3
   },
   "del_red_fort__del_dilli_haat__driving": {
    "km": 12.93,
    "minutes": 17.2
   },
   "del_red_fort__del_karol_bagh__driving": {
-   "km": 6.456,
+   "km": 6.504,
    "minutes": 10.8
   },
   "del_red_fort__del_majnu__driving": {
-   "km": 8.55,
-   "minutes": 12.6
+   "km": 8.142,
+   "minutes": 12.3
   },
   "del_red_fort__del_isbt__driving": {
-   "km": 2.885,
-   "minutes": 4.7
+   "km": 8.13,
+   "minutes": 12.9
+  },
+  "del_red_fort__del_bangla_sahib__driving": {
+   "km": 6.6,
+   "minutes": 9.3
+  },
+  "del_red_fort__del_khan_market__driving": {
+   "km": 7.64,
+   "minutes": 11.4
+  },
+  "del_red_fort__del_agrasen__driving": {
+   "km": 4.879,
+   "minutes": 8.0
+  },
+  "del_red_fort__del_national_museum__driving": {
+   "km": 7.4,
+   "minutes": 11.2
+  },
+  "del_red_fort__del_raj_ghat__driving": {
+   "km": 3.938,
+   "minutes": 8.3
+  },
+  "del_red_fort__del_sarojini__driving": {
+   "km": 12.832,
+   "minutes": 18.6
+  },
+  "del_red_fort__del_purana_qila__driving": {
+   "km": 5.931,
+   "minutes": 9.1
+  },
+  "del_red_fort__del_safdarjung__driving": {
+   "km": 9.705,
+   "minutes": 13.9
+  },
+  "del_red_fort__del_nizamuddin_stn__driving": {
+   "km": 8.812,
+   "minutes": 13.2
+  },
+  "del_red_fort__del_old_delhi_stn__driving": {
+   "km": 3.381,
+   "minutes": 6.2
+  },
+  "del_red_fort__del_anand_vihar_isbt__driving": {
+   "km": 10.908,
+   "minutes": 14.2
+  },
+  "del_red_fort__del_sarai_kale_khan__driving": {
+   "km": 9.121,
+   "minutes": 13.9
+  },
+  "del_red_fort__del_karims__driving": {
+   "km": 1.792,
+   "minutes": 3.8
+  },
+  "del_red_fort__del_sunder_nursery__driving": {
+   "km": 7.17,
+   "minutes": 11.3
+  },
+  "del_red_fort__del_mehrauli_park__driving": {
+   "km": 17.934,
+   "minutes": 23.2
+  },
+  "del_red_fort__del_nizamuddin_dargah__driving": {
+   "km": 7.766,
+   "minutes": 11.7
   },
   "del_chandni_chowk__del_airport__driving": {
-   "km": 22.714,
-   "minutes": 27.7
+   "km": 23.949,
+   "minutes": 31.1
   },
   "del_chandni_chowk__del_ndls__driving": {
-   "km": 2.625,
-   "minutes": 5.3
-  },
-  "del_chandni_chowk__del_paharganj__driving": {
-   "km": 2.207,
-   "minutes": 3.4
-  },
-  "del_chandni_chowk__del_connaught__driving": {
-   "km": 3.674,
-   "minutes": 5.1
-  },
-  "del_chandni_chowk__del_india_gate__driving": {
-   "km": 6.36,
-   "minutes": 8.4
-  },
-  "del_chandni_chowk__del_red_fort__driving": {
-   "km": 2.306,
-   "minutes": 4.3
-  },
-  "del_chandni_chowk__del_jama_masjid__driving": {
-   "km": 0.535,
-   "minutes": 1.4
-  },
-  "del_chandni_chowk__del_qutub__driving": {
-   "km": 16.499,
-   "minutes": 19.9
-  },
-  "del_chandni_chowk__del_humayun__driving": {
-   "km": 8.56,
-   "minutes": 12.7
-  },
-  "del_chandni_chowk__del_lotus__driving": {
-   "km": 15.296,
-   "minutes": 18.4
-  },
-  "del_chandni_chowk__del_akshardham__driving": {
-   "km": 9.859,
-   "minutes": 12.8
-  },
-  "del_chandni_chowk__del_hauz_khas__driving": {
-   "km": 13.957,
-   "minutes": 18.9
-  },
-  "del_chandni_chowk__del_lodhi__driving": {
-   "km": 7.673,
-   "minutes": 10.6
-  },
-  "del_chandni_chowk__del_dilli_haat__driving": {
-   "km": 12.142,
-   "minutes": 15.6
-  },
-  "del_chandni_chowk__del_karol_bagh__driving": {
-   "km": 4.694,
+   "km": 4.512,
    "minutes": 7.1
   },
+  "del_chandni_chowk__del_paharganj__driving": {
+   "km": 4.157,
+   "minutes": 6.4
+  },
+  "del_chandni_chowk__del_connaught__driving": {
+   "km": 4.957,
+   "minutes": 6.7
+  },
+  "del_chandni_chowk__del_india_gate__driving": {
+   "km": 7.17,
+   "minutes": 10.1
+  },
+  "del_chandni_chowk__del_red_fort__driving": {
+   "km": 1.623,
+   "minutes": 3.5
+  },
+  "del_chandni_chowk__del_jama_masjid__driving": {
+   "km": 0.893,
+   "minutes": 1.8
+  },
+  "del_chandni_chowk__del_qutub__driving": {
+   "km": 17.588,
+   "minutes": 22.0
+  },
+  "del_chandni_chowk__del_humayun__driving": {
+   "km": 9.24,
+   "minutes": 14.2
+  },
+  "del_chandni_chowk__del_lotus__driving": {
+   "km": 15.976,
+   "minutes": 19.8
+  },
+  "del_chandni_chowk__del_akshardham__driving": {
+   "km": 10.561,
+   "minutes": 14.1
+  },
+  "del_chandni_chowk__del_hauz_khas__driving": {
+   "km": 15.047,
+   "minutes": 21.0
+  },
+  "del_chandni_chowk__del_lodhi__driving": {
+   "km": 8.711,
+   "minutes": 11.7
+  },
+  "del_chandni_chowk__del_dilli_haat__driving": {
+   "km": 13.232,
+   "minutes": 17.7
+  },
+  "del_chandni_chowk__del_karol_bagh__driving": {
+   "km": 6.069,
+   "minutes": 8.7
+  },
   "del_chandni_chowk__del_majnu__driving": {
-   "km": 8.448,
-   "minutes": 11.6
+   "km": 7.357,
+   "minutes": 10.7
   },
   "del_chandni_chowk__del_isbt__driving": {
-   "km": 2.783,
-   "minutes": 3.7
+   "km": 7.346,
+   "minutes": 11.1
+  },
+  "del_chandni_chowk__del_bangla_sahib__driving": {
+   "km": 5.969,
+   "minutes": 8.5
+  },
+  "del_chandni_chowk__del_khan_market__driving": {
+   "km": 8.274,
+   "minutes": 11.9
+  },
+  "del_chandni_chowk__del_agrasen__driving": {
+   "km": 4.222,
+   "minutes": 7.8
+  },
+  "del_chandni_chowk__del_national_museum__driving": {
+   "km": 7.857,
+   "minutes": 11.4
+  },
+  "del_chandni_chowk__del_raj_ghat__driving": {
+   "km": 4.571,
+   "minutes": 8.8
+  },
+  "del_chandni_chowk__del_sarojini__driving": {
+   "km": 12.937,
+   "minutes": 18.3
+  },
+  "del_chandni_chowk__del_purana_qila__driving": {
+   "km": 6.564,
+   "minutes": 9.6
+  },
+  "del_chandni_chowk__del_safdarjung__driving": {
+   "km": 10.338,
+   "minutes": 14.4
+  },
+  "del_chandni_chowk__del_nizamuddin_stn__driving": {
+   "km": 9.445,
+   "minutes": 13.7
+  },
+  "del_chandni_chowk__del_old_delhi_stn__driving": {
+   "km": 1.789,
+   "minutes": 3.4
+  },
+  "del_chandni_chowk__del_anand_vihar_isbt__driving": {
+   "km": 11.991,
+   "minutes": 15.1
+  },
+  "del_chandni_chowk__del_sarai_kale_khan__driving": {
+   "km": 9.754,
+   "minutes": 14.4
+  },
+  "del_chandni_chowk__del_karims__driving": {
+   "km": 1.12,
+   "minutes": 2.2
+  },
+  "del_chandni_chowk__del_sunder_nursery__driving": {
+   "km": 7.803,
+   "minutes": 11.7
+  },
+  "del_chandni_chowk__del_mehrauli_park__driving": {
+   "km": 18.236,
+   "minutes": 23.7
+  },
+  "del_chandni_chowk__del_nizamuddin_dargah__driving": {
+   "km": 8.399,
+   "minutes": 12.2
   },
   "del_jama_masjid__del_airport__driving": {
-   "km": 22.911,
-   "minutes": 28.0
+   "km": 23.056,
+   "minutes": 29.3
   },
   "del_jama_masjid__del_ndls__driving": {
-   "km": 2.821,
-   "minutes": 5.6
+   "km": 3.711,
+   "minutes": 7.4
   },
   "del_jama_masjid__del_paharganj__driving": {
-   "km": 2.404,
-   "minutes": 3.6
+   "km": 2.952,
+   "minutes": 5.1
   },
   "del_jama_masjid__del_connaught__driving": {
-   "km": 3.871,
-   "minutes": 5.3
+   "km": 3.337,
+   "minutes": 4.9
   },
   "del_jama_masjid__del_india_gate__driving": {
    "km": 6.277,
@@ -502,8 +950,8 @@
    "minutes": 4.0
   },
   "del_jama_masjid__del_chandni_chowk__driving": {
-   "km": 0.216,
-   "minutes": 0.4
+   "km": 0.881,
+   "minutes": 1.9
   },
   "del_jama_masjid__del_qutub__driving": {
    "km": 16.695,
@@ -526,40 +974,104 @@
    "minutes": 19.2
   },
   "del_jama_masjid__del_lodhi__driving": {
-   "km": 7.87,
-   "minutes": 10.9
+   "km": 7.818,
+   "minutes": 9.9
   },
   "del_jama_masjid__del_dilli_haat__driving": {
    "km": 12.339,
    "minutes": 15.8
   },
   "del_jama_masjid__del_karol_bagh__driving": {
-   "km": 4.89,
+   "km": 4.938,
    "minutes": 7.4
   },
   "del_jama_masjid__del_majnu__driving": {
-   "km": 8.246,
-   "minutes": 11.2
+   "km": 7.838,
+   "minutes": 11.0
   },
   "del_jama_masjid__del_isbt__driving": {
-   "km": 2.581,
-   "minutes": 3.4
+   "km": 7.827,
+   "minutes": 11.6
+  },
+  "del_jama_masjid__del_bangla_sahib__driving": {
+   "km": 5.075,
+   "minutes": 6.7
+  },
+  "del_jama_masjid__del_khan_market__driving": {
+   "km": 7.38,
+   "minutes": 10.0
+  },
+  "del_jama_masjid__del_agrasen__driving": {
+   "km": 3.328,
+   "minutes": 6.0
+  },
+  "del_jama_masjid__del_national_museum__driving": {
+   "km": 6.964,
+   "minutes": 9.5
+  },
+  "del_jama_masjid__del_raj_ghat__driving": {
+   "km": 3.677,
+   "minutes": 6.9
+  },
+  "del_jama_masjid__del_sarojini__driving": {
+   "km": 12.043,
+   "minutes": 16.4
+  },
+  "del_jama_masjid__del_purana_qila__driving": {
+   "km": 5.671,
+   "minutes": 7.7
+  },
+  "del_jama_masjid__del_safdarjung__driving": {
+   "km": 9.444,
+   "minutes": 12.5
+  },
+  "del_jama_masjid__del_nizamuddin_stn__driving": {
+   "km": 8.552,
+   "minutes": 11.8
+  },
+  "del_jama_masjid__del_old_delhi_stn__driving": {
+   "km": 3.077,
+   "minutes": 4.9
+  },
+  "del_jama_masjid__del_anand_vihar_isbt__driving": {
+   "km": 11.076,
+   "minutes": 13.5
+  },
+  "del_jama_masjid__del_sarai_kale_khan__driving": {
+   "km": 8.861,
+   "minutes": 12.5
+  },
+  "del_jama_masjid__del_karims__driving": {
+   "km": 0.226,
+   "minutes": 0.4
+  },
+  "del_jama_masjid__del_sunder_nursery__driving": {
+   "km": 6.909,
+   "minutes": 9.9
+  },
+  "del_jama_masjid__del_mehrauli_park__driving": {
+   "km": 17.343,
+   "minutes": 21.8
+  },
+  "del_jama_masjid__del_nizamuddin_dargah__driving": {
+   "km": 7.506,
+   "minutes": 10.3
   },
   "del_qutub__del_airport__driving": {
-   "km": 12.536,
-   "minutes": 17.9
+   "km": 12.681,
+   "minutes": 19.2
   },
   "del_qutub__del_ndls__driving": {
-   "km": 14.896,
-   "minutes": 17.4
+   "km": 14.68,
+   "minutes": 17.9
   },
   "del_qutub__del_paharganj__driving": {
-   "km": 15.64,
-   "minutes": 18.5
+   "km": 15.185,
+   "minutes": 17.8
   },
   "del_qutub__del_connaught__driving": {
-   "km": 13.522,
-   "minutes": 15.4
+   "km": 13.401,
+   "minutes": 15.3
   },
   "del_qutub__del_india_gate__driving": {
    "km": 11.382,
@@ -570,8 +1082,8 @@
    "minutes": 22.3
   },
   "del_qutub__del_chandni_chowk__driving": {
-   "km": 17.005,
-   "minutes": 20.0
+   "km": 17.405,
+   "minutes": 21.0
   },
   "del_qutub__del_jama_masjid__driving": {
    "km": 17.296,
@@ -594,40 +1106,104 @@
    "minutes": 7.4
   },
   "del_qutub__del_lodhi__driving": {
-   "km": 8.985,
-   "minutes": 10.8
+   "km": 9.99,
+   "minutes": 11.2
   },
   "del_qutub__del_dilli_haat__driving": {
    "km": 6.455,
    "minutes": 6.3
   },
   "del_qutub__del_karol_bagh__driving": {
-   "km": 17.836,
-   "minutes": 20.4
+   "km": 18.131,
+   "minutes": 21.0
   },
   "del_qutub__del_majnu__driving": {
-   "km": 24.589,
-   "minutes": 29.5
+   "km": 23.114,
+   "minutes": 28.5
   },
   "del_qutub__del_isbt__driving": {
-   "km": 18.615,
-   "minutes": 21.7
+   "km": 23.861,
+   "minutes": 29.9
+  },
+  "del_qutub__del_bangla_sahib__driving": {
+   "km": 13.146,
+   "minutes": 14.8
+  },
+  "del_qutub__del_khan_market__driving": {
+   "km": 10.201,
+   "minutes": 11.5
+  },
+  "del_qutub__del_agrasen__driving": {
+   "km": 13.278,
+   "minutes": 15.7
+  },
+  "del_qutub__del_national_museum__driving": {
+   "km": 11.488,
+   "minutes": 13.7
+  },
+  "del_qutub__del_raj_ghat__driving": {
+   "km": 16.588,
+   "minutes": 21.3
+  },
+  "del_qutub__del_sarojini__driving": {
+   "km": 7.933,
+   "minutes": 9.9
+  },
+  "del_qutub__del_purana_qila__driving": {
+   "km": 14.094,
+   "minutes": 17.2
+  },
+  "del_qutub__del_safdarjung__driving": {
+   "km": 9.467,
+   "minutes": 11.0
+  },
+  "del_qutub__del_nizamuddin_stn__driving": {
+   "km": 13.754,
+   "minutes": 16.6
+  },
+  "del_qutub__del_old_delhi_stn__driving": {
+   "km": 18.094,
+   "minutes": 22.0
+  },
+  "del_qutub__del_anand_vihar_isbt__driving": {
+   "km": 23.824,
+   "minutes": 25.4
+  },
+  "del_qutub__del_sarai_kale_khan__driving": {
+   "km": 13.31,
+   "minutes": 15.9
+  },
+  "del_qutub__del_karims__driving": {
+   "km": 16.732,
+   "minutes": 19.9
+  },
+  "del_qutub__del_sunder_nursery__driving": {
+   "km": 12.485,
+   "minutes": 16.7
+  },
+  "del_qutub__del_mehrauli_park__driving": {
+   "km": 0.648,
+   "minutes": 1.7
+  },
+  "del_qutub__del_nizamuddin_dargah__driving": {
+   "km": 11.221,
+   "minutes": 13.7
   },
   "del_humayun__del_airport__driving": {
-   "km": 22.454,
-   "minutes": 28.8
+   "km": 22.599,
+   "minutes": 30.1
   },
   "del_humayun__del_ndls__driving": {
-   "km": 7.896,
-   "minutes": 11.9
+   "km": 7.681,
+   "minutes": 12.3
   },
   "del_humayun__del_paharganj__driving": {
-   "km": 8.641,
-   "minutes": 12.9
+   "km": 8.185,
+   "minutes": 12.2
   },
   "del_humayun__del_connaught__driving": {
-   "km": 6.522,
-   "minutes": 9.8
+   "km": 6.401,
+   "minutes": 9.7
   },
   "del_humayun__del_india_gate__driving": {
    "km": 3.7,
@@ -638,8 +1214,8 @@
    "minutes": 14.6
   },
   "del_humayun__del_chandni_chowk__driving": {
-   "km": 8.535,
-   "minutes": 12.7
+   "km": 8.836,
+   "minutes": 13.3
   },
   "del_humayun__del_jama_masjid__driving": {
    "km": 8.727,
@@ -662,40 +1238,104 @@
    "minutes": 15.2
   },
   "del_humayun__del_lodhi__driving": {
-   "km": 4.223,
-   "minutes": 7.7
+   "km": 3.639,
+   "minutes": 6.4
   },
   "del_humayun__del_dilli_haat__driving": {
    "km": 7.35,
    "minutes": 11.1
   },
   "del_humayun__del_karol_bagh__driving": {
-   "km": 10.294,
-   "minutes": 15.0
-  },
-  "del_humayun__del_majnu__driving": {
-   "km": 20.229,
-   "minutes": 21.8
-  },
-  "del_humayun__del_isbt__driving": {
-   "km": 10.046,
-   "minutes": 14.0
-  },
-  "del_lotus__del_airport__driving": {
-   "km": 22.39,
-   "minutes": 28.0
-  },
-  "del_lotus__del_ndls__driving": {
-   "km": 13.001,
+   "km": 10.589,
    "minutes": 15.7
   },
+  "del_humayun__del_majnu__driving": {
+   "km": 15.303,
+   "minutes": 21.6
+  },
+  "del_humayun__del_isbt__driving": {
+   "km": 15.292,
+   "minutes": 22.2
+  },
+  "del_humayun__del_bangla_sahib__driving": {
+   "km": 6.146,
+   "minutes": 9.2
+  },
+  "del_humayun__del_khan_market__driving": {
+   "km": 3.923,
+   "minutes": 6.8
+  },
+  "del_humayun__del_agrasen__driving": {
+   "km": 5.444,
+   "minutes": 9.4
+  },
+  "del_humayun__del_national_museum__driving": {
+   "km": 4.563,
+   "minutes": 8.0
+  },
+  "del_humayun__del_raj_ghat__driving": {
+   "km": 8.019,
+   "minutes": 13.7
+  },
+  "del_humayun__del_sarojini__driving": {
+   "km": 7.517,
+   "minutes": 13.5
+  },
+  "del_humayun__del_purana_qila__driving": {
+   "km": 5.149,
+   "minutes": 9.2
+  },
+  "del_humayun__del_safdarjung__driving": {
+   "km": 3.779,
+   "minutes": 6.8
+  },
+  "del_humayun__del_nizamuddin_stn__driving": {
+   "km": 3.34,
+   "minutes": 7.5
+  },
+  "del_humayun__del_old_delhi_stn__driving": {
+   "km": 10.543,
+   "minutes": 15.5
+  },
+  "del_humayun__del_anand_vihar_isbt__driving": {
+   "km": 13.925,
+   "minutes": 17.7
+  },
+  "del_humayun__del_sarai_kale_khan__driving": {
+   "km": 4.788,
+   "minutes": 8.8
+  },
+  "del_humayun__del_karims__driving": {
+   "km": 8.163,
+   "minutes": 12.2
+  },
+  "del_humayun__del_sunder_nursery__driving": {
+   "km": 2.836,
+   "minutes": 7.4
+  },
+  "del_humayun__del_mehrauli_park__driving": {
+   "km": 12.85,
+   "minutes": 17.8
+  },
+  "del_humayun__del_nizamuddin_dargah__driving": {
+   "km": 1.116,
+   "minutes": 3.7
+  },
+  "del_lotus__del_airport__driving": {
+   "km": 22.535,
+   "minutes": 29.3
+  },
+  "del_lotus__del_ndls__driving": {
+   "km": 12.786,
+   "minutes": 16.2
+  },
   "del_lotus__del_paharganj__driving": {
-   "km": 13.746,
-   "minutes": 16.8
+   "km": 13.291,
+   "minutes": 16.1
   },
   "del_lotus__del_connaught__driving": {
-   "km": 11.628,
-   "minutes": 13.7
+   "km": 11.507,
+   "minutes": 13.6
   },
   "del_lotus__del_india_gate__driving": {
    "km": 8.805,
@@ -706,8 +1346,8 @@
    "minutes": 18.5
   },
   "del_lotus__del_chandni_chowk__driving": {
-   "km": 13.641,
-   "minutes": 16.6
+   "km": 13.942,
+   "minutes": 17.2
   },
   "del_lotus__del_jama_masjid__driving": {
    "km": 13.833,
@@ -730,39 +1370,103 @@
    "minutes": 13.6
   },
   "del_lotus__del_lodhi__driving": {
-   "km": 9.329,
-   "minutes": 11.6
+   "km": 8.745,
+   "minutes": 10.3
   },
   "del_lotus__del_dilli_haat__driving": {
    "km": 7.242,
    "minutes": 11.2
   },
   "del_lotus__del_karol_bagh__driving": {
-   "km": 15.4,
-   "minutes": 18.9
+   "km": 15.695,
+   "minutes": 19.5
   },
   "del_lotus__del_majnu__driving": {
-   "km": 24.369,
-   "minutes": 23.2
+   "km": 20.409,
+   "minutes": 25.5
   },
   "del_lotus__del_isbt__driving": {
-   "km": 15.152,
-   "minutes": 17.9
+   "km": 21.373,
+   "minutes": 23.8
   },
-  "del_akshardham__del_airport__driving": {
-   "km": 27.307,
-   "minutes": 34.3
+  "del_lotus__del_bangla_sahib__driving": {
+   "km": 11.252,
+   "minutes": 13.1
   },
-  "del_akshardham__del_ndls__driving": {
-   "km": 9.64,
-   "minutes": 13.6
+  "del_lotus__del_khan_market__driving": {
+   "km": 9.028,
+   "minutes": 10.7
   },
-  "del_akshardham__del_paharganj__driving": {
-   "km": 9.703,
+  "del_lotus__del_agrasen__driving": {
+   "km": 10.55,
    "minutes": 13.3
   },
+  "del_lotus__del_national_museum__driving": {
+   "km": 9.668,
+   "minutes": 11.8
+  },
+  "del_lotus__del_raj_ghat__driving": {
+   "km": 13.125,
+   "minutes": 17.5
+  },
+  "del_lotus__del_sarojini__driving": {
+   "km": 8.647,
+   "minutes": 14.1
+  },
+  "del_lotus__del_purana_qila__driving": {
+   "km": 10.255,
+   "minutes": 13.1
+  },
+  "del_lotus__del_safdarjung__driving": {
+   "km": 8.885,
+   "minutes": 10.7
+  },
+  "del_lotus__del_nizamuddin_stn__driving": {
+   "km": 6.245,
+   "minutes": 8.5
+  },
+  "del_lotus__del_old_delhi_stn__driving": {
+   "km": 15.648,
+   "minutes": 19.4
+  },
+  "del_lotus__del_anand_vihar_isbt__driving": {
+   "km": 16.315,
+   "minutes": 17.3
+  },
+  "del_lotus__del_sarai_kale_khan__driving": {
+   "km": 5.801,
+   "minutes": 7.8
+  },
+  "del_lotus__del_karims__driving": {
+   "km": 13.269,
+   "minutes": 16.0
+  },
+  "del_lotus__del_sunder_nursery__driving": {
+   "km": 7.941,
+   "minutes": 11.2
+  },
+  "del_lotus__del_mehrauli_park__driving": {
+   "km": 10.74,
+   "minutes": 15.1
+  },
+  "del_lotus__del_nizamuddin_dargah__driving": {
+   "km": 6.222,
+   "minutes": 7.5
+  },
+  "del_akshardham__del_airport__driving": {
+   "km": 27.452,
+   "minutes": 35.6
+  },
+  "del_akshardham__del_ndls__driving": {
+   "km": 9.425,
+   "minutes": 14.1
+  },
+  "del_akshardham__del_paharganj__driving": {
+   "km": 9.93,
+   "minutes": 14.0
+  },
   "del_akshardham__del_connaught__driving": {
-   "km": 8.267,
+   "km": 8.314,
    "minutes": 11.6
   },
   "del_akshardham__del_india_gate__driving": {
@@ -774,8 +1478,8 @@
    "minutes": 13.7
   },
   "del_akshardham__del_chandni_chowk__driving": {
-   "km": 8.585,
-   "minutes": 12.9
+   "km": 9.059,
+   "minutes": 13.3
   },
   "del_akshardham__del_jama_masjid__driving": {
    "km": 8.951,
@@ -798,40 +1502,104 @@
    "minutes": 22.4
   },
   "del_akshardham__del_lodhi__driving": {
-   "km": 10.289,
-   "minutes": 14.4
+   "km": 9.905,
+   "minutes": 13.4
   },
   "del_akshardham__del_dilli_haat__driving": {
    "km": 15.319,
    "minutes": 19.0
   },
   "del_akshardham__del_karol_bagh__driving": {
-   "km": 12.039,
-   "minutes": 16.8
+   "km": 12.237,
+   "minutes": 17.0
   },
   "del_akshardham__del_majnu__driving": {
-   "km": 14.673,
-   "minutes": 15.0
+   "km": 16.288,
+   "minutes": 18.2
   },
   "del_akshardham__del_isbt__driving": {
-   "km": 10.226,
-   "minutes": 13.2
+   "km": 11.676,
+   "minutes": 15.7
+  },
+  "del_akshardham__del_bangla_sahib__driving": {
+   "km": 9.134,
+   "minutes": 12.7
+  },
+  "del_akshardham__del_khan_market__driving": {
+   "km": 9.468,
+   "minutes": 13.6
+  },
+  "del_akshardham__del_agrasen__driving": {
+   "km": 7.609,
+   "minutes": 11.3
+  },
+  "del_akshardham__del_national_museum__driving": {
+   "km": 9.227,
+   "minutes": 13.4
+  },
+  "del_akshardham__del_raj_ghat__driving": {
+   "km": 6.641,
+   "minutes": 11.9
+  },
+  "del_akshardham__del_sarojini__driving": {
+   "km": 14.659,
+   "minutes": 20.8
+  },
+  "del_akshardham__del_purana_qila__driving": {
+   "km": 7.758,
+   "minutes": 11.3
+  },
+  "del_akshardham__del_safdarjung__driving": {
+   "km": 11.532,
+   "minutes": 16.1
+  },
+  "del_akshardham__del_nizamuddin_stn__driving": {
+   "km": 8.487,
+   "minutes": 12.6
+  },
+  "del_akshardham__del_old_delhi_stn__driving": {
+   "km": 10.723,
+   "minutes": 14.6
+  },
+  "del_akshardham__del_anand_vihar_isbt__driving": {
+   "km": 8.22,
+   "minutes": 11.1
+  },
+  "del_akshardham__del_sarai_kale_khan__driving": {
+   "km": 8.796,
+   "minutes": 13.3
+  },
+  "del_akshardham__del_karims__driving": {
+   "km": 8.213,
+   "minutes": 12.3
+  },
+  "del_akshardham__del_sunder_nursery__driving": {
+   "km": 8.997,
+   "minutes": 13.5
+  },
+  "del_akshardham__del_mehrauli_park__driving": {
+   "km": 20.323,
+   "minutes": 25.0
+  },
+  "del_akshardham__del_nizamuddin_dargah__driving": {
+   "km": 9.594,
+   "minutes": 13.9
   },
   "del_hauz_khas__del_airport__driving": {
-   "km": 18.311,
-   "minutes": 23.6
+   "km": 18.456,
+   "minutes": 24.9
   },
   "del_hauz_khas__del_ndls__driving": {
-   "km": 12.134,
-   "minutes": 16.3
+   "km": 11.919,
+   "minutes": 16.8
   },
   "del_hauz_khas__del_paharganj__driving": {
-   "km": 12.879,
-   "minutes": 17.4
+   "km": 12.423,
+   "minutes": 16.7
   },
   "del_hauz_khas__del_connaught__driving": {
-   "km": 10.76,
-   "minutes": 14.3
+   "km": 10.639,
+   "minutes": 14.2
   },
   "del_hauz_khas__del_india_gate__driving": {
    "km": 8.621,
@@ -842,8 +1610,8 @@
    "minutes": 21.2
   },
   "del_hauz_khas__del_chandni_chowk__driving": {
-   "km": 14.244,
-   "minutes": 18.9
+   "km": 14.643,
+   "minutes": 19.9
   },
   "del_hauz_khas__del_jama_masjid__driving": {
    "km": 14.534,
@@ -866,107 +1634,235 @@
    "minutes": 21.9
   },
   "del_hauz_khas__del_lodhi__driving": {
-   "km": 6.223,
-   "minutes": 9.7
+   "km": 7.228,
+   "minutes": 10.1
   },
   "del_hauz_khas__del_dilli_haat__driving": {
    "km": 3.693,
    "minutes": 5.2
   },
   "del_hauz_khas__del_karol_bagh__driving": {
-   "km": 15.074,
-   "minutes": 19.3
+   "km": 15.369,
+   "minutes": 20.0
   },
   "del_hauz_khas__del_majnu__driving": {
-   "km": 21.828,
-   "minutes": 28.4
+   "km": 20.353,
+   "minutes": 27.4
   },
   "del_hauz_khas__del_isbt__driving": {
-   "km": 15.853,
-   "minutes": 20.6
+   "km": 21.099,
+   "minutes": 28.8
   },
-  "del_lodhi__del_airport__driving": {
-   "km": 19.15,
-   "minutes": 23.4
+  "del_hauz_khas__del_bangla_sahib__driving": {
+   "km": 10.384,
+   "minutes": 13.7
   },
-  "del_lodhi__del_ndls__driving": {
-   "km": 6.125,
-   "minutes": 8.7
+  "del_hauz_khas__del_khan_market__driving": {
+   "km": 7.44,
+   "minutes": 10.4
   },
-  "del_lodhi__del_paharganj__driving": {
-   "km": 6.87,
-   "minutes": 9.8
+  "del_hauz_khas__del_agrasen__driving": {
+   "km": 10.516,
+   "minutes": 14.6
   },
-  "del_lodhi__del_connaught__driving": {
-   "km": 4.752,
-   "minutes": 6.7
+  "del_hauz_khas__del_national_museum__driving": {
+   "km": 8.726,
+   "minutes": 12.6
   },
-  "del_lodhi__del_india_gate__driving": {
-   "km": 2.712,
-   "minutes": 3.8
+  "del_hauz_khas__del_raj_ghat__driving": {
+   "km": 13.826,
+   "minutes": 20.2
   },
-  "del_lodhi__del_red_fort__driving": {
-   "km": 9.5,
-   "minutes": 13.3
+  "del_hauz_khas__del_sarojini__driving": {
+   "km": 5.171,
+   "minutes": 8.8
   },
-  "del_lodhi__del_chandni_chowk__driving": {
-   "km": 8.235,
-   "minutes": 11.3
+  "del_hauz_khas__del_purana_qila__driving": {
+   "km": 11.332,
+   "minutes": 16.1
   },
-  "del_lodhi__del_jama_masjid__driving": {
-   "km": 8.658,
-   "minutes": 11.4
+  "del_hauz_khas__del_safdarjung__driving": {
+   "km": 6.705,
+   "minutes": 9.9
   },
-  "del_lodhi__del_qutub__driving": {
-   "km": 9.457,
-   "minutes": 11.2
+  "del_hauz_khas__del_nizamuddin_stn__driving": {
+   "km": 11.773,
+   "minutes": 15.9
   },
-  "del_lodhi__del_humayun__driving": {
-   "km": 4.45,
-   "minutes": 7.8
+  "del_hauz_khas__del_old_delhi_stn__driving": {
+   "km": 15.332,
+   "minutes": 20.9
   },
-  "del_lodhi__del_lotus__driving": {
-   "km": 11.187,
-   "minutes": 13.5
+  "del_hauz_khas__del_anand_vihar_isbt__driving": {
+   "km": 20.583,
+   "minutes": 24.6
   },
-  "del_lodhi__del_akshardham__driving": {
-   "km": 11.648,
-   "minutes": 15.7
+  "del_hauz_khas__del_sarai_kale_khan__driving": {
+   "km": 11.329,
+   "minutes": 15.2
   },
-  "del_lodhi__del_hauz_khas__driving": {
-   "km": 6.916,
+  "del_hauz_khas__del_karims__driving": {
+   "km": 13.97,
+   "minutes": 18.8
+  },
+  "del_hauz_khas__del_sunder_nursery__driving": {
+   "km": 9.724,
+   "minutes": 15.6
+  },
+  "del_hauz_khas__del_mehrauli_park__driving": {
+   "km": 6.677,
    "minutes": 10.3
   },
+  "del_hauz_khas__del_nizamuddin_dargah__driving": {
+   "km": 8.46,
+   "minutes": 12.6
+  },
+  "del_lodhi__del_airport__driving": {
+   "km": 18.96,
+   "minutes": 23.7
+  },
+  "del_lodhi__del_ndls__driving": {
+   "km": 5.575,
+   "minutes": 8.3
+  },
+  "del_lodhi__del_paharganj__driving": {
+   "km": 6.08,
+   "minutes": 8.1
+  },
+  "del_lodhi__del_connaught__driving": {
+   "km": 4.296,
+   "minutes": 5.7
+  },
+  "del_lodhi__del_india_gate__driving": {
+   "km": 2.369,
+   "minutes": 2.9
+  },
+  "del_lodhi__del_red_fort__driving": {
+   "km": 9.171,
+   "minutes": 12.3
+  },
+  "del_lodhi__del_chandni_chowk__driving": {
+   "km": 8.438,
+   "minutes": 11.0
+  },
+  "del_lodhi__del_jama_masjid__driving": {
+   "km": 8.329,
+   "minutes": 10.4
+  },
+  "del_lodhi__del_qutub__driving": {
+   "km": 9.752,
+   "minutes": 11.0
+  },
+  "del_lodhi__del_humayun__driving": {
+   "km": 4.122,
+   "minutes": 6.8
+  },
+  "del_lodhi__del_lotus__driving": {
+   "km": 10.857,
+   "minutes": 12.5
+  },
+  "del_lodhi__del_akshardham__driving": {
+   "km": 11.319,
+   "minutes": 14.7
+  },
+  "del_lodhi__del_hauz_khas__driving": {
+   "km": 7.211,
+   "minutes": 10.1
+  },
   "del_lodhi__del_dilli_haat__driving": {
-   "km": 5.101,
-   "minutes": 6.9
+   "km": 5.396,
+   "minutes": 6.7
   },
   "del_lodhi__del_karol_bagh__driving": {
-   "km": 8.524,
-   "minutes": 11.9
+   "km": 8.484,
+   "minutes": 11.6
   },
   "del_lodhi__del_majnu__driving": {
-   "km": 20.16,
-   "minutes": 20.4
+   "km": 14.009,
+   "minutes": 18.8
   },
   "del_lodhi__del_isbt__driving": {
-   "km": 9.977,
+   "km": 14.894,
+   "minutes": 19.9
+  },
+  "del_lodhi__del_bangla_sahib__driving": {
+   "km": 4.04,
+   "minutes": 5.1
+  },
+  "del_lodhi__del_khan_market__driving": {
+   "km": 0.859,
+   "minutes": 1.1
+  },
+  "del_lodhi__del_agrasen__driving": {
+   "km": 3.875,
+   "minutes": 5.9
+  },
+  "del_lodhi__del_national_museum__driving": {
+   "km": 2.474,
+   "minutes": 3.8
+  },
+  "del_lodhi__del_raj_ghat__driving": {
+   "km": 7.621,
+   "minutes": 11.3
+  },
+  "del_lodhi__del_sarojini__driving": {
+   "km": 5.606,
+   "minutes": 8.1
+  },
+  "del_lodhi__del_purana_qila__driving": {
+   "km": 4.751,
+   "minutes": 6.9
+  },
+  "del_lodhi__del_safdarjung__driving": {
+   "km": 2.274,
+   "minutes": 3.4
+  },
+  "del_lodhi__del_nizamuddin_stn__driving": {
+   "km": 6.124,
+   "minutes": 8.8
+  },
+  "del_lodhi__del_old_delhi_stn__driving": {
+   "km": 8.989,
+   "minutes": 12.4
+  },
+  "del_lodhi__del_anand_vihar_isbt__driving": {
+   "km": 14.378,
+   "minutes": 15.7
+  },
+  "del_lodhi__del_sarai_kale_khan__driving": {
+   "km": 6.907,
+   "minutes": 9.3
+  },
+  "del_lodhi__del_karims__driving": {
+   "km": 7.765,
+   "minutes": 9.8
+  },
+  "del_lodhi__del_sunder_nursery__driving": {
+   "km": 4.826,
+   "minutes": 7.8
+  },
+  "del_lodhi__del_mehrauli_park__driving": {
+   "km": 10.4,
    "minutes": 12.7
   },
+  "del_lodhi__del_nizamuddin_dargah__driving": {
+   "km": 3.562,
+   "minutes": 4.8
+  },
   "del_dilli_haat__del_airport__driving": {
-   "km": 16.962,
-   "minutes": 22.7
+   "km": 17.107,
+   "minutes": 24.0
   },
   "del_dilli_haat__del_ndls__driving": {
-   "km": 8.713,
-   "minutes": 11.7
+   "km": 8.498,
+   "minutes": 12.1
   },
   "del_dilli_haat__del_paharganj__driving": {
-   "km": 9.458,
-   "minutes": 12.8
+   "km": 9.003,
+   "minutes": 12.0
   },
   "del_dilli_haat__del_connaught__driving": {
-   "km": 7.34,
+   "km": 7.218,
    "minutes": 9.6
   },
   "del_dilli_haat__del_india_gate__driving": {
@@ -978,8 +1874,8 @@
    "minutes": 16.6
   },
   "del_dilli_haat__del_chandni_chowk__driving": {
-   "km": 10.823,
-   "minutes": 14.2
+   "km": 11.223,
+   "minutes": 15.3
   },
   "del_dilli_haat__del_jama_masjid__driving": {
    "km": 11.114,
@@ -1006,224 +1902,2592 @@
    "minutes": 8.5
   },
   "del_dilli_haat__del_lodhi__driving": {
-   "km": 2.803,
-   "minutes": 5.0
+   "km": 3.808,
+   "minutes": 5.4
   },
   "del_dilli_haat__del_karol_bagh__driving": {
-   "km": 11.653,
-   "minutes": 14.7
+   "km": 11.948,
+   "minutes": 15.3
   },
   "del_dilli_haat__del_majnu__driving": {
-   "km": 18.407,
-   "minutes": 23.7
+   "km": 16.932,
+   "minutes": 22.7
   },
   "del_dilli_haat__del_isbt__driving": {
-   "km": 12.433,
-   "minutes": 16.0
+   "km": 17.678,
+   "minutes": 24.2
   },
-  "del_karol_bagh__del_airport__driving": {
-   "km": 20.425,
-   "minutes": 25.6
+  "del_dilli_haat__del_bangla_sahib__driving": {
+   "km": 6.963,
+   "minutes": 9.0
   },
-  "del_karol_bagh__del_ndls__driving": {
-   "km": 3.46,
+  "del_dilli_haat__del_khan_market__driving": {
+   "km": 4.019,
    "minutes": 5.8
   },
-  "del_karol_bagh__del_paharganj__driving": {
-   "km": 2.513,
-   "minutes": 4.5
+  "del_dilli_haat__del_agrasen__driving": {
+   "km": 7.095,
+   "minutes": 10.0
   },
-  "del_karol_bagh__del_connaught__driving": {
-   "km": 5.172,
-   "minutes": 6.9
-  },
-  "del_karol_bagh__del_india_gate__driving": {
-   "km": 7.858,
-   "minutes": 10.2
-  },
-  "del_karol_bagh__del_red_fort__driving": {
-   "km": 6.602,
-   "minutes": 9.9
-  },
-  "del_karol_bagh__del_chandni_chowk__driving": {
-   "km": 4.575,
-   "minutes": 6.8
-  },
-  "del_karol_bagh__del_jama_masjid__driving": {
-   "km": 5.09,
-   "minutes": 8.0
-  },
-  "del_karol_bagh__del_qutub__driving": {
-   "km": 18.482,
-   "minutes": 21.4
-  },
-  "del_karol_bagh__del_humayun__driving": {
-   "km": 10.659,
-   "minutes": 15.7
-  },
-  "del_karol_bagh__del_lotus__driving": {
-   "km": 17.395,
-   "minutes": 21.3
-  },
-  "del_karol_bagh__del_akshardham__driving": {
-   "km": 12.958,
-   "minutes": 17.3
-  },
-  "del_karol_bagh__del_hauz_khas__driving": {
-   "km": 15.941,
-   "minutes": 20.4
-  },
-  "del_karol_bagh__del_lodhi__driving": {
-   "km": 9.171,
-   "minutes": 12.4
-  },
-  "del_karol_bagh__del_dilli_haat__driving": {
-   "km": 12.639,
-   "minutes": 16.2
-  },
-  "del_karol_bagh__del_majnu__driving": {
-   "km": 11.127,
-   "minutes": 14.0
-  },
-  "del_karol_bagh__del_isbt__driving": {
-   "km": 6.011,
-   "minutes": 8.1
-  },
-  "del_majnu__del_airport__driving": {
-   "km": 29.546,
-   "minutes": 35.2
-  },
-  "del_majnu__del_ndls__driving": {
-   "km": 9.219,
-   "minutes": 11.8
-  },
-  "del_majnu__del_paharganj__driving": {
-   "km": 9.967,
-   "minutes": 11.9
-  },
-  "del_majnu__del_connaught__driving": {
-   "km": 11.283,
-   "minutes": 13.7
-  },
-  "del_majnu__del_india_gate__driving": {
-   "km": 11.906,
-   "minutes": 15.5
-  },
-  "del_majnu__del_red_fort__driving": {
-   "km": 5.756,
-   "minutes": 8.3
-  },
-  "del_majnu__del_chandni_chowk__driving": {
-   "km": 7.151,
-   "minutes": 9.6
-  },
-  "del_majnu__del_jama_masjid__driving": {
-   "km": 6.935,
-   "minutes": 9.2
-  },
-  "del_majnu__del_qutub__driving": {
-   "km": 22.656,
-   "minutes": 27.3
-  },
-  "del_majnu__del_humayun__driving": {
-   "km": 13.976,
-   "minutes": 19.5
-  },
-  "del_majnu__del_lotus__driving": {
-   "km": 20.712,
-   "minutes": 25.2
-  },
-  "del_majnu__del_akshardham__driving": {
-   "km": 13.853,
-   "minutes": 17.6
-  },
-  "del_majnu__del_hauz_khas__driving": {
-   "km": 20.114,
-   "minutes": 26.4
-  },
-  "del_majnu__del_lodhi__driving": {
-   "km": 13.831,
-   "minutes": 18.1
-  },
-  "del_majnu__del_dilli_haat__driving": {
-   "km": 18.299,
-   "minutes": 23.0
-  },
-  "del_majnu__del_karol_bagh__driving": {
-   "km": 10.646,
-   "minutes": 12.9
-  },
-  "del_majnu__del_isbt__driving": {
-   "km": 5.873,
-   "minutes": 7.1
-  },
-  "del_isbt__del_airport__driving": {
-   "km": 24.804,
-   "minutes": 29.4
-  },
-  "del_isbt__del_ndls__driving": {
-   "km": 4.478,
-   "minutes": 6.0
-  },
-  "del_isbt__del_paharganj__driving": {
-   "km": 5.226,
-   "minutes": 6.1
-  },
-  "del_isbt__del_connaught__driving": {
-   "km": 6.541,
+  "del_dilli_haat__del_national_museum__driving": {
+   "km": 5.306,
    "minutes": 7.9
   },
+  "del_dilli_haat__del_raj_ghat__driving": {
+   "km": 10.405,
+   "minutes": 15.6
+  },
+  "del_dilli_haat__del_sarojini__driving": {
+   "km": 1.842,
+   "minutes": 4.0
+  },
+  "del_dilli_haat__del_purana_qila__driving": {
+   "km": 7.911,
+   "minutes": 11.5
+  },
+  "del_dilli_haat__del_safdarjung__driving": {
+   "km": 3.284,
+   "minutes": 5.3
+  },
+  "del_dilli_haat__del_nizamuddin_stn__driving": {
+   "km": 8.079,
+   "minutes": 11.6
+  },
+  "del_dilli_haat__del_old_delhi_stn__driving": {
+   "km": 11.912,
+   "minutes": 16.3
+  },
+  "del_dilli_haat__del_anand_vihar_isbt__driving": {
+   "km": 17.162,
+   "minutes": 20.0
+  },
+  "del_dilli_haat__del_sarai_kale_khan__driving": {
+   "km": 7.635,
+   "minutes": 10.9
+  },
+  "del_dilli_haat__del_karims__driving": {
+   "km": 10.55,
+   "minutes": 14.1
+  },
+  "del_dilli_haat__del_sunder_nursery__driving": {
+   "km": 6.303,
+   "minutes": 11.0
+  },
+  "del_dilli_haat__del_mehrauli_park__driving": {
+   "km": 8.89,
+   "minutes": 11.1
+  },
+  "del_dilli_haat__del_nizamuddin_dargah__driving": {
+   "km": 5.039,
+   "minutes": 7.9
+  },
+  "del_karol_bagh__del_airport__driving": {
+   "km": 20.823,
+   "minutes": 27.4
+  },
+  "del_karol_bagh__del_ndls__driving": {
+   "km": 4.572,
+   "minutes": 7.4
+  },
+  "del_karol_bagh__del_paharganj__driving": {
+   "km": 3.386,
+   "minutes": 5.4
+  },
+  "del_karol_bagh__del_connaught__driving": {
+   "km": 4.696,
+   "minutes": 6.8
+  },
+  "del_karol_bagh__del_india_gate__driving": {
+   "km": 8.111,
+   "minutes": 10.7
+  },
+  "del_karol_bagh__del_red_fort__driving": {
+   "km": 6.795,
+   "minutes": 10.3
+  },
+  "del_karol_bagh__del_chandni_chowk__driving": {
+   "km": 5.577,
+   "minutes": 8.8
+  },
+  "del_karol_bagh__del_jama_masjid__driving": {
+   "km": 5.254,
+   "minutes": 8.4
+  },
+  "del_karol_bagh__del_qutub__driving": {
+   "km": 18.735,
+   "minutes": 21.8
+  },
+  "del_karol_bagh__del_humayun__driving": {
+   "km": 10.912,
+   "minutes": 16.1
+  },
+  "del_karol_bagh__del_lotus__driving": {
+   "km": 17.648,
+   "minutes": 21.8
+  },
+  "del_karol_bagh__del_akshardham__driving": {
+   "km": 13.211,
+   "minutes": 17.8
+  },
+  "del_karol_bagh__del_hauz_khas__driving": {
+   "km": 16.194,
+   "minutes": 20.9
+  },
+  "del_karol_bagh__del_lodhi__driving": {
+   "km": 9.418,
+   "minutes": 12.3
+  },
+  "del_karol_bagh__del_dilli_haat__driving": {
+   "km": 12.892,
+   "minutes": 16.7
+  },
+  "del_karol_bagh__del_majnu__driving": {
+   "km": 8.761,
+   "minutes": 13.3
+  },
+  "del_karol_bagh__del_isbt__driving": {
+   "km": 11.571,
+   "minutes": 15.9
+  },
+  "del_karol_bagh__del_bangla_sahib__driving": {
+   "km": 5.707,
+   "minutes": 8.1
+  },
+  "del_karol_bagh__del_khan_market__driving": {
+   "km": 9.05,
+   "minutes": 12.3
+  },
+  "del_karol_bagh__del_agrasen__driving": {
+   "km": 5.767,
+   "minutes": 8.2
+  },
+  "del_karol_bagh__del_national_museum__driving": {
+   "km": 8.518,
+   "minutes": 11.5
+  },
+  "del_karol_bagh__del_raj_ghat__driving": {
+   "km": 7.494,
+   "minutes": 11.9
+  },
+  "del_karol_bagh__del_sarojini__driving": {
+   "km": 11.909,
+   "minutes": 15.8
+  },
+  "del_karol_bagh__del_purana_qila__driving": {
+   "km": 8.874,
+   "minutes": 12.6
+  },
+  "del_karol_bagh__del_safdarjung__driving": {
+   "km": 11.763,
+   "minutes": 14.8
+  },
+  "del_karol_bagh__del_nizamuddin_stn__driving": {
+   "km": 12.088,
+   "minutes": 16.4
+  },
+  "del_karol_bagh__del_old_delhi_stn__driving": {
+   "km": 5.308,
+   "minutes": 8.5
+  },
+  "del_karol_bagh__del_anand_vihar_isbt__driving": {
+   "km": 16.269,
+   "minutes": 18.8
+  },
+  "del_karol_bagh__del_sarai_kale_khan__driving": {
+   "km": 12.397,
+   "minutes": 17.1
+  },
+  "del_karol_bagh__del_karims__driving": {
+   "km": 5.159,
+   "minutes": 7.8
+  },
+  "del_karol_bagh__del_sunder_nursery__driving": {
+   "km": 10.113,
+   "minutes": 14.8
+  },
+  "del_karol_bagh__del_mehrauli_park__driving": {
+   "km": 19.383,
+   "minutes": 23.5
+  },
+  "del_karol_bagh__del_nizamuddin_dargah__driving": {
+   "km": 10.69,
+   "minutes": 14.3
+  },
+  "del_majnu__del_airport__driving": {
+   "km": 28.46,
+   "minutes": 37.3
+  },
+  "del_majnu__del_ndls__driving": {
+   "km": 9.408,
+   "minutes": 14.9
+  },
+  "del_majnu__del_paharganj__driving": {
+   "km": 9.728,
+   "minutes": 13.7
+  },
+  "del_majnu__del_connaught__driving": {
+   "km": 9.853,
+   "minutes": 14.6
+  },
+  "del_majnu__del_india_gate__driving": {
+   "km": 13.356,
+   "minutes": 17.9
+  },
+  "del_majnu__del_red_fort__driving": {
+   "km": 7.206,
+   "minutes": 10.8
+  },
+  "del_majnu__del_chandni_chowk__driving": {
+   "km": 7.75,
+   "minutes": 11.4
+  },
+  "del_majnu__del_jama_masjid__driving": {
+   "km": 8.385,
+   "minutes": 11.7
+  },
+  "del_majnu__del_qutub__driving": {
+   "km": 24.106,
+   "minutes": 29.8
+  },
+  "del_majnu__del_humayun__driving": {
+   "km": 15.426,
+   "minutes": 22.0
+  },
+  "del_majnu__del_lotus__driving": {
+   "km": 22.162,
+   "minutes": 27.7
+  },
+  "del_majnu__del_akshardham__driving": {
+   "km": 19.383,
+   "minutes": 20.1
+  },
+  "del_majnu__del_hauz_khas__driving": {
+   "km": 21.564,
+   "minutes": 28.9
+  },
+  "del_majnu__del_lodhi__driving": {
+   "km": 14.897,
+   "minutes": 19.6
+  },
+  "del_majnu__del_dilli_haat__driving": {
+   "km": 19.749,
+   "minutes": 25.5
+  },
+  "del_majnu__del_karol_bagh__driving": {
+   "km": 9.728,
+   "minutes": 13.5
+  },
+  "del_majnu__del_isbt__driving": {
+   "km": 10.773,
+   "minutes": 15.8
+  },
+  "del_majnu__del_bangla_sahib__driving": {
+   "km": 11.787,
+   "minutes": 16.5
+  },
+  "del_majnu__del_khan_market__driving": {
+   "km": 14.46,
+   "minutes": 19.7
+  },
+  "del_majnu__del_agrasen__driving": {
+   "km": 10.924,
+   "minutes": 15.9
+  },
+  "del_majnu__del_national_museum__driving": {
+   "km": 13.675,
+   "minutes": 19.3
+  },
+  "del_majnu__del_raj_ghat__driving": {
+   "km": 10.217,
+   "minutes": 16.3
+  },
+  "del_majnu__del_sarojini__driving": {
+   "km": 19.546,
+   "minutes": 25.8
+  },
+  "del_majnu__del_purana_qila__driving": {
+   "km": 12.75,
+   "minutes": 17.4
+  },
+  "del_majnu__del_safdarjung__driving": {
+   "km": 16.524,
+   "minutes": 22.2
+  },
+  "del_majnu__del_nizamuddin_stn__driving": {
+   "km": 15.632,
+   "minutes": 21.5
+  },
+  "del_majnu__del_old_delhi_stn__driving": {
+   "km": 6.213,
+   "minutes": 11.0
+  },
+  "del_majnu__del_anand_vihar_isbt__driving": {
+   "km": 18.032,
+   "minutes": 20.2
+  },
+  "del_majnu__del_sarai_kale_khan__driving": {
+   "km": 15.94,
+   "minutes": 22.2
+  },
+  "del_majnu__del_karims__driving": {
+   "km": 8.611,
+   "minutes": 12.1
+  },
+  "del_majnu__del_sunder_nursery__driving": {
+   "km": 13.989,
+   "minutes": 19.6
+  },
+  "del_majnu__del_mehrauli_park__driving": {
+   "km": 24.753,
+   "minutes": 31.5
+  },
+  "del_majnu__del_nizamuddin_dargah__driving": {
+   "km": 14.585,
+   "minutes": 20.0
+  },
+  "del_isbt__del_airport__driving": {
+   "km": 25.608,
+   "minutes": 32.4
+  },
+  "del_isbt__del_ndls__driving": {
+   "km": 6.026,
+   "minutes": 9.4
+  },
+  "del_isbt__del_paharganj__driving": {
+   "km": 5.672,
+   "minutes": 8.7
+  },
+  "del_isbt__del_connaught__driving": {
+   "km": 6.471,
+   "minutes": 9.1
+  },
   "del_isbt__del_india_gate__driving": {
-   "km": 9.227,
-   "minutes": 11.2
+   "km": 8.984,
+   "minutes": 12.4
   },
   "del_isbt__del_red_fort__driving": {
-   "km": 3.759,
+   "km": 2.833,
    "minutes": 5.2
   },
   "del_isbt__del_chandni_chowk__driving": {
-   "km": 3.39,
-   "minutes": 5.5
+   "km": 3.377,
+   "minutes": 5.8
   },
   "del_isbt__del_jama_masjid__driving": {
-   "km": 3.903,
-   "minutes": 6.0
+   "km": 4.012,
+   "minutes": 6.1
   },
   "del_isbt__del_qutub__driving": {
-   "km": 19.365,
-   "minutes": 22.7
+   "km": 19.733,
+   "minutes": 24.2
   },
   "del_isbt__del_humayun__driving": {
-   "km": 11.979,
+   "km": 11.054,
    "minutes": 16.4
   },
   "del_isbt__del_lotus__driving": {
-   "km": 18.715,
+   "km": 17.79,
    "minutes": 22.1
   },
   "del_isbt__del_akshardham__driving": {
-   "km": 12.697,
+   "km": 11.771,
    "minutes": 15.8
   },
   "del_isbt__del_hauz_khas__driving": {
-   "km": 16.824,
-   "minutes": 21.8
+   "km": 17.192,
+   "minutes": 23.3
   },
   "del_isbt__del_lodhi__driving": {
-   "km": 10.54,
-   "minutes": 13.5
+   "km": 10.524,
+   "minutes": 14.0
   },
   "del_isbt__del_dilli_haat__driving": {
-   "km": 15.009,
-   "minutes": 18.4
+   "km": 15.377,
+   "minutes": 19.9
   },
   "del_isbt__del_karol_bagh__driving": {
-   "km": 5.904,
-   "minutes": 7.2
+   "km": 6.876,
+   "minutes": 8.7
   },
   "del_isbt__del_majnu__driving": {
-   "km": 6.731,
+   "km": 5.221,
+   "minutes": 9.1
+  },
+  "del_isbt__del_bangla_sahib__driving": {
+   "km": 8.405,
+   "minutes": 11.0
+  },
+  "del_isbt__del_khan_market__driving": {
+   "km": 10.087,
+   "minutes": 14.1
+  },
+  "del_isbt__del_agrasen__driving": {
+   "km": 7.542,
+   "minutes": 10.4
+  },
+  "del_isbt__del_national_museum__driving": {
+   "km": 10.293,
+   "minutes": 13.8
+  },
+  "del_isbt__del_raj_ghat__driving": {
+   "km": 6.384,
+   "minutes": 11.0
+  },
+  "del_isbt__del_sarojini__driving": {
+   "km": 15.373,
+   "minutes": 20.7
+  },
+  "del_isbt__del_purana_qila__driving": {
+   "km": 8.377,
+   "minutes": 11.8
+  },
+  "del_isbt__del_safdarjung__driving": {
+   "km": 12.151,
+   "minutes": 16.6
+  },
+  "del_isbt__del_nizamuddin_stn__driving": {
+   "km": 11.259,
+   "minutes": 15.9
+  },
+  "del_isbt__del_old_delhi_stn__driving": {
+   "km": 2.831,
+   "minutes": 5.5
+  },
+  "del_isbt__del_anand_vihar_isbt__driving": {
+   "km": 14.15,
+   "minutes": 16.8
+  },
+  "del_isbt__del_sarai_kale_khan__driving": {
+   "km": 11.568,
+   "minutes": 16.6
+  },
+  "del_isbt__del_karims__driving": {
+   "km": 4.239,
+   "minutes": 6.5
+  },
+  "del_isbt__del_sunder_nursery__driving": {
+   "km": 9.616,
+   "minutes": 14.0
+  },
+  "del_isbt__del_mehrauli_park__driving": {
+   "km": 20.381,
+   "minutes": 25.9
+  },
+  "del_isbt__del_nizamuddin_dargah__driving": {
+   "km": 10.213,
+   "minutes": 14.4
+  },
+  "del_bangla_sahib__del_airport__driving": {
+   "km": 18.345,
+   "minutes": 22.9
+  },
+  "del_bangla_sahib__del_ndls__driving": {
+   "km": 2.787,
+   "minutes": 4.4
+  },
+  "del_bangla_sahib__del_paharganj__driving": {
+   "km": 2.487,
+   "minutes": 3.9
+  },
+  "del_bangla_sahib__del_connaught__driving": {
+   "km": 2.807,
+   "minutes": 3.5
+  },
+  "del_bangla_sahib__del_india_gate__driving": {
+   "km": 4.077,
+   "minutes": 5.0
+  },
+  "del_bangla_sahib__del_red_fort__driving": {
+   "km": 7.687,
+   "minutes": 10.4
+  },
+  "del_bangla_sahib__del_chandni_chowk__driving": {
+   "km": 6.603,
+   "minutes": 8.5
+  },
+  "del_bangla_sahib__del_jama_masjid__driving": {
+   "km": 5.396,
+   "minutes": 7.7
+  },
+  "del_bangla_sahib__del_qutub__driving": {
+   "km": 14.216,
+   "minutes": 16.4
+  },
+  "del_bangla_sahib__del_humayun__driving": {
+   "km": 7.331,
+   "minutes": 10.7
+  },
+  "del_bangla_sahib__del_lotus__driving": {
+   "km": 14.067,
+   "minutes": 16.4
+  },
+  "del_bangla_sahib__del_akshardham__driving": {
+   "km": 11.425,
+   "minutes": 14.8
+  },
+  "del_bangla_sahib__del_hauz_khas__driving": {
+   "km": 11.674,
+   "minutes": 15.5
+  },
+  "del_bangla_sahib__del_lodhi__driving": {
+   "km": 5.384,
+   "minutes": 6.6
+  },
+  "del_bangla_sahib__del_dilli_haat__driving": {
+   "km": 9.859,
+   "minutes": 12.2
+  },
+  "del_bangla_sahib__del_karol_bagh__driving": {
+   "km": 4.606,
+   "minutes": 6.9
+  },
+  "del_bangla_sahib__del_majnu__driving": {
+   "km": 11.221,
+   "minutes": 15.0
+  },
+  "del_bangla_sahib__del_isbt__driving": {
+   "km": 13.291,
+   "minutes": 17.6
+  },
+  "del_bangla_sahib__del_khan_market__driving": {
+   "km": 5.016,
+   "minutes": 6.6
+  },
+  "del_bangla_sahib__del_agrasen__driving": {
+   "km": 3.03,
+   "minutes": 4.0
+  },
+  "del_bangla_sahib__del_national_museum__driving": {
+   "km": 4.484,
+   "minutes": 5.9
+  },
+  "del_bangla_sahib__del_raj_ghat__driving": {
+   "km": 6.934,
+   "minutes": 10.4
+  },
+  "del_bangla_sahib__del_sarojini__driving": {
+   "km": 8.486,
+   "minutes": 11.6
+  },
+  "del_bangla_sahib__del_purana_qila__driving": {
+   "km": 6.584,
+   "minutes": 8.9
+  },
+  "del_bangla_sahib__del_safdarjung__driving": {
+   "km": 7.01,
+   "minutes": 9.2
+  },
+  "del_bangla_sahib__del_nizamuddin_stn__driving": {
+   "km": 9.319,
+   "minutes": 12.2
+  },
+  "del_bangla_sahib__del_old_delhi_stn__driving": {
+   "km": 6.2,
+   "minutes": 8.5
+  },
+  "del_bangla_sahib__del_anand_vihar_isbt__driving": {
+   "km": 14.484,
+   "minutes": 15.7
+  },
+  "del_bangla_sahib__del_sarai_kale_khan__driving": {
+   "km": 9.628,
+   "minutes": 12.9
+  },
+  "del_bangla_sahib__del_karims__driving": {
+   "km": 5.3,
+   "minutes": 7.1
+  },
+  "del_bangla_sahib__del_sunder_nursery__driving": {
+   "km": 7.823,
+   "minutes": 11.1
+  },
+  "del_bangla_sahib__del_mehrauli_park__driving": {
+   "km": 14.863,
+   "minutes": 18.1
+  },
+  "del_bangla_sahib__del_nizamuddin_dargah__driving": {
+   "km": 7.11,
+   "minutes": 8.9
+  },
+  "del_khan_market__del_airport__driving": {
+   "km": 19.547,
+   "minutes": 24.5
+  },
+  "del_khan_market__del_ndls__driving": {
+   "km": 5.993,
    "minutes": 8.6
+  },
+  "del_khan_market__del_paharganj__driving": {
+   "km": 6.497,
+   "minutes": 8.5
+  },
+  "del_khan_market__del_connaught__driving": {
+   "km": 4.713,
+   "minutes": 6.0
+  },
+  "del_khan_market__del_india_gate__driving": {
+   "km": 2.012,
+   "minutes": 2.6
+  },
+  "del_khan_market__del_red_fort__driving": {
+   "km": 8.414,
+   "minutes": 11.6
+  },
+  "del_khan_market__del_chandni_chowk__driving": {
+   "km": 7.681,
+   "minutes": 10.3
+  },
+  "del_khan_market__del_jama_masjid__driving": {
+   "km": 7.572,
+   "minutes": 9.7
+  },
+  "del_khan_market__del_qutub__driving": {
+   "km": 10.34,
+   "minutes": 11.8
+  },
+  "del_khan_market__del_humayun__driving": {
+   "km": 3.364,
+   "minutes": 6.1
+  },
+  "del_khan_market__del_lotus__driving": {
+   "km": 10.1,
+   "minutes": 11.8
+  },
+  "del_khan_market__del_akshardham__driving": {
+   "km": 10.562,
+   "minutes": 14.0
+  },
+  "del_khan_market__del_hauz_khas__driving": {
+   "km": 7.799,
+   "minutes": 10.8
+  },
+  "del_khan_market__del_lodhi__driving": {
+   "km": 0.588,
+   "minutes": 0.8
+  },
+  "del_khan_market__del_dilli_haat__driving": {
+   "km": 5.984,
+   "minutes": 7.5
+  },
+  "del_khan_market__del_karol_bagh__driving": {
+   "km": 8.902,
+   "minutes": 11.9
+  },
+  "del_khan_market__del_majnu__driving": {
+   "km": 14.148,
+   "minutes": 18.6
+  },
+  "del_khan_market__del_isbt__driving": {
+   "km": 14.137,
+   "minutes": 19.2
+  },
+  "del_khan_market__del_bangla_sahib__driving": {
+   "km": 4.458,
+   "minutes": 5.5
+  },
+  "del_khan_market__del_agrasen__driving": {
+   "km": 3.756,
+   "minutes": 5.7
+  },
+  "del_khan_market__del_national_museum__driving": {
+   "km": 2.875,
+   "minutes": 4.2
+  },
+  "del_khan_market__del_raj_ghat__driving": {
+   "km": 6.864,
+   "minutes": 10.6
+  },
+  "del_khan_market__del_sarojini__driving": {
+   "km": 6.194,
+   "minutes": 8.9
+  },
+  "del_khan_market__del_purana_qila__driving": {
+   "km": 3.994,
+   "minutes": 6.1
+  },
+  "del_khan_market__del_safdarjung__driving": {
+   "km": 2.214,
+   "minutes": 3.4
+  },
+  "del_khan_market__del_nizamuddin_stn__driving": {
+   "km": 5.367,
+   "minutes": 8.1
+  },
+  "del_khan_market__del_old_delhi_stn__driving": {
+   "km": 9.387,
+   "minutes": 12.5
+  },
+  "del_khan_market__del_anand_vihar_isbt__driving": {
+   "km": 13.621,
+   "minutes": 15.0
+  },
+  "del_khan_market__del_sarai_kale_khan__driving": {
+   "km": 6.15,
+   "minutes": 8.6
+  },
+  "del_khan_market__del_karims__driving": {
+   "km": 7.008,
+   "minutes": 9.1
+  },
+  "del_khan_market__del_sunder_nursery__driving": {
+   "km": 4.069,
+   "minutes": 7.1
+  },
+  "del_khan_market__del_mehrauli_park__driving": {
+   "km": 10.988,
+   "minutes": 13.4
+  },
+  "del_khan_market__del_nizamuddin_dargah__driving": {
+   "km": 2.805,
+   "minutes": 4.1
+  },
+  "del_agrasen__del_airport__driving": {
+   "km": 20.532,
+   "minutes": 25.8
+  },
+  "del_agrasen__del_ndls__driving": {
+   "km": 2.533,
+   "minutes": 4.5
+  },
+  "del_agrasen__del_paharganj__driving": {
+   "km": 3.038,
+   "minutes": 4.4
+  },
+  "del_agrasen__del_connaught__driving": {
+   "km": 1.253,
+   "minutes": 2.0
+  },
+  "del_agrasen__del_india_gate__driving": {
+   "km": 2.587,
+   "minutes": 4.1
+  },
+  "del_agrasen__del_red_fort__driving": {
+   "km": 6.262,
+   "minutes": 9.2
+  },
+  "del_agrasen__del_chandni_chowk__driving": {
+   "km": 5.529,
+   "minutes": 7.9
+  },
+  "del_agrasen__del_jama_masjid__driving": {
+   "km": 4.0,
+   "minutes": 7.1
+  },
+  "del_agrasen__del_qutub__driving": {
+   "km": 13.17,
+   "minutes": 15.9
+  },
+  "del_agrasen__del_humayun__driving": {
+   "km": 5.307,
+   "minutes": 9.2
+  },
+  "del_agrasen__del_lotus__driving": {
+   "km": 12.043,
+   "minutes": 14.9
+  },
+  "del_agrasen__del_akshardham__driving": {
+   "km": 8.879,
+   "minutes": 12.8
+  },
+  "del_agrasen__del_hauz_khas__driving": {
+   "km": 10.629,
+   "minutes": 15.0
+  },
+  "del_agrasen__del_lodhi__driving": {
+   "km": 4.338,
+   "minutes": 6.1
+  },
+  "del_agrasen__del_dilli_haat__driving": {
+   "km": 8.813,
+   "minutes": 11.7
+  },
+  "del_agrasen__del_karol_bagh__driving": {
+   "km": 5.442,
+   "minutes": 7.8
+  },
+  "del_agrasen__del_majnu__driving": {
+   "km": 10.967,
+   "minutes": 15.0
+  },
+  "del_agrasen__del_isbt__driving": {
+   "km": 11.985,
+   "minutes": 16.8
+  },
+  "del_agrasen__del_bangla_sahib__driving": {
+   "km": 2.187,
+   "minutes": 2.9
+  },
+  "del_agrasen__del_khan_market__driving": {
+   "km": 3.479,
+   "minutes": 6.1
+  },
+  "del_agrasen__del_national_museum__driving": {
+   "km": 2.894,
+   "minutes": 5.1
+  },
+  "del_agrasen__del_raj_ghat__driving": {
+   "km": 5.206,
+   "minutes": 8.4
+  },
+  "del_agrasen__del_sarojini__driving": {
+   "km": 8.518,
+   "minutes": 12.3
+  },
+  "del_agrasen__del_purana_qila__driving": {
+   "km": 4.219,
+   "minutes": 6.5
+  },
+  "del_agrasen__del_safdarjung__driving": {
+   "km": 5.965,
+   "minutes": 8.7
+  },
+  "del_agrasen__del_nizamuddin_stn__driving": {
+   "km": 7.295,
+   "minutes": 10.8
+  },
+  "del_agrasen__del_old_delhi_stn__driving": {
+   "km": 5.947,
+   "minutes": 8.6
+  },
+  "del_agrasen__del_anand_vihar_isbt__driving": {
+   "km": 11.937,
+   "minutes": 13.7
+  },
+  "del_agrasen__del_sarai_kale_khan__driving": {
+   "km": 7.604,
+   "minutes": 11.5
+  },
+  "del_agrasen__del_karims__driving": {
+   "km": 3.599,
+   "minutes": 6.1
+  },
+  "del_agrasen__del_sunder_nursery__driving": {
+   "km": 5.458,
+   "minutes": 8.7
+  },
+  "del_agrasen__del_mehrauli_park__driving": {
+   "km": 13.818,
+   "minutes": 17.6
+  },
+  "del_agrasen__del_nizamuddin_dargah__driving": {
+   "km": 5.085,
+   "minutes": 7.4
+  },
+  "del_national_museum__del_airport__driving": {
+   "km": 20.515,
+   "minutes": 26.6
+  },
+  "del_national_museum__del_ndls__driving": {
+   "km": 4.382,
+   "minutes": 7.2
+  },
+  "del_national_museum__del_paharganj__driving": {
+   "km": 4.887,
+   "minutes": 7.1
+  },
+  "del_national_museum__del_connaught__driving": {
+   "km": 3.103,
+   "minutes": 4.6
+  },
+  "del_national_museum__del_india_gate__driving": {
+   "km": 2.246,
+   "minutes": 3.8
+  },
+  "del_national_museum__del_red_fort__driving": {
+   "km": 7.923,
+   "minutes": 11.6
+  },
+  "del_national_museum__del_chandni_chowk__driving": {
+   "km": 7.19,
+   "minutes": 10.3
+  },
+  "del_national_museum__del_jama_masjid__driving": {
+   "km": 7.081,
+   "minutes": 9.7
+  },
+  "del_national_museum__del_qutub__driving": {
+   "km": 12.784,
+   "minutes": 15.8
+  },
+  "del_national_museum__del_humayun__driving": {
+   "km": 5.5,
+   "minutes": 9.5
+  },
+  "del_national_museum__del_lotus__driving": {
+   "km": 12.236,
+   "minutes": 15.1
+  },
+  "del_national_museum__del_akshardham__driving": {
+   "km": 10.071,
+   "minutes": 14.0
+  },
+  "del_national_museum__del_hauz_khas__driving": {
+   "km": 10.242,
+   "minutes": 14.8
+  },
+  "del_national_museum__del_lodhi__driving": {
+   "km": 3.941,
+   "minutes": 6.0
+  },
+  "del_national_museum__del_dilli_haat__driving": {
+   "km": 8.427,
+   "minutes": 11.5
+  },
+  "del_national_museum__del_karol_bagh__driving": {
+   "km": 7.291,
+   "minutes": 10.5
+  },
+  "del_national_museum__del_majnu__driving": {
+   "km": 12.816,
+   "minutes": 17.8
+  },
+  "del_national_museum__del_isbt__driving": {
+   "km": 13.646,
+   "minutes": 19.2
+  },
+  "del_national_museum__del_bangla_sahib__driving": {
+   "km": 2.848,
+   "minutes": 4.1
+  },
+  "del_national_museum__del_khan_market__driving": {
+   "km": 3.137,
+   "minutes": 5.7
+  },
+  "del_national_museum__del_agrasen__driving": {
+   "km": 2.272,
+   "minutes": 4.3
+  },
+  "del_national_museum__del_raj_ghat__driving": {
+   "km": 6.372,
+   "minutes": 10.6
+  },
+  "del_national_museum__del_sarojini__driving": {
+   "km": 8.385,
+   "minutes": 12.3
+  },
+  "del_national_museum__del_purana_qila__driving": {
+   "km": 5.412,
+   "minutes": 7.8
+  },
+  "del_national_museum__del_safdarjung__driving": {
+   "km": 5.567,
+   "minutes": 8.5
+  },
+  "del_national_museum__del_nizamuddin_stn__driving": {
+   "km": 7.488,
+   "minutes": 11.0
+  },
+  "del_national_museum__del_old_delhi_stn__driving": {
+   "km": 7.796,
+   "minutes": 11.3
+  },
+  "del_national_museum__del_anand_vihar_isbt__driving": {
+   "km": 13.13,
+   "minutes": 15.0
+  },
+  "del_national_museum__del_sarai_kale_khan__driving": {
+   "km": 7.797,
+   "minutes": 11.7
+  },
+  "del_national_museum__del_karims__driving": {
+   "km": 6.517,
+   "minutes": 9.2
+  },
+  "del_national_museum__del_sunder_nursery__driving": {
+   "km": 6.65,
+   "minutes": 10.0
+  },
+  "del_national_museum__del_mehrauli_park__driving": {
+   "km": 13.431,
+   "minutes": 17.4
+  },
+  "del_national_museum__del_nizamuddin_dargah__driving": {
+   "km": 5.278,
+   "minutes": 7.6
+  },
+  "del_raj_ghat__del_airport__driving": {
+   "km": 24.55,
+   "minutes": 32.2
+  },
+  "del_raj_ghat__del_ndls__driving": {
+   "km": 6.523,
+   "minutes": 10.7
+  },
+  "del_raj_ghat__del_paharganj__driving": {
+   "km": 5.544,
+   "minutes": 9.4
+  },
+  "del_raj_ghat__del_connaught__driving": {
+   "km": 4.92,
+   "minutes": 8.0
+  },
+  "del_raj_ghat__del_india_gate__driving": {
+   "km": 6.285,
+   "minutes": 9.8
+  },
+  "del_raj_ghat__del_red_fort__driving": {
+   "km": 2.501,
+   "minutes": 7.9
+  },
+  "del_raj_ghat__del_chandni_chowk__driving": {
+   "km": 3.181,
+   "minutes": 6.7
+  },
+  "del_raj_ghat__del_jama_masjid__driving": {
+   "km": 3.072,
+   "minutes": 6.2
+  },
+  "del_raj_ghat__del_qutub__driving": {
+   "km": 17.035,
+   "minutes": 21.6
+  },
+  "del_raj_ghat__del_humayun__driving": {
+   "km": 8.355,
+   "minutes": 13.8
+  },
+  "del_raj_ghat__del_lotus__driving": {
+   "km": 15.091,
+   "minutes": 19.5
+  },
+  "del_raj_ghat__del_akshardham__driving": {
+   "km": 8.405,
+   "minutes": 13.4
+  },
+  "del_raj_ghat__del_hauz_khas__driving": {
+   "km": 14.493,
+   "minutes": 20.7
+  },
+  "del_raj_ghat__del_lodhi__driving": {
+   "km": 7.826,
+   "minutes": 11.4
+  },
+  "del_raj_ghat__del_dilli_haat__driving": {
+   "km": 12.678,
+   "minutes": 17.4
+  },
+  "del_raj_ghat__del_karol_bagh__driving": {
+   "km": 7.529,
+   "minutes": 11.7
+  },
+  "del_raj_ghat__del_majnu__driving": {
+   "km": 9.648,
+   "minutes": 15.0
+  },
+  "del_raj_ghat__del_isbt__driving": {
+   "km": 8.915,
+   "minutes": 15.1
+  },
+  "del_raj_ghat__del_bangla_sahib__driving": {
+   "km": 6.422,
+   "minutes": 9.3
+  },
+  "del_raj_ghat__del_khan_market__driving": {
+   "km": 7.388,
+   "minutes": 11.5
+  },
+  "del_raj_ghat__del_agrasen__driving": {
+   "km": 4.701,
+   "minutes": 8.0
+  },
+  "del_raj_ghat__del_national_museum__driving": {
+   "km": 7.148,
+   "minutes": 11.4
+  },
+  "del_raj_ghat__del_sarojini__driving": {
+   "km": 12.579,
+   "minutes": 18.7
+  },
+  "del_raj_ghat__del_purana_qila__driving": {
+   "km": 5.679,
+   "minutes": 9.2
+  },
+  "del_raj_ghat__del_safdarjung__driving": {
+   "km": 9.452,
+   "minutes": 14.0
+  },
+  "del_raj_ghat__del_nizamuddin_stn__driving": {
+   "km": 7.022,
+   "minutes": 11.5
+  },
+  "del_raj_ghat__del_old_delhi_stn__driving": {
+   "km": 4.888,
+   "minutes": 8.9
+  },
+  "del_raj_ghat__del_anand_vihar_isbt__driving": {
+   "km": 11.463,
+   "minutes": 14.4
+  },
+  "del_raj_ghat__del_sarai_kale_khan__driving": {
+   "km": 7.33,
+   "minutes": 12.2
+  },
+  "del_raj_ghat__del_karims__driving": {
+   "km": 2.881,
+   "minutes": 6.3
+  },
+  "del_raj_ghat__del_sunder_nursery__driving": {
+   "km": 6.917,
+   "minutes": 11.4
+  },
+  "del_raj_ghat__del_mehrauli_park__driving": {
+   "km": 17.682,
+   "minutes": 23.3
+  },
+  "del_raj_ghat__del_nizamuddin_dargah__driving": {
+   "km": 7.514,
+   "minutes": 11.8
+  },
+  "del_sarojini__del_airport__driving": {
+   "km": 16.024,
+   "minutes": 22.8
+  },
+  "del_sarojini__del_ndls__driving": {
+   "km": 10.243,
+   "minutes": 15.0
+  },
+  "del_sarojini__del_paharganj__driving": {
+   "km": 10.647,
+   "minutes": 14.8
+  },
+  "del_sarojini__del_connaught__driving": {
+   "km": 8.963,
+   "minutes": 12.4
+  },
+  "del_sarojini__del_india_gate__driving": {
+   "km": 7.428,
+   "minutes": 10.4
+  },
+  "del_sarojini__del_red_fort__driving": {
+   "km": 14.184,
+   "minutes": 19.9
+  },
+  "del_sarojini__del_chandni_chowk__driving": {
+   "km": 13.451,
+   "minutes": 18.6
+  },
+  "del_sarojini__del_jama_masjid__driving": {
+   "km": 13.342,
+   "minutes": 18.0
+  },
+  "del_sarojini__del_qutub__driving": {
+   "km": 8.462,
+   "minutes": 10.7
+  },
+  "del_sarojini__del_humayun__driving": {
+   "km": 7.579,
+   "minutes": 13.5
+  },
+  "del_sarojini__del_lotus__driving": {
+   "km": 9.175,
+   "minutes": 14.9
+  },
+  "del_sarojini__del_akshardham__driving": {
+   "km": 13.888,
+   "minutes": 19.9
+  },
+  "del_sarojini__del_hauz_khas__driving": {
+   "km": 5.921,
+   "minutes": 9.7
+  },
+  "del_sarojini__del_lodhi__driving": {
+   "km": 5.321,
+   "minutes": 9.1
+  },
+  "del_sarojini__del_dilli_haat__driving": {
+   "km": 1.851,
+   "minutes": 4.2
+  },
+  "del_sarojini__del_karol_bagh__driving": {
+   "km": 11.797,
+   "minutes": 15.8
+  },
+  "del_sarojini__del_majnu__driving": {
+   "km": 18.751,
+   "minutes": 25.3
+  },
+  "del_sarojini__del_isbt__driving": {
+   "km": 19.907,
+   "minutes": 27.5
+  },
+  "del_sarojini__del_bangla_sahib__driving": {
+   "km": 8.708,
+   "minutes": 11.9
+  },
+  "del_sarojini__del_khan_market__driving": {
+   "km": 5.532,
+   "minutes": 9.4
+  },
+  "del_sarojini__del_agrasen__driving": {
+   "km": 8.84,
+   "minutes": 12.8
+  },
+  "del_sarojini__del_national_museum__driving": {
+   "km": 7.538,
+   "minutes": 11.1
+  },
+  "del_sarojini__del_raj_ghat__driving": {
+   "km": 12.633,
+   "minutes": 18.9
+  },
+  "del_sarojini__del_purana_qila__driving": {
+   "km": 9.425,
+   "minutes": 15.1
+  },
+  "del_sarojini__del_safdarjung__driving": {
+   "km": 4.798,
+   "minutes": 8.9
+  },
+  "del_sarojini__del_nizamuddin_stn__driving": {
+   "km": 9.236,
+   "minutes": 14.3
+  },
+  "del_sarojini__del_old_delhi_stn__driving": {
+   "km": 13.656,
+   "minutes": 19.1
+  },
+  "del_sarojini__del_anand_vihar_isbt__driving": {
+   "km": 19.307,
+   "minutes": 23.1
+  },
+  "del_sarojini__del_sarai_kale_khan__driving": {
+   "km": 8.793,
+   "minutes": 13.6
+  },
+  "del_sarojini__del_karims__driving": {
+   "km": 11.943,
+   "minutes": 17.2
+  },
+  "del_sarojini__del_sunder_nursery__driving": {
+   "km": 7.994,
+   "minutes": 14.0
+  },
+  "del_sarojini__del_mehrauli_park__driving": {
+   "km": 9.11,
+   "minutes": 12.4
+  },
+  "del_sarojini__del_nizamuddin_dargah__driving": {
+   "km": 6.898,
+   "minutes": 11.4
+  },
+  "del_purana_qila__del_airport__driving": {
+   "km": 22.262,
+   "minutes": 28.9
+  },
+  "del_purana_qila__del_ndls__driving": {
+   "km": 6.655,
+   "minutes": 10.3
+  },
+  "del_purana_qila__del_paharganj__driving": {
+   "km": 7.159,
+   "minutes": 10.2
+  },
+  "del_purana_qila__del_connaught__driving": {
+   "km": 5.375,
+   "minutes": 7.8
+  },
+  "del_purana_qila__del_india_gate__driving": {
+   "km": 2.941,
+   "minutes": 5.0
+  },
+  "del_purana_qila__del_red_fort__driving": {
+   "km": 7.971,
+   "minutes": 12.0
+  },
+  "del_purana_qila__del_chandni_chowk__driving": {
+   "km": 7.238,
+   "minutes": 10.7
+  },
+  "del_purana_qila__del_jama_masjid__driving": {
+   "km": 7.129,
+   "minutes": 10.2
+  },
+  "del_purana_qila__del_qutub__driving": {
+   "km": 12.956,
+   "minutes": 15.6
+  },
+  "del_purana_qila__del_humayun__driving": {
+   "km": 2.533,
+   "minutes": 5.8
+  },
+  "del_purana_qila__del_lotus__driving": {
+   "km": 9.269,
+   "minutes": 11.5
+  },
+  "del_purana_qila__del_akshardham__driving": {
+   "km": 10.119,
+   "minutes": 14.5
+  },
+  "del_purana_qila__del_hauz_khas__driving": {
+   "km": 10.524,
+   "minutes": 14.7
+  },
+  "del_purana_qila__del_lodhi__driving": {
+   "km": 3.302,
+   "minutes": 5.1
+  },
+  "del_purana_qila__del_dilli_haat__driving": {
+   "km": 8.103,
+   "minutes": 10.6
+  },
+  "del_purana_qila__del_karol_bagh__driving": {
+   "km": 9.563,
+   "minutes": 13.6
+  },
+  "del_purana_qila__del_majnu__driving": {
+   "km": 13.704,
+   "minutes": 19.0
+  },
+  "del_purana_qila__del_isbt__driving": {
+   "km": 13.694,
+   "minutes": 19.7
+  },
+  "del_purana_qila__del_bangla_sahib__driving": {
+   "km": 5.387,
+   "minutes": 7.8
+  },
+  "del_purana_qila__del_khan_market__driving": {
+   "km": 2.852,
+   "minutes": 5.5
+  },
+  "del_purana_qila__del_agrasen__driving": {
+   "km": 4.838,
+   "minutes": 7.5
+  },
+  "del_purana_qila__del_national_museum__driving": {
+   "km": 3.804,
+   "minutes": 6.6
+  },
+  "del_purana_qila__del_raj_ghat__driving": {
+   "km": 6.42,
+   "minutes": 11.1
+  },
+  "del_purana_qila__del_sarojini__driving": {
+   "km": 8.271,
+   "minutes": 13.0
+  },
+  "del_purana_qila__del_safdarjung__driving": {
+   "km": 4.532,
+   "minutes": 6.3
+  },
+  "del_purana_qila__del_nizamuddin_stn__driving": {
+   "km": 4.535,
+   "minutes": 7.8
+  },
+  "del_purana_qila__del_old_delhi_stn__driving": {
+   "km": 8.944,
+   "minutes": 12.9
+  },
+  "del_purana_qila__del_anand_vihar_isbt__driving": {
+   "km": 13.177,
+   "minutes": 15.4
+  },
+  "del_purana_qila__del_sarai_kale_khan__driving": {
+   "km": 5.584,
+   "minutes": 8.3
+  },
+  "del_purana_qila__del_karims__driving": {
+   "km": 6.564,
+   "minutes": 9.6
+  },
+  "del_purana_qila__del_sunder_nursery__driving": {
+   "km": 1.642,
+   "minutes": 3.3
+  },
+  "del_purana_qila__del_mehrauli_park__driving": {
+   "km": 13.604,
+   "minutes": 17.3
+  },
+  "del_purana_qila__del_nizamuddin_dargah__driving": {
+   "km": 2.239,
+   "minutes": 3.7
+  },
+  "del_safdarjung__del_airport__driving": {
+   "km": 18.012,
+   "minutes": 23.5
+  },
+  "del_safdarjung__del_ndls__driving": {
+   "km": 6.586,
+   "minutes": 9.2
+  },
+  "del_safdarjung__del_paharganj__driving": {
+   "km": 7.091,
+   "minutes": 9.1
+  },
+  "del_safdarjung__del_connaught__driving": {
+   "km": 5.306,
+   "minutes": 6.6
+  },
+  "del_safdarjung__del_india_gate__driving": {
+   "km": 3.288,
+   "minutes": 4.1
+  },
+  "del_safdarjung__del_red_fort__driving": {
+   "km": 10.044,
+   "minutes": 13.7
+  },
+  "del_safdarjung__del_chandni_chowk__driving": {
+   "km": 9.311,
+   "minutes": 12.4
+  },
+  "del_safdarjung__del_jama_masjid__driving": {
+   "km": 9.202,
+   "minutes": 11.8
+  },
+  "del_safdarjung__del_qutub__driving": {
+   "km": 8.297,
+   "minutes": 9.3
+  },
+  "del_safdarjung__del_humayun__driving": {
+   "km": 3.808,
+   "minutes": 7.1
+  },
+  "del_safdarjung__del_lotus__driving": {
+   "km": 10.544,
+   "minutes": 12.8
+  },
+  "del_safdarjung__del_akshardham__driving": {
+   "km": 11.567,
+   "minutes": 15.9
+  },
+  "del_safdarjung__del_hauz_khas__driving": {
+   "km": 5.756,
+   "minutes": 8.4
+  },
+  "del_safdarjung__del_lodhi__driving": {
+   "km": 1.895,
+   "minutes": 2.5
+  },
+  "del_safdarjung__del_dilli_haat__driving": {
+   "km": 3.941,
+   "minutes": 5.0
+  },
+  "del_safdarjung__del_karol_bagh__driving": {
+   "km": 10.036,
+   "minutes": 12.4
+  },
+  "del_safdarjung__del_majnu__driving": {
+   "km": 15.02,
+   "minutes": 19.8
+  },
+  "del_safdarjung__del_isbt__driving": {
+   "km": 15.767,
+   "minutes": 21.3
+  },
+  "del_safdarjung__del_bangla_sahib__driving": {
+   "km": 5.051,
+   "minutes": 6.1
+  },
+  "del_safdarjung__del_khan_market__driving": {
+   "km": 2.107,
+   "minutes": 2.9
+  },
+  "del_safdarjung__del_agrasen__driving": {
+   "km": 5.184,
+   "minutes": 7.1
+  },
+  "del_safdarjung__del_national_museum__driving": {
+   "km": 3.393,
+   "minutes": 5.0
+  },
+  "del_safdarjung__del_raj_ghat__driving": {
+   "km": 8.493,
+   "minutes": 12.7
+  },
+  "del_safdarjung__del_sarojini__driving": {
+   "km": 3.535,
+   "minutes": 7.0
+  },
+  "del_safdarjung__del_purana_qila__driving": {
+   "km": 5.999,
+   "minutes": 8.6
+  },
+  "del_safdarjung__del_nizamuddin_stn__driving": {
+   "km": 5.811,
+   "minutes": 9.2
+  },
+  "del_safdarjung__del_old_delhi_stn__driving": {
+   "km": 10.0,
+   "minutes": 13.4
+  },
+  "del_safdarjung__del_anand_vihar_isbt__driving": {
+   "km": 15.251,
+   "minutes": 17.0
+  },
+  "del_safdarjung__del_sarai_kale_khan__driving": {
+   "km": 6.472,
+   "minutes": 9.6
+  },
+  "del_safdarjung__del_karims__driving": {
+   "km": 8.638,
+   "minutes": 11.2
+  },
+  "del_safdarjung__del_sunder_nursery__driving": {
+   "km": 4.391,
+   "minutes": 8.1
+  },
+  "del_safdarjung__del_mehrauli_park__driving": {
+   "km": 8.945,
+   "minutes": 11.0
+  },
+  "del_safdarjung__del_nizamuddin_dargah__driving": {
+   "km": 3.127,
+   "minutes": 5.0
+  },
+  "del_nizamuddin_stn__del_airport__driving": {
+   "km": 24.555,
+   "minutes": 31.8
+  },
+  "del_nizamuddin_stn__del_ndls__driving": {
+   "km": 9.415,
+   "minutes": 13.5
+  },
+  "del_nizamuddin_stn__del_paharganj__driving": {
+   "km": 9.92,
+   "minutes": 13.4
+  },
+  "del_nizamuddin_stn__del_connaught__driving": {
+   "km": 8.304,
+   "minutes": 11.1
+  },
+  "del_nizamuddin_stn__del_india_gate__driving": {
+   "km": 5.655,
+   "minutes": 8.1
+  },
+  "del_nizamuddin_stn__del_red_fort__driving": {
+   "km": 8.401,
+   "minutes": 13.8
+  },
+  "del_nizamuddin_stn__del_chandni_chowk__driving": {
+   "km": 9.08,
+   "minutes": 12.6
+  },
+  "del_nizamuddin_stn__del_jama_masjid__driving": {
+   "km": 8.972,
+   "minutes": 12.0
+  },
+  "del_nizamuddin_stn__del_qutub__driving": {
+   "km": 13.896,
+   "minutes": 17.2
+  },
+  "del_nizamuddin_stn__del_humayun__driving": {
+   "km": 3.529,
+   "minutes": 7.4
+  },
+  "del_nizamuddin_stn__del_lotus__driving": {
+   "km": 7.267,
+   "minutes": 10.1
+  },
+  "del_nizamuddin_stn__del_akshardham__driving": {
+   "km": 5.762,
+   "minutes": 8.4
+  },
+  "del_nizamuddin_stn__del_hauz_khas__driving": {
+   "km": 11.354,
+   "minutes": 16.2
+  },
+  "del_nizamuddin_stn__del_lodhi__driving": {
+   "km": 5.595,
+   "minutes": 8.1
+  },
+  "del_nizamuddin_stn__del_dilli_haat__driving": {
+   "km": 8.695,
+   "minutes": 12.1
+  },
+  "del_nizamuddin_stn__del_karol_bagh__driving": {
+   "km": 12.216,
+   "minutes": 16.4
+  },
+  "del_nizamuddin_stn__del_majnu__driving": {
+   "km": 20.501,
+   "minutes": 20.0
+  },
+  "del_nizamuddin_stn__del_isbt__driving": {
+   "km": 15.889,
+   "minutes": 17.5
+  },
+  "del_nizamuddin_stn__del_bangla_sahib__driving": {
+   "km": 8.102,
+   "minutes": 10.9
+  },
+  "del_nizamuddin_stn__del_khan_market__driving": {
+   "km": 5.878,
+   "minutes": 8.5
+  },
+  "del_nizamuddin_stn__del_agrasen__driving": {
+   "km": 7.599,
+   "minutes": 10.7
+  },
+  "del_nizamuddin_stn__del_national_museum__driving": {
+   "km": 6.518,
+   "minutes": 9.6
+  },
+  "del_nizamuddin_stn__del_raj_ghat__driving": {
+   "km": 7.114,
+   "minutes": 11.7
+  },
+  "del_nizamuddin_stn__del_sarojini__driving": {
+   "km": 10.101,
+   "minutes": 15.0
+  },
+  "del_nizamuddin_stn__del_purana_qila__driving": {
+   "km": 4.889,
+   "minutes": 7.3
+  },
+  "del_nizamuddin_stn__del_safdarjung__driving": {
+   "km": 5.735,
+   "minutes": 8.5
+  },
+  "del_nizamuddin_stn__del_old_delhi_stn__driving": {
+   "km": 10.787,
+   "minutes": 14.7
+  },
+  "del_nizamuddin_stn__del_anand_vihar_isbt__driving": {
+   "km": 10.832,
+   "minutes": 11.0
+  },
+  "del_nizamuddin_stn__del_sarai_kale_khan__driving": {
+   "km": 0.872,
+   "minutes": 2.3
+  },
+  "del_nizamuddin_stn__del_karims__driving": {
+   "km": 8.233,
+   "minutes": 11.6
+  },
+  "del_nizamuddin_stn__del_sunder_nursery__driving": {
+   "km": 4.791,
+   "minutes": 9.0
+  },
+  "del_nizamuddin_stn__del_mehrauli_park__driving": {
+   "km": 14.543,
+   "minutes": 18.9
+  },
+  "del_nizamuddin_stn__del_nizamuddin_dargah__driving": {
+   "km": 3.072,
+   "minutes": 5.3
+  },
+  "del_old_delhi_stn__del_airport__driving": {
+   "km": 25.075,
+   "minutes": 31.8
+  },
+  "del_old_delhi_stn__del_ndls__driving": {
+   "km": 5.381,
+   "minutes": 7.7
+  },
+  "del_old_delhi_stn__del_paharganj__driving": {
+   "km": 5.027,
+   "minutes": 7.0
+  },
+  "del_old_delhi_stn__del_connaught__driving": {
+   "km": 5.826,
+   "minutes": 7.4
+  },
+  "del_old_delhi_stn__del_india_gate__driving": {
+   "km": 7.689,
+   "minutes": 10.4
+  },
+  "del_old_delhi_stn__del_red_fort__driving": {
+   "km": 1.538,
+   "minutes": 3.3
+  },
+  "del_old_delhi_stn__del_chandni_chowk__driving": {
+   "km": 1.143,
+   "minutes": 2.7
+  },
+  "del_old_delhi_stn__del_jama_masjid__driving": {
+   "km": 1.741,
+   "minutes": 3.9
+  },
+  "del_old_delhi_stn__del_qutub__driving": {
+   "km": 18.438,
+   "minutes": 22.3
+  },
+  "del_old_delhi_stn__del_humayun__driving": {
+   "km": 9.759,
+   "minutes": 14.5
+  },
+  "del_old_delhi_stn__del_lotus__driving": {
+   "km": 16.495,
+   "minutes": 20.2
+  },
+  "del_old_delhi_stn__del_akshardham__driving": {
+   "km": 10.476,
+   "minutes": 13.8
+  },
+  "del_old_delhi_stn__del_hauz_khas__driving": {
+   "km": 15.897,
+   "minutes": 21.3
+  },
+  "del_old_delhi_stn__del_lodhi__driving": {
+   "km": 9.229,
+   "minutes": 12.0
+  },
+  "del_old_delhi_stn__del_dilli_haat__driving": {
+   "km": 14.082,
+   "minutes": 18.0
+  },
+  "del_old_delhi_stn__del_karol_bagh__driving": {
+   "km": 6.135,
+   "minutes": 8.7
+  },
+  "del_old_delhi_stn__del_majnu__driving": {
+   "km": 7.272,
+   "minutes": 10.5
+  },
+  "del_old_delhi_stn__del_isbt__driving": {
+   "km": 7.261,
+   "minutes": 10.9
+  },
+  "del_old_delhi_stn__del_bangla_sahib__driving": {
+   "km": 7.76,
+   "minutes": 9.3
+  },
+  "del_old_delhi_stn__del_khan_market__driving": {
+   "km": 8.792,
+   "minutes": 12.2
+  },
+  "del_old_delhi_stn__del_agrasen__driving": {
+   "km": 6.897,
+   "minutes": 8.8
+  },
+  "del_old_delhi_stn__del_national_museum__driving": {
+   "km": 8.552,
+   "minutes": 12.0
+  },
+  "del_old_delhi_stn__del_raj_ghat__driving": {
+   "km": 5.487,
+   "minutes": 9.1
+  },
+  "del_old_delhi_stn__del_sarojini__driving": {
+   "km": 14.728,
+   "minutes": 19.0
+  },
+  "del_old_delhi_stn__del_purana_qila__driving": {
+   "km": 7.082,
+   "minutes": 9.9
+  },
+  "del_old_delhi_stn__del_safdarjung__driving": {
+   "km": 10.856,
+   "minutes": 14.7
+  },
+  "del_old_delhi_stn__del_nizamuddin_stn__driving": {
+   "km": 9.964,
+   "minutes": 14.0
+  },
+  "del_old_delhi_stn__del_anand_vihar_isbt__driving": {
+   "km": 11.906,
+   "minutes": 14.9
+  },
+  "del_old_delhi_stn__del_sarai_kale_khan__driving": {
+   "km": 10.273,
+   "minutes": 14.7
+  },
+  "del_old_delhi_stn__del_karims__driving": {
+   "km": 1.967,
+   "minutes": 4.3
+  },
+  "del_old_delhi_stn__del_sunder_nursery__driving": {
+   "km": 8.321,
+   "minutes": 12.0
+  },
+  "del_old_delhi_stn__del_mehrauli_park__driving": {
+   "km": 19.086,
+   "minutes": 24.0
+  },
+  "del_old_delhi_stn__del_nizamuddin_dargah__driving": {
+   "km": 8.918,
+   "minutes": 12.5
+  },
+  "del_anand_vihar_isbt__del_airport__driving": {
+   "km": 32.668,
+   "minutes": 38.9
+  },
+  "del_anand_vihar_isbt__del_ndls__driving": {
+   "km": 14.641,
+   "minutes": 17.4
+  },
+  "del_anand_vihar_isbt__del_paharganj__driving": {
+   "km": 15.146,
+   "minutes": 17.3
+  },
+  "del_anand_vihar_isbt__del_connaught__driving": {
+   "km": 13.53,
+   "minutes": 14.9
+  },
+  "del_anand_vihar_isbt__del_india_gate__driving": {
+   "km": 13.581,
+   "minutes": 15.1
+  },
+  "del_anand_vihar_isbt__del_red_fort__driving": {
+   "km": 12.378,
+   "minutes": 16.5
+  },
+  "del_anand_vihar_isbt__del_chandni_chowk__driving": {
+   "km": 14.276,
+   "minutes": 16.6
+  },
+  "del_anand_vihar_isbt__del_jama_masjid__driving": {
+   "km": 14.167,
+   "minutes": 16.0
+  },
+  "del_anand_vihar_isbt__del_qutub__driving": {
+   "km": 24.33,
+   "minutes": 27.0
+  },
+  "del_anand_vihar_isbt__del_humayun__driving": {
+   "km": 15.65,
+   "minutes": 19.2
+  },
+  "del_anand_vihar_isbt__del_lotus__driving": {
+   "km": 20.659,
+   "minutes": 22.7
+  },
+  "del_anand_vihar_isbt__del_akshardham__driving": {
+   "km": 10.278,
+   "minutes": 13.6
+  },
+  "del_anand_vihar_isbt__del_hauz_khas__driving": {
+   "km": 21.789,
+   "minutes": 26.0
+  },
+  "del_anand_vihar_isbt__del_lodhi__driving": {
+   "km": 15.121,
+   "minutes": 16.7
+  },
+  "del_anand_vihar_isbt__del_dilli_haat__driving": {
+   "km": 19.974,
+   "minutes": 22.7
+  },
+  "del_anand_vihar_isbt__del_karol_bagh__driving": {
+   "km": 17.453,
+   "minutes": 20.3
+  },
+  "del_anand_vihar_isbt__del_majnu__driving": {
+   "km": 17.487,
+   "minutes": 18.0
+  },
+  "del_anand_vihar_isbt__del_isbt__driving": {
+   "km": 12.862,
+   "minutes": 16.0
+  },
+  "del_anand_vihar_isbt__del_bangla_sahib__driving": {
+   "km": 14.351,
+   "minutes": 16.0
+  },
+  "del_anand_vihar_isbt__del_khan_market__driving": {
+   "km": 14.684,
+   "minutes": 16.9
+  },
+  "del_anand_vihar_isbt__del_agrasen__driving": {
+   "km": 12.825,
+   "minutes": 14.6
+  },
+  "del_anand_vihar_isbt__del_national_museum__driving": {
+   "km": 14.444,
+   "minutes": 16.7
+  },
+  "del_anand_vihar_isbt__del_raj_ghat__driving": {
+   "km": 11.857,
+   "minutes": 15.2
+  },
+  "del_anand_vihar_isbt__del_sarojini__driving": {
+   "km": 19.875,
+   "minutes": 24.1
+  },
+  "del_anand_vihar_isbt__del_purana_qila__driving": {
+   "km": 12.974,
+   "minutes": 14.6
+  },
+  "del_anand_vihar_isbt__del_safdarjung__driving": {
+   "km": 16.748,
+   "minutes": 19.4
+  },
+  "del_anand_vihar_isbt__del_nizamuddin_stn__driving": {
+   "km": 14.123,
+   "minutes": 14.8
+  },
+  "del_anand_vihar_isbt__del_old_delhi_stn__driving": {
+   "km": 13.467,
+   "minutes": 17.5
+  },
+  "del_anand_vihar_isbt__del_sarai_kale_khan__driving": {
+   "km": 14.431,
+   "minutes": 15.5
+  },
+  "del_anand_vihar_isbt__del_karims__driving": {
+   "km": 13.429,
+   "minutes": 15.6
+  },
+  "del_anand_vihar_isbt__del_sunder_nursery__driving": {
+   "km": 14.213,
+   "minutes": 16.7
+  },
+  "del_anand_vihar_isbt__del_mehrauli_park__driving": {
+   "km": 24.978,
+   "minutes": 28.7
+  },
+  "del_anand_vihar_isbt__del_nizamuddin_dargah__driving": {
+   "km": 14.81,
+   "minutes": 17.1
+  },
+  "del_sarai_kale_khan__del_airport__driving": {
+   "km": 25.605,
+   "minutes": 32.7
+  },
+  "del_sarai_kale_khan__del_ndls__driving": {
+   "km": 9.711,
+   "minutes": 13.7
+  },
+  "del_sarai_kale_khan__del_paharganj__driving": {
+   "km": 10.216,
+   "minutes": 13.6
+  },
+  "del_sarai_kale_khan__del_connaught__driving": {
+   "km": 8.601,
+   "minutes": 11.2
+  },
+  "del_sarai_kale_khan__del_india_gate__driving": {
+   "km": 6.585,
+   "minutes": 8.8
+  },
+  "del_sarai_kale_khan__del_red_fort__driving": {
+   "km": 8.697,
+   "minutes": 13.9
+  },
+  "del_sarai_kale_khan__del_chandni_chowk__driving": {
+   "km": 9.377,
+   "minutes": 12.7
+  },
+  "del_sarai_kale_khan__del_jama_masjid__driving": {
+   "km": 9.268,
+   "minutes": 12.1
+  },
+  "del_sarai_kale_khan__del_qutub__driving": {
+   "km": 14.703,
+   "minutes": 17.3
+  },
+  "del_sarai_kale_khan__del_humayun__driving": {
+   "km": 4.316,
+   "minutes": 8.9
+  },
+  "del_sarai_kale_khan__del_lotus__driving": {
+   "km": 8.362,
+   "minutes": 11.0
+  },
+  "del_sarai_kale_khan__del_akshardham__driving": {
+   "km": 6.059,
+   "minutes": 8.5
+  },
+  "del_sarai_kale_khan__del_hauz_khas__driving": {
+   "km": 12.162,
+   "minutes": 16.4
+  },
+  "del_sarai_kale_khan__del_lodhi__driving": {
+   "km": 6.382,
+   "minutes": 9.6
+  },
+  "del_sarai_kale_khan__del_dilli_haat__driving": {
+   "km": 9.822,
+   "minutes": 12.5
+  },
+  "del_sarai_kale_khan__del_karol_bagh__driving": {
+   "km": 12.513,
+   "minutes": 16.6
+  },
+  "del_sarai_kale_khan__del_majnu__driving": {
+   "km": 20.797,
+   "minutes": 20.1
+  },
+  "del_sarai_kale_khan__del_isbt__driving": {
+   "km": 16.185,
+   "minutes": 17.6
+  },
+  "del_sarai_kale_khan__del_bangla_sahib__driving": {
+   "km": 9.031,
+   "minutes": 11.6
+  },
+  "del_sarai_kale_khan__del_khan_market__driving": {
+   "km": 6.665,
+   "minutes": 10.0
+  },
+  "del_sarai_kale_khan__del_agrasen__driving": {
+   "km": 7.895,
+   "minutes": 10.9
+  },
+  "del_sarai_kale_khan__del_national_museum__driving": {
+   "km": 7.448,
+   "minutes": 10.4
+  },
+  "del_sarai_kale_khan__del_raj_ghat__driving": {
+   "km": 7.41,
+   "minutes": 11.9
+  },
+  "del_sarai_kale_khan__del_sarojini__driving": {
+   "km": 11.227,
+   "minutes": 15.4
+  },
+  "del_sarai_kale_khan__del_purana_qila__driving": {
+   "km": 5.185,
+   "minutes": 7.5
+  },
+  "del_sarai_kale_khan__del_safdarjung__driving": {
+   "km": 6.522,
+   "minutes": 10.0
+  },
+  "del_sarai_kale_khan__del_nizamuddin_stn__driving": {
+   "km": 1.058,
+   "minutes": 2.3
+  },
+  "del_sarai_kale_khan__del_old_delhi_stn__driving": {
+   "km": 11.083,
+   "minutes": 14.9
+  },
+  "del_sarai_kale_khan__del_anand_vihar_isbt__driving": {
+   "km": 11.128,
+   "minutes": 11.2
+  },
+  "del_sarai_kale_khan__del_karims__driving": {
+   "km": 8.53,
+   "minutes": 11.7
+  },
+  "del_sarai_kale_khan__del_sunder_nursery__driving": {
+   "km": 6.424,
+   "minutes": 9.6
+  },
+  "del_sarai_kale_khan__del_mehrauli_park__driving": {
+   "km": 15.351,
+   "minutes": 19.0
+  },
+  "del_sarai_kale_khan__del_nizamuddin_dargah__driving": {
+   "km": 3.859,
+   "minutes": 6.8
+  },
+  "del_karims__del_airport__driving": {
+   "km": 23.279,
+   "minutes": 29.8
+  },
+  "del_karims__del_ndls__driving": {
+   "km": 3.933,
+   "minutes": 7.9
+  },
+  "del_karims__del_paharganj__driving": {
+   "km": 3.175,
+   "minutes": 5.6
+  },
+  "del_karims__del_connaught__driving": {
+   "km": 3.56,
+   "minutes": 5.4
+  },
+  "del_karims__del_india_gate__driving": {
+   "km": 6.118,
+   "minutes": 8.1
+  },
+  "del_karims__del_red_fort__driving": {
+   "km": 2.327,
+   "minutes": 4.4
+  },
+  "del_karims__del_chandni_chowk__driving": {
+   "km": 1.104,
+   "minutes": 2.3
+  },
+  "del_karims__del_jama_masjid__driving": {
+   "km": 0.557,
+   "minutes": 1.4
+  },
+  "del_karims__del_qutub__driving": {
+   "km": 16.867,
+   "minutes": 20.0
+  },
+  "del_karims__del_humayun__driving": {
+   "km": 8.188,
+   "minutes": 12.2
+  },
+  "del_karims__del_lotus__driving": {
+   "km": 14.924,
+   "minutes": 17.8
+  },
+  "del_karims__del_akshardham__driving": {
+   "km": 9.487,
+   "minutes": 12.3
+  },
+  "del_karims__del_hauz_khas__driving": {
+   "km": 14.326,
+   "minutes": 19.0
+  },
+  "del_karims__del_lodhi__driving": {
+   "km": 7.659,
+   "minutes": 9.7
+  },
+  "del_karims__del_dilli_haat__driving": {
+   "km": 12.511,
+   "minutes": 15.7
+  },
+  "del_karims__del_karol_bagh__driving": {
+   "km": 5.161,
+   "minutes": 7.9
+  },
+  "del_karims__del_majnu__driving": {
+   "km": 8.061,
+   "minutes": 11.4
+  },
+  "del_karims__del_isbt__driving": {
+   "km": 8.05,
+   "minutes": 12.0
+  },
+  "del_karims__del_bangla_sahib__driving": {
+   "km": 4.979,
+   "minutes": 7.1
+  },
+  "del_karims__del_khan_market__driving": {
+   "km": 7.221,
+   "minutes": 9.9
+  },
+  "del_karims__del_agrasen__driving": {
+   "km": 3.258,
+   "minutes": 5.9
+  },
+  "del_karims__del_national_museum__driving": {
+   "km": 6.981,
+   "minutes": 9.7
+  },
+  "del_karims__del_raj_ghat__driving": {
+   "km": 3.518,
+   "minutes": 6.8
+  },
+  "del_karims__del_sarojini__driving": {
+   "km": 11.707,
+   "minutes": 16.8
+  },
+  "del_karims__del_purana_qila__driving": {
+   "km": 5.512,
+   "minutes": 7.6
+  },
+  "del_karims__del_safdarjung__driving": {
+   "km": 9.285,
+   "minutes": 12.3
+  },
+  "del_karims__del_nizamuddin_stn__driving": {
+   "km": 8.393,
+   "minutes": 11.6
+  },
+  "del_karims__del_old_delhi_stn__driving": {
+   "km": 3.3,
+   "minutes": 5.2
+  },
+  "del_karims__del_anand_vihar_isbt__driving": {
+   "km": 10.917,
+   "minutes": 13.3
+  },
+  "del_karims__del_sarai_kale_khan__driving": {
+   "km": 8.702,
+   "minutes": 12.3
+  },
+  "del_karims__del_sunder_nursery__driving": {
+   "km": 6.75,
+   "minutes": 9.7
+  },
+  "del_karims__del_mehrauli_park__driving": {
+   "km": 17.515,
+   "minutes": 21.6
+  },
+  "del_karims__del_nizamuddin_dargah__driving": {
+   "km": 7.347,
+   "minutes": 10.1
+  },
+  "del_sunder_nursery__del_airport__driving": {
+   "km": 22.75,
+   "minutes": 29.8
+  },
+  "del_sunder_nursery__del_ndls__driving": {
+   "km": 7.832,
+   "minutes": 11.9
+  },
+  "del_sunder_nursery__del_paharganj__driving": {
+   "km": 8.336,
+   "minutes": 11.8
+  },
+  "del_sunder_nursery__del_connaught__driving": {
+   "km": 6.552,
+   "minutes": 9.4
+  },
+  "del_sunder_nursery__del_india_gate__driving": {
+   "km": 3.851,
+   "minutes": 6.0
+  },
+  "del_sunder_nursery__del_red_fort__driving": {
+   "km": 9.721,
+   "minutes": 14.3
+  },
+  "del_sunder_nursery__del_chandni_chowk__driving": {
+   "km": 8.987,
+   "minutes": 13.0
+  },
+  "del_sunder_nursery__del_jama_masjid__driving": {
+   "km": 8.878,
+   "minutes": 12.4
+  },
+  "del_sunder_nursery__del_qutub__driving": {
+   "km": 12.354,
+   "minutes": 15.8
+  },
+  "del_sunder_nursery__del_humayun__driving": {
+   "km": 1.489,
+   "minutes": 5.1
+  },
+  "del_sunder_nursery__del_lotus__driving": {
+   "km": 8.225,
+   "minutes": 10.8
+  },
+  "del_sunder_nursery__del_akshardham__driving": {
+   "km": 9.007,
+   "minutes": 14.6
+  },
+  "del_sunder_nursery__del_hauz_khas__driving": {
+   "km": 9.922,
+   "minutes": 14.8
+  },
+  "del_sunder_nursery__del_lodhi__driving": {
+   "km": 3.79,
+   "minutes": 6.0
+  },
+  "del_sunder_nursery__del_dilli_haat__driving": {
+   "km": 7.501,
+   "minutes": 10.8
+  },
+  "del_sunder_nursery__del_karol_bagh__driving": {
+   "km": 10.74,
+   "minutes": 15.3
+  },
+  "del_sunder_nursery__del_majnu__driving": {
+   "km": 15.454,
+   "minutes": 21.3
+  },
+  "del_sunder_nursery__del_isbt__driving": {
+   "km": 15.443,
+   "minutes": 21.9
+  },
+  "del_sunder_nursery__del_bangla_sahib__driving": {
+   "km": 6.297,
+   "minutes": 8.8
+  },
+  "del_sunder_nursery__del_khan_market__driving": {
+   "km": 4.074,
+   "minutes": 6.5
+  },
+  "del_sunder_nursery__del_agrasen__driving": {
+   "km": 5.595,
+   "minutes": 9.1
+  },
+  "del_sunder_nursery__del_national_museum__driving": {
+   "km": 4.714,
+   "minutes": 7.6
+  },
+  "del_sunder_nursery__del_raj_ghat__driving": {
+   "km": 8.17,
+   "minutes": 13.3
+  },
+  "del_sunder_nursery__del_sarojini__driving": {
+   "km": 7.668,
+   "minutes": 13.2
+  },
+  "del_sunder_nursery__del_purana_qila__driving": {
+   "km": 5.3,
+   "minutes": 8.8
+  },
+  "del_sunder_nursery__del_safdarjung__driving": {
+   "km": 3.93,
+   "minutes": 6.5
+  },
+  "del_sunder_nursery__del_nizamuddin_stn__driving": {
+   "km": 3.491,
+   "minutes": 7.2
+  },
+  "del_sunder_nursery__del_old_delhi_stn__driving": {
+   "km": 10.694,
+   "minutes": 15.1
+  },
+  "del_sunder_nursery__del_anand_vihar_isbt__driving": {
+   "km": 14.076,
+   "minutes": 17.3
+  },
+  "del_sunder_nursery__del_sarai_kale_khan__driving": {
+   "km": 4.939,
+   "minutes": 8.5
+  },
+  "del_sunder_nursery__del_karims__driving": {
+   "km": 8.314,
+   "minutes": 11.8
+  },
+  "del_sunder_nursery__del_mehrauli_park__driving": {
+   "km": 13.001,
+   "minutes": 17.5
+  },
+  "del_sunder_nursery__del_nizamuddin_dargah__driving": {
+   "km": 1.267,
+   "minutes": 3.3
+  },
+  "del_mehrauli_park__del_airport__driving": {
+   "km": 12.699,
+   "minutes": 19.4
+  },
+  "del_mehrauli_park__del_ndls__driving": {
+   "km": 15.328,
+   "minutes": 19.6
+  },
+  "del_mehrauli_park__del_paharganj__driving": {
+   "km": 15.832,
+   "minutes": 19.5
+  },
+  "del_mehrauli_park__del_connaught__driving": {
+   "km": 14.048,
+   "minutes": 17.0
+  },
+  "del_mehrauli_park__del_india_gate__driving": {
+   "km": 12.03,
+   "minutes": 14.5
+  },
+  "del_mehrauli_park__del_red_fort__driving": {
+   "km": 18.786,
+   "minutes": 24.0
+  },
+  "del_mehrauli_park__del_chandni_chowk__driving": {
+   "km": 18.053,
+   "minutes": 22.7
+  },
+  "del_mehrauli_park__del_jama_masjid__driving": {
+   "km": 17.944,
+   "minutes": 22.2
+  },
+  "del_mehrauli_park__del_qutub__driving": {
+   "km": 0.648,
+   "minutes": 1.7
+  },
+  "del_mehrauli_park__del_humayun__driving": {
+   "km": 12.55,
+   "minutes": 17.5
+  },
+  "del_mehrauli_park__del_lotus__driving": {
+   "km": 9.842,
+   "minutes": 13.8
+  },
+  "del_mehrauli_park__del_akshardham__driving": {
+   "km": 19.402,
+   "minutes": 24.5
+  },
+  "del_mehrauli_park__del_hauz_khas__driving": {
+   "km": 5.69,
+   "minutes": 9.1
+  },
+  "del_mehrauli_park__del_lodhi__driving": {
+   "km": 10.637,
+   "minutes": 12.9
+  },
+  "del_mehrauli_park__del_dilli_haat__driving": {
+   "km": 7.102,
+   "minutes": 8.0
+  },
+  "del_mehrauli_park__del_karol_bagh__driving": {
+   "km": 18.778,
+   "minutes": 22.8
+  },
+  "del_mehrauli_park__del_majnu__driving": {
+   "km": 23.762,
+   "minutes": 30.2
+  },
+  "del_mehrauli_park__del_isbt__driving": {
+   "km": 24.508,
+   "minutes": 31.6
+  },
+  "del_mehrauli_park__del_bangla_sahib__driving": {
+   "km": 13.793,
+   "minutes": 16.5
+  },
+  "del_mehrauli_park__del_khan_market__driving": {
+   "km": 10.849,
+   "minutes": 13.2
+  },
+  "del_mehrauli_park__del_agrasen__driving": {
+   "km": 13.925,
+   "minutes": 17.4
+  },
+  "del_mehrauli_park__del_national_museum__driving": {
+   "km": 12.135,
+   "minutes": 15.4
+  },
+  "del_mehrauli_park__del_raj_ghat__driving": {
+   "km": 17.235,
+   "minutes": 23.0
+  },
+  "del_mehrauli_park__del_sarojini__driving": {
+   "km": 8.581,
+   "minutes": 11.6
+  },
+  "del_mehrauli_park__del_purana_qila__driving": {
+   "km": 14.741,
+   "minutes": 18.9
+  },
+  "del_mehrauli_park__del_safdarjung__driving": {
+   "km": 10.114,
+   "minutes": 12.7
+  },
+  "del_mehrauli_park__del_nizamuddin_stn__driving": {
+   "km": 14.401,
+   "minutes": 18.3
+  },
+  "del_mehrauli_park__del_old_delhi_stn__driving": {
+   "km": 18.742,
+   "minutes": 23.7
+  },
+  "del_mehrauli_park__del_anand_vihar_isbt__driving": {
+   "km": 24.471,
+   "minutes": 27.1
+  },
+  "del_mehrauli_park__del_sarai_kale_khan__driving": {
+   "km": 13.957,
+   "minutes": 17.6
+  },
+  "del_mehrauli_park__del_karims__driving": {
+   "km": 17.38,
+   "minutes": 21.6
+  },
+  "del_mehrauli_park__del_sunder_nursery__driving": {
+   "km": 13.133,
+   "minutes": 18.4
+  },
+  "del_mehrauli_park__del_nizamuddin_dargah__driving": {
+   "km": 11.869,
+   "minutes": 15.4
+  },
+  "del_nizamuddin_dargah__del_airport__driving": {
+   "km": 21.857,
+   "minutes": 27.7
+  },
+  "del_nizamuddin_dargah__del_ndls__driving": {
+   "km": 7.619,
+   "minutes": 10.7
+  },
+  "del_nizamuddin_dargah__del_paharganj__driving": {
+   "km": 8.123,
+   "minutes": 10.6
+  },
+  "del_nizamuddin_dargah__del_connaught__driving": {
+   "km": 6.339,
+   "minutes": 8.1
+  },
+  "del_nizamuddin_dargah__del_india_gate__driving": {
+   "km": 3.638,
+   "minutes": 4.8
+  },
+  "del_nizamuddin_dargah__del_red_fort__driving": {
+   "km": 8.769,
+   "minutes": 12.5
+  },
+  "del_nizamuddin_dargah__del_chandni_chowk__driving": {
+   "km": 8.035,
+   "minutes": 11.2
+  },
+  "del_nizamuddin_dargah__del_jama_masjid__driving": {
+   "km": 7.926,
+   "minutes": 10.6
+  },
+  "del_nizamuddin_dargah__del_qutub__driving": {
+   "km": 11.461,
+   "minutes": 13.7
+  },
+  "del_nizamuddin_dargah__del_humayun__driving": {
+   "km": 1.511,
+   "minutes": 4.1
+  },
+  "del_nizamuddin_dargah__del_lotus__driving": {
+   "km": 8.247,
+   "minutes": 9.8
+  },
+  "del_nizamuddin_dargah__del_akshardham__driving": {
+   "km": 8.897,
+   "minutes": 12.4
+  },
+  "del_nizamuddin_dargah__del_hauz_khas__driving": {
+   "km": 9.029,
+   "minutes": 12.8
+  },
+  "del_nizamuddin_dargah__del_lodhi__driving": {
+   "km": 2.897,
+   "minutes": 4.0
+  },
+  "del_nizamuddin_dargah__del_dilli_haat__driving": {
+   "km": 6.608,
+   "minutes": 8.7
+  },
+  "del_nizamuddin_dargah__del_karol_bagh__driving": {
+   "km": 10.528,
+   "minutes": 14.0
+  },
+  "del_nizamuddin_dargah__del_majnu__driving": {
+   "km": 14.502,
+   "minutes": 19.5
+  },
+  "del_nizamuddin_dargah__del_isbt__driving": {
+   "km": 14.491,
+   "minutes": 20.1
+  },
+  "del_nizamuddin_dargah__del_bangla_sahib__driving": {
+   "km": 6.084,
+   "minutes": 7.6
+  },
+  "del_nizamuddin_dargah__del_khan_market__driving": {
+   "km": 3.181,
+   "minutes": 4.4
+  },
+  "del_nizamuddin_dargah__del_agrasen__driving": {
+   "km": 5.382,
+   "minutes": 7.8
+  },
+  "del_nizamuddin_dargah__del_national_museum__driving": {
+   "km": 4.501,
+   "minutes": 6.3
+  },
+  "del_nizamuddin_dargah__del_raj_ghat__driving": {
+   "km": 7.218,
+   "minutes": 11.5
+  },
+  "del_nizamuddin_dargah__del_sarojini__driving": {
+   "km": 6.776,
+   "minutes": 11.1
+  },
+  "del_nizamuddin_dargah__del_purana_qila__driving": {
+   "km": 4.348,
+   "minutes": 7.1
+  },
+  "del_nizamuddin_dargah__del_safdarjung__driving": {
+   "km": 3.037,
+   "minutes": 4.4
+  },
+  "del_nizamuddin_dargah__del_nizamuddin_stn__driving": {
+   "km": 3.514,
+   "minutes": 6.1
+  },
+  "del_nizamuddin_dargah__del_old_delhi_stn__driving": {
+   "km": 9.742,
+   "minutes": 13.4
+  },
+  "del_nizamuddin_dargah__del_anand_vihar_isbt__driving": {
+   "km": 14.315,
+   "minutes": 15.6
+  },
+  "del_nizamuddin_dargah__del_sarai_kale_khan__driving": {
+   "km": 3.801,
+   "minutes": 6.0
+  },
+  "del_nizamuddin_dargah__del_karims__driving": {
+   "km": 7.362,
+   "minutes": 10.1
+  },
+  "del_nizamuddin_dargah__del_sunder_nursery__driving": {
+   "km": 2.094,
+   "minutes": 4.9
+  },
+  "del_nizamuddin_dargah__del_mehrauli_park__driving": {
+   "km": 12.109,
+   "minutes": 15.4
   }
  }
 }
