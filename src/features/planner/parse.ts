@@ -1,13 +1,14 @@
 import { generateStructured } from "@/lib/ai/client";
-import { resolveLandmark } from "@/lib/seed/load";
-import { Constraints, type City, type ParseRequest, type ParseResponse } from "@/lib/schemas";
+import { cityIn } from "@/lib/seed/cities";
+import { getPlaces, resolveLandmark } from "@/lib/seed/load";
+import { City as CityEnum, Constraints, type City, type ParseRequest, type ParseResponse } from "@/lib/schemas";
 import { fallbackParse } from "./fallback";
 
 const SYSTEM = `You convert a traveller's message (English, Hindi or Hinglish) about a trip in an Indian city into JSON constraints.
 Rules:
 - Only extract what the user said. Never compute prices, distances or durations.
 - originText / destinationText: copy the user's own words for the start and end place (e.g. "airport", "indiranagar hostel"); null if not mentioned. Leave originLandmarkId and destinationLandmarkId null — landmark IDs are resolved in code.
-- city: "bengaluru" (Bangalore/BLR) or "delhi"; default "bengaluru".
+- city: the city the trip happens in — the DESTINATION's city when the user travels between cities ("Hyderabad to Varanasi" = "varanasi"). One of bengaluru (Bangalore/BLR), delhi, mumbai, hyderabad, chennai, kolkata, jaipur, agra, varanasi, goa, mysuru (Mysore); default "bengaluru".
 - days: trip length 1..7. "kal"/"aaj" say WHEN, not how long; "weekend" = 2; if no length is given use 2 for a sightseeing trip and 1 for a single A-to-B ride.
 - budgetInr: total budget as an integer in rupees ("3k" = 3000); null if none.
 - partySize: number of travellers including the user (1..6); default 1.
@@ -31,7 +32,25 @@ export function resolvePlaceText(city: City, text: string | null): string | null
   return text ? resolveLandmark(city, text)?.id ?? null : null;
 }
 
-function withLandmarks(c: Constraints): Constraints {
+/** Text that resolves to a landmark in `city` itself, else in exactly one other seeded city. */
+function cityOfPlace(city: City, text: string | null): City | null {
+  if (!text?.trim()) return null;
+  if (resolveLandmark(city, text)) return city;
+  const hits = CityEnum.options.filter((other) => other !== city && getPlaces(other).length > 0 && resolveLandmark(other, text));
+  return hits.length === 1 ? hits[0] : null;
+}
+
+/**
+ * The city a trip happens in, decided in code: a city named in the destination
+ * ("Hyderabad to Varanasi" → varanasi), else the city whose landmark the
+ * destination names ("Charminar"), else the same for the start, else `city`.
+ */
+export function tripCity(city: City, originText: string | null, destinationText: string | null): City {
+  return cityIn(destinationText) ?? cityOfPlace(city, destinationText) ?? cityOfPlace(city, originText) ?? cityIn(originText) ?? city;
+}
+
+function withLandmarks(input: Constraints): Constraints {
+  const c = { ...input, city: tripCity(input.city, input.originText, input.destinationText) };
   return {
     ...c,
     originLandmarkId: resolvePlaceText(c.city, c.originText),

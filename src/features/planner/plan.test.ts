@@ -89,10 +89,18 @@ describe("buildPlan (template fallback)", () => {
   });
 
   it("rejects an unsupported city before drafting an itinerary", async () => {
-    const { constraints } = await parseRequest({ text: "Delhi 1 day trip", city: null });
+    const { constraints } = await parseRequest({ text: "Mumbai to Surat, 1 day trip", city: null });
     generateStructured.mockClear();
-    await expect(buildPlan(constraints)).rejects.toThrow(/don't have route and place data for Delhi/);
+    await expect(buildPlan(constraints)).rejects.toThrow(/can't plan Mumbai → Surat yet/);
     expect(generateStructured).not.toHaveBeenCalled();
+  });
+
+  it("plans Delhi from Delhi's own seed", async () => {
+    const { constraints } = await parseRequest({ text: "Delhi 1 day trip, history", city: null });
+    const { itinerary } = await buildPlan(constraints);
+    expect(itinerary.city).toBe("delhi");
+    expect(itinerary.legs.length).toBeGreaterThan(0);
+    for (const leg of itinerary.legs) expect(leg.fromLandmarkId).toMatch(/^del_/);
   });
 
   it.each([

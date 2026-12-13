@@ -1,7 +1,6 @@
 [
   {"id": "vns_pl_assi_hostel", "landmarkId": "vns_assi", "name": "Hostel dorm bed near Assi Ghat", "kind": "stay", "interests": [], "costInr": 500, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
   {"id": "vns_pl_bengali_tola_stay", "landmarkId": "vns_bengali_tola", "name": "Ghat-side guesthouse, Bengali Tola", "kind": "stay", "interests": [], "costInr": 700, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
-  {"id": "vns_pl_subah", "landmarkId": "vns_assi", "name": "Subah-e-Banaras at Assi Ghat", "kind": "visit", "interests": ["spiritual", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 60, "bestSlots": ["early_morning"]},
   {"id": "vns_pl_boat", "landmarkId": "vns_dashashwamedh", "name": "Sunrise boat ride along the ghats", "kind": "visit", "interests": ["spiritual", "nature", "culture"], "costInr": 300, "costEstimated": true, "durationMin": 90, "bestSlots": ["early_morning", "morning_peak"]},
   {"id": "vns_pl_aarti", "landmarkId": "vns_dashashwamedh", "name": "Ganga Aarti at Dashashwamedh Ghat", "kind": "visit", "interests": ["spiritual", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 75, "bestSlots": ["evening_peak"]},
   {"id": "vns_pl_vishwanath", "landmarkId": "vns_vishwanath", "name": "Kashi Vishwanath Temple darshan", "kind": "visit", "interests": ["spiritual", "history"], "costInr": 0, "costEstimated": false, "durationMin": 90, "bestSlots": ["early_morning", "morning_peak"]},

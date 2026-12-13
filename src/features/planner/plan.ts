@@ -12,10 +12,11 @@ import {
   type Leg,
   type PlanResponse,
 } from "@/lib/schemas";
-import { namesBengaluru, otherCityIn } from "./coverage";
+import { CITY_INFO, cityIn, cityLabel, onlyNamesCity } from "@/lib/seed/cities";
+import { otherCityIn } from "./coverage";
 import { isCabOnly, mainMode, optionCost } from "./options";
 import { slotForTime } from "./fallback";
-import { resolvePlaceText } from "./parse";
+import { resolvePlaceText, tripCity } from "./parse";
 import { rebudget } from "./rebudget";
 import { activityCapPerPerson, assembleDays, chooseStayLandmark, directRouteItems, mustVisitPlace, previousEvening, SLOT_TIMES, slotFor, templateItems, TRANSIT_KINDS, type ActivityDraft, type PlannerSeed } from "./template";
 import { addMinutes, computeTotals, isWithinBudget } from "./totals";
@@ -297,27 +298,33 @@ export async function buildLegs(c: Constraints, city: City, draft: ItineraryItem
 
 export class PlannerLocationError extends Error {}
 
+const SUPPORTED = Object.values(CITY_INFO).map((c) => c.label).join(", ");
+
 export async function buildPlan(input: Constraints): Promise<PlanResponse> {
   const warnings: string[] = [];
-  const city = input.city;
-  if (getPlaces(city).length === 0) {
-    throw new PlannerLocationError(`Trip planning is available in Bengaluru. We don't have route and place data for ${city === "delhi" ? "Delhi" : city}.`);
-  }
-  const originLandmarkId = (input.originLandmarkId && getLandmark(city, input.originLandmarkId)?.id) || resolvePlaceText(city, input.originText);
-  const destinationLandmarkId = (input.destinationLandmarkId && getLandmark(city, input.destinationLandmarkId)?.id) || resolvePlaceText(city, input.destinationText);
-  // Another city named as the destination ("Hyderabad to Varanasi"): say so instead of planning Bengaluru.
-  const destOther = destinationLandmarkId ? null : otherCityIn(input.destinationText);
-  const originOther = originLandmarkId ? null : otherCityIn(input.originText);
+  // A destination in a city we have no data for ("Hyderabad to Surat"): say so instead of planning elsewhere.
+  const destOther = cityIn(input.destinationText) ? null : otherCityIn(input.destinationText);
   if (destOther) {
+    const originOther = otherCityIn(input.originText) ?? (cityIn(input.originText) ? cityLabel(cityIn(input.originText)!) : null);
     const route = originOther ? `${originOther} → ${destOther}` : destOther;
-    throw new PlannerLocationError(`Trip planning is available in Bengaluru. We can't plan ${route}; try a trip within Bengaluru, for example "Majestic to Lalbagh, 1 day, ₹1,500".`);
+    throw new PlannerLocationError(`We can't plan ${route} yet. Trip planning is available in ${SUPPORTED}.`);
   }
-  // Arriving from another city ("Mumbai to Bangalore"): plan the Bengaluru part and say the intercity trip isn't included.
-  const originText = originOther ? null : input.originText;
-  const destinationText = !destinationLandmarkId && namesBengaluru(input.destinationText) ? null : input.destinationText;
-  if (originOther) warnings.push(`Travel from ${originOther} to Bengaluru isn't included; the plan starts in Bengaluru.`);
-  if (originText?.trim() && !originLandmarkId) throw new PlannerLocationError(`We couldn't find “${input.originText}” as a starting point in Bengaluru. Try a nearby landmark.`);
-  if (destinationText?.trim() && !destinationLandmarkId) throw new PlannerLocationError(`We couldn't find “${input.destinationText}” as a destination in Bengaluru. Try a nearby landmark.`);
+  const city = tripCity(input.city, input.originText, input.destinationText);
+  const label = cityLabel(city);
+  if (getPlaces(city).length === 0) {
+    throw new PlannerLocationError(`We don't have route and place data for ${label} yet. Trip planning is available in ${SUPPORTED}.`);
+  }
+  const keepIds = city === input.city;
+  const originCity = cityIn(input.originText);
+  // Arriving from another city ("Hyderabad to Varanasi", "Mumbai to Bangalore"): plan the destination city and say the intercity trip isn't included.
+  const fromElsewhere = (originCity && originCity !== city ? cityLabel(originCity) : null) ?? (resolvePlaceText(city, input.originText) ? null : otherCityIn(input.originText));
+  const originText = fromElsewhere || onlyNamesCity(input.originText, city) ? null : input.originText;
+  const destinationText = onlyNamesCity(input.destinationText, city) ? null : input.destinationText;
+  if (fromElsewhere) warnings.push(`Travel from ${fromElsewhere} to ${label} isn't included; the plan starts in ${label}.`);
+  const originLandmarkId = (keepIds && input.originLandmarkId && getLandmark(city, input.originLandmarkId)?.id) || resolvePlaceText(city, originText);
+  const destinationLandmarkId = (keepIds && input.destinationLandmarkId && getLandmark(city, input.destinationLandmarkId)?.id) || resolvePlaceText(city, destinationText);
+  if (originText?.trim() && !originLandmarkId) throw new PlannerLocationError(`We couldn't find “${input.originText}” as a starting point in ${label}. Try a nearby landmark.`);
+  if (destinationText?.trim() && !destinationLandmarkId) throw new PlannerLocationError(`We couldn't find “${input.destinationText}” as a destination in ${label}. Try a nearby landmark.`);
   if (input.originLandmarkId && !originLandmarkId) {
     warnings.push("Couldn't find that start point; planned from your stay");
   }

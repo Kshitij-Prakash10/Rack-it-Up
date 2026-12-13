@@ -1,0 +1,45 @@
+import type { City } from "@/lib/schemas";
+
+/** Supported cities: display name and the words people use for them (lowercase). Pure: no I/O. */
+export const CITY_INFO: Record<City, { label: string; words: string[] }> = {
+  bengaluru: { label: "Bengaluru", words: ["bengaluru", "bangalore", "bangaluru", "banglore", "blr"] },
+  delhi: { label: "Delhi", words: ["delhi", "new delhi", "dilli", "ncr"] },
+  mumbai: { label: "Mumbai", words: ["mumbai", "bombay"] },
+  hyderabad: { label: "Hyderabad", words: ["hyderabad", "secunderabad", "hyd"] },
+  chennai: { label: "Chennai", words: ["chennai", "madras"] },
+  kolkata: { label: "Kolkata", words: ["kolkata", "calcutta"] },
+  jaipur: { label: "Jaipur", words: ["jaipur"] },
+  agra: { label: "Agra", words: ["agra"] },
+  varanasi: { label: "Varanasi", words: ["varanasi", "banaras", "benaras", "benares", "kashi"] },
+  goa: { label: "Goa", words: ["goa", "north goa", "south goa"] },
+  mysuru: { label: "Mysuru", words: ["mysuru", "mysore"] },
+};
+
+export function cityLabel(city: City): string {
+  return CITY_INFO[city].label;
+}
+
+function normalise(text: string): string {
+  return ` ${text.toLowerCase().replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim()} `;
+}
+
+/** The supported city named in the text (longest name wins), or null. */
+export function cityIn(text: string | null | undefined): City | null {
+  if (!text) return null;
+  const t = normalise(text);
+  let best: { city: City; len: number } | null = null;
+  for (const [city, info] of Object.entries(CITY_INFO) as Array<[City, { words: string[] }]>) {
+    for (const w of info.words) {
+      if (t.includes(` ${w} `) && (!best || w.length > best.len)) best = { city, len: w.length };
+    }
+  }
+  return best?.city ?? null;
+}
+
+/** True when the text is just the city's name ("Varanasi", "to Goa"), not a place in it. */
+export function onlyNamesCity(text: string | null | undefined, city: City): boolean {
+  if (!text) return false;
+  let t = normalise(text);
+  for (const w of [...CITY_INFO[city].words].sort((a, b) => b.length - a.length)) t = t.split(` ${w} `).join(" ");
+  return t.replace(/\b(the|to|in|at|city|trip|visit|tour|from|of)\b/g, " ").trim() === "";
+}

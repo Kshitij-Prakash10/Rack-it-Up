@@ -34,7 +34,7 @@ async function heroItinerary(ip: string) {
 }
 
 it.each([
-  { city: "delhi", originText: null },
+  { city: "bengaluru", originText: null, destinationText: "Surat" },
   { city: "bengaluru", originText: "Yelahanka railway station" },
 ])("rejects unsupported locations without substituting another route", async (location) => {
   const constraints = { ...fixtures[2].constraints, ...location, originLandmarkId: null };
