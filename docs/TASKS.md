@@ -19,7 +19,7 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
   - ✅ Production URL loads; a PR gets a preview URL.
 - [x] **T03 `/api/health`** · A · deps: T02 · 20m
   - Returns `{ok, provider, fallbackProvider, demoMode, commit, envPresent, time}`; no LLM/external calls; Node runtime.
-  - ✅ Works on prod; commit matches latest `main` SHA.
+  - ✅ Works on prod; commit matches latest `main` SHA. *(Local only, not verified on prod.)*
 - [x] **T04 Freeze Zod schemas** · A (C reviews) · deps: T01 · 90m
   - `src/lib/schemas/{constraints,itinerary,transport,profile,match,seed,index}.ts` per ARCHITECTURE §3; flat, all required, `.nullable()`, enums.
   - ✅ Merged to `main` and announced; a test round-trips one sample object per schema.
@@ -53,12 +53,14 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 - [ ] **T13 Warm routing cache** · C · deps: T10, T12 · 45m
   - `scripts/warm-cache.ts` stores car + foot routes for 10–20 demo OD pairs in `data/cache/osrm/bengaluru/`.
   - ✅ Files committed; app uses cache with network disabled.
+- [x] **T64 Audit fix: geo + seed** · C · #11 — committed-cache/haversine `offlineRoute` (no OSRM memo leak), warm-cache CLI, OSRM recovery, landmark and meal-slot fixes. Verified locally, not on prod.
 - [x] **T14 Fare functions** · C · deps: T08 · 1h
   - Pure `fares.ts`: auto (night multiplier), metro slab, bus estimate, cab band with surge ≤ 2.0.
   - ✅ Tests 1–4 from ARCHITECTURE §4.5 pass.
 - [x] **T15 Transport scorer** · C · deps: T09, T12, T14 · 3h
   - Pure `scorer.ts` + `facts.ts`: options incl. combos (bus + last-mile auto, metro + walk), min-max normalization, preference weights, night/rain penalties, exclusions, tie-break.
   - ✅ ≥8 Vitest tests (ARCHITECTURE §4.5 #5–8) green; ranks 5 modes for Airport → Indiranagar. **= M1 exit.**
+- [x] **T63 Audit fix: transport scorer + reason** · C · #12 — night rules, no airport auto, airport cab surcharge, grounded reason text, input bounds. Verified locally, not on prod.
 - [x] **T16 AI client** · A · deps: T04 · 2.5h
   - `lib/ai/client.ts`: AI SDK `generateText` + `Output.object`; timeout; 1 retry (429/5xx/validation); fallback provider; fixture; `source` field; in-memory LRU.
   - ✅ With no keys set, returns fixture + `source: "fixture"`; with key, live result validated.
@@ -70,10 +72,10 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 
 - [x] **T18 `/api/parse`** · A · deps: T16 · 2h
   - Hinglish/English → `Constraints`; landmark resolution in code via aliases; few-shot examples in prompt.
-  - ✅ Priya prompt → city bengaluru, days 2, budget 3000, safety high, on prod.
+  - ✅ Priya prompt → city bengaluru, days 2, budget 3000, safety high, on prod. *(Local only, not verified on prod.)*
 - [x] **T19 `/api/transport`** · A + C · deps: T15, T20 · 1.5h
   - Thin handler → scorer → reason; returns `TransportResponse`.
-  - ✅ Airport → Indiranagar at 22:00 returns ranked options on prod in < 5 s (live) / < 1 s (cache).
+  - ✅ Airport → Indiranagar at 22:00 returns ranked options on prod in < 5 s (live) / < 1 s (cache). *(Local only, not verified on prod.)*
 - [x] **T20 Grounded reason** · A · deps: T15, T16 · 1.5h
   - LLM gets only `facts`; validator checks numbers ⊂ facts; template fallback.
   - ✅ Killing the key yields template reason, `reasonSource: "template"`.
@@ -82,11 +84,12 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
   - ✅ Works on phone; renders fixture and live data.
 - [x] **T22 `/api/plan`** · A · deps: T16, T15, T10 · 3h
   - LLM draft (flat items, landmark IDs from candidate list) → code validation, cost overwrite, legs, scorer per leg, totals, budget check (≤ 1.1×), retry/fallback.
-  - ✅ Priya prompt → 2-day plan with code totals on prod; bad LLM output never reaches UI.
+  - ✅ Priya prompt → 2-day plan with code totals on prod; bad LLM output never reaches UI. *(Local only, not verified on prod.)*
 - [x] **T23 Planner UI** · B · deps: T05, T22 · 3h
   - Constraint chips, day-by-day list, legs clickable → comparison card, totals, offline badge.
-  - ✅ Hero steps 1–2 work end-to-end on prod. **= M2 exit.**
-- [ ] **T24 Hero fixtures v1** · A · deps: T18, T19, T22 · 45m
+  - ✅ Hero steps 1–2 work end-to-end on prod. **= M2 exit.** *(Local only, not verified on prod.)*
+- [x] **T60 Audit fix: hero landing + Plan UI** · B · #10 — airport hero chip, Compare link carries party/pref/safety, estimate labels, demo badge, budget slider. Verified locally, not on prod.
+- [x] **T24 Hero fixtures v1** · A · #6 (parse fixtures only, `data/fixtures/parse.json`; no plan fixture yet; local only, not verified on prod) · deps: T18, T19, T22 · 45m
   - Save schema-valid live responses for hero prompts to `data/fixtures/`.
   - ✅ Fixture validation test passes.
 
@@ -95,21 +98,25 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 - [x] **T25 Re-budget algorithm + route** · C (algo) + A (route) · deps: T15, T22 · 2.5h
   - Greedy downgrade/upgrade per ARCHITECTURE §3.4; diff entries; `/api/plan/rebudget` (no LLM).
   - ✅ Test: lower budget never raises cost; diff sums to `savedInr`; < 50 ms.
+- [x] **T62 Audit fix: API guards + provider reliability** · A · #13 — rebudget/prompt input caps, server-side re-pricing, AI cool-down, Retry-After, security headers. Verified locally, not on prod (live LLM never run).
+- [x] **T61 Audit fix: planner auto-fit + one price per option** · A · #14 — `feasible` = total ≤ budget, auto-fit to budget, plan and rebudget priced from the same offline route. Verified locally, not on prod.
 - [x] **T26 Budget slider + diff UI** · B · deps: T23, T25 · 2h
   - Slider (debounced on release), animated leg swaps, diff banner "swapped cab → metro on day 2, saved ₹X".
-  - ✅ ₹3,000 → ₹1,800 shows diff on prod.
+  - ✅ ₹3,000 → a lower budget shows a diff on prod (the old ₹1.8k target is below the hero plan's floor since #14). *(Local only, not verified on prod.)*
 - [x] **T27 Matcher core** · D · deps: T11, T15 · 3h
   - `filters.ts`, `score.ts` (cosine or Jaccard fallback), `split.ts`; tests incl. women-only and 18+.
   - ✅ ARCHITECTURE §4.5 #10 green; hero returns ≥2 companions.
 - [x] **T28 `/api/match` + explanation** · D + A · deps: T27, T16 · 1.5h
   - Top 3 with "why" (non-identifying fields only; template fallback); split vs best solo option.
-  - ✅ Works on prod with and without LLM key.
+  - ✅ Works on prod with and without LLM key. *(Local only, not verified on prod.)*
 - [x] **T29 Matcher UI + safety UI** · B · deps: T28 · 2.5h
   - Women-only toggle, companion cards (first name + college only), per-head split vs solo, masked "Request to connect", public pickup point, Share trip, Report/Block, "Demo data — fictional" label.
-  - ✅ Hero step 4 on prod.
+  - ✅ Hero step 4 on prod. *(Local only, not verified on prod.)*
+- [x] **T65 Audit fix: Move + Match UI** · B · #15 — Move reads party/pref/safety from the Compare link, night-rules copy, "Safety first" chip, "tariff · est. distance" badge and publisher names, rain warning above 60%, Match "Top N fit" rider note and demo copy, AA contrast for leaf/signal text, visible focus rings, live region on results. Verified locally, not on prod.
+- [x] **T66 Audit fix: matcher split, demo script, docs reconciliation** · D · #17 · `cheaperThanSolo` = per-head high end < solo; rename blr_p24; demo script with re-captured numbers; README; task IDs renumbered (audit fixes were T50–T56, which clashed with T50–T55 below).
 - [x] **T30 CO2 badge** · C (calc) + B (UI) · deps: T22 · 1h
   - Trip CO2 vs all-cab baseline (kg and %).
-  - ✅ Hero step 5 on prod. **= M3 exit.**
+  - ✅ Hero step 5 on prod. **= M3 exit.** *(Local only, not verified on prod.)*
 
 ## M4 — Depth & polish (Sat 21:00 → feature freeze Sun 03:00)
 
@@ -122,8 +129,8 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 
 ## M5 — Demo-ready (due Sun 10:00)
 
-- [ ] **T37 DEMO_MODE** · A · deps: T24 · 1h — hero prompts served from fixtures (normalized-prompt hash) with no network. ✅ < 1 s on prod with `DEMO_MODE=true` (preview).
-- [ ] **T38 Bug bash** · all · deps: M3 · 2h — full journey on a phone and a laptop on prod; file issues; fix only blockers. ✅ Clean run-through twice.
+- [x] **T37 DEMO_MODE** · A · #6 (local only, not verified on prod) · deps: T24 · 1h — hero prompts served from fixtures (normalized-prompt hash) with no network. ✅ < 1 s on prod with `DEMO_MODE=true` (preview).
+- [x] **T38 Bug bash** · all · #4, #7 (local only, not verified on prod) · deps: M3 · 2h — full journey on a phone and a laptop on prod; file issues; fix only blockers. ✅ Clean run-through twice.
 - [ ] **T39 Fallback drill** · A + C · deps: T37 · 45m — (a) no LLM key, (b) dead OSRM URL, (c) DEMO_MODE on. ✅ All three complete the hero journey without error screens.
 - [ ] **T40 README getting started** · D (A reviews) · deps: T01 · 1h — fill README "Getting started", env table, live / estimated / mocked table, attributions, Adaption section if GO. ✅ A teammate sets up from README alone.
 

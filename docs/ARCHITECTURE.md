@@ -193,6 +193,13 @@ RebudgetResponse = { itinerary: Itinerary, diff: DiffEntry[], savedInr: number, 
 
 Algorithm (greedy, explainable): start from each leg's best-scored option; while `totalInr > newBudgetInr`, swap the leg whose next-cheaper option has the best `₹ saved / extra minute` ratio (respecting night-safety hard rules); stop when within budget or no swaps remain (`feasible=false`). Raising the budget runs the reverse (upgrade best `minutes saved / ₹`). Target < 50 ms; it runs on every slider release.
 
+As implemented (#14, T61):
+
+- **`feasible` = `totalInr ≤ newBudgetInr`** (no 10% tolerance; `isWithinBudget` in `planner/totals.ts`). `withinBudget` on a plan uses the same rule. `/api/plan` auto-fits an over-budget plan by running rebudget once and adds "Adjusted N rides to fit your ₹X budget." (or "Adjusted N rides, saving ~₹Y." when the floor is above the budget).
+- **One price per option:** plan legs are priced by `compareLeg(..., { network: false })` and rebudget alternatives by `offlineRoute()` from `@/lib/geo/route` (committed cache, else haversine). Both use the same offline distance, so a plan leg and its rebudget alternative never differ in price. `/api/plan/rebudget` re-prices legs on the server and ignores client costs (#13).
+- **Night rule in rebudget (stricter than the scorer):** on a leg that departs at night, rebudget never swaps **into** an option with a walk segment > 500 m **or any bus segment, including the 24 h airport bus**. The itinerary doesn't carry the safety flag, so it stays strict. The leg's original ride is kept as the baseline even if it is a bus. This is documented, not a bug; revisit post-freeze.
+
+
 ### 3.5 `POST /api/transport` — leg → ranked options + reason
 
 ```ts
@@ -303,7 +310,15 @@ Default weights by user preference (design choice — tune with tests, document 
 `safety = "high"` (or any departAt ≥ 21:00) multiplies wSafety by 2 and renormalizes.
 
 ### 4.3 Penalties & hard rules
-- **Night (≥ 21:00 or < 05:00)**: `nightWalk = min(1, walkMeters_in_any_segment_over_500m / 1000)`; `nightBus = 0.5` for bus segments (sparse service). Explanation must mention it ("after 10 pm we skip the 900 m walk").
+
+*As implemented after #12 (T63); the values live in `scorer.ts` and `data/seed/bengaluru/tariffs.json`.*
+
+- **Night window:** seed `nightPenaltyWindow` 21:00–05:00 (`isNight`). At night the `safety` weight is doubled, then all weights are renormalised to sum 1.
+- **`nightWalk`** = `min(1, metres of walk segments longer than 500 m / 1000)`, at night only.
+- **`nightBus`** (seed values): city bus `bus.nightPenalty = 0.5`, doubled to 1.0 when `safety: "high"`; airport bus `airportBus.nightPenalty = 0.2` (Vayu Vajra runs 24 h, so a smaller penalty, not doubled). The scorer uses `min(1, nightWalk + nightBus)` as the safety penalty.
+- **Hard rule, night + `safety: "high"`:** any option with a walk segment > 500 m is **excluded** (shown greyed with the reason "A walk segment exceeds the 500 m limit after dark"). Late buses are not excluded; they rank lower. UI copy: "Night rules after 21:00: long walks excluded, late buses rank lower". With these rules, 51 of 630 Bengaluru landmark pairs change their #1 pick at 22:30 between `safety: "high"` and `"standard"`, and 0 at 12:00 (wave-1 integration sweep).
+- **Airport legs:** no Auto (meter) option (the BBMP meter doesn't apply to a ~35 km airport run); autos are also omitted above 20 km road distance. Cab (app) gets a flat **+₹200 airport surcharge** (`AIRPORT_CAB_SURCHARGE_INR`, an estimate of toll and pickup fee; needs a human check). Hero leg at 22:00: cab band ₹788–2,137 est.
+- **Input bounds:** same start and destination → 0 options with the reason "The start and destination are the same place."; trips over 80 km → 400 `invalid_leg`.
 - **Rain** (Open-Meteo `precipitation_probability` > 60%): +0.2 to walk and auto options.
 - **Exclusions**: walk-only if > 3 km (design choice); bike taxi never in Bengaluru (banned since 16 Jun 2025); options whose cost min > remaining budget are shown but flagged.
 - **Tie-break**: lower `costMid`, then lower `minutes`.
@@ -329,7 +344,7 @@ Default weights by user preference (design choice — tune with tests, document 
 
 1. **Hard filters (code, before any scoring or LLM):** same city; candidate leg origin and destination each within **2 km** of the user's (or same landmark IDs); departure within **±windowMinutes (default 20)**; candidate `discoverable = true`; age band 18+; if user `sameGenderOnly` → candidate gender equals user's **and** candidate accepts; candidate's own `sameGenderOnly` honoured symmetrically; not blocked.
 2. **Score:** `0.5·cos(interests) + 0.25·timeOverlap + 0.15·(1 − |bA − bB| / max(bA, bB)) + 0.10·styleMatch`, where `timeOverlap = 1 − minutesApart / window`. `cos` uses precomputed embeddings stored in the profile JSON (`gemini-embedding-001`, optional); **fallback = Jaccard on interest tags**.
-3. **Split:** `riders = min(1 + accepted companions, capacity[vehicle])` (capacity: auto 3, cab 4 — assumption, verify); `perHead = ceil(fareBand / riders)`; compare with the best solo option from the transport scorer.
+3. **Split:** `riders = min(1 + companions shown, capacity[vehicle])` (capacity: auto 3, cab 4 — assumption, verify), returned as `split.riders`; `perHead = ceil(fareBand / riders)`; compare with the best solo option from the transport scorer (band midpoint). `cheaperThanSolo` is true only if the per-head **high** end < the solo fare, so a range that straddles the solo fare is never called cheaper (T66).
 4. **Explain (top 3 only):** LLM receives only non-identifying fields (interest tags, budget band, style, minutes apart) → one sentence; template fallback.
 5. **Safety-by-design UI:** first name + college only; masked "Request to connect" (no phone numbers); meet at seeded public pickup points; "Share trip" button (share link/text); report & block; "Demo data — fictional profiles" label. KYC / DigiLocker / college-email OTP = roadmap.
 

@@ -95,7 +95,7 @@ export function CompanionCard({
           </Button>
         </span>
       </div>
-      {reported ? <p className="mt-1 text-xs text-ink-soft">Thanks — reports are reviewed. (Demo: nothing is sent.)</p> : null}
+      {reported ? <p className="mt-1 text-xs text-ink-soft">Demo: reports are not sent.</p> : null}
     </li>
   );
 }

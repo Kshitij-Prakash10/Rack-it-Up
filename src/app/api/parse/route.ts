@@ -5,13 +5,19 @@ import { parseRequest } from "@/features/planner";
 import { errorResponse, parseBody } from "@/lib/http/respond";
 import { rateLimited } from "@/lib/http/ratelimit";
 import { ParseRequest } from "@/lib/schemas";
+import { z } from "zod";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
+const BoundedParseRequest = ParseRequest.extend({
+  text: z.string().trim().min(1).transform((text) => text.slice(0, 300)),
+});
+
 export async function POST(req: Request) {
-  if (rateLimited(req, "parse")) return errorResponse(429, "rate_limited", "Too many requests — try again in a few minutes.");
-  const body = await parseBody(req, ParseRequest);
+  const limited = rateLimited(req, "parse");
+  if (limited) return limited;
+  const body = await parseBody(req, BoundedParseRequest, 64 * 1024);
   if (!body.ok) return body.response;
   try {
     const fixture = demoMode() ? parseFixture(body.data) : null;

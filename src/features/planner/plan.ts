@@ -1,18 +1,21 @@
 import { generateStructured } from "@/lib/ai/client";
 import { compareLeg } from "@/features/transport";
+import { isNight } from "@/features/transport/time";
 import { getLandmark, getPlaces } from "@/lib/seed/load";
 import {
   LlmItineraryDraft,
   type City,
   type Constraints,
+  type Itinerary,
   type ItineraryItem,
   type Leg,
   type PlanResponse,
 } from "@/lib/schemas";
 import { isCabOnly, mainMode, optionCost } from "./options";
 import { slotForTime } from "./fallback";
+import { rebudget } from "./rebudget";
 import { assembleDays, chooseStayLandmark, previousEvening, SLOT_TIMES, templateItems, type ActivityDraft, type PlannerSeed } from "./template";
-import { addMinutes, computeTotals, isNight, isWithinBudget } from "./totals";
+import { addMinutes, computeTotals, isWithinBudget } from "./totals";
 
 export function seedFor(city: City): PlannerSeed {
   return { places: getPlaces(city), landmark: (id) => getLandmark(city, id) };
@@ -27,7 +30,7 @@ Rules:
 - 3 or 4 items per day using timeSlot morning_peak, midday, evening_peak, night (in that order). Prefer food items at midday and night.
 - Match the traveller's interests; when the budget is small prefer free or cheap places. Don't repeat a place.
 - Keep a day's places geographically close (same area names).
-- estCostInr: copy the candidate's costInr (do not add anything up). note: one short tip or null.
+- estCostInr: copy the candidate's costInr (do not add anything up). note: one short tip without numbers, prices, or safety and verification claims, or null.
 - title: the candidate's name.`;
 
 interface Candidate {
@@ -55,6 +58,7 @@ function candidatesFor(seed: PlannerSeed): Candidate[] {
 }
 
 const ACTIVITY_SLOTS = new Set(["early_morning", "morning_peak", "midday", "evening_peak", "night"]);
+const UNSUPPORTED_NOTE = /[\p{Nd}₹]|\b(safe|safest|safety|verified|guaranteed?|live)\b/iu;
 
 /** Validate + normalise an LLM draft. Returns per-day activities or null if unusable. */
 export function finalizeDraft(draft: LlmItineraryDraft, c: Constraints, seed: PlannerSeed): ActivityDraft[][] | null {
@@ -80,7 +84,7 @@ export function finalizeDraft(draft: LlmItineraryDraft, c: Constraints, seed: Pl
         kind: place.kind,
         estCostInr: place.costInr, // seed overwrites any LLM number
         costEstimated: place.costEstimated,
-        note: it.note ? it.note.slice(0, 200) : null,
+        note: it.note && !UNSUPPORTED_NOTE.test(it.note) ? it.note.slice(0, 200) : null,
       },
     });
   }
@@ -242,8 +246,8 @@ export async function buildLegs(c: Constraints, city: City, draft: ItineraryItem
       from = to;
     }
   }
-  if (c.safety === "high" && legs.some((leg) => isNight(leg.departAt))) {
-    warnings.push("At night, long walks and buses receive a ranking penalty. They may still appear in your plan.");
+  if (c.safety === "high" && legs.some((leg) => isNight(city, leg.departAt))) {
+    warnings.push("Night rules affect which walks and buses appear in your plan.");
   }
   return { items, legs, co2AllCabG, warnings };
 }
@@ -255,12 +259,17 @@ export async function buildPlan(input: Constraints): Promise<PlanResponse> {
     warnings.push(`We don't have ${city} data yet — showing a Bengaluru plan.`);
     city = "bengaluru";
   }
+  const originLandmarkId = input.originLandmarkId && getLandmark(city, input.originLandmarkId) ? input.originLandmarkId : null;
+  if (input.originLandmarkId && !originLandmarkId) {
+    warnings.push("Couldn't find that start point; planned from your stay");
+  }
   const c: Constraints = {
     ...input,
     city,
     days: Math.min(7, Math.max(1, Math.round(input.days))),
     partySize: Math.min(6, Math.max(1, Math.round(input.partySize))),
-    originLandmarkId: input.originLandmarkId && getLandmark(city, input.originLandmarkId) ? input.originLandmarkId : null,
+    budgetInr: input.budgetInr === 0 ? null : input.budgetInr,
+    originLandmarkId,
     destinationLandmarkId: input.destinationLandmarkId && getLandmark(city, input.destinationLandmarkId) ? input.destinationLandmarkId : null,
   };
   const seed = seedFor(city);
@@ -272,13 +281,19 @@ export async function buildPlan(input: Constraints): Promise<PlanResponse> {
   warnings.push(...legWarnings);
   const totals = computeTotals(items, legs, c.partySize, co2AllCabG);
   const withinBudget = isWithinBudget(totals.totalInr, c.budgetInr);
-  if (!withinBudget && c.budgetInr !== null) {
-    warnings.push(`Estimated total ~₹${totals.totalInr} is over your ₹${c.budgetInr} budget — lower the budget slider to swap to cheaper legs.`);
-  }
   if (items.some((i) => i.costEstimated) || legs.length > 0) warnings.push("Prices are estimates (~₹ est.) from published tariffs and typical costs.");
 
-  return {
-    itinerary: { city, days: c.days, budgetInr: c.budgetInr, items, legs, totals, withinBudget, warnings },
-    source: llm ? "live" : "fallback",
-  };
+  const itinerary: Itinerary = { city, days: c.days, budgetInr: c.budgetInr, items, legs, totals, withinBudget, warnings };
+  const source = llm ? "live" : "fallback";
+  if (c.budgetInr === null || withinBudget) return { itinerary, source };
+
+  const adjusted = rebudget({ itinerary: { ...itinerary, budgetInr: null }, newBudgetInr: c.budgetInr, preference: c.preference }, c.partySize);
+  const changed = adjusted.diff.length;
+  if (changed > 0) {
+    const rides = `${changed} ${changed === 1 ? "ride" : "rides"}`;
+    adjusted.itinerary.warnings.push(adjusted.feasible
+      ? `Adjusted ${rides} to fit your ₹${c.budgetInr.toLocaleString("en-IN")} budget.`
+      : `Adjusted ${rides}, saving ~₹${adjusted.savedInr.toLocaleString("en-IN")}.`);
+  }
+  return { itinerary: adjusted.itinerary, source };
 }

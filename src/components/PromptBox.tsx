@@ -4,8 +4,8 @@ import { useState } from "react";
 import { Button, Spinner } from "./ui";
 
 export const HERO_PROMPTS = [
-  "Kal Bangalore ghoomna hai, budget 3000, raat ko safe travel chahiye",
-  "Airport to Indiranagar hostel at 10 pm, cheapest safe option",
+  "Airport se Indiranagar hostel raat 10 baje, 2 din Bangalore ghoomna hai, budget 3000, safe travel chahiye",
+  "Airport to Indiranagar at 10 pm, 2 days, ₹3,000 budget",
 ] as const;
 
 export function PromptBox({

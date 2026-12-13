@@ -9,7 +9,8 @@ export const runtime = "nodejs";
 export const maxDuration = 30;
 
 export async function POST(req: Request) {
-  if (rateLimited(req, "match")) return errorResponse(429, "rate_limited", "Too many requests, try again in a few minutes");
+  const limited = rateLimited(req, "match");
+  if (limited) return limited;
   const body = await parseBody(req, MatchRequest);
   if (!body.ok) return body.response;
   try {

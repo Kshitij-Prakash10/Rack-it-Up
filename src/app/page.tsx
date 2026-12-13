@@ -6,14 +6,14 @@ const STOPS = [
     href: "/plan",
     name: "Plan",
     line: "One sentence in, a day-by-day plan out.",
-    body: "Budget, days and night-safety are pulled from what you type. Every rupee in the plan is added up by code, not guessed by the AI.",
+    body: "The planner reads your budget, trip length and night travel preferences. It adds up the costs in code.",
     dot: "bg-auto",
   },
   {
     href: "/move",
     name: "Move",
     line: "Metro, bus, auto, cab or walk — ranked, with a reason.",
-    body: "Compare fare, minutes, estimated traffic and CO2 for any leg. Late at night it avoids long walks and empty bus stops.",
+    body: "Compare fare, minutes, estimated traffic and CO2 for any leg. Night rules after 21:00: long walks and late buses rank lower.",
     dot: "bg-metro",
   },
   {
@@ -79,7 +79,7 @@ export default function Home() {
         </div>
         <ul className="space-y-2 self-center text-[15px]">
           <li className="flex gap-2"><span aria-hidden className="text-auto">●</span>Hinglish and English understood</li>
-          <li className="flex gap-2"><span aria-hidden className="text-auto">●</span>Night-time rules: shorter walks, no empty bus stops</li>
+          <li className="flex gap-2"><span aria-hidden className="text-auto">●</span>Night rules after 21:00: long walks and late buses rank lower</li>
           <li className="flex gap-2"><span aria-hidden className="text-auto">●</span>Drag the budget and see exactly what changes</li>
           <li className="flex gap-2"><span aria-hidden className="text-auto">●</span>CO2 compared with taking a cab everywhere</li>
         </ul>

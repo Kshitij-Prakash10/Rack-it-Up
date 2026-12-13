@@ -10,6 +10,7 @@ import { Badge, Button, Card, ErrorState, OfflineBadge, Skeleton, SkeletonStack,
 import { ConstraintChips } from "./ConstraintChips";
 import { ItineraryView } from "./Itinerary";
 import { BudgetSlider, Co2Badge, DiffBanner, TotalsCard } from "./PlanSummary";
+import { budgetSliderRange } from "./budget";
 
 type Phase = "idle" | "parsing" | "planning" | "rebudgeting";
 type Stage = "parse" | "plan" | "rebudget";
@@ -69,9 +70,10 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
     try {
       const res = await postJson<PlanResponse>("/api/plan", { constraints: c }, { signal: req.signal, timeoutMs: 60_000 });
       if (isStale(req.id)) return;
-      const budget = c.budgetInr ?? res.itinerary.budgetInr ?? null;
-      const sliderValue = budget && budget > 0 ? budget : res.itinerary.totals.totalInr;
-      const view: ShownPlan = { plan: res, budget: budget && budget > 0 ? budget : null, sliderValue };
+      const requestedBudget = c.budgetInr ?? res.itinerary.budgetInr;
+      const budget = requestedBudget !== null && requestedBudget > 0 ? requestedBudget : null;
+      const sliderValue = budget === null ? 0 : budgetSliderRange(budget).initialValue;
+      const view: ShownPlan = { plan: res, budget, sliderValue };
       setOriginal(view);
       setCurrent(view);
       setPlanned(c);
@@ -180,14 +182,13 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
   const dirty = useMemo(() => !!constraints && !!planned && JSON.stringify(constraints) !== JSON.stringify(planned), [constraints, planned]);
   const changedLegIds = useMemo(() => new Set(showDiff && diff ? diff.result.diff.map((d) => d.legId) : []), [diff, showDiff]);
   const busy = phase !== "idle";
-  const offlineSource = plan?.source === "fallback" || plan?.source === "fixture" ? plan.source : parseSource === "fallback" || parseSource === "fixture" ? parseSource : null;
-  const partySize = planned?.partySize ?? 1;
+  const offlineParse = parseSource === "fallback" || parseSource === "fixture";
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-4xl font-extrabold sm:text-5xl">Plan</h1>
-        <p className="mt-2 max-w-xl text-ink-soft">Describe the trip in one line — city, days, budget, anything about safety or interests.</p>
+        <p className="mt-2 max-w-xl text-ink-soft">Describe the trip in one line — city, days, budget, preferences for night travel, and interests.</p>
       </div>
 
       <PromptBox initial={initialQuery} busy={phase === "parsing" || phase === "planning"} onSubmit={run} submitLabel="Plan my trip" />
@@ -207,7 +208,7 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-bold">What we understood</h2>
             <div className="flex items-center gap-1.5">
-              {offlineSource ? <OfflineBadge source={offlineSource} /> : <Badge tone="metro">Read by AI</Badge>}
+              {offlineParse ? <OfflineBadge source={parseSource} /> : <Badge tone="metro">Read by AI</Badge>}
             </div>
           </div>
           <ConstraintChips value={constraints} onChange={setConstraints} nameOf={nameOf} />
@@ -243,7 +244,7 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
         </div>
       ) : null}
 
-      {plan && phase !== "planning" ? (
+      {plan && planned && phase !== "planning" ? (
         <div className="grid items-start gap-5 md:grid-cols-[1fr_320px]">
           <div className="order-2 space-y-4 md:order-1">
             {showDiff && diff ? <DiffBanner result={diff.result} budget={diff.budget} onDismiss={() => setShowDiff(false)} /> : null}
@@ -261,14 +262,14 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
                 </h2>
                 <OfflineBadge source={plan.source} />
               </div>
-              <ItineraryView itinerary={plan.itinerary} nameOf={nameOf} changedLegIds={changedLegIds} />
+              <ItineraryView itinerary={plan.itinerary} constraints={planned} nameOf={nameOf} changedLegIds={changedLegIds} />
             </Card>
           </div>
           <aside className="order-1 space-y-3 md:sticky md:top-20 md:order-2">
-            <TotalsCard itinerary={plan.itinerary} budget={current?.budget ?? null} partySize={partySize} />
+            <TotalsCard itinerary={plan.itinerary} budget={current?.budget ?? null} partySize={planned.partySize} />
             <Co2Badge co2g={plan.itinerary.totals.co2g} co2AllCabG={plan.itinerary.totals.co2AllCabG} />
-            {original && original.sliderValue > 0 ? (
-              <BudgetSlider base={original.sliderValue} value={slider} onInput={setSlider} onCommit={(v) => void applyBudget(v)} busy={phase === "rebudgeting"} />
+            {original?.budget != null ? (
+              <BudgetSlider base={original.budget} value={slider} onInput={setSlider} onCommit={(v) => void applyBudget(v)} busy={phase === "rebudgeting"} />
             ) : null}
           </aside>
         </div>

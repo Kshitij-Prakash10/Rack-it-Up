@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export function GET() {
   const envPresent: Record<string, boolean> = {};
-  for (const k of [...AI_KEY_ENVS, "AI_PROVIDER", "AI_MODEL", "ORS_API_KEY", "DEMO_MODE"]) envPresent[k] = Boolean(process.env[k]);
+  for (const k of [...AI_KEY_ENVS, "AI_PROVIDER", "AI_MODEL", "ORS_API_KEY"]) envPresent[k] = Boolean(process.env[k]);
   return NextResponse.json({
     ok: true,
     ...providerSummary(),
