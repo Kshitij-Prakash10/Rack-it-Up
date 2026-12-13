@@ -174,14 +174,6 @@ Sources: [docs/DATA.md](docs/DATA.md).
 - [ ] Vercel production deploy + LLM key (T02)
 - [ ] M5 demo-ready · M6 video + deck · M7 submitted
 
-## Team & credits
-
-| Role | Name |
-|---|---|
-| A: AI/backend | _TBD_ |
-| B: Frontend | _TBD_ |
-| C: Data/maps | _TBD_ |
-| D: Pitch/demo | _TBD_ |
 
 Data and services: Routing © OpenStreetMap contributors (OSRM) · Weather by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) · Map tiles © OpenStreetMap contributors (`tile.openstreetmap.org`) · Fare and emission sources are listed in [docs/DATA.md](docs/DATA.md).
 
