@@ -1,6 +1,6 @@
 # How SmartJourney AI Works
 
-SmartJourney AI is a neutral, budget-first travel assistant built for everyday journeys in India. While booking platforms focus on flights and hotels and map apps only display directions, SmartJourney AI helps travellers make the small, repeated daily decisions that matter most after arriving in a city: whether to take the metro, bus, auto-rickshaw, cab, or walk, how much it will realistically cost, how long it will take, how safe it is at night, and whether someone nearby is heading the same way to split the fare.
+SmartJourney AI is a neutral and budget-first travel assistant built for everyday journeys in India. While booking platforms focus on flights and hotels and map apps only display directions, SmartJourney AI helps travellers make the small, repeated daily decisions that matter most after arriving in a city: whether to take the metro, bus, auto-rickshaw, cab, or walk, how much it will realistically cost, how long it will take, how safe it is at night, and whether someone nearby is heading the same way to split the fare.
 
 ## The Core Rule
 
