@@ -127,11 +127,6 @@ The app deploys as-is: no `vercel.json` and no build settings to change. It buil
    - `/signup` creates an account and `/account` shows it (only if accounts are on).
    - The dark-mode toggle and language picker persist after a reload.
 
-- Live demo: _TBD_
-- Health check: _TBD_/api/health
-- Demo video: _TBD_
-- Deck: _TBD_
-
 ### Data sources: what's live, estimated and mocked
 
 Every price comes from the seed JSON in `data/seed/bengaluru/` (sources in [docs/DATA.md](docs/DATA.md)), and the app labels estimates **"~₹ est."**. The only external calls are free, keyless APIs: OSRM (routing on Move), Open-Meteo (rain) and OSM tiles (map), plus an optional LLM. Each has a timeout and an offline fallback.
