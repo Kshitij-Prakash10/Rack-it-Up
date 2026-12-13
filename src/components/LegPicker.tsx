@@ -86,7 +86,7 @@ export function Segmented<T extends string>({
             <label
               key={o.value}
               className={`cursor-pointer rounded-xl px-3 py-1.5 text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-metro ${
-                active ? "bg-ink text-white" : "text-ink-soft hover:bg-metro-soft hover:text-metro"
+                active ? "bg-brand text-white" : "text-ink-soft hover:bg-metro-soft hover:text-metro"
               }`}
             >
               <input type="radio" className="sr-only" name={label} value={o.value} checked={active} onChange={() => onChange(o.value)} />
@@ -105,7 +105,7 @@ export function Toggle({ label, checked, onChange, hint }: { label: string; chec
       <span className="relative mt-0.5 inline-flex shrink-0">
         <input type="checkbox" role="switch" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
         <span className="h-6 w-11 rounded-full bg-line transition-colors peer-checked:bg-leaf peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-metro" />
-        <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform peer-checked:translate-x-5" />
+        <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-card shadow transition-transform peer-checked:translate-x-5" />
       </span>
       <span>
         <span className="block text-[15px] font-semibold">{label}</span>

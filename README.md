@@ -24,7 +24,7 @@ Meet **Priya**: 20, a student from Indore, landing at Bengaluru airport at 9:40 
 | **Plan: Trip Planner** | The LLM writes a thin, structured JSON itinerary. Code recomputes every cost and total and checks business rules. A **budget slider** re-optimises the legs live and shows a diff, e.g. "swapped cab → metro on day 2, saved ₹420". | **Solid** |
 | **Match: Companion Matcher** | "Split the ride, not your safety." It finds people on the **same leg** within ±20 min, using seeded fictional profiles. Hard filters (18+, opt-in same-gender) run before similarity scoring. It shows the per-head fare and has safety-by-design UI: first name only, masked connect, public pickup points, share-trip and report/block. | **Thin** |
 | Hinglish input, CO2 badge, map | Polish | Polish / last |
-| Voice, offline, emergency assistant, live replanning, translation, KYC | Not built in the hackathon | **Roadmap** |
+| Voice, offline mode, emergency assistant, live replanning, KYC | Not built in the hackathon | **Roadmap** |
 
 Design rule: **code owns every rupee, minute and gram of CO2. The LLM only translates intent in and explanations out.**
 
@@ -76,15 +76,19 @@ docs/                    plan, architecture, data, demo, tasks, verify
 ## Getting started
 
 ```bash
-# prerequisites: Node.js 20+ (22 recommended), pnpm 10
+# prerequisites: Node.js 20+ (22 recommended), pnpm 12
 pnpm install
-cp .env.example .env.local   # optional: add ONE LLM key; the app works without any
+cp .env.example .env.local   # optional: add one LLM key; auth is optional until Supabase is configured
 pnpm dev                     # http://localhost:3000
 pnpm typecheck && pnpm lint && pnpm test
 ```
 
 Pages: `/` (prompt), `/plan` (itinerary + budget slider + CO2), `/move` (ride comparison), `/match` (split the ride).
 API: `GET /api/health`, `GET /api/landmarks`, `POST /api/parse`, `/api/plan`, `/api/plan/rebudget`, `/api/transport`, `/api/match` — contracts in `src/lib/schemas/`.
+
+### Optional accounts and saved trips
+
+Email/password sign-in uses Supabase Auth. Private itineraries are stored in Supabase Postgres with row-level security; trip planning still works without account setup. Follow [supabase/README.md](supabase/README.md), run the SQL migration, and set the two public Supabase values in .env.local. Never add the service-role key to the app.
 
 ### Deploy to Vercel
 

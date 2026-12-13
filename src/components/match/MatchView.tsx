@@ -9,6 +9,7 @@ import { fieldLabel, inputCls, LegPicker, Segmented, Toggle } from "../LegPicker
 import { Badge, Button, Card, ErrorState, SkeletonStack, Spinner } from "../ui";
 import { formatInr, formatInrRange } from "../format";
 import { CompanionCard } from "./CompanionCard";
+import { usePreferences } from "@/components/site/PreferencesProvider";
 
 const INTERESTS = ["food", "history", "culture", "nature", "shopping", "nightlife", "spiritual", "music", "tech", "photography"];
 const AGE_BANDS: ReadonlyArray<{ value: AgeBand; label: string }> = [
@@ -37,6 +38,7 @@ function compareToSolo({ perHeadMinInr, perHeadMaxInr, bestSoloInr }: Split) {
 
 export function MatchView({ initial }: { initial: { from: string; to: string; at: string } }) {
   const { landmarks, nameOf, byId } = useLandmarks();
+  const { t } = usePreferences();
   const [from, setFrom] = useState(initial.from);
   const [to, setTo] = useState(initial.to);
   const [at, setAt] = useState(initial.at);
@@ -185,8 +187,8 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-4xl font-extrabold sm:text-5xl">Match</h1>
-          <p className="mt-2 max-w-xl text-ink-soft">Find students on the same route around the same time and split an auto or cab.</p>
+          <h1 className="text-4xl font-extrabold sm:text-5xl">{t("match")}</h1>
+          <p className="mt-2 max-w-xl text-ink-soft">{t("matchDescription")}</p>
         </div>
         <Badge tone="auto" className="text-sm">
           Demo data — fictional profiles
@@ -255,7 +257,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
                     type="button"
                     aria-pressed={on}
                     onClick={() => toggleInterest(i)}
-                    className={`rounded-full border px-3 py-1 text-sm font-medium capitalize transition-colors ${on ? "border-metro bg-metro text-white" : "border-line bg-card text-ink-soft hover:border-metro hover:text-metro"}`}
+                    className={`rounded-full border px-3 py-1 text-sm font-medium capitalize transition-colors ${on ? "border-brand bg-brand text-white" : "border-line bg-card text-ink-soft hover:border-metro hover:text-metro"}`}
                   >
                     {i}
                   </button>
@@ -285,7 +287,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
         <div className="md:col-span-2">
           <Button type="submit" size="lg" disabled={loading} className="w-full sm:w-auto">
             {loading ? <Spinner /> : null}
-            Find ride partners
+            {t("findCompanions")}
           </Button>
         </div>
       </form>

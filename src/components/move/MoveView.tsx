@@ -12,6 +12,7 @@ import { formatCo2, formatInrRange, formatMinutes } from "../format";
 import type { SourceNames } from "./labels";
 import { OptionCard } from "./OptionCard";
 import type { MoveInitial } from "./params";
+import { usePreferences } from "@/components/site/PreferencesProvider";
 
 const PREFS: ReadonlyArray<{ value: Preference; label: string }> = [
   { value: "balanced", label: "Balanced" },
@@ -33,6 +34,7 @@ const RAIN_WARN_PCT = 60;
 
 export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourceNames: SourceNames }) {
   const { landmarks, byId, nameOf, offline } = useLandmarks();
+  const { t } = usePreferences();
   const [from, setFrom] = useState(initial.from);
   const [to, setTo] = useState(initial.to);
   const [at, setAt] = useState(initial.at);
@@ -100,8 +102,8 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl font-extrabold sm:text-5xl">Move</h1>
-        <p className="mt-2 max-w-xl text-ink-soft">Every way to make one trip, ranked on fare, time, estimated traffic and CO2 — with the reason for our pick.</p>
+        <h1 className="text-4xl font-extrabold sm:text-5xl">{t("move")}</h1>
+        <p className="mt-2 max-w-xl text-ink-soft">{t("moveDescription")}</p>
       </div>
 
       <Card className="p-4">
@@ -144,7 +146,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
           />
           <Button type="submit" disabled={loading} size="lg" className="w-full sm:w-auto">
             {loading ? <Spinner /> : null}
-            Compare rides
+            {t("compareRides")}
           </Button>
         </form>
       </Card>
@@ -157,7 +159,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
         <div className={`grid items-start gap-5 md:grid-cols-[1fr_340px] ${loading ? "opacity-60 transition-opacity" : ""}`} aria-busy={loading}>
           <div className="space-y-4">
             {rec ? (
-              <section className="rounded-[22px] bg-ink p-4 text-white sm:p-5" aria-labelledby="rec-heading">
+              <section className="rounded-[22px] bg-brand p-4 text-white sm:p-5" aria-labelledby="rec-heading">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-sm text-white/70">
                     {nameOf(data!.from)} → {nameOf(data!.to)} at {data!.at}

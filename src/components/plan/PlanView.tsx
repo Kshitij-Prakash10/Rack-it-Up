@@ -11,6 +11,8 @@ import { ConstraintChips } from "./ConstraintChips";
 import { ItineraryView } from "./Itinerary";
 import { BudgetSlider, Co2Badge, DiffBanner, TotalsCard } from "./PlanSummary";
 import { budgetSliderRange } from "./budget";
+import { SaveTripButton } from "./SaveTripButton";
+import { usePreferences } from "@/components/site/PreferencesProvider";
 
 type Phase = "idle" | "parsing" | "planning" | "rebudgeting";
 type Stage = "parse" | "plan" | "rebudget";
@@ -25,6 +27,7 @@ interface ShownPlan {
 
 export function PlanView({ initialQuery }: { initialQuery: string }) {
   const { nameOf } = useLandmarks();
+  const { t } = usePreferences();
   const [phase, setPhase] = useState<Phase>(initialQuery ? "parsing" : "idle");
   const [error, setError] = useState<{ stage: Stage; message: string; budget?: number } | null>(null);
   const [parseSource, setParseSource] = useState<Source | null>(null);
@@ -187,11 +190,11 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl font-extrabold sm:text-5xl">Plan</h1>
-        <p className="mt-2 max-w-xl text-ink-soft">Describe the trip in one line — city, days, budget, preferences for night travel, and interests.</p>
+        <h1 className="text-4xl font-extrabold sm:text-5xl">{t("plan")}</h1>
+        <p className="mt-2 max-w-xl text-ink-soft">{t("planDescription")}</p>
       </div>
 
-      <PromptBox initial={initialQuery} busy={phase === "parsing" || phase === "planning"} onSubmit={run} submitLabel="Plan my trip" />
+      <PromptBox initial={initialQuery} busy={phase === "parsing" || phase === "planning"} onSubmit={run} submitLabel={t("planMyTrip")} />
 
       {error?.stage === "parse" ? <ErrorState title="Couldn't read that request" message={error.message} onRetry={() => run(lastQuery.current)} /> : null}
 
@@ -261,6 +264,7 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
                   {plan.itinerary.days}-day plan for {prettifyId(plan.itinerary.city)}
                 </h2>
                 <OfflineBadge source={plan.source} />
+                <SaveTripButton itinerary={plan.itinerary} originalQuery={lastQuery.current} />
               </div>
               <ItineraryView itinerary={plan.itinerary} constraints={planned} nameOf={nameOf} changedLegIds={changedLegIds} />
             </Card>
