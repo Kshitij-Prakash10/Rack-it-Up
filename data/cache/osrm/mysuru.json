@@ -1,0 +1,445 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "mys_station__mys_bus_stand__driving": {
+   "km": 1.826,
+   "minutes": 3.5
+  },
+  "mys_station__mys_palace__driving": {
+   "km": 2.549,
+   "minutes": 4.5
+  },
+  "mys_station__mys_chamundi__driving": {
+   "km": 13.368,
+   "minutes": 16.9
+  },
+  "mys_station__mys_zoo__driving": {
+   "km": 3.183,
+   "minutes": 4.9
+  },
+  "mys_station__mys_devaraja__driving": {
+   "km": 1.204,
+   "minutes": 3.0
+  },
+  "mys_station__mys_st_philomena__driving": {
+   "km": 2.175,
+   "minutes": 4.1
+  },
+  "mys_station__mys_jaganmohan__driving": {
+   "km": 1.787,
+   "minutes": 4.0
+  },
+  "mys_station__mys_brindavan__driving": {
+   "km": 20.711,
+   "minutes": 23.6
+  },
+  "mys_station__mys_srirangapatna__driving": {
+   "km": 16.702,
+   "minutes": 18.4
+  },
+  "mys_station__mys_gokulam__driving": {
+   "km": 3.669,
+   "minutes": 7.1
+  },
+  "mys_bus_stand__mys_station__driving": {
+   "km": 2.05,
+   "minutes": 3.4
+  },
+  "mys_bus_stand__mys_palace__driving": {
+   "km": 1.488,
+   "minutes": 2.4
+  },
+  "mys_bus_stand__mys_chamundi__driving": {
+   "km": 11.65,
+   "minutes": 13.9
+  },
+  "mys_bus_stand__mys_zoo__driving": {
+   "km": 1.464,
+   "minutes": 1.9
+  },
+  "mys_bus_stand__mys_devaraja__driving": {
+   "km": 0.838,
+   "minutes": 1.7
+  },
+  "mys_bus_stand__mys_st_philomena__driving": {
+   "km": 1.843,
+   "minutes": 2.4
+  },
+  "mys_bus_stand__mys_jaganmohan__driving": {
+   "km": 1.113,
+   "minutes": 2.4
+  },
+  "mys_bus_stand__mys_brindavan__driving": {
+   "km": 21.437,
+   "minutes": 23.8
+  },
+  "mys_bus_stand__mys_srirangapatna__driving": {
+   "km": 16.569,
+   "minutes": 17.7
+  },
+  "mys_bus_stand__mys_gokulam__driving": {
+   "km": 4.727,
+   "minutes": 7.8
+  },
+  "mys_palace__mys_station__driving": {
+   "km": 3.351,
+   "minutes": 4.7
+  },
+  "mys_palace__mys_bus_stand__driving": {
+   "km": 1.458,
+   "minutes": 2.2
+  },
+  "mys_palace__mys_chamundi__driving": {
+   "km": 11.962,
+   "minutes": 14.2
+  },
+  "mys_palace__mys_zoo__driving": {
+   "km": 1.777,
+   "minutes": 2.3
+  },
+  "mys_palace__mys_devaraja__driving": {
+   "km": 1.998,
+   "minutes": 3.1
+  },
+  "mys_palace__mys_st_philomena__driving": {
+   "km": 2.456,
+   "minutes": 3.1
+  },
+  "mys_palace__mys_jaganmohan__driving": {
+   "km": 2.273,
+   "minutes": 3.8
+  },
+  "mys_palace__mys_brindavan__driving": {
+   "km": 22.597,
+   "minutes": 25.3
+  },
+  "mys_palace__mys_srirangapatna__driving": {
+   "km": 17.182,
+   "minutes": 18.4
+  },
+  "mys_palace__mys_gokulam__driving": {
+   "km": 6.027,
+   "minutes": 9.1
+  },
+  "mys_chamundi__mys_station__driving": {
+   "km": 13.534,
+   "minutes": 16.3
+  },
+  "mys_chamundi__mys_bus_stand__driving": {
+   "km": 11.641,
+   "minutes": 13.8
+  },
+  "mys_chamundi__mys_palace__driving": {
+   "km": 12.043,
+   "minutes": 14.4
+  },
+  "mys_chamundi__mys_zoo__driving": {
+   "km": 10.204,
+   "minutes": 12.0
+  },
+  "mys_chamundi__mys_devaraja__driving": {
+   "km": 12.182,
+   "minutes": 14.7
+  },
+  "mys_chamundi__mys_st_philomena__driving": {
+   "km": 12.639,
+   "minutes": 14.7
+  },
+  "mys_chamundi__mys_jaganmohan__driving": {
+   "km": 12.456,
+   "minutes": 15.4
+  },
+  "mys_chamundi__mys_brindavan__driving": {
+   "km": 32.78,
+   "minutes": 36.9
+  },
+  "mys_chamundi__mys_srirangapatna__driving": {
+   "km": 27.01,
+   "minutes": 29.9
+  },
+  "mys_chamundi__mys_gokulam__driving": {
+   "km": 16.21,
+   "minutes": 20.7
+  },
+  "mys_zoo__mys_station__driving": {
+   "km": 3.33,
+   "minutes": 4.4
+  },
+  "mys_zoo__mys_bus_stand__driving": {
+   "km": 1.437,
+   "minutes": 1.8
+  },
+  "mys_zoo__mys_palace__driving": {
+   "km": 1.839,
+   "minutes": 2.5
+  },
+  "mys_zoo__mys_chamundi__driving": {
+   "km": 10.185,
+   "minutes": 11.9
+  },
+  "mys_zoo__mys_devaraja__driving": {
+   "km": 1.978,
+   "minutes": 2.7
+  },
+  "mys_zoo__mys_st_philomena__driving": {
+   "km": 2.435,
+   "minutes": 2.8
+  },
+  "mys_zoo__mys_jaganmohan__driving": {
+   "km": 2.252,
+   "minutes": 3.4
+  },
+  "mys_zoo__mys_brindavan__driving": {
+   "km": 22.576,
+   "minutes": 24.9
+  },
+  "mys_zoo__mys_srirangapatna__driving": {
+   "km": 17.161,
+   "minutes": 18.1
+  },
+  "mys_zoo__mys_gokulam__driving": {
+   "km": 6.006,
+   "minutes": 8.7
+  },
+  "mys_devaraja__mys_station__driving": {
+   "km": 1.241,
+   "minutes": 2.6
+  },
+  "mys_devaraja__mys_bus_stand__driving": {
+   "km": 0.708,
+   "minutes": 1.5
+  },
+  "mys_devaraja__mys_palace__driving": {
+   "km": 1.431,
+   "minutes": 2.5
+  },
+  "mys_devaraja__mys_chamundi__driving": {
+   "km": 12.251,
+   "minutes": 14.8
+  },
+  "mys_devaraja__mys_zoo__driving": {
+   "km": 2.065,
+   "minutes": 2.9
+  },
+  "mys_devaraja__mys_st_philomena__driving": {
+   "km": 2.171,
+   "minutes": 3.0
+  },
+  "mys_devaraja__mys_jaganmohan__driving": {
+   "km": 1.056,
+   "minutes": 2.4
+  },
+  "mys_devaraja__mys_brindavan__driving": {
+   "km": 20.846,
+   "minutes": 23.0
+  },
+  "mys_devaraja__mys_srirangapatna__driving": {
+   "km": 16.532,
+   "minutes": 18.2
+  },
+  "mys_devaraja__mys_gokulam__driving": {
+   "km": 4.555,
+   "minutes": 6.8
+  },
+  "mys_st_philomena__mys_station__driving": {
+   "km": 2.318,
+   "minutes": 3.8
+  },
+  "mys_st_philomena__mys_bus_stand__driving": {
+   "km": 1.686,
+   "minutes": 2.5
+  },
+  "mys_st_philomena__mys_palace__driving": {
+   "km": 2.948,
+   "minutes": 3.7
+  },
+  "mys_st_philomena__mys_chamundi__driving": {
+   "km": 12.773,
+   "minutes": 14.9
+  },
+  "mys_st_philomena__mys_zoo__driving": {
+   "km": 2.587,
+   "minutes": 3.0
+  },
+  "mys_st_philomena__mys_devaraja__driving": {
+   "km": 2.226,
+   "minutes": 3.4
+  },
+  "mys_st_philomena__mys_jaganmohan__driving": {
+   "km": 2.501,
+   "minutes": 4.1
+  },
+  "mys_st_philomena__mys_brindavan__driving": {
+   "km": 22.394,
+   "minutes": 25.0
+  },
+  "mys_st_philomena__mys_srirangapatna__driving": {
+   "km": 14.825,
+   "minutes": 15.6
+  },
+  "mys_st_philomena__mys_gokulam__driving": {
+   "km": 4.182,
+   "minutes": 6.7
+  },
+  "mys_jaganmohan__mys_station__driving": {
+   "km": 1.816,
+   "minutes": 3.6
+  },
+  "mys_jaganmohan__mys_bus_stand__driving": {
+   "km": 1.17,
+   "minutes": 2.0
+  },
+  "mys_jaganmohan__mys_palace__driving": {
+   "km": 0.965,
+   "minutes": 1.8
+  },
+  "mys_jaganmohan__mys_chamundi__driving": {
+   "km": 12.469,
+   "minutes": 14.8
+  },
+  "mys_jaganmohan__mys_zoo__driving": {
+   "km": 2.759,
+   "minutes": 3.3
+  },
+  "mys_jaganmohan__mys_devaraja__driving": {
+   "km": 1.09,
+   "minutes": 2.0
+  },
+  "mys_jaganmohan__mys_st_philomena__driving": {
+   "km": 3.438,
+   "minutes": 4.2
+  },
+  "mys_jaganmohan__mys_brindavan__driving": {
+   "km": 20.981,
+   "minutes": 23.5
+  },
+  "mys_jaganmohan__mys_srirangapatna__driving": {
+   "km": 17.494,
+   "minutes": 19.4
+  },
+  "mys_jaganmohan__mys_gokulam__driving": {
+   "km": 5.13,
+   "minutes": 8.0
+  },
+  "mys_brindavan__mys_station__driving": {
+   "km": 20.496,
+   "minutes": 22.7
+  },
+  "mys_brindavan__mys_bus_stand__driving": {
+   "km": 21.253,
+   "minutes": 23.8
+  },
+  "mys_brindavan__mys_palace__driving": {
+   "km": 21.938,
+   "minutes": 24.5
+  },
+  "mys_brindavan__mys_chamundi__driving": {
+   "km": 32.796,
+   "minutes": 37.1
+  },
+  "mys_brindavan__mys_zoo__driving": {
+   "km": 22.61,
+   "minutes": 25.2
+  },
+  "mys_brindavan__mys_devaraja__driving": {
+   "km": 20.965,
+   "minutes": 23.1
+  },
+  "mys_brindavan__mys_st_philomena__driving": {
+   "km": 22.663,
+   "minutes": 24.8
+  },
+  "mys_brindavan__mys_jaganmohan__driving": {
+   "km": 21.07,
+   "minutes": 23.3
+  },
+  "mys_brindavan__mys_srirangapatna__driving": {
+   "km": 21.922,
+   "minutes": 22.6
+  },
+  "mys_brindavan__mys_gokulam__driving": {
+   "km": 15.589,
+   "minutes": 20.8
+  },
+  "mys_srirangapatna__mys_station__driving": {
+   "km": 16.223,
+   "minutes": 18.3
+  },
+  "mys_srirangapatna__mys_bus_stand__driving": {
+   "km": 15.591,
+   "minutes": 17.0
+  },
+  "mys_srirangapatna__mys_palace__driving": {
+   "km": 17.176,
+   "minutes": 18.4
+  },
+  "mys_srirangapatna__mys_chamundi__driving": {
+   "km": 26.227,
+   "minutes": 29.2
+  },
+  "mys_srirangapatna__mys_zoo__driving": {
+   "km": 16.815,
+   "minutes": 17.6
+  },
+  "mys_srirangapatna__mys_devaraja__driving": {
+   "km": 16.131,
+   "minutes": 17.9
+  },
+  "mys_srirangapatna__mys_st_philomena__driving": {
+   "km": 14.126,
+   "minutes": 15.0
+  },
+  "mys_srirangapatna__mys_jaganmohan__driving": {
+   "km": 16.406,
+   "minutes": 18.6
+  },
+  "mys_srirangapatna__mys_brindavan__driving": {
+   "km": 21.901,
+   "minutes": 22.6
+  },
+  "mys_srirangapatna__mys_gokulam__driving": {
+   "km": 15.706,
+   "minutes": 19.2
+  },
+  "mys_gokulam__mys_station__driving": {
+   "km": 3.448,
+   "minutes": 5.5
+  },
+  "mys_gokulam__mys_bus_stand__driving": {
+   "km": 4.807,
+   "minutes": 6.8
+  },
+  "mys_gokulam__mys_palace__driving": {
+   "km": 5.53,
+   "minutes": 7.8
+  },
+  "mys_gokulam__mys_chamundi__driving": {
+   "km": 16.349,
+   "minutes": 20.1
+  },
+  "mys_gokulam__mys_zoo__driving": {
+   "km": 6.164,
+   "minutes": 8.2
+  },
+  "mys_gokulam__mys_devaraja__driving": {
+   "km": 3.917,
+   "minutes": 5.8
+  },
+  "mys_gokulam__mys_st_philomena__driving": {
+   "km": 4.365,
+   "minutes": 6.6
+  },
+  "mys_gokulam__mys_jaganmohan__driving": {
+   "km": 4.501,
+   "minutes": 6.7
+  },
+  "mys_gokulam__mys_brindavan__driving": {
+   "km": 15.659,
+   "minutes": 20.6
+  },
+  "mys_gokulam__mys_srirangapatna__driving": {
+   "km": 16.061,
+   "minutes": 19.1
+  }
+ }
+}

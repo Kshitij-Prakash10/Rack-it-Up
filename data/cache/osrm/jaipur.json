@@ -1,0 +1,445 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "jai_airport__jai_station__driving": {
+   "km": 13.475,
+   "minutes": 18.6
+  },
+  "jai_airport__jai_sindhi_camp__driving": {
+   "km": 16.286,
+   "minutes": 18.6
+  },
+  "jai_airport__jai_hawa_mahal__driving": {
+   "km": 15.09,
+   "minutes": 17.3
+  },
+  "jai_airport__jai_city_palace__driving": {
+   "km": 14.98,
+   "minutes": 18.1
+  },
+  "jai_airport__jai_amber__driving": {
+   "km": 24.103,
+   "minutes": 29.7
+  },
+  "jai_airport__jai_nahargarh__driving": {
+   "km": 29.29,
+   "minutes": 44.5
+  },
+  "jai_airport__jai_jal_mahal__driving": {
+   "km": 19.484,
+   "minutes": 23.0
+  },
+  "jai_airport__jai_albert_hall__driving": {
+   "km": 13.845,
+   "minutes": 15.3
+  },
+  "jai_airport__jai_johari__driving": {
+   "km": 15.179,
+   "minutes": 17.4
+  },
+  "jai_airport__jai_bani_park__driving": {
+   "km": 20.106,
+   "minutes": 19.5
+  },
+  "jai_station__jai_airport__driving": {
+   "km": 17.111,
+   "minutes": 19.3
+  },
+  "jai_station__jai_sindhi_camp__driving": {
+   "km": 2.482,
+   "minutes": 3.0
+  },
+  "jai_station__jai_hawa_mahal__driving": {
+   "km": 5.429,
+   "minutes": 5.8
+  },
+  "jai_station__jai_city_palace__driving": {
+   "km": 5.13,
+   "minutes": 6.4
+  },
+  "jai_station__jai_amber__driving": {
+   "km": 14.442,
+   "minutes": 18.2
+  },
+  "jai_station__jai_nahargarh__driving": {
+   "km": 19.63,
+   "minutes": 33.0
+  },
+  "jai_station__jai_jal_mahal__driving": {
+   "km": 9.823,
+   "minutes": 11.5
+  },
+  "jai_station__jai_albert_hall__driving": {
+   "km": 4.73,
+   "minutes": 5.8
+  },
+  "jai_station__jai_johari__driving": {
+   "km": 5.519,
+   "minutes": 5.9
+  },
+  "jai_station__jai_bani_park__driving": {
+   "km": 1.991,
+   "minutes": 3.3
+  },
+  "jai_sindhi_camp__jai_airport__driving": {
+   "km": 15.484,
+   "minutes": 17.2
+  },
+  "jai_sindhi_camp__jai_station__driving": {
+   "km": 1.415,
+   "minutes": 2.4
+  },
+  "jai_sindhi_camp__jai_hawa_mahal__driving": {
+   "km": 2.954,
+   "minutes": 2.9
+  },
+  "jai_sindhi_camp__jai_city_palace__driving": {
+   "km": 2.655,
+   "minutes": 3.4
+  },
+  "jai_sindhi_camp__jai_amber__driving": {
+   "km": 11.967,
+   "minutes": 15.3
+  },
+  "jai_sindhi_camp__jai_nahargarh__driving": {
+   "km": 17.154,
+   "minutes": 30.1
+  },
+  "jai_sindhi_camp__jai_jal_mahal__driving": {
+   "km": 7.348,
+   "minutes": 8.5
+  },
+  "jai_sindhi_camp__jai_albert_hall__driving": {
+   "km": 3.102,
+   "minutes": 3.7
+  },
+  "jai_sindhi_camp__jai_johari__driving": {
+   "km": 3.043,
+   "minutes": 3.0
+  },
+  "jai_sindhi_camp__jai_bani_park__driving": {
+   "km": 1.652,
+   "minutes": 2.7
+  },
+  "jai_hawa_mahal__jai_airport__driving": {
+   "km": 15.531,
+   "minutes": 17.3
+  },
+  "jai_hawa_mahal__jai_station__driving": {
+   "km": 4.948,
+   "minutes": 5.9
+  },
+  "jai_hawa_mahal__jai_sindhi_camp__driving": {
+   "km": 3.572,
+   "minutes": 3.7
+  },
+  "jai_hawa_mahal__jai_city_palace__driving": {
+   "km": 0.781,
+   "minutes": 2.5
+  },
+  "jai_hawa_mahal__jai_amber__driving": {
+   "km": 9.013,
+   "minutes": 12.4
+  },
+  "jai_hawa_mahal__jai_nahargarh__driving": {
+   "km": 14.201,
+   "minutes": 27.2
+  },
+  "jai_hawa_mahal__jai_jal_mahal__driving": {
+   "km": 4.394,
+   "minutes": 5.7
+  },
+  "jai_hawa_mahal__jai_albert_hall__driving": {
+   "km": 2.496,
+   "minutes": 3.3
+  },
+  "jai_hawa_mahal__jai_johari__driving": {
+   "km": 0.732,
+   "minutes": 0.9
+  },
+  "jai_hawa_mahal__jai_bani_park__driving": {
+   "km": 4.27,
+   "minutes": 5.1
+  },
+  "jai_city_palace__jai_airport__driving": {
+   "km": 14.79,
+   "minutes": 17.5
+  },
+  "jai_city_palace__jai_station__driving": {
+   "km": 4.165,
+   "minutes": 6.0
+  },
+  "jai_city_palace__jai_sindhi_camp__driving": {
+   "km": 2.789,
+   "minutes": 3.8
+  },
+  "jai_city_palace__jai_hawa_mahal__driving": {
+   "km": 0.793,
+   "minutes": 1.7
+  },
+  "jai_city_palace__jai_amber__driving": {
+   "km": 9.806,
+   "minutes": 14.1
+  },
+  "jai_city_palace__jai_nahargarh__driving": {
+   "km": 14.994,
+   "minutes": 29.0
+  },
+  "jai_city_palace__jai_jal_mahal__driving": {
+   "km": 5.187,
+   "minutes": 7.4
+  },
+  "jai_city_palace__jai_albert_hall__driving": {
+   "km": 1.755,
+   "minutes": 3.4
+  },
+  "jai_city_palace__jai_johari__driving": {
+   "km": 0.883,
+   "minutes": 1.8
+  },
+  "jai_city_palace__jai_bani_park__driving": {
+   "km": 3.486,
+   "minutes": 5.2
+  },
+  "jai_amber__jai_airport__driving": {
+   "km": 24.208,
+   "minutes": 29.9
+  },
+  "jai_amber__jai_station__driving": {
+   "km": 13.626,
+   "minutes": 18.5
+  },
+  "jai_amber__jai_sindhi_camp__driving": {
+   "km": 12.25,
+   "minutes": 16.3
+  },
+  "jai_amber__jai_hawa_mahal__driving": {
+   "km": 9.488,
+   "minutes": 13.6
+  },
+  "jai_amber__jai_city_palace__driving": {
+   "km": 9.48,
+   "minutes": 15.1
+  },
+  "jai_amber__jai_nahargarh__driving": {
+   "km": 12.185,
+   "minutes": 27.6
+  },
+  "jai_amber__jai_jal_mahal__driving": {
+   "km": 5.681,
+   "minutes": 10.1
+  },
+  "jai_amber__jai_albert_hall__driving": {
+   "km": 11.173,
+   "minutes": 15.9
+  },
+  "jai_amber__jai_johari__driving": {
+   "km": 9.41,
+   "minutes": 13.5
+  },
+  "jai_amber__jai_bani_park__driving": {
+   "km": 12.947,
+   "minutes": 17.7
+  },
+  "jai_nahargarh__jai_airport__driving": {
+   "km": 29.304,
+   "minutes": 43.8
+  },
+  "jai_nahargarh__jai_station__driving": {
+   "km": 18.721,
+   "minutes": 32.5
+  },
+  "jai_nahargarh__jai_sindhi_camp__driving": {
+   "km": 17.345,
+   "minutes": 30.3
+  },
+  "jai_nahargarh__jai_hawa_mahal__driving": {
+   "km": 14.583,
+   "minutes": 27.5
+  },
+  "jai_nahargarh__jai_city_palace__driving": {
+   "km": 14.575,
+   "minutes": 29.1
+  },
+  "jai_nahargarh__jai_amber__driving": {
+   "km": 12.092,
+   "minutes": 26.8
+  },
+  "jai_nahargarh__jai_jal_mahal__driving": {
+   "km": 10.776,
+   "minutes": 24.1
+  },
+  "jai_nahargarh__jai_albert_hall__driving": {
+   "km": 16.268,
+   "minutes": 29.8
+  },
+  "jai_nahargarh__jai_johari__driving": {
+   "km": 14.505,
+   "minutes": 27.5
+  },
+  "jai_nahargarh__jai_bani_park__driving": {
+   "km": 18.043,
+   "minutes": 31.7
+  },
+  "jai_jal_mahal__jai_airport__driving": {
+   "km": 18.896,
+   "minutes": 21.6
+  },
+  "jai_jal_mahal__jai_station__driving": {
+   "km": 8.314,
+   "minutes": 10.3
+  },
+  "jai_jal_mahal__jai_sindhi_camp__driving": {
+   "km": 6.938,
+   "minutes": 8.1
+  },
+  "jai_jal_mahal__jai_hawa_mahal__driving": {
+   "km": 4.176,
+   "minutes": 5.3
+  },
+  "jai_jal_mahal__jai_city_palace__driving": {
+   "km": 4.168,
+   "minutes": 6.9
+  },
+  "jai_jal_mahal__jai_amber__driving": {
+   "km": 6.566,
+   "minutes": 10.5
+  },
+  "jai_jal_mahal__jai_nahargarh__driving": {
+   "km": 11.754,
+   "minutes": 25.3
+  },
+  "jai_jal_mahal__jai_albert_hall__driving": {
+   "km": 5.861,
+   "minutes": 7.6
+  },
+  "jai_jal_mahal__jai_johari__driving": {
+   "km": 4.098,
+   "minutes": 5.3
+  },
+  "jai_jal_mahal__jai_bani_park__driving": {
+   "km": 7.636,
+   "minutes": 9.5
+  },
+  "jai_albert_hall__jai_airport__driving": {
+   "km": 13.202,
+   "minutes": 15.0
+  },
+  "jai_albert_hall__jai_station__driving": {
+   "km": 5.73,
+   "minutes": 7.2
+  },
+  "jai_albert_hall__jai_sindhi_camp__driving": {
+   "km": 4.354,
+   "minutes": 4.9
+  },
+  "jai_albert_hall__jai_hawa_mahal__driving": {
+   "km": 2.467,
+   "minutes": 3.1
+  },
+  "jai_albert_hall__jai_city_palace__driving": {
+   "km": 3.048,
+   "minutes": 4.5
+  },
+  "jai_albert_hall__jai_amber__driving": {
+   "km": 11.48,
+   "minutes": 15.5
+  },
+  "jai_albert_hall__jai_nahargarh__driving": {
+   "km": 16.667,
+   "minutes": 30.3
+  },
+  "jai_albert_hall__jai_jal_mahal__driving": {
+   "km": 6.861,
+   "minutes": 8.7
+  },
+  "jai_albert_hall__jai_johari__driving": {
+   "km": 2.556,
+   "minutes": 3.2
+  },
+  "jai_albert_hall__jai_bani_park__driving": {
+   "km": 5.052,
+   "minutes": 6.4
+  },
+  "jai_johari__jai_airport__driving": {
+   "km": 14.799,
+   "minutes": 16.4
+  },
+  "jai_johari__jai_station__driving": {
+   "km": 5.039,
+   "minutes": 6.8
+  },
+  "jai_johari__jai_sindhi_camp__driving": {
+   "km": 3.663,
+   "minutes": 4.6
+  },
+  "jai_johari__jai_hawa_mahal__driving": {
+   "km": 0.901,
+   "minutes": 1.8
+  },
+  "jai_johari__jai_city_palace__driving": {
+   "km": 2.356,
+   "minutes": 4.1
+  },
+  "jai_johari__jai_amber__driving": {
+   "km": 9.914,
+   "minutes": 14.2
+  },
+  "jai_johari__jai_nahargarh__driving": {
+   "km": 15.101,
+   "minutes": 29.1
+  },
+  "jai_johari__jai_jal_mahal__driving": {
+   "km": 5.295,
+   "minutes": 7.5
+  },
+  "jai_johari__jai_albert_hall__driving": {
+   "km": 1.763,
+   "minutes": 2.3
+  },
+  "jai_johari__jai_bani_park__driving": {
+   "km": 4.36,
+   "minutes": 6.0
+  },
+  "jai_bani_park__jai_airport__driving": {
+   "km": 16.677,
+   "minutes": 17.9
+  },
+  "jai_bani_park__jai_station__driving": {
+   "km": 2.377,
+   "minutes": 3.8
+  },
+  "jai_bani_park__jai_sindhi_camp__driving": {
+   "km": 1.567,
+   "minutes": 1.9
+  },
+  "jai_bani_park__jai_hawa_mahal__driving": {
+   "km": 3.637,
+   "minutes": 4.0
+  },
+  "jai_bani_park__jai_city_palace__driving": {
+   "km": 3.339,
+   "minutes": 4.6
+  },
+  "jai_bani_park__jai_amber__driving": {
+   "km": 12.651,
+   "minutes": 16.5
+  },
+  "jai_bani_park__jai_nahargarh__driving": {
+   "km": 17.838,
+   "minutes": 31.3
+  },
+  "jai_bani_park__jai_jal_mahal__driving": {
+   "km": 8.031,
+   "minutes": 9.7
+  },
+  "jai_bani_park__jai_albert_hall__driving": {
+   "km": 4.295,
+   "minutes": 4.3
+  },
+  "jai_bani_park__jai_johari__driving": {
+   "km": 3.727,
+   "minutes": 4.2
+  }
+ }
+}
