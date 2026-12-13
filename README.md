@@ -78,7 +78,7 @@ src/lib/schemas/         Zod contracts (frozen)
 src/lib/ai/client.ts     the only way to call an LLM
 src/lib/geo/             OSRM, committed cache, haversine, weather, warm-cache CLI (warmCache.ts)
 data/seed/bengaluru/     tariffs, landmarks, places, profiles
-data/cache/osrm/         committed routing cache (empty until warmed)
+data/cache/osrm/         committed road routes for all landmark pairs (OSRM)
 data/fixtures/           parse fixtures for DEMO_MODE
 docs/                    plan, architecture, data, demo, tasks, verify
 ```
@@ -138,7 +138,7 @@ Every price comes from the seed JSON in `data/seed/bengaluru/` (sources in [docs
 
 | Data | Status |
 |---|---|
-| Routes and durations | Move: OSRM when reachable, else the committed cache, else straight-line × detour. Plan and re-budget: always offline (cache or straight-line). The committed cache is **empty** until someone runs the warm-cache CLI. Traffic is an **estimate** (calibrated time-of-day multiplier), labelled "est. traffic". |
+| Routes and durations | **Real road distances and drive times** from OpenStreetMap (OSRM) for all 1,260 pairs of the 36 Bengaluru landmarks, committed in `data/cache/osrm/bengaluru.json`, so Plan, re-budget and Move use them with no network call. Refresh with `pnpm dlx tsx src/lib/geo/warmCache.ts --all` (one OSRM table request). Off-landmark points use live OSRM, else straight-line × detour. Traffic is an **estimate** (calibrated time-of-day multiplier), labelled "est. traffic". |
 | Auto tariffs (Bengaluru) | Official notified tariff (as reported); still "~₹ est." on straight-line distances. Not offered for airport legs. |
 | Metro fares | Reported slabs. Some zones are estimated and labelled "approx." |
 | Bus and cab fares | **Estimated** ranges, labelled "~₹ est.". Airport cabs include an estimated ₹200 toll and pickup fee. |

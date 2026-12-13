@@ -49,7 +49,7 @@ describe("grounded reason", () => {
   });
 
   it("night template explains only a ranked long walk and uses kilometres", async () => {
-    const r = await compareLeg(TransportRequest.parse({ city: "bengaluru", fromLandmarkId: "cubbon_park", toLandmarkId: "mg_road", departAt: "22:30" }));
+    const r = await compareLeg(TransportRequest.parse({ city: "bengaluru", fromLandmarkId: "vidhana_soudha", toLandmarkId: "mg_road", departAt: "22:30" }));
     const walk = r.options.find((o) => o.id === "walk")!;
     expect(walk.excluded).toBe(false);
     expect(walk.penalties.nightWalk).toBeGreaterThan(0);
