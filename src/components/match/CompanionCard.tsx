@@ -15,11 +15,14 @@ export function CompanionCard({
   onBlock,
   onShare,
   meetingPoint,
+  shareLine,
 }: {
   c: Companion;
   onBlock: () => void;
   onShare: () => void;
   meetingPoint: string;
+  /** "Your share" line built from the matcher's split; null when this person isn't in that split. */
+  shareLine: string | null;
 }) {
   const [requested, setRequested] = useState(false);
   const [reported, setReported] = useState(false);
@@ -71,6 +74,13 @@ export function CompanionCard({
           <Badge>{c.whySource === "llm" ? k.ai : k.rules}</Badge>
         </span>
       </p>
+
+      {shareLine ? (
+        <p className="mt-2 text-sm font-semibold">
+          <span aria-hidden>🧾 </span>
+          {shareLine} <span className="rounded bg-auto/40 px-1 font-normal text-ink" title={t.common.estTitle}>{t.common.est}</span>
+        </p>
+      ) : null}
 
       <p className="mt-2 text-sm text-ink-soft">
         <span aria-hidden>📍 </span>{k.meet(meetingPoint)}
