@@ -6,14 +6,16 @@ import { City, type Preference, type SafetyPref, type TransportRequestInput, typ
 import { CITY_INFO } from "@/lib/seed/cities";
 import { useI18n } from "@/i18n/client";
 import { errorMessage, isAbort, postJson } from "../api";
-import { defaultLeg, useLandmarks } from "../landmarks";
+import { useLandmarks } from "../landmarks";
 import { fieldLabel, inputCls, LegPicker, Segmented, Toggle } from "../LegPicker";
 import { LegMap } from "../map/LegMap";
 import { Badge, Button, Card, ErrorState, SkeletonStack, Spinner, buttonClass } from "../ui";
 import { formatCo2, formatInrRange, formatMinutes } from "../format";
+import { MOVE_COPY } from "./copy";
 import type { SourceNames } from "./labels";
 import { OptionCard } from "./OptionCard";
 import type { MoveInitial } from "./params";
+import { createRequestGate, matchHrefFor, resolveLeg, sameSnapshot, type MoveSnapshot } from "./resolve";
 
 const PREFS: ReadonlyArray<Preference> = ["balanced", "cheapest", "fastest", "greenest", "safest"];
 
@@ -21,74 +23,109 @@ const PREFS: ReadonlyArray<Preference> = ["balanced", "cheapest", "fastest", "gr
 const RAIN_WARN_PCT = 60;
 
 export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourceNames: SourceNames }) {
-  const { all, byId, nameOf, offline } = useLandmarks();
-  const { t } = useI18n();
+  const { all, byId, nameOf, offline, loading: placesLoading } = useLandmarks();
+  const { t, locale } = useI18n();
   const m = t.move;
+  const mc = MOVE_COPY[locale];
   const [city, setCity] = useState<City>(initial.city);
+  const [cityInvalid, setCityInvalid] = useState(initial.cityInvalid);
   const landmarks = all.filter((l) => (l.city ?? "bengaluru") === city);
-  const [from, setFrom] = useState(initial.from);
-  const [to, setTo] = useState(initial.to);
+  // `null` = not chosen: resolved from this city's own places, never another city's defaults.
+  const [from, setFrom] = useState<string | null>(initial.from);
+  const [to, setTo] = useState<string | null>(initial.to);
   const [at, setAt] = useState(initial.at);
   const [preference, setPreference] = useState<Preference>(initial.preference);
   const [safety, setSafety] = useState<SafetyPref>(initial.safety);
   const [partySize, setPartySize] = useState(initial.partySize);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [data, setData] = useState<{ res: TransportResponse; from: string; to: string; at: string; partySize: number } | null>(null);
-  const ctrl = useRef<AbortController | null>(null);
+  // Results carry the exact inputs they were computed for; everything below the form reads only `data.snap`.
+  const [data, setData] = useState<{ res: TransportResponse; snap: MoveSnapshot } | null>(null);
+  const [gate] = useState(createRequestGate);
+  const autoRan = useRef(false);
+
+  const leg = resolveLeg({ city, from, to, all, loading: placesLoading, offline });
+  const legFrom = leg.kind === "ok" || leg.kind === "invalid" ? leg.from : (from ?? "");
+  const legTo = leg.kind === "ok" || leg.kind === "invalid" ? leg.to : (to ?? "");
+  const current: MoveSnapshot | null = leg.kind === "ok" ? { city, from: leg.from, to: leg.to, at, partySize, preference, safety } : null;
+
+  /** Any input change cancels the in-flight comparison so a late answer can't land under new inputs. */
+  function edit(apply: () => void) {
+    gate.invalidate();
+    setLoading(false);
+    setError(null);
+    apply();
+  }
 
   async function compare(overrides: Partial<{ preference: Preference }> = {}) {
-    if (from === to) {
+    if (!current) {
+      // Correction or unavailable state is already on screen; nothing valid to send.
+      gate.invalidate();
+      setLoading(false);
+      return;
+    }
+    const snap: MoveSnapshot = { ...current, ...overrides };
+    if (snap.from === snap.to) {
+      gate.invalidate();
       setError(t.common.samePlace);
       setLoading(false);
       return;
     }
-    ctrl.current?.abort();
-    const c = new AbortController();
-    ctrl.current = c;
+    const ticket = gate.begin();
     setLoading(true);
     setError(null);
     const body: TransportRequestInput = {
-      city,
-      fromLandmarkId: from,
-      toLandmarkId: to,
+      city: snap.city,
+      fromLandmarkId: snap.from,
+      toLandmarkId: snap.to,
       from: null,
       to: null,
-      departAt: at,
-      preference: overrides.preference ?? preference,
-      safety,
-      partySize,
+      departAt: snap.at,
+      preference: snap.preference,
+      safety: snap.safety,
+      partySize: snap.partySize,
       rainCheck: true,
     };
     try {
-      const res = await postJson<TransportResponse>("/api/transport", body, { signal: c.signal });
-      setData({ res, from, to, at, partySize });
+      const res = await postJson<TransportResponse>("/api/transport", body, { signal: ticket.signal });
+      if (!ticket.current()) return;
+      setData({ res, snap });
     } catch (e) {
-      if (isAbort(e)) return;
+      if (!ticket.current() || isAbort(e)) return;
+      // Don't leave an earlier trip's fares next to this failure.
+      setData(null);
       setError(errorMessage(e));
     } finally {
-      if (ctrl.current === c) setLoading(false);
+      if (ticket.current()) setLoading(false);
     }
   }
 
-  // Run once on arrival (StrictMode mounts twice in dev; the cleanup cancels the first run).
+  // Compare once on arrival, after the place list has loaded so defaults come from the selected city.
+  // StrictMode mounts twice in dev: the cleanup cancels the first timer and the second run schedules again.
   useEffect(() => {
+    if (placesLoading || autoRan.current) return;
     // Deferred so state updates happen in a callback, not the effect body.
-    const t = setTimeout(() => void compare(), 0);
-    return () => {
-      clearTimeout(t);
-      ctrl.current?.abort();
-    };
+    const timer = setTimeout(() => {
+      autoRan.current = true;
+      void compare();
+    }, 0);
+    return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [placesLoading]);
 
-  const res = data?.res;
+  useEffect(() => () => gate.invalidate(), [gate]);
+
+  const shown = data && data.snap.city === city ? data : null;
+  const res = shown?.res;
+  const snap = shown?.snap;
+  const stale = Boolean(shown && !loading && (!current || !sameSnapshot(shown.snap, current)));
   const options = res ? [...res.options].sort((a, b) => Number(a.excluded) - Number(b.excluded) || a.rank - b.rank) : [];
   const rec = res?.options.find((o) => o.id === res.recommendedId) ?? null;
-  const fromL = byId(data?.from ?? from);
-  const toL = byId(data?.to ?? to);
+  const fromL = snap ? byId(snap.from) : undefined;
+  const toL = snap ? byId(snap.to) : undefined;
   const pt = (l: typeof fromL) => (l && l.lat !== null && l.lon !== null ? { lat: l.lat, lon: l.lon, label: l.name } : null);
-  const matchHref = `/match?from=${encodeURIComponent(data?.from ?? from)}&to=${encodeURIComponent(data?.to ?? to)}&at=${encodeURIComponent(data?.at ?? at)}`;
+  const matchHref = snap ? matchHrefFor(snap) : null;
+  const cityLabel = CITY_INFO[city].label;
 
   return (
     <div className="space-y-6">
@@ -112,12 +149,14 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
               value={city}
               onChange={(e) => {
                 const next = e.target.value as City;
-                setCity(next);
-                const leg = defaultLeg(all.filter((l) => (l.city ?? "bengaluru") === next));
-                if (leg) {
-                  setFrom(leg.from);
-                  setTo(leg.to);
-                }
+                edit(() => {
+                  setCity(next);
+                  setCityInvalid(false);
+                  // Endpoints and results belong to the old city: drop them and resolve the new city's defaults.
+                  setFrom(null);
+                  setTo(null);
+                  setData(null);
+                });
               }}
             >
               {City.options.map((c) => (
@@ -127,16 +166,54 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
               ))}
             </select>
           </label>
-          <LegPicker from={from} to={to} onFrom={setFrom} onTo={setTo} landmarks={landmarks} />
-          {offline ? <p className="text-xs text-ink-soft">{m.fewPlaces}</p> : null}
+          {cityInvalid ? <p className="text-xs text-ink-soft">{mc.badCity}</p> : null}
+          <LegPicker
+            from={legFrom}
+            to={legTo}
+            onFrom={(v) => edit(() => setFrom(v))}
+            onTo={(v) => edit(() => setTo(v))}
+            landmarks={landmarks}
+          />
+          {offline && city === "bengaluru" ? <p className="text-xs text-ink-soft">{m.fewPlaces}</p> : null}
+          {leg.kind === "unavailable" ? (
+            <p role="alert" className="rounded-2xl border border-signal/30 bg-signal-soft px-4 py-3 text-sm text-ink">
+              {mc.offlineCity(cityLabel)}
+            </p>
+          ) : null}
+          {leg.kind === "invalid" ? (
+            <div role="alert" className="rounded-2xl border border-signal/30 bg-signal-soft px-4 py-3">
+              {leg.badFrom ? <p className="text-sm font-semibold text-signal">{mc.foreign(nameOf(leg.from), cityLabel)}</p> : null}
+              {leg.badTo ? <p className="text-sm font-semibold text-signal">{mc.foreign(nameOf(leg.to), cityLabel)}</p> : null}
+              <p className="mt-0.5 text-sm text-ink">{mc.fixHint(cityLabel)}</p>
+              <Button
+                variant="secondary"
+                size="sm"
+                className="mt-2"
+                onClick={() =>
+                  edit(() => {
+                    if (leg.badFrom) setFrom(null);
+                    if (leg.badTo) setTo(null);
+                  })
+                }
+              >
+                {mc.useSuggested}
+              </Button>
+            </div>
+          ) : null}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-[140px_120px_1fr]">
             <label className="block">
               <span className={fieldLabel}>{t.common.leaveAt}</span>
-              <input type="time" className={inputCls} value={at} required onChange={(e) => setAt(e.target.value)} />
+              <input type="time" className={inputCls} value={at} required onChange={(e) => {
+                  const v = e.target.value;
+                  edit(() => setAt(v));
+                }} />
             </label>
             <label className="block">
               <span className={fieldLabel}>{t.common.people}</span>
-              <select className={inputCls} value={partySize} onChange={(e) => setPartySize(Number(e.target.value))}>
+              <select className={inputCls} value={partySize} onChange={(e) => {
+                  const v = Number(e.target.value);
+                  edit(() => setPartySize(v));
+                }}>
                 {[1, 2, 3, 4, 5, 6].map((n) => (
                   <option key={n} value={n}>
                     {n}
@@ -145,7 +222,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
               </select>
             </label>
             <div className="col-span-2 self-end sm:col-span-1">
-              <Toggle label={m.nightRules} hint={m.nightHint} checked={safety === "high"} onChange={(v) => setSafety(v ? "high" : "standard")} />
+              <Toggle label={m.nightRules} hint={m.nightHint} checked={safety === "high"} onChange={(v) => edit(() => setSafety(v ? "high" : "standard"))} />
             </div>
           </div>
           <Segmented
@@ -153,11 +230,11 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
             value={preference}
             options={PREFS.map((value) => ({ value, label: t.prefsLabel[value] }))}
             onChange={(p) => {
-              setPreference(p);
-              if (data) void compare({ preference: p });
+              edit(() => setPreference(p));
+              if (shown) void compare({ preference: p });
             }}
           />
-          <Button type="submit" disabled={loading} size="lg" className="w-full sm:w-auto">
+          <Button type="submit" disabled={loading || leg.kind !== "ok"} size="lg" className="w-full sm:w-auto">
             {loading ? <Spinner /> : null}
             {m.compare}
           </Button>
@@ -166,15 +243,17 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
 
       {error ? <ErrorState title={m.error} message={error} onRetry={() => compare()} /> : null}
 
-      {loading && !res ? <SkeletonStack rows={4} label={m.comparing} /> : null}
+      {loading && !res ? <SkeletonStack rows={4} label={placesLoading ? mc.loadingPlaces : m.comparing} /> : null}
 
-      {res ? (
+      {stale ? <p className="text-sm text-ink-soft" role="status">{mc.stale(m.compare)}</p> : null}
+
+      {res && snap ? (
         <div className={`grid items-start gap-5 md:grid-cols-[1fr_340px] ${loading ? "opacity-60 transition-opacity" : ""}`} aria-busy={loading}>
           <div className="space-y-4">
             {rec ? (
               <section className="rounded-[22px] bg-night p-4 text-on-night sm:p-5" aria-labelledby="rec-heading">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-sm text-on-night/70">{t.common.at(nameOf(data!.from), nameOf(data!.to), data!.at)}</p>
+                  <p className="text-sm text-on-night/70">{t.common.at(nameOf(snap.from), nameOf(snap.to), snap.at)}</p>
                   <span className="ml-auto">
                     {res.reasonSource === "llm" ? (
                       <Badge tone="auto" title={m.aiReasonTitle}>{m.aiReason}</Badge>
@@ -228,14 +307,14 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
 
           <aside className="space-y-3 md:sticky md:top-20">
             <LegMap from={pt(fromL)} to={pt(toL)} />
-{city === "bengaluru" ? (
-            <Card className="p-4">
-              <h2 className="text-lg font-bold">{m.alone}</h2>
-              <p className="mt-1 text-sm text-ink-soft">{m.aloneBody(data!.at)}</p>
-              <Link href={matchHref} className={buttonClass("primary", "md", "mt-3 w-full")}>
-                {m.findSplit}
-              </Link>
-            </Card>
+            {matchHref ? (
+              <Card className="p-4">
+                <h2 className="text-lg font-bold">{m.alone}</h2>
+                <p className="mt-1 text-sm text-ink-soft">{m.aloneBody(snap.at)}</p>
+                <Link href={matchHref} className={buttonClass("primary", "md", "mt-3 w-full")}>
+                  {m.findSplit}
+                </Link>
+              </Card>
             ) : null}
           </aside>
         </div>

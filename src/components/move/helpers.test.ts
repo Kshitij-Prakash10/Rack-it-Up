@@ -6,6 +6,7 @@ describe("parseMoveParams", () => {
   it("reads the Plan Compare link params", () => {
     expect(parseMoveParams({ from: "majestic", to: "mg_road", at: "09:30", party: "6", pref: "cheapest", safety: "standard" })).toEqual({
       city: "bengaluru",
+      cityInvalid: false,
       from: "majestic",
       to: "mg_road",
       at: "09:30",
@@ -24,6 +25,7 @@ describe("parseMoveParams", () => {
     expect(parseMoveParams({ pref: "safest" }).preference).toBe("safest");
     expect(parseMoveParams({ city: "varanasi" }).city).toBe("varanasi");
     expect(parseMoveParams({ city: "atlantis" }).city).toBe("bengaluru");
+    expect(parseMoveParams({ from: "../x" }).from).toBeNull();
   });
 });
 
