@@ -66,6 +66,11 @@ export const en = {
     ],
   },
   prompt: {
+    speak: "Speak",
+    stop: "Stop",
+    listening: "Listening… your browser's speech service turns your voice into text.",
+    micBlocked: "Microphone access is blocked. Allow it in the browser, or type instead.",
+    voiceFailed: "Didn't catch that. Try again, or type instead.",
     label: "Describe your trip",
     placeholder: "Where, when, how much? Hinglish ya English — dono chalega.",
     submit: "Plan my trip",
@@ -106,6 +111,9 @@ export const en = {
     late_night: "Late night",
   } as Record<string, string>,
   plan: {
+    share: "Share on WhatsApp",
+    shareTotal: (inr: string) => `Trip total: ${inr}`,
+    shareEstimates: "Fares and costs include estimates.",
     title: "Plan",
     lede: "Describe the trip in one line — city, days, budget, preferences for night travel, and interests.",
     parseError: "Couldn't read that request",
@@ -177,6 +185,20 @@ export const en = {
     savedLeg: (inr: string) => `saved ${inr}`,
   },
   move: {
+    times: {
+      title: "Leave at a better time?",
+      better: (at: string, time: string | null, inr: string | null) =>
+        `Leaving at ${at} could be ${[time && `${time} faster`, inr && `${inr} cheaper`].filter(Boolean).join(" and ")}.`,
+      none: "No clearly better time close to this one.",
+      night: "A time after dark may be quicker or cheaper, but night rules are on, so we don't suggest it.",
+      note: "Our pick at each time, using est. traffic. Tap a time to compare all rides.",
+    },
+    lateTitle: "Travelling late?",
+    lateBody: "Send this ride to someone you trust. 112 is India's emergency number.",
+    shareRide: "Share my ride",
+    call112: "Call 112",
+    rideMessage: (mode: string, from: string, to: string, time: string, fare: string) =>
+      `I'm taking ${mode} from ${from} to ${to}, leaving at ${time}. Fare ${fare}. I'll message you when I reach.`,
     title: "Move",
     city: "City",
     lede: "Every way to make one trip, ranked on fare, time, estimated traffic and CO2 — with the reason for our pick.",

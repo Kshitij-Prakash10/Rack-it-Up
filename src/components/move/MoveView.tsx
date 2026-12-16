@@ -9,9 +9,12 @@ import { errorMessage, isAbort, postJson } from "../api";
 import { defaultLeg, useLandmarks } from "../landmarks";
 import { fieldLabel, inputCls, LegPicker, Segmented, Toggle } from "../LegPicker";
 import { LegMap } from "../map/LegMap";
+import { SafetyCard } from "../SafetyCard";
+import { isLateRide } from "../share";
 import { Badge, Button, Card, ErrorState, SkeletonStack, Spinner, buttonClass } from "../ui";
 import { formatCo2, formatInrRange, formatMinutes } from "../format";
 import type { SourceNames } from "./labels";
+import { DepartureStrip } from "./DepartureStrip";
 import { OptionCard } from "./OptionCard";
 import type { MoveInitial } from "./params";
 
@@ -34,10 +37,10 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
   const [partySize, setPartySize] = useState(initial.partySize);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [data, setData] = useState<{ res: TransportResponse; from: string; to: string; at: string; partySize: number } | null>(null);
+  const [data, setData] = useState<{ res: TransportResponse; from: string; to: string; at: string; partySize: number; request: TransportRequestInput } | null>(null);
   const ctrl = useRef<AbortController | null>(null);
 
-  async function compare(overrides: Partial<{ preference: Preference }> = {}) {
+  async function compare(overrides: Partial<{ preference: Preference; at: string }> = {}) {
     if (from === to) {
       setError(t.common.samePlace);
       setLoading(false);
@@ -48,13 +51,14 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
     ctrl.current = c;
     setLoading(true);
     setError(null);
+    const departAt = overrides.at ?? at;
     const body: TransportRequestInput = {
       city,
       fromLandmarkId: from,
       toLandmarkId: to,
       from: null,
       to: null,
-      departAt: at,
+      departAt,
       preference: overrides.preference ?? preference,
       safety,
       partySize,
@@ -62,7 +66,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
     };
     try {
       const res = await postJson<TransportResponse>("/api/transport", body, { signal: c.signal });
-      setData({ res, from, to, at, partySize });
+      setData({ res, from, to, at: departAt, partySize, request: body });
     } catch (e) {
       if (isAbort(e)) return;
       setError(errorMessage(e));
@@ -170,7 +174,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
 
       {res ? (
         <div className={`grid items-start gap-5 md:grid-cols-[1fr_340px] ${loading ? "opacity-60 transition-opacity" : ""}`} aria-busy={loading}>
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             {rec ? (
               <section className="rounded-[22px] bg-night p-4 text-on-night sm:p-5" aria-labelledby="rec-heading">
                 <div className="flex flex-wrap items-center gap-2">
@@ -209,6 +213,15 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
               </section>
             ) : null}
 
+            <DepartureStrip
+              request={data!.request}
+              disabled={loading}
+              onPick={(next) => {
+                setAt(next);
+                void compare({ at: next });
+              }}
+            />
+
             <div className="flex flex-wrap gap-1.5">
               <Badge tone="metro">{m.routing[res.routingSource]}</Badge>
               {res.weather.source === "open-meteo" && res.weather.precipProbability !== null ? (
@@ -228,6 +241,17 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
 
           <aside className="space-y-3 md:sticky md:top-20">
             <LegMap from={pt(fromL)} to={pt(toL)} />
+            {rec && isLateRide(data!.at) ? (
+              <SafetyCard
+                rideText={m.rideMessage(
+                  rec.label,
+                  nameOf(data!.from),
+                  nameOf(data!.to),
+                  data!.at,
+                  `${rec.costEstimated ? "~" : ""}${formatInrRange(rec.costMinInr, rec.costMaxInr)}`,
+                )}
+              />
+            ) : null}
 {city === "bengaluru" ? (
             <Card className="p-4">
               <h2 className="text-lg font-bold">{m.alone}</h2>
