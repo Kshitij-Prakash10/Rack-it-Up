@@ -5,17 +5,28 @@ import { accountsEnabled } from "@/lib/accounts/store";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+/** A local liveness and configuration snapshot. Dependencies are checked separately. */
 export function GET() {
-  const envPresent: Record<string, boolean> = {};
-  for (const k of [...AI_KEY_ENVS, "AI_PROVIDER", "AI_MODEL", "ORS_API_KEY", "AUTH_DATABASE_URL", "AUTH_DATABASE_TOKEN", "TURSO_DATABASE_URL", "TURSO_AUTH_TOKEN"]) envPresent[k] = Boolean(process.env[k]);
+  const providers = providerSummary();
+  const demo = demoMode();
+  const accounts = accountsEnabled();
+  const envPresent = Object.fromEntries(
+    AI_KEY_ENVS.map((name) => [name, Boolean(process.env[name])]),
+  );
+
   return NextResponse.json({
     ok: true,
-    ...providerSummary(),
-    demoMode: demoMode(),
-    // True only when the accounts database is configured (Vercel needs a libsql:// URL plus a token).
-    accounts: accountsEnabled(),
+    ...providers,
+    demoMode: demo,
+    accounts,
+    capabilities: {
+      ai: demo ? "demo" : providers.provider ? "configured_unverified" : "fallback_only",
+      accounts: accounts ? "configured_unverified" : "disabled",
+    },
     commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
     envPresent,
     time: new Date().toISOString(),
+  }, {
+    headers: { "Cache-Control": "no-store" },
   });
 }
