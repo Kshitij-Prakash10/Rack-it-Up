@@ -40,7 +40,7 @@ export default async function AccountPage() {
           <ButtonLink href="/plan" variant="primary">{c.planTrip}</ButtonLink>
           {enabled ? (
             <>
-              <ButtonLink href="/login" variant="secondary">{c.signIn}</ButtonLink>
+              <ButtonLink href="/" variant="secondary">{c.signIn}</ButtonLink>
               <ButtonLink href="/signup" variant="secondary">{c.signUp}</ButtonLink>
             </>
           ) : null}
@@ -56,7 +56,7 @@ export default async function AccountPage() {
   } catch {
     return <p role="alert" className="mx-auto max-w-md p-5 text-signal">Accounts are temporarily unavailable. Please try again.</p>;
   }
-  if (!account) redirect("/login");
+  if (!account) redirect("/");
 
   return (
     <Card lang="en" className="mx-auto max-w-md space-y-5 p-5 sm:p-7">

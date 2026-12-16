@@ -1,9 +1,6 @@
-import { AccountForm } from "@/components/account/AccountForm";
-import { accountsEnabled } from "@/lib/accounts/store";
+import { redirect } from "next/navigation";
 
-export const metadata = { title: "Sign in" };
-export const dynamic = "force-dynamic";
-
+/** Sign-in is the front page; old links to /login keep working. */
 export default function LoginPage() {
-  return <AccountForm mode="login" enabled={accountsEnabled()} />;
+  redirect("/");
 }

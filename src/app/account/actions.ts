@@ -3,6 +3,7 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import type { AccountError } from "@/components/account/copy";
 import { accountDatabase, accountsEnabled, createAccount, loginAccount, revokeAccountSession, sessionCookie, SESSION_MAX_AGE } from "@/lib/accounts/store";
 import { rateLimited } from "@/lib/http/ratelimit";
 
@@ -11,24 +12,24 @@ const credentials = z.object({
   password: z.string().min(12).max(128),
 });
 
-export async function submitAccount(mode: "login" | "signup", _state: string, form: FormData): Promise<string> {
-  if (mode !== "login" && mode !== "signup") return "Choose a valid account action.";
-  if (!accountsEnabled()) return "Accounts are unavailable on this deployment.";
-  if (rateLimited({ headers: await headers() }, "account", 10)) return "Too many attempts. Try again in a few minutes.";
+export async function submitAccount(mode: "login" | "signup", _state: AccountError | null, form: FormData): Promise<AccountError> {
+  if (mode !== "login" && mode !== "signup") return "invalid";
+  if (!accountsEnabled()) return "disabled";
+  if (rateLimited({ headers: await headers() }, "account", 10)) return "rateLimited";
   const parsed = credentials.safeParse({ username: form.get("username"), password: form.get("password") });
-  if (!parsed.success) return "Enter a username with 3–24 letters, numbers, underscores or hyphens and a password with 12–128 characters.";
+  if (!parsed.success) return "invalid";
 
   try {
     const db = await accountDatabase();
     const { username, password } = parsed.data;
     const token = mode === "signup" ? await createAccount(db, username, password) : await loginAccount(db, username, password);
-    if (!token) return mode === "signup" ? "That username is unavailable." : "The username or password is incorrect.";
+    if (!token) return mode === "signup" ? "taken" : "wrong";
     const jar = await cookies();
     jar.set(sessionCookie.name, token, { ...sessionCookie.options, maxAge: SESSION_MAX_AGE });
   } catch {
-    return "Accounts are temporarily unavailable. Please try again.";
+    return "unavailable";
   }
-  redirect("/account");
+  redirect("/home");
 }
 
 export async function signOut() {

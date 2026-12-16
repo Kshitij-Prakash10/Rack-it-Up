@@ -34,7 +34,7 @@ export function planLink(
   ];
   if (newBudget !== null) params.push(["newBudget", String(newBudget)]);
   const link = `${origin}/plan#${params.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&")}`;
-  return link.length <= MAX_LINK_CHARS ? link : origin;
+  return link.length <= MAX_LINK_CHARS ? link : `${origin}/home`;
 }
 
 const intIn = (v: string | undefined, min: number, max: number): number | null => {

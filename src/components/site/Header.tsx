@@ -15,7 +15,7 @@ export function Header({ theme }: { theme: Theme | null }) {
   return (
     <header className="sticky top-0 z-[1000] border-b border-line bg-paper/90 backdrop-blur">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5 sm:flex-nowrap">
-        <Link href="/" className="flex items-center gap-2" aria-label={t.nav.home}>
+        <Link href="/home" className="flex items-center gap-2" aria-label={t.nav.home}>
           <LogoMark />
           <span className="font-display text-[17px] font-extrabold leading-none tracking-tight sm:hidden md:inline">
             SmartJourney<span className="text-metro"> AI</span>
@@ -29,7 +29,7 @@ export function Header({ theme }: { theme: Theme | null }) {
             <ol className="relative flex flex-wrap items-center justify-center gap-1.5 sm:gap-3">
               {STOPS.map((s) => {
                 const href = `/${s}`;
-                const active = pathname === href || (s === "account" && (pathname === "/login" || pathname === "/signup"));
+                const active = pathname === href || (s === "account" && (pathname === "/" || pathname === "/signup"));
                 return (
                   <li key={s}>
                     <Link
