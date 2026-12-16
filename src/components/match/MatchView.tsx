@@ -318,7 +318,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
                   </div>
                   <div className="rounded-2xl border-2 border-ink bg-card px-3 py-2">
                     <dt className="text-xs text-ink-soft">{k.yourShare}</dt>
-                    <dd className="font-display text-2xl font-extrabold">
+                    <dd className="font-display text-xl font-extrabold sm:text-2xl">
                       {yourShare}
                       <span className="text-sm font-semibold text-ink-soft">{m.each}</span>
                     </dd>
@@ -326,7 +326,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
                   <div className="rounded-2xl bg-card/80 px-3 py-2">
                     <dt className="text-xs text-ink-soft">{k.saving}</dt>
                     <dd className={`font-display text-xl font-extrabold ${saving ? "text-leaf" : "text-ink-soft"}`}>
-                      {saving ? formatInrRange(saving.minInr, saving.maxInr) : k.noSaving}
+                      {saving ? formatInrRange(saving.minInr, saving.maxInr) : split.perHeadMinInr < split.bestSoloInr ? k.maybeSaving : k.noSaving}
                     </dd>
                     <dd className="text-xs text-ink-soft">{compareToSolo(split, m)}</dd>
                   </div>

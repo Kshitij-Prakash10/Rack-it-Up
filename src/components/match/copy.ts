@@ -11,6 +11,7 @@ export interface MatchCopy {
   yourShare: string;
   saving: string;
   noSaving: string;
+  maybeSaving: string;
   fromMatcher: string;
   cardShare: (riders: number, share: string) => string;
   staleSplit: (riders: number) => string;
@@ -32,6 +33,7 @@ const en: MatchCopy = {
   yourShare: "Your share",
   saving: "You save",
   noSaving: "No saving",
+  maybeSaving: "Not guaranteed",
   fromMatcher: "All four numbers come straight from the matcher's estimate.",
   cardShare: (riders, share) => `In the ${riders}-rider split, your share is ${share}`,
   staleSplit: (riders) => `This split was estimated for ${riders} riders, including someone you blocked. With fewer riders each share would be higher.`,
@@ -53,6 +55,7 @@ const hi: MatchCopy = {
   yourShare: "आपका हिस्सा",
   saving: "आपकी बचत",
   noSaving: "कोई बचत नहीं",
+  maybeSaving: "पक्की नहीं",
   fromMatcher: "चारों आँकड़े सीधे मैचर के अनुमान से आते हैं।",
   cardShare: (riders, share) => `${riders} सवारियों के बँटवारे में आपका हिस्सा ${share}`,
   staleSplit: (riders) => `यह बँटवारा ${riders} सवारियों के लिए था, जिनमें वह व्यक्ति भी है जिसे आपने ब्लॉक किया। कम सवारियों में हर हिस्सा ज़्यादा होगा।`,
@@ -74,6 +77,7 @@ const kn: MatchCopy = {
   yourShare: "ನಿಮ್ಮ ಪಾಲು",
   saving: "ನಿಮ್ಮ ಉಳಿತಾಯ",
   noSaving: "ಉಳಿತಾಯ ಇಲ್ಲ",
+  maybeSaving: "ಖಚಿತವಿಲ್ಲ",
   fromMatcher: "ನಾಲ್ಕೂ ಅಂಕಿಗಳು ನೇರವಾಗಿ ಮ್ಯಾಚರ್‌ನ ಅಂದಾಜಿನಿಂದ ಬರುತ್ತವೆ.",
   cardShare: (riders, share) => `${riders} ಸವಾರರ ಹಂಚಿಕೆಯಲ್ಲಿ ನಿಮ್ಮ ಪಾಲು ${share}`,
   staleSplit: (riders) => `ಈ ಹಂಚಿಕೆಯನ್ನು ${riders} ಸವಾರರಿಗೆ ಅಂದಾಜಿಸಲಾಗಿತ್ತು, ನೀವು ಬ್ಲಾಕ್ ಮಾಡಿದವರೂ ಸೇರಿ. ಕಡಿಮೆ ಸವಾರರಿದ್ದರೆ ಪ್ರತಿ ಪಾಲು ಹೆಚ್ಚಾಗುತ್ತದೆ.`,
@@ -95,6 +99,7 @@ const ta: MatchCopy = {
   yourShare: "உங்கள் பங்கு",
   saving: "உங்கள் சேமிப்பு",
   noSaving: "சேமிப்பு இல்லை",
+  maybeSaving: "உறுதி இல்லை",
   fromMatcher: "நான்கு எண்களும் நேரடியாக மேட்சரின் மதிப்பீட்டிலிருந்து வருகின்றன.",
   cardShare: (riders, share) => `${riders} பயணிகள் பகிர்வில் உங்கள் பங்கு ${share}`,
   staleSplit: (riders) => `இந்தப் பகிர்வு நீங்கள் தடுத்தவர் உட்பட ${riders} பயணிகளுக்கு மதிப்பிடப்பட்டது. குறைவான பயணிகள் என்றால் ஒவ்வொரு பங்கும் அதிகமாகும்.`,
@@ -116,6 +121,7 @@ const te: MatchCopy = {
   yourShare: "మీ వాటా",
   saving: "మీ ఆదా",
   noSaving: "ఆదా లేదు",
+  maybeSaving: "ఖచ్చితం కాదు",
   fromMatcher: "నాలుగు సంఖ్యలూ నేరుగా మ్యాచర్ అంచనా నుంచే వస్తాయి.",
   cardShare: (riders, share) => `${riders} మంది పంపకంలో మీ వాటా ${share}`,
   staleSplit: (riders) => `ఈ పంపకం మీరు బ్లాక్ చేసిన వ్యక్తితో సహా ${riders} మంది ప్రయాణికులకు అంచనా వేశారు. తక్కువ మంది ఉంటే ప్రతి వాటా పెరుగుతుంది.`,
@@ -137,6 +143,7 @@ const mr: MatchCopy = {
   yourShare: "तुमचा वाटा",
   saving: "तुमची बचत",
   noSaving: "बचत नाही",
+  maybeSaving: "खात्री नाही",
   fromMatcher: "चारही आकडे थेट मॅचरच्या अंदाजातून येतात.",
   cardShare: (riders, share) => `${riders} प्रवाशांच्या वाटणीत तुमचा वाटा ${share}`,
   staleSplit: (riders) => `ही वाटणी तुम्ही ब्लॉक केलेल्या व्यक्तीसह ${riders} प्रवाशांसाठी अंदाजली होती. कमी प्रवासी असल्यास प्रत्येक वाटा वाढेल.`,
