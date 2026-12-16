@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CAPACITY, computeSplit } from "@/features/matcher/split";
+import { CAPACITY } from "@/features/matcher/split";
 import type { AgeBand, Gender, MatchRequestInput, MatchResponse, Split, TravelStyle, Vehicle } from "@/lib/schemas";
 import { useI18n } from "@/i18n/client";
 import type { Messages } from "@/i18n/messages";
@@ -11,6 +11,8 @@ import { fieldLabel, inputCls, LegPicker, Segmented, Toggle } from "../LegPicker
 import { Badge, Button, Card, ErrorState, SkeletonStack, Spinner } from "../ui";
 import { formatInr, formatInrRange } from "../format";
 import { CompanionCard } from "./CompanionCard";
+import { MATCH_COPY } from "./copy";
+import { savingRange } from "./params";
 
 const INTERESTS = ["food", "history", "culture", "nature", "shopping", "nightlife", "spiritual", "music", "tech", "photography"];
 const AGE_BANDS: ReadonlyArray<{ value: AgeBand; label: string }> = [
@@ -32,8 +34,9 @@ function compareToSolo({ perHeadMinInr, perHeadMaxInr, bestSoloInr }: Split, m: 
 
 export function MatchView({ initial }: { initial: { from: string; to: string; at: string } }) {
   const { landmarks, nameOf, byId } = useLandmarks();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const m = t.match;
+  const k = MATCH_COPY[locale];
   const [from, setFrom] = useState(initial.from);
   const [to, setTo] = useState(initial.to);
   const [at, setAt] = useState(initial.at);
@@ -125,19 +128,16 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
 
   const res = data?.res;
   const companions = res?.companions.filter((c) => !blocked.has(c.profileId)).slice(0, 3) ?? [];
-  const split = res && companions.length > 0
-    ? computeSplit({
-        vehicle: res.split.vehicle,
-        companions: companions.length,
-        fareMinInr: res.split.totalFareMinInr,
-        fareMaxInr: res.split.totalFareMaxInr,
-        bestSoloOptionLabel: res.split.bestSoloOptionLabel,
-        bestSoloInr: res.split.bestSoloInr,
-      })
-    : null;
-  const cheaper = split && split.perHeadMaxInr < split.bestSoloInr;
+  // Every split number is the matcher's own (API) output; the UI never recomputes fares.
+  const split = res && companions.length > 0 ? res.split : null;
+  const cheaper = split?.cheaperThanSolo ?? false;
+  const saving = split ? savingRange(split) : null;
   // The split seats you plus as many top companions as the vehicle holds.
   const seatsForOthers = split ? split.riders - 1 : 0;
+  const inSplit = new Set(res ? res.companions.slice(0, seatsForOthers).map((c) => c.profileId) : []);
+  // Blocking someone the matcher counted makes its split stale; say so instead of re-deriving fares here.
+  const stale = [...inSplit].some((id) => blocked.has(id));
+  const yourShare = split ? formatInrRange(split.perHeadMinInr, split.perHeadMaxInr) : "";
   const fitNote = split && companions.length > seatsForOthers
     ? m.fit(seatsForOthers, split.vehicle, CAPACITY[split.vehicle], split.riders)
     : null;
@@ -189,6 +189,12 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
           {m.demo}
         </Badge>
       </div>
+
+      <section aria-labelledby="match-scope" className="rounded-[18px] border border-auto-deep/30 bg-auto/15 px-4 py-3 text-sm leading-relaxed">
+        <h2 id="match-scope" className="font-bold text-ink">{k.scopeTitle}</h2>
+        <p className="mt-0.5 text-ink-soft">{k.scopeBody}</p>
+        <p className="mt-0.5 font-semibold text-ink">{k.noContact}</p>
+      </section>
 
       <form
         className="grid gap-4 md:grid-cols-2"
@@ -294,31 +300,41 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
         <div className="space-y-4">
           {split ? (
             <>
-              <section className={`rounded-[22px] border-2 p-4 sm:p-5 ${cheaper ? "border-leaf bg-leaf-soft" : "border-line bg-card"}`} aria-labelledby="split-heading">
+              <section className={`rounded-[22px] border-2 p-4 sm:p-5 ${cheaper && !stale ? "border-leaf bg-leaf-soft" : "border-line bg-card"}`} aria-labelledby="split-heading">
                 <p className="text-sm text-ink-soft">{t.common.at(nameOf(data.from), nameOf(data.to), data.at)}</p>
-                <div className="mt-1 flex flex-wrap items-end justify-between gap-3">
-                  <div>
-                    <h2 id="split-heading" className="text-lg font-bold">
-                      {m.fare(t.modes[split.vehicle], split.riders)}
-                    </h2>
-                    <p className="font-display text-4xl font-extrabold leading-tight">
-                      {formatInrRange(split.perHeadMinInr, split.perHeadMaxInr)}
-                      <span className="text-lg font-semibold text-ink-soft">{m.each}</span>
-                    </p>
-                    <p className="text-sm text-ink-soft">
-                      {m.totalFare(formatInrRange(split.totalFareMinInr, split.totalFareMaxInr))} <span className="rounded bg-auto/40 px-1 text-ink">{t.common.est}</span>
-                    </p>
+                <h2 id="split-heading" className="mt-1 text-lg font-bold">
+                  {k.splitHeading(split.riders)} · {t.modes[split.vehicle]}
+                </h2>
+                <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  <div className="rounded-2xl bg-card/80 px-3 py-2">
+                    <dt className="text-xs text-ink-soft">{k.soloFare}</dt>
+                    <dd className="font-display text-xl font-extrabold">{formatInr(split.bestSoloInr)}</dd>
+                    <dd className="text-xs text-ink-soft">{split.bestSoloOptionLabel}</dd>
                   </div>
-                  <div className="rounded-2xl bg-card/80 px-3 py-2 text-sm">
-                    <p className="text-ink-soft">{m.solo}</p>
-                    <p className="font-semibold">
-                      {split.bestSoloOptionLabel}: {formatInr(split.bestSoloInr)}
-                    </p>
-                    <p className={`mt-0.5 font-semibold ${cheaper ? "text-leaf" : "text-ink-soft"}`}>
-                      {compareToSolo(split, m)}
-                    </p>
+                  <div className="rounded-2xl bg-card/80 px-3 py-2">
+                    <dt className="text-xs text-ink-soft">{k.sharedFare}</dt>
+                    <dd className="font-display text-xl font-extrabold">{formatInrRange(split.totalFareMinInr, split.totalFareMaxInr)}</dd>
+                    <dd className="text-xs text-ink-soft">{m.fare(t.modes[split.vehicle], split.riders)}</dd>
                   </div>
-                </div>
+                  <div className="rounded-2xl border-2 border-ink bg-card px-3 py-2">
+                    <dt className="text-xs text-ink-soft">{k.yourShare}</dt>
+                    <dd className="font-display text-xl font-extrabold sm:text-2xl">
+                      {yourShare}
+                      <span className="text-sm font-semibold text-ink-soft">{m.each}</span>
+                    </dd>
+                  </div>
+                  <div className="rounded-2xl bg-card/80 px-3 py-2">
+                    <dt className="text-xs text-ink-soft">{k.saving}</dt>
+                    <dd className={`font-display text-xl font-extrabold ${saving ? "text-leaf" : "text-ink-soft"}`}>
+                      {saving ? formatInrRange(saving.minInr, saving.maxInr) : split.perHeadMinInr < split.bestSoloInr ? k.maybeSaving : k.noSaving}
+                    </dd>
+                    <dd className="text-xs text-ink-soft">{compareToSolo(split, m)}</dd>
+                  </div>
+                </dl>
+                <p className="mt-2 text-xs text-ink-soft">
+                  <span className="rounded bg-auto/40 px-1 text-ink" title={t.common.estTitle}>{t.common.est}</span> {k.fromMatcher}
+                </p>
+                {stale ? <p role="status" className="mt-2 rounded-xl bg-signal-soft px-3 py-2 text-sm text-signal">{k.staleSplit(split.riders)}</p> : null}
               </section>
 
               <div role="status">
@@ -329,7 +345,14 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
               </div>
               <ul className="grid gap-3 md:grid-cols-3">
                 {companions.map((c) => (
-                  <CompanionCard key={c.profileId} c={c} meetingPoint={meetingPoint} onShare={share} onBlock={() => block(c.profileId)} />
+                  <CompanionCard
+                    key={c.profileId}
+                    c={c}
+                    meetingPoint={meetingPoint}
+                    shareLine={inSplit.has(c.profileId) && !stale ? k.cardShare(split.riders, yourShare) : null}
+                    onShare={share}
+                    onBlock={() => block(c.profileId)}
+                  />
                 ))}
               </ul>
             </>
@@ -337,6 +360,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
             <Card className="p-5 text-center">
               <p role="status" className="font-semibold">{m.nobody(windowMinutes)}</p>
               <p className="mt-1 text-sm text-ink-soft">{m.nobodyHint}</p>
+              <p className="mt-1 text-sm text-ink-soft">{k.nobodyNote}</p>
             </Card>
           )}
 
