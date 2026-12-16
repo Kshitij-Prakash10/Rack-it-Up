@@ -7,6 +7,7 @@ import { MONSOON, MONTH_NAMES, MONTHS, monthsFromBestTime } from "@/features/exp
 import { REGION_LABEL, REGIONS, type Region } from "@/features/explore/shared";
 import { regionColor, regionInk, REGION_EMOJI } from "../explore/regionStyle";
 import { useI18n } from "@/i18n/client";
+import { atlasEn } from "@/i18n/atlas/display";
 import { stateName } from "@/i18n/names";
 
 const MOOD = ["❄️", "❄️", "🌸", "☀️", "🔥", "🌧️", "🌧️", "🌧️", "🌦️", "🍂", "🪔", "🎄"];
@@ -18,7 +19,7 @@ export function SeasonFinder({ states, initialMonth }: { states: AtlasState[]; i
   const S = t.seasons;
   const monthName = (i: number) => t.names.months[i] ?? MONTH_NAMES[i];
   const regionName = (r: Region) => t.names.regions[r] ?? REGION_LABEL[r];
-  const seasons = useMemo(() => new Map(states.map((s) => [s.id, monthsFromBestTime(s.bestTime)])), [states]);
+  const seasons = useMemo(() => new Map(states.map((s) => [s.id, monthsFromBestTime(atlasEn(s).bestTime)])), [states]);
   const counts = MONTHS.map((_, m) => states.filter((s) => seasons.get(s.id)!.includes(m)).length);
   const max = Math.max(...counts);
   const good = states.filter((s) => seasons.get(s.id)!.includes(month) && (!region || s.region === region));

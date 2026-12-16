@@ -8,6 +8,7 @@ import { CITY_INFO } from "@/lib/seed/cities";
 import { confetti } from "../motion/confetti";
 import { REGION_EMOJI, regionColor, regionInk } from "./regionStyle";
 import { useI18n } from "@/i18n/client";
+import { cityLabel } from "@/i18n/atlas/display";
 import { cityName } from "@/i18n/names";
 
 const THRESHOLD = 110;
@@ -138,7 +139,7 @@ export function SwipeDeck({ states, saved, onSave, onOpenState }: {
                     <div aria-hidden className="sj-float absolute left-5 top-5 text-6xl">{REGION_EMOJI[c.region]}</div>
                     <div className="absolute bottom-4 left-5 right-5">
                       <p className="text-xs font-bold uppercase tracking-[0.14em] opacity-85">{sName(c)} · {t.names.regions[c.region] ?? REGION_LABEL[c.region]}</p>
-                      <p className="font-display text-4xl font-extrabold leading-none">{c.name}</p>
+                      <p className="font-display text-4xl font-extrabold leading-none">{cityLabel(c)}</p>
                     </div>
                     {top ? (
                       <>
@@ -175,13 +176,13 @@ export function SwipeDeck({ states, saved, onSave, onOpenState }: {
 
         {!done ? (
           <div className="mt-5 flex items-center justify-center gap-4" role="group" aria-label={W.decide}>
-            <button type="button" onClick={() => decide("left")} aria-label={W.skipAria(card?.name ?? "")} className="press grid h-14 w-14 place-items-center rounded-full border-2 border-ink bg-card text-2xl text-[#b81f33] shadow-[3px_3px_0_0_var(--color-ink)]">
+            <button type="button" onClick={() => decide("left")} aria-label={W.skipAria(card ? cityLabel(card) : "")} className="press grid h-14 w-14 place-items-center rounded-full border-2 border-ink bg-card text-2xl text-[#b81f33] shadow-[3px_3px_0_0_var(--color-ink)]">
               ✕
             </button>
             <button type="button" onClick={() => card && onOpenState(card.stateId)} aria-label={W.openAria(card ? sName(card) : "")} className="press grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-card text-lg shadow-[3px_3px_0_0_var(--color-ink)]">
               ℹ️
             </button>
-            <button type="button" onClick={() => decide("right")} aria-label={W.saveAria(card?.name ?? "")} className="press grid h-14 w-14 place-items-center rounded-full border-2 border-ink bg-[#e0569b] text-2xl text-white shadow-[3px_3px_0_0_var(--color-ink)]">
+            <button type="button" onClick={() => decide("right")} aria-label={W.saveAria(card ? cityLabel(card) : "")} className="press grid h-14 w-14 place-items-center rounded-full border-2 border-ink bg-[#e0569b] text-2xl text-white shadow-[3px_3px_0_0_var(--color-ink)]">
               ♥
             </button>
           </div>

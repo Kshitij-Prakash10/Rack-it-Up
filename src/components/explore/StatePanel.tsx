@@ -8,6 +8,7 @@ import type { City } from "@/lib/schemas";
 import { CITY_INFO } from "@/lib/seed/cities";
 import { REGION_EMOJI, regionColor, regionInk } from "./regionStyle";
 import { useI18n } from "@/i18n/client";
+import { cityLabel } from "@/i18n/atlas/display";
 import { cityName, stateName } from "@/i18n/names";
 
 function Chips({ title, items, icon }: { title: string; items: string[]; icon: string }) {
@@ -116,14 +117,14 @@ export function StatePanel({ state, home, homeLabel, saved, onToggleSave }: {
                 <li key={id} className="group relative flex flex-col rounded-2xl border border-line bg-paper/60 p-3.5 transition-all hover:-translate-y-0.5 hover:border-metro/50 hover:bg-card hover:shadow-md">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="font-display text-base font-extrabold leading-tight">{c.name}</p>
+                      <p className="font-display text-base font-extrabold leading-tight">{cityLabel(c)}</p>
                       <p className="mt-0.5 text-xs text-ink-soft">{c.blurb}</p>
                     </div>
                     <button
                       type="button"
-                      onClick={() => onToggleSave(id, c.name)}
+                      onClick={() => onToggleSave(id, cityLabel(c))}
                       aria-pressed={isSaved}
-                      aria-label={isSaved ? P.removeSave(c.name) : P.save(c.name)}
+                      aria-label={isSaved ? P.removeSave(cityLabel(c)) : P.save(cityLabel(c))}
                       className={`press grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 text-base transition-colors ${
                         isSaved ? "border-[#e0569b] bg-[#e0569b] text-white" : "border-line bg-card text-ink-soft hover:border-[#e0569b] hover:text-[#e0569b]"
                       }`}

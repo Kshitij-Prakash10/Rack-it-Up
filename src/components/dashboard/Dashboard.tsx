@@ -9,6 +9,7 @@ import { flattenCities, REGION_LABEL, REGIONS } from "@/features/explore/shared"
 import type { City } from "@/lib/schemas";
 import { CITY_INFO } from "@/lib/seed/cities";
 import { useI18n } from "@/i18n/client";
+import { atlasEn, cityLabel as atlasCityLabel } from "@/i18n/atlas/display";
 import type { Messages } from "@/i18n/messages";
 import { cityName, stateName } from "@/i18n/names";
 import { regionColor, regionInk, REGION_EMOJI } from "../explore/regionStyle";
@@ -71,7 +72,9 @@ export function Dashboard({ states, month, dayOfYear, name }: { states: AtlasSta
   const saved = bucket.ids.map((id) => byId.get(id)).filter((c): c is NonNullable<typeof c> => Boolean(c));
   const badges = passportBadges(states, visited);
   const earned = badges.filter((b) => b.earned);
-  const season = inSeason(states, month);
+  // Season maths reads the English best-time strings; show the (possibly translated) states.
+  const seasonIds = new Set(inSeason(states.map((s) => ({ ...s, bestTime: atlasEn(s).bestTime })), month).map((s) => s.id));
+  const season = states.filter((s) => seasonIds.has(s.id));
   const picks = [...season].sort((a, b) => Number(b.cities.some((c) => c.live)) - Number(a.cities.some((c) => c.live))).slice(0, 8);
   // A different idea each day, same for everyone that day.
   const idea = cities[dayOfYear % cities.length];
@@ -163,7 +166,7 @@ export function Dashboard({ states, month, dayOfYear, name }: { states: AtlasSta
               <div className="overflow-hidden rounded-[24px] border-2 border-ink bg-card shadow-[6px_6px_0_0_var(--color-auto)]">
                 <div className="p-5" style={{ background: regionColor(idea.region), color: regionInk(idea.region) }}>
                   <p className="text-xs font-bold uppercase tracking-[0.14em] opacity-85">{REGION_EMOJI[idea.region]} {t.names.states[idea.stateId] ?? idea.stateName}</p>
-                  <p className="font-display text-3xl font-extrabold">{idea.name}</p>
+                  <p className="font-display text-3xl font-extrabold">{atlasCityLabel(idea)}</p>
                 </div>
                 <div className="space-y-3 p-5">
                   <p className="font-semibold">{idea.blurb}</p>
@@ -237,7 +240,7 @@ export function Dashboard({ states, month, dayOfYear, name }: { states: AtlasSta
               {saved.slice(0, 6).map((c, i) => (
                 <li key={c.id} className="flex items-center gap-3 rounded-xl bg-paper px-3 py-2">
                   <span className="grid h-7 w-7 place-items-center rounded-lg font-display text-xs font-extrabold" style={{ background: regionColor(c.region), color: regionInk(c.region) }}>{i + 1}</span>
-                  <span className="min-w-0 flex-1 truncate font-semibold">{c.name} <span className="text-xs text-ink-soft">· {t.names.states[c.stateId] ?? c.stateName}</span></span>
+                  <span className="min-w-0 flex-1 truncate font-semibold">{atlasCityLabel(c)} <span className="text-xs text-ink-soft">· {t.names.states[c.stateId] ?? c.stateName}</span></span>
                 </li>
               ))}
             </ol>

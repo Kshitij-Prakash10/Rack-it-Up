@@ -7,6 +7,7 @@ import { MONTH_NAMES, monthsFromBestTime } from "@/features/explore/seasons";
 import { useStored } from "../explore/useStored";
 import { confetti } from "../motion/confetti";
 import { useI18n } from "@/i18n/client";
+import { atlasEn } from "@/i18n/atlas/display";
 import { fill, stateName } from "@/i18n/names";
 import { speechLang } from "../voice/speech";
 import { VoiceButton } from "../voice/VoiceButton";
@@ -46,7 +47,7 @@ export function PackingList({ states, defaultMonth }: { states: AtlasState[]; de
   const checked = new Set(saved?.checked ?? []);
   const state = states.find((s) => s.id === config.stateId)!;
   const items = [
-    ...packingList({ stateId: state.id, region: state.region, month: config.month, days: config.days, tip: state.tip, activities: config.activities as Activity[] }),
+    ...packingList({ stateId: state.id, region: state.region, month: config.month, days: config.days, tip: atlasEn(state).tip, activities: config.activities as Activity[] }),
     ...config.custom.map((label, i) => ({ id: `custom-${i}-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 30)}`, label, group: "Extras" as const, why: P.byYou, custom: true })),
   ];
   // Generated items are translated by id; the count after "×" is taken from the English label.
@@ -57,13 +58,13 @@ export function PackingList({ states, defaultMonth }: { states: AtlasState[]; de
   };
   const itemWhy = (i: { id: string; why?: string; custom?: boolean }) => {
     if (i.custom || !i.why) return i.why;
-    if (i.id === "permit") return i.why; // the state's own travel tip
+    if (i.id === "permit") return state.tip ?? i.why; // the state's own travel tip, in the UI language
     const key = i.id === "thermals" && /altitude/i.test(i.why) ? "thermalsHigh" : i.id;
     const tpl = P.why[key];
     return tpl ? fill(tpl, { count: /^(\d+)/.exec(i.why)?.[1] ?? "" }) : i.why;
   };
   const done = items.filter((i) => checked.has(i.id)).length;
-  const inSeason = monthsFromBestTime(state.bestTime).includes(config.month);
+  const inSeason = monthsFromBestTime(atlasEn(state).bestTime).includes(config.month);
 
   const update = (patch: Partial<Config>, nextChecked = [...checked]) =>
     setSaved({ checked: nextChecked.slice(0, 200), config: { ...config, ...patch } });
