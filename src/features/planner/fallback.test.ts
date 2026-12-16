@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Constraints } from "@/lib/schemas";
-import { fallbackParse, parseBudget, parseDays, parseRoute, parseTime } from "./fallback";
+import { fallbackParse, parseBudget, parseCity, parseDays, parseRoute, parseTime } from "./fallback";
 
 describe("fallbackParse — hero prompts", () => {
   it("Priya (Plan): Hinglish trip request", () => {
@@ -83,6 +83,12 @@ describe("fallback pieces", () => {
     expect(parseTime("subah nikalna hai")).toEqual({ departAt: null, timeSlot: "morning_peak" });
     expect(parseTime("raat ko")).toEqual({ departAt: null, timeSlot: "night" });
     expect(parseTime("budget 3000").departAt).toBeNull();
+  });
+
+  it("city: a directional phrase beats the longest city name", () => {
+    expect(parseCity("2 days of sightseeing in pune, coming from hyderabad", null)).toBe("pune");
+    expect(parseCity("hyderabad to varanasi, 2 days", null)).toBe("varanasi");
+    expect(parseCity("koramangala to mysore palace", "bengaluru")).toBe("mysuru");
   });
 
   it("route", () => {

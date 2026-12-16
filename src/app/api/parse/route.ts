@@ -10,8 +10,11 @@ import { z } from "zod";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
+/** Matches the frozen ParseRequest text limit (and the 500-character input box); longer text is cropped, not refused. */
+const PARSE_TEXT_MAX = 500;
+
 const BoundedParseRequest = ParseRequest.extend({
-  text: z.string().trim().min(1).transform((text) => text.slice(0, 300)),
+  text: z.string().trim().min(1).transform((text) => text.slice(0, PARSE_TEXT_MAX)),
 });
 
 export async function POST(req: Request) {
