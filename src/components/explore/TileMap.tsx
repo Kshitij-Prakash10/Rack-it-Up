@@ -4,6 +4,8 @@ import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import type { AtlasState } from "@/features/explore/atlas";
 import type { Region } from "@/features/explore/shared";
 import { regionColor, regionInk } from "./regionStyle";
+import { useI18n } from "@/i18n/client";
+import { stateName } from "@/i18n/names";
 
 const COLS = 9;
 const ROWS = 7;
@@ -20,6 +22,8 @@ export function TileMap({ states, selectedId, region, onSelect }: {
   onSelect: (id: string) => void;
 }) {
   const [hover, setHover] = useState<string | null>(null);
+  const { t } = useI18n();
+  const M = t.explore.tileMap;
   const [focusId, setFocusId] = useState<string>(selectedId ?? states[0]?.id ?? "");
   const refs = useRef(new Map<string, HTMLButtonElement>());
   const byCell = useMemo(() => new Map(states.map((s) => [`${s.grid.row}:${s.grid.col}`, s])), [states]);
@@ -54,7 +58,7 @@ export function TileMap({ states, selectedId, region, onSelect }: {
     <div className="relative">
       <div
         role="group"
-        aria-label="Map of India's states and union territories as tiles. Use arrow keys to move."
+        aria-label={M.label}
         className="grid gap-1 sm:gap-1.5"
         style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${ROWS}, minmax(0, 1fr))` }}
       >
@@ -73,7 +77,7 @@ export function TileMap({ states, selectedId, region, onSelect }: {
               type="button"
               tabIndex={s.id === focusId ? 0 : -1}
               aria-pressed={selected}
-              aria-label={`${s.name}${s.type === "ut" ? ", union territory" : ""}${live ? ", rides priced in SmartJourney" : ""}`}
+              aria-label={M.tile(stateName(t, s), s.type === "ut", live)}
               onClick={() => {
                 setFocusId(s.id);
                 onSelect(s.id);
@@ -104,10 +108,10 @@ export function TileMap({ states, selectedId, region, onSelect }: {
       <p aria-live="polite" className="mt-3 min-h-6 text-center text-sm font-semibold text-ink-soft">
         {shown ? (
           <>
-            <span className="text-ink">{shown.name}</span> · {shown.type === "ut" ? "Union territory" : "State"} · capital {shown.capital}
+            <span className="text-ink">{stateName(t, shown)}</span> · {shown.type === "ut" ? t.names.ut : t.names.state} · {M.capital(shown.capital)}
           </>
         ) : (
-          "Hover or tap a tile · dashed = union territory · dot = rides priced"
+          M.hint
         )}
       </p>
     </div>

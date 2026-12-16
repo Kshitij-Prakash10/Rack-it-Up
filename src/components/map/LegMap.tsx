@@ -7,8 +7,13 @@ import type { MapPoint } from "./LegMapInner";
 
 const Inner = dynamic(() => import("./LegMapInner"), {
   ssr: false,
-  loading: () => <div className="skeleton h-full w-full" aria-label="Loading map" />,
+  loading: () => <MapLoading />,
 });
+
+function MapLoading() {
+  const { t } = useI18n();
+  return <div className="skeleton h-full w-full" aria-label={t.map.loading} />;
+}
 
 class MapBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
   state = { failed: false };

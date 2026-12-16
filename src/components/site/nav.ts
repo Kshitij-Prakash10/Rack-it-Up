@@ -1,58 +1,60 @@
-/** Every section of the site, as shown in the left sidebar. `key` picks a translated label from t.nav when one exists. */
+import type { Messages } from "@/i18n/messages";
+
+/** Every section of the site, as shown in the left sidebar. `id` picks the translated label and hint from t.shell.items. */
+type ItemId = keyof Messages["shell"]["items"];
+
 export interface NavItem {
   href: string;
-  label: string;
+  id: ItemId;
   emoji: string;
-  key?: "explore" | "plan" | "move" | "match" | "account";
-  hint?: string;
 }
 
-export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
+export const NAV_GROUPS: { id: keyof Messages["shell"]["groups"]; items: NavItem[] }[] = [
   {
-    title: "Start",
+    id: "start",
     items: [
-      { href: "/home", label: "Home", emoji: "🏠" },
-      { href: "/dashboard", label: "My dashboard", emoji: "📊", hint: "Your trips & stats" },
-      { href: "/", label: "About SmartJourney", emoji: "✨", hint: "What we do & why" },
+      { href: "/home", id: "home", emoji: "🏠" },
+      { href: "/dashboard", id: "dashboard", emoji: "📊" },
+      { href: "/", id: "about", emoji: "✨" },
     ],
   },
   {
-    title: "Travel tools",
+    id: "tools",
     items: [
-      { href: "/plan", label: "Plan", emoji: "📝", key: "plan", hint: "One sentence → days" },
-      { href: "/move", label: "Move", emoji: "🚇", key: "move", hint: "Rides ranked" },
-      { href: "/match", label: "Match", emoji: "🤝", key: "match", hint: "Split the fare" },
+      { href: "/plan", id: "plan", emoji: "📝" },
+      { href: "/move", id: "move", emoji: "🚇" },
+      { href: "/match", id: "match", emoji: "🤝" },
     ],
   },
   {
-    title: "Discover India",
+    id: "discover",
     items: [
-      { href: "/explore", label: "Explore India", emoji: "🗺️", key: "explore", hint: "36 states & UTs" },
-      { href: "/seasons", label: "Season finder", emoji: "🌦️", hint: "Where to go when" },
-      { href: "/passport", label: "Travel passport", emoji: "🛂", hint: "Collect stamps" },
-      { href: "/packing", label: "Packing list", emoji: "🎒", hint: "Smart checklist" },
+      { href: "/explore", id: "explore", emoji: "🗺️" },
+      { href: "/seasons", id: "seasons", emoji: "🌦️" },
+      { href: "/passport", id: "passport", emoji: "🛂" },
+      { href: "/packing", id: "packing", emoji: "🎒" },
     ],
   },
   {
-    title: "Play",
+    id: "play",
     items: [
-      { href: "/explore?tab=swipe", label: "Swipe cities", emoji: "💘" },
-      { href: "/explore?tab=spin", label: "Spin the wheel", emoji: "🎡" },
-      { href: "/explore?tab=quiz", label: "State quiz", emoji: "🧠" },
+      { href: "/explore?tab=swipe", id: "swipe", emoji: "💘" },
+      { href: "/explore?tab=spin", id: "spin", emoji: "🎡" },
+      { href: "/explore?tab=quiz", id: "quiz", emoji: "🧠" },
     ],
   },
   {
-    title: "You",
-    items: [{ href: "/settings", label: "Settings", emoji: "⚙️", hint: "Theme, language, data" }],
+    id: "you",
+    items: [{ href: "/settings", id: "settings", emoji: "⚙️" }],
   },
 ];
 
-/** Readable name of a page, for the back bar ("Back to Home"). */
-export function pageLabel(pathname: string): string {
-  for (const g of NAV_GROUPS) for (const i of g.items) if (i.href === pathname) return i.label;
-  if (pathname === "/account") return "Account";
-  if (pathname === "/settings") return "Settings";
-  if (pathname === "/login") return "Sign in";
-  if (pathname === "/signup") return "Create account";
+/** Readable name of a page in the UI language, for the back bar and header. */
+export function pageLabel(pathname: string, t: Messages): string {
+  for (const g of NAV_GROUPS) for (const i of g.items) if (i.href === pathname) return t.shell.items[i.id].label;
+  if (pathname === "/account") return t.shell.pages.account;
+  if (pathname === "/settings") return t.shell.pages.settings;
+  if (pathname === "/login") return t.shell.pages.login;
+  if (pathname === "/signup") return t.shell.pages.signup;
   return "";
 }

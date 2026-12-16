@@ -6,6 +6,8 @@ import { REGION_LABEL } from "@/features/explore/shared";
 import { confetti } from "../motion/confetti";
 import { REGION_EMOJI, regionColor, regionInk } from "./regionStyle";
 import { lessMotion } from "../motion/lessMotion";
+import { useI18n } from "@/i18n/client";
+import { stateName } from "@/i18n/names";
 
 const SEGMENTS = 12;
 const SLICE = 360 / SEGMENTS;
@@ -43,6 +45,8 @@ export function SpinWheel({ states, onOpenState }: { states: AtlasState[]; onOpe
   const [wheel, setWheel] = useState<AtlasState[]>(() => evenPick(states));
   const [result, setResult] = useState<AtlasState | null>(null);
   const [spinning, setSpinning] = useState(false);
+  const { t } = useI18n();
+  const W = t.explore.spin;
   const rot = useRef(0);
   const vel = useRef(0);
   const raf = useRef(0);
@@ -140,7 +144,7 @@ export function SpinWheel({ states, onOpenState }: { states: AtlasState[]; onOpe
           onPointerUp={onUp}
           onPointerCancel={onUp}
           role="img"
-          aria-label={`Spin wheel with ${wheel.map((s) => s.name).join(", ")}. Drag it or press Spin.`}
+          aria-label={W.wheelLabel(wheel.map((s) => stateName(t, s)).join(", "))}
         >
           <circle r="108" fill="var(--color-ink)" />
           <g ref={g} style={{ transformOrigin: "0 0" }}>
@@ -173,7 +177,7 @@ export function SpinWheel({ states, onOpenState }: { states: AtlasState[]; onOpe
             onClick={() => run(1 + Math.random() * 0.9)}
             className="press rounded-full border-2 border-ink bg-auto px-6 py-3 font-display text-lg font-extrabold text-on-auto shadow-[4px_4px_0_0_var(--color-ink)] disabled:opacity-60"
           >
-            {spinning ? "Spinning…" : "🎡 Spin India"}
+            {spinning ? W.spinning : W.spin}
           </button>
           <button
             type="button"
@@ -184,7 +188,7 @@ export function SpinWheel({ states, onOpenState }: { states: AtlasState[]; onOpe
             }}
             className="press rounded-full border-2 border-ink bg-card px-4 py-3 text-sm font-bold shadow-[4px_4px_0_0_var(--color-ink)] disabled:opacity-60"
           >
-            New wheel
+            {W.newWheel}
           </button>
         </div>
       </div>
@@ -193,24 +197,24 @@ export function SpinWheel({ states, onOpenState }: { states: AtlasState[]; onOpe
         {result ? (
           <div key={result.id} className="sj-pop overflow-hidden rounded-[24px] border-2 border-ink bg-card shadow-[6px_6px_0_0_var(--color-auto)]">
             <div className="p-5" style={{ background: regionColor(result.region), color: regionInk(result.region) }}>
-              <p className="text-xs font-bold uppercase tracking-[0.14em] opacity-85">The wheel says… {REGION_EMOJI[result.region]} {REGION_LABEL[result.region]}</p>
-              <p className="font-display text-4xl font-extrabold leading-tight">{result.name}</p>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] opacity-85">{W.says} {REGION_EMOJI[result.region]} {t.names.regions[result.region] ?? REGION_LABEL[result.region]}</p>
+              <p className="font-display text-4xl font-extrabold leading-tight">{stateName(t, result)}</p>
             </div>
             <div className="space-y-3 p-5">
               <p className="font-semibold">{result.tagline}</p>
               <p className="text-sm text-ink-soft">
-                Start with {result.cities[0].name} — {result.cities[0].blurb.charAt(0).toLowerCase() + result.cities[0].blurb.slice(1)}. Best time: {result.bestTime}.
+                {W.startWith(result.cities[0].name, result.cities[0].blurb.charAt(0).toLowerCase() + result.cities[0].blurb.slice(1), result.bestTime)}
               </p>
               <button type="button" onClick={() => onOpenState(result.id)} className="press rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-paper">
-                Open {result.name} in the atlas →
+                {W.open(stateName(t, result))}
               </button>
             </div>
           </div>
         ) : (
           <div className="space-y-3">
-            <h3 className="font-display text-2xl font-extrabold">Can&apos;t decide? Let India pick.</h3>
+            <h3 className="font-display text-2xl font-extrabold">{W.title}</h3>
             <p className="max-w-prose text-ink-soft">
-              Grab the wheel and fling it — it keeps your drag&apos;s speed and slows with friction — or tap <strong>Spin India</strong>. Wherever the pointer lands is your next trip idea. “New wheel” loads 12 different states.
+              {W.body} <strong>{W.bodyButton}</strong>{W.bodyEnd}
             </p>
           </div>
         )}

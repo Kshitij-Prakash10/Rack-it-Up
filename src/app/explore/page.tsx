@@ -1,13 +1,14 @@
+import { getMessages } from "@/i18n/server";
 import type { Metadata } from "next";
 import { ExploreIndia } from "@/components/explore/ExploreIndia";
 import { parseTab } from "@/components/explore/tabs";
 import { firstParam } from "@/components/format";
 import { getAtlas } from "@/features/explore";
 
-export const metadata: Metadata = {
-  title: "Explore India",
-  description: "All 28 states and 8 union territories: an interactive tile map, swipeable city cards, a spin-the-wheel trip picker and a guess-the-state quiz.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getMessages();
+  return { title: t.titles.explore, description: t.titles.exploreDesc };
+}
 
 export default async function ExplorePage(props: PageProps<"/explore">) {
   const sp = await props.searchParams;

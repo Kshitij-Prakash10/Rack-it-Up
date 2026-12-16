@@ -187,7 +187,7 @@ export function PromptBox({
               type="button"
               onClick={() => setAutoConvert((v) => !v)}
               aria-pressed={autoConvert}
-              title="Type using your English keyboard and press Space to convert words automatically"
+              title={t.ui.prompt.autoTitle}
               className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold transition-colors ${
                 autoConvert
                   ? "border-leaf/35 bg-leaf-soft text-leaf"
@@ -195,7 +195,7 @@ export function PromptBox({
               }`}
             >
               <span>EN → {activeLang.shortLabel}</span>
-              <span>{autoConvert ? "ON" : "OFF"}</span>
+              <span>{autoConvert ? t.ui.prompt.on : t.ui.prompt.off}</span>
             </button>
           )}
         </div>
@@ -208,12 +208,12 @@ export function PromptBox({
               disabled={converting}
               className="rounded-full border border-auto-deep/40 bg-auto/25 px-2.5 py-1 text-[11px] font-bold text-ink transition-colors hover:bg-auto/45 disabled:opacity-60"
             >
-              {converting ? "Converting…" : `Convert to ${activeLang.shortLabel}`}
+              {converting ? t.ui.prompt.converting : t.ui.prompt.convert(activeLang.shortLabel)}
             </button>
           )}
 
           <label htmlFor="prompt-language-select" className="sr-only">
-            Select chatbot language
+            {t.ui.prompt.selectLang}
           </label>
           <select
             id="prompt-language-select"
@@ -232,11 +232,11 @@ export function PromptBox({
 
       {canTransliterate && autoConvert && (
         <p className="px-3 pt-1.5 text-[11px] font-medium text-ink-soft">
-          Tip: Type in <strong className="text-ink">English</strong> on your keyboard and press{" "}
+          {t.ui.prompt.tip} <strong className="text-ink">{t.ui.prompt.tipEnglish}</strong> {t.ui.prompt.tipPress}{" "}
           <kbd className="rounded border border-line bg-paper px-1 py-0.5 font-sans text-[10px] font-bold text-ink">
-            Space
+            {t.ui.prompt.tipSpace}
           </kbd>{" "}
-          — words automatically convert to <strong className="text-metro">{activeLang.label}</strong>.
+          {t.ui.prompt.tipEnd} <strong className="text-metro">{activeLang.label}</strong>.
         </p>
       )}
 

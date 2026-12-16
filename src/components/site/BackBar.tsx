@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { useI18n } from "@/i18n/client";
 import { pageLabel } from "./nav";
 
 /** How many pages this tab has opened inside the app (so Back never leaves the site). */
@@ -12,11 +13,12 @@ let depth = 0;
 export function BackBar() {
   const pathname = usePathname();
   const router = useRouter();
+  const { t } = useI18n();
   useEffect(() => {
     depth += 1;
   }, [pathname]);
   if (pathname === "/" || pathname === "/welcome" || pathname === "/home") return null;
-  const here = pageLabel(pathname);
+  const here = pageLabel(pathname, t);
 
   return (
     <div className="mb-5 flex items-center gap-3">
@@ -26,10 +28,10 @@ export function BackBar() {
         className="press group inline-flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1.5 text-sm font-bold text-ink shadow-sm hover:border-ink"
       >
         <span aria-hidden className="transition-transform group-hover:-translate-x-1">←</span>
-        Back
+        {t.shell.back}
       </button>
-      <nav aria-label="Breadcrumb" className="min-w-0 truncate text-xs font-semibold text-ink-soft">
-        <Link href="/home" className="hover:text-metro">Home</Link>
+      <nav aria-label={t.shell.breadcrumb} className="min-w-0 truncate text-xs font-semibold text-ink-soft">
+        <Link href="/home" className="hover:text-metro">{t.shell.home}</Link>
         {here ? (
           <>
             <span aria-hidden className="mx-1.5">/</span>

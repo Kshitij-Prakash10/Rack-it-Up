@@ -17,15 +17,11 @@ import { SwipeDeck } from "./SwipeDeck";
 import { TABS, type Tab } from "./tabs";
 import { TileMap } from "./TileMap";
 import { isString, useBucket, useStored } from "./useStored";
+import { useI18n } from "@/i18n/client";
+import { cityName } from "@/i18n/names";
 
 
-const TAB_META: Record<Tab, { label: string; emoji: string; hint: string }> = {
-  atlas: { label: "Atlas", emoji: "🗺️", hint: "Every state & UT" },
-  swipe: { label: "Swipe", emoji: "💘", hint: "Drag cards" },
-  spin: { label: "Spin", emoji: "🎡", hint: "Fling the wheel" },
-  quiz: { label: "Quiz", emoji: "🧠", hint: "Guess the state" },
-  bucket: { label: "Bucket list", emoji: "🧳", hint: "Drag to rank" },
-};
+const TAB_EMOJI: Record<Tab, string> = { atlas: "🗺️", swipe: "💘", spin: "🎡", quiz: "🧠", bucket: "🧳" };
 
 const LIVE = Object.keys(CITY_INFO) as City[];
 
@@ -35,6 +31,8 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
   const [region, setRegion] = useState<Region | null>(null);
   const [homeId, setHomeId] = useStored<string>("sj_home_city", "", isString);
   const bucket = useBucket();
+  const { t: tr } = useI18n();
+  const E = tr.explore;
   const panelRef = useRef<HTMLDivElement>(null);
 
   const stats = useMemo(() => atlasStats(states), [states]);
@@ -80,22 +78,22 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
         <div aria-hidden className="sj-blob pointer-events-none absolute right-1/3 top-10 h-48 w-48 rounded-full bg-[#6a4ce2] opacity-35 blur-3xl [animation-delay:-3s]" />
         <div className="relative grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <div className="space-y-4">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ffc861]">00 · Explore India</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ffc861]">{E.kicker}</p>
             <h1 className="font-display text-4xl font-extrabold leading-[1.02] sm:text-6xl">
-              All of India,
+              {E.title}
               <br />
-              <span className="text-gradient">one playground.</span>
+              <span className="text-gradient">{E.titleEm}</span>
             </h1>
             <p className="max-w-xl text-base opacity-85 sm:text-lg">
-              Browse every state and union territory, swipe through cities, fling the wheel for your next trip, and test yourself in the quiz. Where we price rides, jump straight into a plan.
+              {E.lede}
             </p>
           </div>
           <dl className="grid grid-cols-2 gap-3">
             {[
-              { n: stats.states, l: "states" },
-              { n: stats.uts, l: "union territories" },
-              { n: stats.cities, l: "cities & places" },
-              { n: stats.liveCities, l: "cities with priced rides" },
+              { n: stats.states, l: E.stats[0] },
+              { n: stats.uts, l: E.stats[1] },
+              { n: stats.cities, l: E.stats[2] },
+              { n: stats.liveCities, l: E.stats[3] },
             ].map((x) => (
               <div key={x.l} className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 backdrop-blur">
                 <dd className="font-display text-4xl font-extrabold">
@@ -112,7 +110,7 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
       </section>
 
       {/* Tabs */}
-      <div role="tablist" aria-label="Explore modes" className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+      <div role="tablist" aria-label={E.modes} className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         {TABS.map((t) => {
           const on = tab === t;
           return (
@@ -126,13 +124,13 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
               onClick={() => goTab(t)}
               className={`press flex shrink-0 items-center gap-2 rounded-2xl border-2 px-4 py-2.5 text-left transition ${on ? "border-ink bg-ink text-paper shadow-[4px_4px_0_0_var(--color-auto)]" : "border-line bg-card hover:border-ink"}`}
             >
-              <span aria-hidden className="text-xl">{TAB_META[t].emoji}</span>
+              <span aria-hidden className="text-xl">{TAB_EMOJI[t]}</span>
               <span>
                 <span className="block text-sm font-extrabold leading-tight">
-                  {TAB_META[t].label}
+                  {E.tabs[t].label}
                   {t === "bucket" && bucket.ids.length ? <span className="ml-1.5 rounded-full bg-auto px-1.5 text-[11px] text-on-auto">{bucket.ids.length}</span> : null}
                 </span>
-                <span className={`block text-[11px] ${on ? "opacity-75" : "text-ink-soft"}`}>{TAB_META[t].hint}</span>
+                <span className={`block text-[11px] ${on ? "opacity-75" : "text-ink-soft"}`}>{E.tabs[t].hint}</span>
               </span>
             </button>
           );
@@ -143,9 +141,9 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
         {tab === "atlas" ? (
           <div className="space-y-5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="mr-1 text-xs font-bold uppercase tracking-[0.12em] text-ink-soft">Regions</span>
+              <span className="mr-1 text-xs font-bold uppercase tracking-[0.12em] text-ink-soft">{E.regions}</span>
               <button type="button" aria-pressed={region === null} onClick={() => setRegion(null)} className={`press rounded-full border-2 px-3 py-1 text-xs font-bold ${region === null ? "border-ink bg-ink text-paper" : "border-line bg-card"}`}>
-                All
+                {E.all}
               </button>
               {REGIONS.map((r) => (
                 <button
@@ -157,16 +155,16 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
                   style={{ background: regionColor(r), color: regionInk(r) }}
                 >
                   <span aria-hidden>{REGION_EMOJI[r]}</span>
-                  {REGION_LABEL[r]}
+                  {tr.names.regions[r] ?? REGION_LABEL[r]}
                 </button>
               ))}
               <label className="ml-auto flex items-center gap-2 text-xs font-semibold text-ink-soft">
-                Distances from
+                {E.distancesFrom}
                 <select value={home ? homeId : ""} onChange={(e) => setHomeId(e.target.value)} className="rounded-full border border-line bg-card px-3 py-1.5 text-xs font-bold text-ink">
-                  <option value="">— pick home —</option>
+                  <option value="">{E.pickHome}</option>
                   {LIVE.map((c) => (
                     <option key={c} value={c}>
-                      {CITY_INFO[c].label}
+                      {cityName(tr, c, CITY_INFO[c].label)}
                     </option>
                   ))}
                 </select>
@@ -176,14 +174,14 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
               <div className="lg:sticky lg:top-24 lg:self-start">
                 <TileMap states={states} selectedId={state.id} region={region} onSelect={(id) => { setSelected(id); sync("atlas", id); }} />
                 <p className="mt-3 text-xs text-ink-soft">
-                  Tile map: one equal tile per state/UT, placed roughly by geography — not to scale and not a boundary map. Dashed tiles are union territories; a white dot means rides are priced there.
+                  {E.tileNote}
                 </p>
               </div>
               <div ref={panelRef} className="scroll-mt-24">
                 <StatePanel
                   state={state}
                   home={home}
-                  homeLabel={home ? CITY_INFO[homeId as City].label : null}
+                  homeLabel={home ? cityName(tr, homeId, CITY_INFO[homeId as City].label) : null}
                   saved={bucket.has}
                   onToggleSave={(id) => bucket.toggle(id)}
                 />
@@ -204,7 +202,8 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
       </section>
 
       <p className="text-xs text-ink-soft">
-        Travel notes are a general guide written for this demo — check timings, permits and advisories with official sources before you go. City coordinates are approximate. Ride prices are only computed for the {stats.liveCities} cities marked live.
+        {E.footNote(stats.liveCities)}
+        {E.atlasEnglish ? ` ${E.atlasEnglish}` : null}
       </p>
     </div>
   );

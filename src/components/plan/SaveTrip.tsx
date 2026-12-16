@@ -3,12 +3,14 @@
 import type { Itinerary } from "@/lib/schemas";
 import { useStored } from "../explore/useStored";
 import { isTripList, type Trip } from "../site/SessionProvider";
+import { useI18n } from "@/i18n/client";
 
 const NONE: Trip[] = [];
 
 /** Bookmark the plan on screen (query + summary). Synced to the account when signed in; shown on the dashboard. */
 export function SaveTrip({ query, itinerary }: { query: string; itinerary: Itinerary }) {
   const [trips, setTrips] = useStored<Trip[]>("sj_trips", NONE, isTripList);
+  const { t } = useI18n();
   const q = query.trim();
   const saved = trips.find((t) => t.q === q);
   if (!q) return null;
@@ -28,7 +30,7 @@ export function SaveTrip({ query, itinerary }: { query: string; itinerary: Itine
       }
       className={`press rounded-full border-2 px-3 py-1 text-xs font-extrabold transition ${saved ? "border-leaf bg-leaf-soft text-leaf" : "border-ink bg-auto text-on-auto shadow-[2px_2px_0_0_var(--color-ink)]"}`}
     >
-      {saved ? "★ Saved to my trips" : "☆ Save trip"}
+      {saved ? t.ui.saved : t.ui.save}
     </button>
   );
 }

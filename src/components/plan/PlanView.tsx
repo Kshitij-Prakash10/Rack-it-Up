@@ -194,9 +194,9 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">01 · Trip planner</p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{t.ui.planKicker}</p>
         <h1 className="mt-1 text-4xl font-extrabold sm:text-5xl">
-          {t.plan.title} <span className="text-gradient">in one sentence</span>
+          {t.plan.title} <span className="text-gradient">{t.ui.planTitleEm}</span>
         </h1>
         <p className="mt-2 max-w-xl text-ink-soft">{t.plan.lede}</p>
       </div>

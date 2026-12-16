@@ -4,25 +4,25 @@ import Link from "next/link";
 import { useI18n } from "@/i18n/client";
 import { LogoMark } from "./Logo";
 
-const PRODUCT = [
-  { href: "/explore", label: "Explore India", note: "36 states & UTs" },
-  { href: "/plan", label: "Plan", note: "one sentence → days" },
-  { href: "/move", label: "Move", note: "11 cities ranked" },
-  { href: "/match", label: "Match", note: "split the ride" },
-];
-
-const PLAY = [
-  { href: "/seasons", label: "Season finder" },
-  { href: "/passport", label: "Travel passport" },
-  { href: "/packing", label: "Packing list" },
-  { href: "/explore?tab=swipe", label: "Swipe destinations" },
-  { href: "/explore?tab=spin", label: "Spin the wheel" },
-  { href: "/explore?tab=quiz", label: "Guess the state quiz" },
-];
-
 export function Footer() {
   const { t } = useI18n();
   const f = t.footer;
+  const sf = t.shell.footer;
+  const items = t.shell.items;
+  const PRODUCT = [
+    { href: "/explore", label: items.explore.label, note: sf.exploreNote },
+    { href: "/plan", label: items.plan.label, note: sf.planNote },
+    { href: "/move", label: items.move.label, note: sf.moveNote },
+    { href: "/match", label: items.match.label, note: sf.matchNote },
+  ];
+  const PLAY = [
+    { href: "/seasons", label: items.seasons.label },
+    { href: "/passport", label: items.passport.label },
+    { href: "/packing", label: items.packing.label },
+    { href: "/explore?tab=swipe", label: sf.swipe },
+    { href: "/explore?tab=spin", label: items.spin.label },
+    { href: "/explore?tab=quiz", label: sf.quiz },
+  ];
   return (
     <footer className="relative mt-20 overflow-hidden border-t border-line bg-card/60">
       <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-auto via-metro to-leaf" />
@@ -35,14 +35,14 @@ export function Footer() {
             </span>
           </Link>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-soft">
-            The neutral, budget-first travel referee for everyday India. Code owns every rupee, minute and gram of CO₂; the AI only reads your request and explains the pick.
+            {sf.about}
           </p>
           <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-leaf/25 bg-leaf-soft px-3 py-1 text-xs font-bold text-leaf">
-            <span aria-hidden className="sj-live-dot h-2 w-2 rounded-full bg-leaf" /> ₹0 commission · no tickets sold
+            <span aria-hidden className="sj-live-dot h-2 w-2 rounded-full bg-leaf" /> {sf.commission}
           </p>
         </div>
-        <nav aria-label="Product">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">Travel tools</p>
+        <nav aria-label={sf.product}>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{sf.tools}</p>
           <ul className="mt-3 space-y-2 text-sm">
             {PRODUCT.map((l) => (
               <li key={l.href}>
@@ -54,8 +54,8 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <nav aria-label="Play">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">Play &amp; discover</p>
+        <nav aria-label={sf.play}>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{sf.play}</p>
           <ul className="mt-3 space-y-2 text-sm">
             {PLAY.map((l) => (
               <li key={l.href}>
@@ -75,7 +75,7 @@ export function Footer() {
             <a className="underline hover:text-metro" href="https://www.openstreetmap.org/copyright">{f.contributors}</a> · {f.fares}
           </p>
           <p>{f.honesty}</p>
-          <p>Explore India facts are general travel information for inspiration; check timings, permits and advisories before you go.</p>
+          <p>{sf.atlasNote}</p>
           {f.serverEnglish ? <p>{f.serverEnglish}</p> : null}
         </div>
       </div>
@@ -84,7 +84,7 @@ export function Footer() {
           <span>© 2026 SmartJourney AI</span>
           <span aria-hidden>·</span>
           <span>
-            Made with <span aria-hidden className="inline-block animate-pulse text-[#e0569b]">♥</span> by{" "}
+            {t.shell.madeWith} <span aria-hidden className="inline-block animate-pulse text-[#e0569b]">♥</span> {t.shell.by}{" "}
             <span className="text-gradient font-display text-base font-extrabold">Team SuperNova</span> <span aria-hidden>✦</span>
           </span>
         </p>

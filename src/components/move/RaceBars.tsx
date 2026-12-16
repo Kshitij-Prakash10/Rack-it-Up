@@ -1,6 +1,7 @@
 "use client";
 
 import type { TransportOption } from "@/lib/schemas";
+import { useI18n } from "@/i18n/client";
 import { MODE_META, formatInrRange, formatMinutes } from "../format";
 
 /**
@@ -47,16 +48,18 @@ function Bars({ title, rows, value, label, recommendedId }: {
 
 export function RaceBars({ options, recommendedId }: { options: TransportOption[]; recommendedId: string }) {
   const rows = options.filter((o) => !o.excluded);
+  const { t } = useI18n();
+  const U = t.ui;
   if (rows.length < 2) return null;
   return (
-    <section aria-label="Fare and time at a glance" className="sj-rise rounded-[20px] border border-line bg-card p-4">
+    <section aria-label={U.glanceLabel} className="sj-rise rounded-[20px] border border-line bg-card p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 className="text-base font-extrabold">At a glance</h2>
-        <span className="text-[11px] font-semibold text-ink-soft">Outlined bar = our pick · hover for detail</span>
+        <h2 className="text-base font-extrabold">{U.glance}</h2>
+        <span className="text-[11px] font-semibold text-ink-soft">{U.glanceHint}</span>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
-        <Bars title="Fare (₹, upper estimate)" rows={rows} value={(o) => o.costMaxInr} label={(o) => formatInrRange(o.costMinInr, o.costMaxInr)} recommendedId={recommendedId} />
-        <Bars title="Door to door (min)" rows={rows} value={(o) => o.minutes} label={(o) => formatMinutes(o.minutes)} recommendedId={recommendedId} />
+        <Bars title={U.fareBar} rows={rows} value={(o) => o.costMaxInr} label={(o) => formatInrRange(o.costMinInr, o.costMaxInr)} recommendedId={recommendedId} />
+        <Bars title={U.timeBar} rows={rows} value={(o) => o.minutes} label={(o) => formatMinutes(o.minutes)} recommendedId={recommendedId} />
       </div>
     </section>
   );
