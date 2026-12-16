@@ -168,6 +168,14 @@ describe("buildPlan (LLM draft)", () => {
     expect(days?.[0][0].note).toBeNull();
   });
 
+  it("accepts an empty day 1 only when a late start leaves no slot open", async () => {
+    const { constraints } = await parseRequest({ text: "2 days in Bangalore", city: null });
+    const draft: LlmItineraryDraft = { items: [{ day: 2, order: 1, timeSlot: "morning_peak", title: "Lalbagh", placeLandmarkId: "lalbagh", kind: "visit", estCostInr: 0, note: null }] };
+    expect(finalizeDraft(draft, constraints, seedFor("bengaluru"))).toBeNull();
+    expect(finalizeDraft(draft, { ...constraints, departAt: "23:30" }, seedFor("bengaluru"))?.map((d) => d.length)).toEqual([0, 1]);
+    expect(finalizeDraft(draft, { ...constraints, departAt: "17:00" }, seedFor("bengaluru"))).toBeNull();
+  });
+
   it("falls back to the template when a day is empty after validation", async () => {
     generateStructured.mockReset().mockImplementation(async (o: { feature: string }) => (o.feature === "plan" ? { provider: "mock", data: { items: [] } } : null));
     const { constraints } = await parseRequest({ text: "2 days in bangalore", city: null });
