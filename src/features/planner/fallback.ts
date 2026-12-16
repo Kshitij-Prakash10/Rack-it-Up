@@ -43,7 +43,7 @@ const ROUTE_STOP_BEFORE = new Set([
 const ROUTE_STOP_AFTER = new Set([
   "at", "by", "around", "before", "after", "tonight", "today", "tomorrow", "kal", "aaj", "cheapest", "fastest", "safest",
   "cheap", "safe", "with", "for", "under", "budget", "on", "ko", "ke", "ki", "mein", "jana", "jaana", "hai", "chahiye",
-  "please", "pls", "using", "via", "tak", "raat", "subah", "shaam", "in", "and", "option", "options", "route", "within",
+  "please", "pls", "using", "via", "tak", "raat", "subah", "shaam", "sham", "in", "and", "option", "options", "route", "within",
   "max", "rs", "inr", "is", "kaise", "kitna", "sabse", "sasta", "jaldi", "quickly", "fast", "asap", "alone", "solo",
 ]);
 
@@ -124,7 +124,7 @@ export function parseBudget(t: string, partySize = 1): number | null {
 }
 
 export function parseTime(t: string): { departAt: string | null; timeSlot: TimeSlot | null } {
-  const isEvening = /\b(raat|night|tonight|shaam|evening)\b/.test(t);
+  const isEvening = /\b(raat|night|tonight|shaam|sham|evening)\b/.test(t);
   const isMorning = /\b(subah|morning|savere|sawere)\b/.test(t);
   const isAfternoon = /\b(dopahar|afternoon|noon)\b/.test(t);
 

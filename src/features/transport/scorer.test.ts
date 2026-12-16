@@ -106,6 +106,14 @@ describe("penalties & exclusions", () => {
     });
   });
 
+  it("city bus is excluded overnight", () => {
+    const ctx = async (departAt: string) => byId((await compareLeg(leg({ fromLandmarkId: "mg_road", toLandmarkId: "indiranagar", departAt }))).options, "bus");
+    return Promise.all([ctx("18:00"), ctx("02:00")]).then(([day, night]) => {
+      expect(day.excluded).toBe(false);
+      expect(night.excluded).toBe(true);
+    });
+  });
+
   it("rain > 60% flips the ranking away from auto/walk", () => {
     const ctx = shortCtx({ road: { km: 2.5, minutesFreeFlow: 7 }, walkKm: 2.4 });
     const dry = scoreLeg(ctx);

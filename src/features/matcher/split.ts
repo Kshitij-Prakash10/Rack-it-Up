@@ -1,6 +1,6 @@
 import type { Split, Vehicle } from "@/lib/schemas";
 
-/** Seats per vehicle excluding the driver (assumption — VERIFY.md). */
+/** Seats per vehicle excluding the driver (assumption). */
 export const CAPACITY: Record<Vehicle, number> = { auto: 3, cab: 4 };
 
 export interface SplitInput {

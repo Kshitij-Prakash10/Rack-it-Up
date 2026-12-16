@@ -22,6 +22,7 @@ export default async function AccountPage() {
     <Card lang="en" className="mx-auto max-w-md space-y-5 p-5 sm:p-7">
       <h1 className="font-display text-3xl font-extrabold">Your account</h1>
       <p>Signed in as <strong>{account.username}</strong></p>
+      <p className="text-sm text-ink-soft">Saving trips is not available yet. Everything works as a guest too.</p>
       <div className="flex flex-wrap gap-3">
         <ButtonLink href="/plan" variant="primary">Plan a trip</ButtonLink>
         <form action={signOut}><Button type="submit" variant="secondary">Sign out</Button></form>

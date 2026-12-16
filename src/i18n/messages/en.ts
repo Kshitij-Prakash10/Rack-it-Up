@@ -36,7 +36,7 @@ export const en = {
     serverEnglish: null as string | null,
   },
   home: {
-    badge: "Now in Bengaluru",
+    badge: "31 cities · ride matching pilot in Bengaluru",
     title: "Kahaan jaana hai?",
     lede: "Tell us the trip in one line. We plan the days, pick the cheapest sensible way to get around, explain why — and find someone to split the ride with.",
     howHeading: "How it works",
@@ -142,7 +142,7 @@ export const en = {
   },
   totals: {
     title: "Trip total",
-    activities: "Activities & food",
+    activities: "Stay, activities & food",
     transport: "Getting around",
     group: (people: number) =>
       people > 1 ? `Total for ${people} people: entry and food for each person, plus each ride's full fare.` : "Total for 1 person.",

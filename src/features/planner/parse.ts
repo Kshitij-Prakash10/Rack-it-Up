@@ -2,6 +2,7 @@ import { generateStructured } from "@/lib/ai/client";
 import { cityIn } from "@/lib/seed/cities";
 import { getPlaces, resolveLandmark } from "@/lib/seed/load";
 import { City as CityEnum, Constraints, type City, type ParseRequest, type ParseResponse } from "@/lib/schemas";
+import { isNight } from "@/features/transport/time";
 import { fallbackParse } from "./fallback";
 
 const SYSTEM = `You convert a traveller's message (English, Hindi or Hinglish) about a trip in an Indian city into JSON constraints.
@@ -68,6 +69,14 @@ function cityFromMessage(req: ParseRequest, c: Constraints): Constraints {
   return guess && guess !== c.city ? withLandmarks({ ...c, city: guess }) : c;
 }
 
+/**
+ * A trip that starts after dark gets the night rules, so the plan matches what
+ * the screen says about 21:00. The traveller can still switch them off.
+ */
+function withNightRules<T extends Constraints>(c: T): T {
+  return c.departAt && isNight(c.city, c.departAt) ? { ...c, safety: "high" } : c;
+}
+
 export async function parseRequest(req: ParseRequest): Promise<ParseResponse> {
   const llm = await generateStructured({
     feature: "parse",
@@ -82,8 +91,9 @@ export async function parseRequest(req: ParseRequest): Promise<ParseResponse> {
       ...c,
       interests: c.interests.map((s) => s.toLowerCase().trim()).filter(Boolean).slice(0, 6),
     }));
-    return { constraints, source: "live", provider: llm.provider };
+    return { constraints: withNightRules(constraints), source: "live", provider: llm.provider };
   }
 
-  return { constraints: cityFromMessage(req, withLandmarks(fallbackParse(req.text, req.city))), source: "fallback", provider: null };
+  const constraints = cityFromMessage(req, withLandmarks(fallbackParse(req.text, req.city)));
+  return { constraints: withNightRules(constraints), source: "fallback", provider: null };
 }

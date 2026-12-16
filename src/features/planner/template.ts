@@ -143,6 +143,21 @@ export function directRouteItems(from: PlannerLandmark, to: PlannerLandmark, slo
   return [start, { ...start, id: "d1-1", order: 1, title: `Arrive at ${to.name}`, placeLandmarkId: to.id }];
 }
 
+const STAY_WORDS = /\b(hostel|hotel|stay|lodge|guesthouse|guest house)\b/i;
+
+/**
+ * Nights to pay for: one between each pair of days, plus one when the traveller
+ * reaches an airport/station the evening before. Arriving from outside, or
+ * asking for a hostel or hotel, always means at least one. A day trip is free.
+ */
+export function stayNights(c: Constraints, seed: PlannerSeed): number {
+  const days = Math.min(7, Math.max(1, c.days));
+  const origin = c.originLandmarkId ? seed.landmark(c.originLandmarkId) : undefined;
+  const arrives = Boolean(origin && origin.id !== chooseStayLandmark(c, seed) && TRANSIT_KINDS.has(origin.kind));
+  const needsBed = arrives || STAY_WORDS.test(c.destinationText ?? "");
+  return Math.max(days - 1 + (arrives && previousEvening(c.departAt) ? 1 : 0), needsBed ? 1 : 0);
+}
+
 /**
  * Wraps each day's activities with the code-owned stay bookends (check-in /
  * start, back to stay) and an arrival item on day 1 when the trip starts at
@@ -157,6 +172,8 @@ export function assembleDays(c: Constraints, seed: PlannerSeed, activitiesByDay:
   const startsElsewhere = origin && origin.id !== stayLm;
   const arrivesAtHub = startsElsewhere && TRANSIT_KINDS.has(origin.kind);
   const destination = c.destinationLandmarkId ? seed.landmark(c.destinationLandmarkId) : undefined;
+  const nights = stayNights(c, seed);
+  const baseName = stayLandmark?.name ?? stayLm;
   const items: ItineraryItem[] = [];
 
   activitiesByDay.forEach((activities, idx) => {
@@ -179,20 +196,24 @@ export function assembleDays(c: Constraints, seed: PlannerSeed, activitiesByDay:
       });
     }
     const startSlot = activities[0]?.timeSlot === "early_morning" ? "early_morning" : "morning_peak";
+    const baseSlot = day === 1 && startsElsewhere && c.departAt ? slotForTime(c.departAt) : startSlot;
+    const placeLandmarkId = stayLandmark ? stayLm : null;
+    // On a day trip the base area is only where the day starts and ends.
+    const pays = day <= nights;
     push({
-      timeSlot: day === 1 && startsElsewhere && c.departAt ? slotForTime(c.departAt) : startSlot,
-      title: day === 1 ? `Check in: ${stayName}` : `Start from ${stayName}`,
-      placeLandmarkId: stayLandmark ? stayLm : null,
+      timeSlot: baseSlot,
+      title: nights === 0 ? `Start from ${baseName}` : day === 1 ? `Check in: ${stayName}` : `Start from ${stayName}`,
+      placeLandmarkId,
       kind: "stay",
-      estCostInr: stayPlace ? stayPlace.costInr : null,
-      costEstimated: stayPlace ? stayPlace.costEstimated : true,
-      note: stayPlace ? "1 night, per person (~₹ est.)" : "Stay cost not included",
+      estCostInr: nights === 0 ? 0 : !stayPlace ? null : pays ? stayPlace.costInr : 0,
+      costEstimated: nights === 0 ? false : stayPlace ? pays && stayPlace.costEstimated : true,
+      note: nights === 0 ? null : !stayPlace ? "Stay cost not included" : pays ? `Night ${day}, per person (~₹ est.)` : null,
     });
     activities.forEach(push);
     if (day === activitiesByDay.length && destination && TRANSIT_KINDS.has(destination.kind)) {
       push({ timeSlot: "night", title: `Arrive at ${destination.name}`, placeLandmarkId: destination.id, kind: "transit", estCostInr: 0, costEstimated: false, note: null });
     } else {
-      push({ timeSlot: "night", title: `Back to ${stayName}`, placeLandmarkId: stayLandmark ? stayLm : null, kind: "stay", estCostInr: 0, costEstimated: false, note: null });
+      push({ timeSlot: "night", title: `Back to ${nights === 0 ? baseName : stayName}`, placeLandmarkId: stayLandmark ? stayLm : null, kind: "stay", estCostInr: 0, costEstimated: false, note: null });
     }
   });
   return items;
@@ -204,7 +225,7 @@ export function activityCapPerPerson(c: Constraints, seed: PlannerSeed): number 
   const days = Math.min(7, Math.max(1, c.days));
   const party = Math.max(1, c.partySize);
   const stayCost = findStayPlace(seed, chooseStayLandmark(c, seed))?.costInr ?? 0;
-  const pool = c.budgetInr * 0.9 - stayCost * days * party - LEG_ALLOWANCE_INR * 5 * days;
+  const pool = c.budgetInr * 0.9 - stayCost * stayNights(c, seed) * party - LEG_ALLOWANCE_INR * 5 * days;
   return Math.max(0, pool / party);
 }
 
