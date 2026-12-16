@@ -11,7 +11,7 @@ export const maxDuration = 60;
 
 // These planner aliases map onto seed tags, so they remain useful even when
 // the literal alias does not occur in a place's interests.
-const interestAliases = ["cafes", "heritage", "temple", "temples", "parks", "markets", "street_food", "art"];
+const interestAliases = ["cafes", "heritage", "temple", "temples", "parks", "markets", "street_food", "art", "sightseeing"];
 const BoundedPlanRequest = PlanRequest.extend({
   constraints: PlanRequest.shape.constraints.extend({
     interests: z.array(z.string()),
