@@ -79,14 +79,50 @@ describe("/api/auth/google", () => {
     expect(to.origin).toBe("https://accounts.google.com");
     expect(to.searchParams.get("redirect_uri")).toBe("http://localhost/api/auth/google/callback");
     const saved = JSON.parse(jar.get("sj_oauth")!);
-    expect(saved.next).toBe("/explore");
+    expect(saved).toHaveLength(1);
+    expect(saved[0].next).toBe("/explore");
+
+    // A second attempt (double-click, another tab) keeps the first one usable.
+    await start.GET(new Request("http://localhost/api/auth/google?next=/plan"));
+    const both = JSON.parse(jar.get("sj_oauth")!);
+    expect(both.map((x: { next: string }) => x.next)).toEqual(["/explore", "/plan"]);
 
     const cb = await import("./auth/google/callback/route");
     const bad = await cb.GET(new Request("http://localhost/api/auth/google/callback?code=x&state=wrong"));
     expect(bad.headers.get("location")).toBe("http://localhost/login?error=google_expired");
-    expect(jar.has("sj_oauth")).toBe(false);
+    // The unknown state didn't consume the two real attempts.
+    expect(JSON.parse(jar.get("sj_oauth")!)).toHaveLength(2);
     const cancelled = await cb.GET(new Request("http://localhost/api/auth/google/callback?error=access_denied"));
     expect(cancelled.headers.get("location")).toBe("http://localhost/login?error=google_cancelled");
+    vi.stubEnv("GOOGLE_CLIENT_ID", "");
+    vi.stubEnv("GOOGLE_CLIENT_SECRET", "");
+  });
+
+  it("starts on the AUTH_URL host so the cookie lands where Google returns", async () => {
+    vi.stubEnv("GOOGLE_CLIENT_ID", "client-1");
+    vi.stubEnv("GOOGLE_CLIENT_SECRET", "secret-1");
+    vi.stubEnv("AUTH_URL", "https://smartjourney.example");
+    const start = await import("./auth/google/route");
+    const res = await start.GET(new Request("https://preview-123.example/api/auth/google?next=/dashboard", { headers: { host: "preview-123.example" } }));
+    expect(res.status).toBe(307);
+    expect(res.headers.get("location")).toBe("https://smartjourney.example/api/auth/google?next=%2Fdashboard&bounced=1");
+    expect(jar.has("sj_oauth")).toBe(false);
+    const ok = await start.GET(new Request("https://smartjourney.example/api/auth/google?next=/dashboard&bounced=1", { headers: { host: "smartjourney.example" } }));
+    expect(new URL(ok.headers.get("location")!).searchParams.get("redirect_uri")).toBe("https://smartjourney.example/api/auth/google/callback");
+    vi.stubEnv("AUTH_URL", "");
+    vi.stubEnv("GOOGLE_CLIENT_ID", "");
+    vi.stubEnv("GOOGLE_CLIENT_SECRET", "");
+  });
+
+  it("sends an already signed-in user to the dashboard when the return page is reloaded", async () => {
+    vi.stubEnv("GOOGLE_CLIENT_ID", "client-1");
+    vi.stubEnv("GOOGLE_CLIENT_SECRET", "secret-1");
+    const { accountDatabase, createAccount, sessionCookie } = await import("@/lib/accounts/store");
+    const token = (await createAccount(await accountDatabase(), "reload_user", "sample password for this test"))!;
+    jar.set(sessionCookie.name, token);
+    const cb = await import("./auth/google/callback/route");
+    const res = await cb.GET(new Request("http://localhost/api/auth/google/callback?code=used&state=gone"));
+    expect(res.headers.get("location")).toBe("http://localhost/dashboard");
     vi.stubEnv("GOOGLE_CLIENT_ID", "");
     vi.stubEnv("GOOGLE_CLIENT_SECRET", "");
   });
