@@ -160,6 +160,11 @@ export function profileFromIdToken(idToken: string, expected: { clientId: string
 
 /** Exchange the authorization code for tokens (10 s timeout), then read the profile from the ID token. */
 export async function exchangeCode(code: string, s: OAuthState, redirect: string): Promise<GoogleProfile> {
+  console.log({
+  clientId: process.env.GOOGLE_CLIENT_ID?.slice(0, 20),
+  hasSecret: !!process.env.GOOGLE_CLIENT_SECRET,
+  redirect,
+});
   const res = await fetch(TOKEN_ENDPOINT, {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
