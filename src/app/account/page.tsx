@@ -3,17 +3,21 @@ import { Button, ButtonLink, Card } from "@/components/ui";
 import { SessionSync } from "@/components/site/SessionSync";
 import { currentUser } from "@/lib/accounts/session";
 import { signOut } from "./actions";
+import { getMessages } from "@/i18n/server";
 
-export const metadata = { title: "Account" };
+export async function generateMetadata() {
+  return { title: (await getMessages()).t.titles.account };
+}
 export const dynamic = "force-dynamic";
 
 export default async function AccountPage() {
   const user = await currentUser();
   if (!user) redirect("/login");
   const name = user.displayName ?? user.username;
+  const A = (await getMessages()).t.account;
 
   return (
-    <Card lang="en" className="sj-rise mx-auto max-w-lg space-y-6 overflow-hidden p-0">
+    <Card className="sj-rise mx-auto max-w-lg space-y-6 overflow-hidden p-0">
       <SessionSync signedIn />
       <div className="relative bg-night p-6 text-on-night sm:p-8">
         <div aria-hidden className="sj-blob -right-10 -top-16 h-56 w-56 bg-[#e0569b]" />
@@ -23,28 +27,28 @@ export default async function AccountPage() {
           </span>
           <div className="min-w-0">
             <h1 className="truncate font-display text-3xl font-extrabold">{name}</h1>
-            <p className="text-sm opacity-80">{user.provider === "google" ? "Signed in with Google" : "Username account"}</p>
+            <p className="text-sm opacity-80">{user.provider === "google" ? A.google : A.username}</p>
           </div>
         </div>
       </div>
       <dl className="grid gap-3 px-6 sm:grid-cols-2 sm:px-8">
         <div className="rounded-2xl bg-paper p-3">
-          <dt className="text-[11px] font-bold uppercase tracking-wide text-ink-soft">Username</dt>
+          <dt className="text-[11px] font-bold uppercase tracking-wide text-ink-soft">{A.usernameLabel}</dt>
           <dd className="truncate font-semibold">{user.username}</dd>
         </div>
         <div className="rounded-2xl bg-paper p-3">
-          <dt className="text-[11px] font-bold uppercase tracking-wide text-ink-soft">Email</dt>
+          <dt className="text-[11px] font-bold uppercase tracking-wide text-ink-soft">{A.email}</dt>
           <dd className="truncate font-semibold">{user.email ?? "—"}</dd>
         </div>
         <div className="rounded-2xl bg-paper p-3 sm:col-span-2">
-          <dt className="text-[11px] font-bold uppercase tracking-wide text-ink-soft">Synced to this account</dt>
-          <dd className="text-sm">Bucket list, travel passport, packing list, quiz best score and home city.</dd>
+          <dt className="text-[11px] font-bold uppercase tracking-wide text-ink-soft">{A.synced}</dt>
+          <dd className="text-sm">{A.syncedBody}</dd>
         </div>
       </dl>
       <div className="flex flex-wrap gap-3 px-6 pb-6 sm:px-8 sm:pb-8">
-        <ButtonLink href="/dashboard" variant="primary">Open my dashboard</ButtonLink>
-        <ButtonLink href="/plan">Plan a trip</ButtonLink>
-        <form action={signOut}><Button type="submit" variant="danger">Sign out</Button></form>
+        <ButtonLink href="/dashboard" variant="primary">{A.dashboard}</ButtonLink>
+        <ButtonLink href="/plan">{A.plan}</ButtonLink>
+        <form action={signOut}><Button type="submit" variant="danger">{A.signOut}</Button></form>
       </div>
     </Card>
   );

@@ -2,6 +2,8 @@
 
 import type { City } from "@/lib/schemas";
 import { CITY_INFO } from "@/lib/seed/cities";
+import { useI18n } from "@/i18n/client";
+import { cityName } from "@/i18n/names";
 
 export const CITY_EMOJI: Record<City, string> = {
   bengaluru: "🌳",
@@ -20,10 +22,11 @@ export const CITY_EMOJI: Record<City, string> = {
 export const LIVE_CITIES = Object.keys(CITY_INFO) as City[];
 
 /** Horizontal, scrollable radio group of the 11 seeded cities. */
-export function CityChips({ value, onChange, label = "City" }: { value: City; onChange: (c: City) => void; label?: string }) {
+export function CityChips({ value, onChange, label }: { value: City; onChange: (c: City) => void; label?: string }) {
+  const { t } = useI18n();
   return (
     <fieldset>
-      <legend className="mb-1 block text-sm font-medium text-ink-soft">{label}</legend>
+      <legend className="mb-1 block text-sm font-medium text-ink-soft">{label ?? t.ui.city}</legend>
       <div className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
         {LIVE_CITIES.map((c, i) => {
           const active = c === value;
@@ -37,7 +40,7 @@ export function CityChips({ value, onChange, label = "City" }: { value: City; on
             >
               <input type="radio" className="sr-only" name="sj-city" value={c} checked={active} onChange={() => onChange(c)} />
               <span aria-hidden>{CITY_EMOJI[c]}</span>
-              {CITY_INFO[c].label}
+              {cityName(t, c, CITY_INFO[c].label)}
             </label>
           );
         })}

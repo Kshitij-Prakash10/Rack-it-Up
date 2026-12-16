@@ -16,6 +16,8 @@ function initials(name: string) {
 /** The account chip at the bottom of the sidebar: who you are, or how to sign in. */
 function AccountChip({ compact, onNavigate }: { compact: boolean; onNavigate?: () => void }) {
   const { me, syncing } = useSession();
+  const { t } = useI18n();
+  const sh = t.shell;
   if (me?.signedIn && me.user) {
     const name = me.user.displayName ?? me.user.username;
     return (
@@ -24,20 +26,20 @@ function AccountChip({ compact, onNavigate }: { compact: boolean; onNavigate?: (
         {compact ? null : (
           <span className="min-w-0">
             <span className="block truncate text-sm font-bold">{name}</span>
-            <span className="block truncate text-[11px] text-ink-soft">{syncing ? "Syncing…" : me.user.provider === "google" ? "Google account · synced" : "Synced to your account"}</span>
+            <span className="block truncate text-[11px] text-ink-soft">{syncing ? sh.syncing : me.user.provider === "google" ? sh.googleSynced : sh.accountSynced}</span>
           </span>
         )}
       </Link>
     );
   }
   return compact ? (
-    <Link href="/login" onClick={onNavigate} className="press grid h-11 w-11 place-items-center rounded-2xl bg-ink text-lg text-paper" title="Sign in" aria-label="Sign in">
+    <Link href="/login" onClick={onNavigate} className="press grid h-11 w-11 place-items-center rounded-2xl bg-ink text-lg text-paper" title={sh.signIn} aria-label={sh.signIn}>
       👤
     </Link>
   ) : (
     <div className="grid grid-cols-2 gap-1.5">
-      <Link href="/login" onClick={onNavigate} className="press rounded-xl border border-line bg-card px-2 py-2 text-center text-xs font-bold hover:border-ink">Sign in</Link>
-      <Link href="/signup" onClick={onNavigate} className="press rounded-xl bg-ink px-2 py-2 text-center text-xs font-bold text-paper">Register</Link>
+      <Link href="/login" onClick={onNavigate} className="press rounded-xl border border-line bg-card px-2 py-2 text-center text-xs font-bold hover:border-ink">{sh.signIn}</Link>
+      <Link href="/signup" onClick={onNavigate} className="press rounded-xl bg-ink px-2 py-2 text-center text-xs font-bold text-paper">{sh.register}</Link>
     </div>
   );
 }
@@ -53,12 +55,13 @@ export function SidebarNav({ drawer = false, onNavigate }: { drawer?: boolean; o
     <div className="flex h-full flex-col gap-4">
       <nav aria-label={t.nav.main} className="no-scrollbar flex-1 space-y-4 overflow-y-auto pr-1">
         {NAV_GROUPS.map((g) => (
-          <div key={g.title}>
-            {collapsed ? <div aria-hidden className="mx-3 mb-2 h-px bg-line" /> : <p className="mb-1.5 px-3 text-[10px] font-extrabold uppercase tracking-[0.16em] text-ink-soft">{g.title}</p>}
+          <div key={g.id}>
+            {collapsed ? <div aria-hidden className="mx-3 mb-2 h-px bg-line" /> : <p className="mb-1.5 px-3 text-[10px] font-extrabold uppercase tracking-[0.16em] text-ink-soft">{t.shell.groups[g.id]}</p>}
             <ul className="space-y-0.5">
               {g.items.map((item) => {
                 const active = !item.href.includes("?") && (pathname === item.href || (item.href === "/dashboard" && pathname === "/account"));
-                const label = item.key ? t.nav[item.key] : item.label;
+                const label = t.shell.items[item.id].label;
+                const hint = t.shell.items[item.id].hint;
                 return (
                   <li key={item.href}>
                     <Link
@@ -75,7 +78,7 @@ export function SidebarNav({ drawer = false, onNavigate }: { drawer?: boolean; o
                       {collapsed ? <span className="sr-only">{label}</span> : (
                         <span className="min-w-0 flex-1">
                           <span className="block truncate">{label}</span>
-                          {item.hint ? <span className={`block truncate text-[11px] font-medium ${active ? "opacity-70" : "text-ink-soft"}`}>{item.hint}</span> : null}
+                          {hint ? <span className={`block truncate text-[11px] font-medium ${active ? "opacity-70" : "text-ink-soft"}`}>{hint}</span> : null}
                         </span>
                       )}
                     </Link>
@@ -93,15 +96,15 @@ export function SidebarNav({ drawer = false, onNavigate }: { drawer?: boolean; o
           <button
             type="button"
             onClick={() => setCollapsed(!collapsed)}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-label={collapsed ? t.shell.expand : t.shell.collapse}
             aria-expanded={!collapsed}
             className="press flex w-full items-center justify-center gap-2 rounded-xl py-1.5 text-xs font-bold text-ink-soft hover:bg-metro-soft hover:text-metro"
           >
             <span aria-hidden className={`transition-transform ${collapsed ? "rotate-180" : ""}`}>«</span>
-            {collapsed ? null : "Collapse"}
+            {collapsed ? null : t.shell.collapseShort}
           </button>
         )}
-        {collapsed ? null : <p className="px-2 text-center text-[11px] font-semibold text-ink-soft">Made with <span aria-hidden className="text-[#e0569b]">♥</span> by <span className="text-gradient font-extrabold">Team SuperNova</span></p>}
+        {collapsed ? null : <p className="px-2 text-center text-[11px] font-semibold text-ink-soft">{t.shell.madeWith} <span aria-hidden className="text-[#e0569b]">♥</span> {t.shell.by} <span className="text-gradient font-extrabold">Team SuperNova</span></p>}
       </div>
     </div>
   );

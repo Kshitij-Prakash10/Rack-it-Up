@@ -98,9 +98,9 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">02 · Ride referee · 11 cities</p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{t.ui.moveKicker}</p>
         <h1 className="mt-1 text-4xl font-extrabold sm:text-5xl">
-          {m.title} <span className="text-gradient">in {CITY_INFO[city].label}</span>
+          {m.title} <span className="text-gradient">{t.ui.moveTitleEm(t.names.cities[city] ?? CITY_INFO[city].label)}</span>
         </h1>
         <p className="mt-2 max-w-xl text-ink-soft">{m.lede}</p>
       </div>

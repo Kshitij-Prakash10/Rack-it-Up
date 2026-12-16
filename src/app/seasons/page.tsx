@@ -1,13 +1,14 @@
+import { getMessages } from "@/i18n/server";
 import type { Metadata } from "next";
 import { SeasonFinder } from "@/components/tools/SeasonFinder";
 import { firstParam } from "@/components/format";
 import { getAtlas } from "@/features/explore";
 import { currentMonthIST } from "@/features/explore/seasons";
 
-export const metadata: Metadata = {
-  title: "Season finder",
-  description: "Where in India is at its best this month: every state and UT by season, at a glance.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getMessages();
+  return { title: t.titles.seasons, description: t.titles.seasonsDesc };
+}
 
 export default async function SeasonsPage(props: PageProps<"/seasons">) {
   const m = Number(firstParam((await props.searchParams).m));

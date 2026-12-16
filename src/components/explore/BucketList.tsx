@@ -5,6 +5,7 @@ import { useRef, useState, type PointerEvent } from "react";
 import type { CityRef } from "@/features/explore/shared";
 import { CITY_INFO } from "@/lib/seed/cities";
 import { regionColor, regionInk } from "./regionStyle";
+import { useI18n } from "@/i18n/client";
 
 /**
  * Saved cities, reorderable by dragging the ⠿ handle (pointer events, works with touch)
@@ -20,13 +21,15 @@ export function BucketList({ items, onMove, onRemove, onClear, onOpenState }: {
   const [drag, setDrag] = useState<{ id: string; from: number; dy: number; over: number; h: number } | null>(null);
   const start = useRef(0);
   const list = useRef<HTMLOListElement>(null);
+  const { t } = useI18n();
+  const B = t.explore.bucket;
 
   if (items.length === 0) {
     return (
       <div className="rounded-[24px] border-2 border-dashed border-line p-8 text-center">
         <p className="text-4xl" aria-hidden>🧳</p>
-        <p className="mt-2 font-display text-xl font-extrabold">Your bucket list is empty</p>
-        <p className="mx-auto mt-1 max-w-sm text-sm text-ink-soft">Tap ♥ on any city in the atlas, or swipe right in the deck. Saved places stay on this device.</p>
+        <p className="mt-2 font-display text-xl font-extrabold">{B.empty}</p>
+        <p className="mx-auto mt-1 max-w-sm text-sm text-ink-soft">{B.emptyBody}</p>
       </div>
     );
   }
@@ -63,10 +66,10 @@ export function BucketList({ items, onMove, onRemove, onClear, onOpenState }: {
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <p className="text-sm font-semibold text-ink-soft">
-          {items.length} saved · drag ⠿ to rank your next trips
+          {B.count(items.length)}
         </p>
         <button type="button" onClick={onClear} className="press rounded-full border border-line px-3 py-1 text-xs font-bold text-ink-soft hover:text-ink">
-          Clear all
+          {B.clear}
         </button>
       </div>
       <ol ref={list} className="relative space-y-2">
@@ -80,7 +83,7 @@ export function BucketList({ items, onMove, onRemove, onClear, onOpenState }: {
             >
               <button
                 type="button"
-                aria-label={`Drag to reorder ${c.name}`}
+                aria-label={B.drag(c.name)}
                 data-no-spark
                 onPointerDown={(e) => onDown(e, c.id, index)}
                 onPointerMove={onMoveP}
@@ -95,21 +98,21 @@ export function BucketList({ items, onMove, onRemove, onClear, onOpenState }: {
               </span>
               <button type="button" onClick={() => onOpenState(c.stateId)} className="min-w-0 flex-1 text-left">
                 <span className="block truncate font-bold">{c.name}</span>
-                <span className="block truncate text-xs text-ink-soft">{c.stateName}</span>
+                <span className="block truncate text-xs text-ink-soft">{t.names.states[c.stateId] ?? c.stateName}</span>
               </button>
               {c.live ? (
-                <Link href={`/plan?q=${encodeURIComponent(`2 days in ${CITY_INFO[c.live].label}, budget 4000`)}`} className="press hidden rounded-full bg-leaf-soft px-3 py-1 text-xs font-bold sm:inline-block">
-                  Plan it
+                <Link href={`/plan?q=${encodeURIComponent(t.planQuery(CITY_INFO[c.live].label))}`} className="press hidden rounded-full bg-leaf-soft px-3 py-1 text-xs font-bold sm:inline-block">
+                  {B.planIt}
                 </Link>
               ) : null}
               <span className="flex shrink-0 gap-1">
-                <button type="button" aria-label={`Move ${c.name} up`} disabled={index === 0} onClick={() => onMove(index, index - 1)} className="press h-8 w-8 rounded-full border border-line text-sm disabled:opacity-30">
+                <button type="button" aria-label={B.up(c.name)} disabled={index === 0} onClick={() => onMove(index, index - 1)} className="press h-8 w-8 rounded-full border border-line text-sm disabled:opacity-30">
                   ↑
                 </button>
-                <button type="button" aria-label={`Move ${c.name} down`} disabled={index === items.length - 1} onClick={() => onMove(index, index + 1)} className="press h-8 w-8 rounded-full border border-line text-sm disabled:opacity-30">
+                <button type="button" aria-label={B.down(c.name)} disabled={index === items.length - 1} onClick={() => onMove(index, index + 1)} className="press h-8 w-8 rounded-full border border-line text-sm disabled:opacity-30">
                   ↓
                 </button>
-                <button type="button" aria-label={`Remove ${c.name}`} onClick={() => onRemove(c.id)} className="press h-8 w-8 rounded-full border border-line text-sm hover:border-signal">
+                <button type="button" aria-label={B.remove(c.name)} onClick={() => onRemove(c.id)} className="press h-8 w-8 rounded-full border border-line text-sm hover:border-signal">
                   ✕
                 </button>
               </span>

@@ -6,6 +6,8 @@ import { signOut } from "@/app/account/actions";
 import { THEME_COOKIE, type Theme } from "@/i18n/config";
 import type { City } from "@/lib/schemas";
 import { CITY_INFO } from "@/lib/seed/cities";
+import { useI18n } from "@/i18n/client";
+import { cityName } from "@/i18n/names";
 import { isBoolean, isString, useStored } from "../explore/useStored";
 import { MOTION_COOKIE } from "../motion/lessMotion";
 import { LanguagePicker, THEME_EVENT } from "../site/Preferences";
@@ -75,6 +77,8 @@ export function Settings({ theme, user, features }: {
   const [home, setHome] = useStored<string>("sj_home_city", "", isString);
   const [collapsed, setCollapsed] = useStored("sj_nav_collapsed", FALSE, isBoolean);
   const [cleared, setCleared] = useState(false);
+  const { t } = useI18n();
+  const S = t.settings;
 
   function setTheme(v: "light" | "dark" | "device") {
     if (v === "device") {
@@ -114,7 +118,7 @@ export function Settings({ theme, user, features }: {
   }
 
   function clearDevice() {
-    if (!window.confirm("Clear the bucket list, passport, packing list, saved trips and quiz score stored on this device? (Your account copy, if any, is kept.)")) return;
+    if (!window.confirm(S.confirmClear)) return;
     Object.keys(localStorage).filter((k) => k.startsWith("sj_")).forEach((k) => localStorage.removeItem(k));
     setCleared(true);
     window.location.reload();
@@ -129,72 +133,72 @@ export function Settings({ theme, user, features }: {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <header>
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">You · Settings</p>
-        <h1 className="font-display text-4xl font-extrabold">Settings ⚙️</h1>
-        <p className="text-ink-soft">Make SmartJourney yours. Changes apply instantly.</p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{S.kicker}</p>
+        <h1 className="font-display text-4xl font-extrabold">{S.title}</h1>
+        <p className="text-ink-soft">{S.lede}</p>
       </header>
 
-      <Card title="Appearance" emoji="🎨">
-        <Row title="Theme" hint="Day, night, or follow your device.">
-          <Segmented label="Theme" value={mode} onChange={setTheme} options={[{ v: "light", l: "☀️ Day" }, { v: "dark", l: "🌙 Night" }, { v: "device", l: "📱 Device" }]} />
+      <Card title={S.appearance} emoji="🎨">
+        <Row title={S.theme} hint={S.themeHint}>
+          <Segmented label={S.theme} value={mode} onChange={setTheme} options={[{ v: "light", l: S.day }, { v: "dark", l: S.night }, { v: "device", l: S.device }]} />
         </Row>
-        <Row title="Language" hint="Menus and messages in your language.">
+        <Row title={S.language} hint={S.languageHint}>
           <LanguagePicker />
         </Row>
-        <Row title="Reduce animations" hint="Turns off sparkles, tilts, confetti and moving backgrounds.">
+        <Row title={S.reduce} hint={S.reduceHint}>
           <button type="button" role="switch" aria-checked={reduced} onClick={() => setReduced(!reduced)} className={`relative h-7 w-12 rounded-full transition ${reduced ? "bg-metro" : "bg-line"}`}>
             <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${reduced ? "left-6" : "left-1"}`} />
-            <span className="sr-only">Reduce animations</span>
+            <span className="sr-only">{S.reduce}</span>
           </button>
         </Row>
-        <Row title="Compact sidebar" hint="Show icons only in the left menu (desktop).">
+        <Row title={S.compact} hint={S.compactHint}>
           <button type="button" role="switch" aria-checked={collapsed} onClick={() => setCollapsed(!collapsed)} className={`relative h-7 w-12 rounded-full transition ${collapsed ? "bg-metro" : "bg-line"}`}>
             <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${collapsed ? "left-6" : "left-1"}`} />
-            <span className="sr-only">Compact sidebar</span>
+            <span className="sr-only">{S.compact}</span>
           </button>
         </Row>
       </Card>
 
-      <Card title="Travel" emoji="🧭">
-        <Row title="Home city" hint="Used for “km from home” in Explore India.">
+      <Card title={S.travel} emoji="🧭">
+        <Row title={S.homeCity} hint={S.homeCityHint}>
           <select value={home} onChange={(e) => setHome(e.target.value)} className="rounded-full border border-line bg-paper px-3 py-2 text-sm font-bold">
-            <option value="">Not set</option>
-            {CITIES.map((c) => <option key={c} value={c}>{CITY_INFO[c].label}</option>)}
+            <option value="">{S.notSet}</option>
+            {CITIES.map((c) => <option key={c} value={c}>{cityName(t, c, CITY_INFO[c].label)}</option>)}
           </select>
         </Row>
       </Card>
 
-      <Card title="Account" emoji="👤">
+      <Card title={S.account} emoji="👤">
         {user ? (
-          <Row title={user.name} hint={user.provider === "google" ? "Signed in with Google · synced" : "Username account · synced"}>
-            <Link href="/account" className="press rounded-full border border-line px-4 py-2 text-sm font-bold hover:border-ink">Account details</Link>
-            <form action={signOut}><button type="submit" className="press rounded-full border border-signal/40 px-4 py-2 text-sm font-bold text-signal hover:bg-signal-soft">Sign out</button></form>
+          <Row title={user.name} hint={user.provider === "google" ? S.googleSynced : S.usernameSynced}>
+            <Link href="/account" className="press rounded-full border border-line px-4 py-2 text-sm font-bold hover:border-ink">{S.details}</Link>
+            <form action={signOut}><button type="submit" className="press rounded-full border border-signal/40 px-4 py-2 text-sm font-bold text-signal hover:bg-signal-soft">{S.signOut}</button></form>
           </Row>
         ) : (
-          <Row title="You're browsing as a guest" hint="Sign in to keep your saves on every device.">
-            <Link href="/login" className="press rounded-full border border-line px-4 py-2 text-sm font-bold hover:border-ink">Log in</Link>
-            <Link href="/signup" className="press rounded-full bg-ink px-4 py-2 text-sm font-bold text-paper">Sign up</Link>
+          <Row title={S.guest} hint={S.guestHint}>
+            <Link href="/login" className="press rounded-full border border-line px-4 py-2 text-sm font-bold hover:border-ink">{S.logIn}</Link>
+            <Link href="/signup" className="press rounded-full bg-ink px-4 py-2 text-sm font-bold text-paper">{S.signUp}</Link>
           </Row>
         )}
       </Card>
 
-      <Card title="Your data" emoji="🗂️">
-        <Row title="Download my data" hint="Everything SmartJourney saved on this device, as a JSON file.">
-          <button type="button" onClick={exportData} className="press rounded-full border border-line px-4 py-2 text-sm font-bold hover:border-ink">⬇️ Export</button>
+      <Card title={S.data} emoji="🗂️">
+        <Row title={S.download} hint={S.downloadHint}>
+          <button type="button" onClick={exportData} className="press rounded-full border border-line px-4 py-2 text-sm font-bold hover:border-ink">{S.export}</button>
         </Row>
-        <Row title="Clear this device" hint="Removes local saves. Your account copy stays.">
-          <button type="button" onClick={clearDevice} className="press rounded-full border border-signal/40 px-4 py-2 text-sm font-bold text-signal hover:bg-signal-soft">{cleared ? "Cleared" : "Clear"}</button>
+        <Row title={S.clearDevice} hint={S.clearHint}>
+          <button type="button" onClick={clearDevice} className="press rounded-full border border-signal/40 px-4 py-2 text-sm font-bold text-signal hover:bg-signal-soft">{cleared ? S.cleared : S.clear}</button>
         </Row>
       </Card>
 
-      <Card title="This deployment" emoji="🛰️">
-        <Row title="Accounts" hint="Username sign-up and data sync.">{status(features.accounts, "On", "Off")}</Row>
-        <Row title="Google sign-in" hint="“Continue with Google”.">{status(features.google, "On", "Not set up")}</Row>
-        <Row title="AI mode" hint="Without a key the app uses its rule-based parser and templates.">{status(Boolean(features.ai), `Live AI (${features.ai})`, "Rule-based")}</Row>
-        {features.demo ? <Row title="Demo mode" hint="Saved answers for the live demo.">{status(true, "On", "Off")}</Row> : null}
+      <Card title={S.deployment} emoji="🛰️">
+        <Row title={S.accounts} hint={S.accountsHint}>{status(features.accounts, S.on, S.off)}</Row>
+        <Row title={S.google} hint={S.googleHint}>{status(features.google, S.on, S.notSetUp)}</Row>
+        <Row title={S.ai} hint={S.aiHint}>{status(Boolean(features.ai), S.liveAi(features.ai ?? ""), S.ruleBased)}</Row>
+        {features.demo ? <Row title={S.demo} hint={S.demoHint}>{status(true, S.on, S.off)}</Row> : null}
       </Card>
 
-      <p className="text-center text-sm text-ink-soft">SmartJourney AI · made with ♥ by <strong className="text-gradient">Team SuperNova</strong></p>
+      <p className="text-center text-sm text-ink-soft">{S.madeBy} <strong className="text-gradient">Team SuperNova</strong></p>
     </div>
   );
 }

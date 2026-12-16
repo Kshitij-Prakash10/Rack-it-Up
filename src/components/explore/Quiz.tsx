@@ -5,14 +5,20 @@ import type { AtlasState } from "@/features/explore/atlas";
 import { confetti } from "../motion/confetti";
 import { isNumber, useStored } from "./useStored";
 import { REGION_EMOJI, regionColor, regionInk } from "./regionStyle";
+import { useI18n } from "@/i18n/client";
+import type { Messages } from "@/i18n/messages";
+import { stateName } from "@/i18n/names";
 
 const ROUNDS = 8;
 const POINTS = [3, 2, 1] as const;
 
 interface Clue {
   icon: string;
+  kind: "plate" | "celebrate" | "famous";
   label: string;
   text: string;
+  /** Set when the clue is a generated hint rather than atlas data, so it can be shown in the UI language. */
+  hint?: { capital: string } | { bestTime: string };
 }
 interface Question {
   answer: AtlasState;
@@ -33,10 +39,15 @@ export function cluesFor(state: AtlasState): Clue[] {
   const fest = safe(state, state.festivals);
   const fame = safe(state, state.famousFor);
   return [
-    { icon: "🍛", label: "On the plate", text: food ?? `Its capital starts with “${state.capital[0]}”` },
-    { icon: "🎉", label: "They celebrate", text: fest ?? `Best time to visit: ${state.bestTime}` },
-    { icon: "📍", label: "Famous for", text: fame ?? `Its capital starts with “${state.capital[0]}”` },
+    { icon: "🍛", kind: "plate", label: "On the plate", text: food ?? `Its capital starts with “${state.capital[0]}”`, hint: food ? undefined : { capital: state.capital[0] } },
+    { icon: "🎉", kind: "celebrate", label: "They celebrate", text: fest ?? `Best time to visit: ${state.bestTime}`, hint: fest ? undefined : { bestTime: state.bestTime } },
+    { icon: "📍", kind: "famous", label: "Famous for", text: fame ?? `Its capital starts with “${state.capital[0]}”`, hint: fame ? undefined : { capital: state.capital[0] } },
   ];
+}
+
+function clueText(c: Clue, Q: Messages["explore"]["quiz"]): string {
+  if (!c.hint) return c.text;
+  return "capital" in c.hint ? Q.capitalStarts(c.hint.capital) : Q.bestTime(c.hint.bestTime);
 }
 
 function shuffle<T>(xs: T[]): T[] {
@@ -70,6 +81,8 @@ export function Quiz({ states, onOpenState }: { states: AtlasState[]; onOpenStat
   const [shake, setShake] = useState(0);
   const [prevBest, setPrevBest] = useState(0);
   const host = useRef<HTMLDivElement>(null);
+  const { t } = useI18n();
+  const Q = t.explore.quiz;
 
   function start() {
     setQs(makeRound(states));
@@ -85,15 +98,15 @@ export function Quiz({ states, onOpenState }: { states: AtlasState[]; onOpenStat
     return (
       <div className="grid items-center gap-6 rounded-[28px] border-2 border-ink bg-card p-6 shadow-[6px_6px_0_0_var(--color-metro)] sm:p-10 md:grid-cols-[1fr_auto]">
         <div className="space-y-3">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">Guess the state</p>
-          <h3 className="font-display text-3xl font-extrabold leading-tight">How well do you know India?</h3>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{Q.kicker}</p>
+          <h3 className="font-display text-3xl font-extrabold leading-tight">{Q.title}</h3>
           <p className="max-w-prose text-ink-soft">
-            {ROUNDS} rounds. Each starts with one clue — a dish — then a festival, then what the place is famous for. Answer on the first clue for 3 points, the second for 2, the third for 1. Keep a streak going.
+            {Q.intro(ROUNDS)}
           </p>
-          {best > 0 ? <p className="text-sm font-bold">🏆 Your best: {best} / {ROUNDS * 3}</p> : null}
+          {best > 0 ? <p className="text-sm font-bold">{Q.best(best, ROUNDS * 3)}</p> : null}
         </div>
         <button type="button" onClick={start} className="press rounded-full border-2 border-ink bg-metro px-8 py-4 font-display text-xl font-extrabold text-white shadow-[4px_4px_0_0_var(--color-ink)]">
-          Start quiz →
+          {Q.start}
         </button>
       </div>
     );
@@ -101,18 +114,18 @@ export function Quiz({ states, onOpenState }: { states: AtlasState[]; onOpenStat
 
   if (i >= qs.length) {
     const max = ROUNDS * 3;
-    const verdict = score >= max * 0.75 ? "Desi atlas legend 🏆" : score >= max * 0.45 ? "Seasoned wanderer 🎒" : "Time for a trip 🚆";
+    const verdict = score >= max * 0.75 ? Q.legend : score >= max * 0.45 ? Q.seasoned : Q.trip;
     return (
       <div ref={host} className="sj-pop relative space-y-4 rounded-[28px] border-2 border-ink bg-card p-8 text-center shadow-[6px_6px_0_0_var(--color-auto)]">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft">Final score</p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft">{Q.final}</p>
         <p className="font-display text-6xl font-extrabold">
           {score}
           <span className="text-2xl text-ink-soft"> / {max}</span>
         </p>
         <p className="text-xl font-bold">{verdict}</p>
-        {score > prevBest ? <p className="text-sm font-semibold text-leaf">New personal best!</p> : <p className="text-sm text-ink-soft">Best so far: {best}</p>}
+        {score > prevBest ? <p className="text-sm font-semibold text-leaf">{Q.newBest}</p> : <p className="text-sm text-ink-soft">{Q.bestSoFar(best)}</p>}
         <button type="button" onClick={start} className="press rounded-full bg-ink px-6 py-3 font-bold text-paper">
-          Play again
+          {Q.again}
         </button>
       </div>
     );
@@ -149,7 +162,7 @@ export function Quiz({ states, onOpenState }: { states: AtlasState[]; onOpenStat
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-bold">
           <span>
-            Round {i + 1} / {qs.length}
+            {Q.round(i + 1, qs.length)}
           </span>
           <span className="flex gap-2">
             <span className="rounded-full bg-auto px-3 py-1 text-on-auto">⭐ {score}</span>
@@ -166,22 +179,22 @@ export function Quiz({ states, onOpenState }: { states: AtlasState[]; onOpenStat
               <span aria-hidden className="text-2xl">{c.icon}</span>
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-soft">
-                  Clue {n + 1} · {c.label}
+                  {Q.clue(n + 1, Q[c.kind])}
                 </p>
-                <p className="text-lg font-bold">{c.text}</p>
+                <p className="text-lg font-bold">{clueText(c, Q)}</p>
               </div>
             </li>
           ))}
         </ol>
         {!done && shown < 3 ? (
           <button type="button" onClick={() => setShown(shown + 1)} className="press rounded-full border border-line bg-card px-4 py-2 text-sm font-semibold">
-            Another clue (worth {POINTS[shown]} pt{POINTS[shown] === 1 ? "" : "s"})
+            {Q.another(POINTS[shown])}
           </button>
         ) : null}
       </div>
 
       <div key={shake} className={`space-y-2 ${shake && done && !correct ? "sj-shake" : ""}`}>
-        <p className="text-xs font-bold uppercase tracking-[0.12em] text-ink-soft">Which state or UT?</p>
+        <p className="text-xs font-bold uppercase tracking-[0.12em] text-ink-soft">{Q.which}</p>
         {q.options.map((o) => {
           const isAns = o.id === q.answer.id;
           const state = !done ? "idle" : isAns ? "right" : o.id === picked ? "wrong" : "dim";
@@ -195,21 +208,21 @@ export function Quiz({ states, onOpenState }: { states: AtlasState[]; onOpenStat
                 state === "right" ? "border-leaf bg-leaf-soft" : state === "wrong" ? "border-signal bg-signal-soft" : state === "dim" ? "border-line opacity-50" : "border-ink bg-card hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_var(--color-ink)]"
               }`}
             >
-              <span>{o.name}</span>
+              <span>{stateName(t, o)}</span>
               <span aria-hidden>{state === "right" ? "✅" : state === "wrong" ? "❌" : REGION_EMOJI[o.region]}</span>
             </button>
           );
         })}
         {done ? (
           <div className="sj-pop space-y-3 rounded-2xl p-4" style={{ background: regionColor(q.answer.region), color: regionInk(q.answer.region) }}>
-            <p className="font-display text-xl font-extrabold">{correct ? `Yes! +${POINTS[shown - 1]}` : `It was ${q.answer.name}`}</p>
+            <p className="font-display text-xl font-extrabold">{correct ? Q.yes(POINTS[shown - 1]) : Q.was(stateName(t, q.answer))}</p>
             <p className="text-sm font-semibold opacity-90">{q.answer.funFact}</p>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={next} className="press rounded-full bg-white px-4 py-2 text-sm font-bold text-[#1e1537]">
-                {i + 1 >= qs.length ? "See score" : "Next round →"}
+                {i + 1 >= qs.length ? Q.seeScore : Q.next}
               </button>
               <button type="button" onClick={() => onOpenState(q.answer.id)} className="press rounded-full bg-black/15 px-4 py-2 text-sm font-bold">
-                Explore {q.answer.code}
+                {Q.explore(q.answer.code)}
               </button>
             </div>
           </div>

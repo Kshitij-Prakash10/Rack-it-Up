@@ -1,11 +1,12 @@
+import { getMessages } from "@/i18n/server";
 import type { Metadata } from "next";
 import { MatchView } from "@/components/match/MatchView";
 import { firstParam, isHHMM } from "@/components/format";
 
-export const metadata: Metadata = {
-  title: "Match",
-  description: "Find students on the same route and time to split an auto or cab fare. Demo data — fictional profiles.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getMessages();
+  return { title: t.titles.match, description: t.titles.matchDesc };
+}
 
 const ID = /^[a-z0-9_-]{1,64}$/;
 

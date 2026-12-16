@@ -5,20 +5,43 @@ import type { AtlasState } from "@/features/explore/atlas";
 import { searchAtlas, type SearchHit } from "@/features/explore/search";
 import { regionColor, regionInk } from "./regionStyle";
 import { useI18n } from "@/i18n/client";
+import type { Messages } from "@/i18n/messages";
 import { speechLang } from "../voice/speech";
 import { VoiceButton } from "../voice/VoiceButton";
 
 const EXAMPLES = ["Manali", "biryani", "Hornbill", "backwaters", "Ladakh", "Taj Mahal"];
 
+/** The hit's second line in the UI language (search.ts builds it in English). */
+function localSub(h: SearchHit, t: Messages): string {
+  const S = t.explore.search;
+  if (h.kind === "city") return t.names.states[h.stateId] ?? h.sub;
+  const typed = /^(State|Union territory) · capital (.+)$/.exec(h.sub);
+  if (typed) return S.stateSub(typed[1] === "State" ? t.names.state : t.names.ut, typed[2]);
+  const known = /^Known for (.+)$/.exec(h.sub);
+  if (known) return S.knownFor(known[1]);
+  const cap = /^Capital (.+)$/.exec(h.sub);
+  return cap ? S.capital(cap[1]) : h.sub;
+}
+
 /** Accessible combobox over the atlas (instant, in the browser; same ranking as GET /api/explore?q=). */
 export function AtlasSearch({ states, onSelect }: { states: AtlasState[]; onSelect: (hit: SearchHit) => void }) {
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
-  const { locale } = useI18n();
+  const { locale, t } = useI18n();
+  const S = t.explore.search;
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
-  const hits = useMemo(() => searchAtlas(states, q, { limit: 8 }), [states, q]);
+  const hits = useMemo(() => {
+    const found = searchAtlas(states, q, { limit: 8 });
+    // Also match state names typed in the UI language (e.g. "गोवा").
+    const needle = q.trim().toLowerCase();
+    if (!needle || locale === "en") return found;
+    const extra = states
+      .filter((s) => (t.names.states[s.id] ?? "").toLowerCase().includes(needle) && !found.some((h) => h.kind === "state" && h.id === s.id))
+      .map((s): SearchHit => ({ kind: "state", id: s.id, stateId: s.id, name: s.name, sub: `${s.type === "ut" ? "Union territory" : "State"} · capital ${s.capital}`, code: s.code, region: s.region, live: s.cities.find((c) => c.live)?.live ?? null, score: 100 }));
+    return [...extra, ...found].slice(0, 8);
+  }, [states, q, locale, t]);
   const listId = `${id}-list`;
 
   function choose(hit: SearchHit | undefined) {
@@ -42,7 +65,7 @@ export function AtlasSearch({ states, onSelect }: { states: AtlasState[]; onSele
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={open && hits[active] ? `${id}-opt-${active}` : undefined}
-          aria-label="Search states, cities, food or festivals"
+          aria-label={S.label}
           value={q}
           onChange={(e) => {
             setQ(e.target.value);
@@ -66,7 +89,7 @@ export function AtlasSearch({ states, onSelect }: { states: AtlasState[]; onSele
               setOpen(false);
             }
           }}
-          placeholder="Search a state, city, dish or festival…"
+          placeholder={S.placeholder}
           className="min-w-0 flex-1 bg-transparent text-[16px] font-medium text-ink placeholder:text-ink-soft/70 focus:outline-none"
         />
         <VoiceButton
@@ -80,7 +103,7 @@ export function AtlasSearch({ states, onSelect }: { states: AtlasState[]; onSele
           }}
         />
         {q ? (
-          <button type="button" onClick={() => setQ("")} aria-label="Clear search" className="press grid h-6 w-6 place-items-center rounded-full bg-paper text-xs font-bold text-ink-soft hover:text-ink">
+          <button type="button" onClick={() => setQ("")} aria-label={S.clear} className="press grid h-6 w-6 place-items-center rounded-full bg-paper text-xs font-bold text-ink-soft hover:text-ink">
             ✕
           </button>
         ) : null}
@@ -107,23 +130,23 @@ export function AtlasSearch({ states, onSelect }: { states: AtlasState[]; onSele
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-bold text-ink">
                   {h.kind === "state" ? "🗺️ " : "📍 "}
-                  {h.name}
+                  {h.kind === "state" ? (t.names.states[h.id] ?? h.name) : h.name}
                 </span>
-                <span className="block truncate text-xs text-ink-soft">{h.sub}</span>
+                <span className="block truncate text-xs text-ink-soft">{localSub(h, t)}</span>
               </span>
-              {h.live ? <span className="shrink-0 rounded-full bg-leaf-soft px-2 py-0.5 text-[10px] font-bold text-leaf">Rides priced</span> : null}
+              {h.live ? <span className="shrink-0 rounded-full bg-leaf-soft px-2 py-0.5 text-[10px] font-bold text-leaf">{S.ridesPriced}</span> : null}
             </li>
           ))}
         </ul>
       ) : null}
       {open && q.trim() && hits.length === 0 ? (
         <p className="absolute inset-x-0 top-full z-50 mt-2 rounded-2xl border border-line bg-card px-4 py-3 text-sm text-ink-soft shadow-lg">
-          Nothing matches “{q}”. Try a city, a dish or a festival.
+          {S.none(q)}
         </p>
       ) : null}
 
       <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
-        <span className="font-semibold text-ink-soft">Try:</span>
+        <span className="font-semibold text-ink-soft">{S.try}</span>
         {EXAMPLES.map((ex) => (
           <button
             key={ex}

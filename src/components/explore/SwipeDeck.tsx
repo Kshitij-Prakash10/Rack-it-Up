@@ -7,6 +7,8 @@ import { flattenCities, REGION_LABEL, type CityRef } from "@/features/explore/sh
 import { CITY_INFO } from "@/lib/seed/cities";
 import { confetti } from "../motion/confetti";
 import { REGION_EMOJI, regionColor, regionInk } from "./regionStyle";
+import { useI18n } from "@/i18n/client";
+import { cityName } from "@/i18n/names";
 
 const THRESHOLD = 110;
 
@@ -38,6 +40,10 @@ export function SwipeDeck({ states, saved, onSave, onOpenState }: {
   onOpenState: (stateId: string) => void;
 }) {
   const byId = useMemo(() => new Map(states.map((s) => [s.id, s])), [states]);
+  const { t } = useI18n();
+  const W = t.explore.swipe;
+  const sName = (c: CityRef) => t.names.states[c.stateId] ?? c.stateName;
+  const live = (c: string) => cityName(t, c, CITY_INFO[c as keyof typeof CITY_INFO].label);
   const [deck, setDeck] = useState<CityRef[]>(() => interleave(flattenCities(states)));
   const [index, setIndex] = useState(0);
   const [drag, setDrag] = useState<{ dx: number; dy: number; active: boolean }>({ dx: 0, dy: 0, active: false });
@@ -97,10 +103,10 @@ export function SwipeDeck({ states, saved, onSave, onOpenState }: {
             <div className="sj-rise grid h-full place-items-center rounded-[28px] border-2 border-dashed border-line bg-card p-6 text-center">
               <div>
                 <p className="text-5xl" aria-hidden>🎒</p>
-                <p className="mt-3 font-display text-2xl font-extrabold">You&apos;ve seen all {deck.length}!</p>
-                <p className="mt-1 text-sm text-ink-soft">You saved {liked} places this round.</p>
+                <p className="mt-3 font-display text-2xl font-extrabold">{W.seenAll(deck.length)}</p>
+                <p className="mt-1 text-sm text-ink-soft">{W.savedRound(liked)}</p>
                 <button type="button" onClick={() => { setDeck(shuffle(deck)); setIndex(0); setLiked(0); }} className="press mt-4 rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-paper">
-                  Shuffle &amp; go again
+                  {W.again}
                 </button>
               </div>
             </div>
@@ -131,16 +137,16 @@ export function SwipeDeck({ states, saved, onSave, onOpenState }: {
                     <div aria-hidden className="absolute -bottom-6 -right-4 font-display text-[8rem] font-extrabold leading-none opacity-20">{c.stateCode}</div>
                     <div aria-hidden className="sj-float absolute left-5 top-5 text-6xl">{REGION_EMOJI[c.region]}</div>
                     <div className="absolute bottom-4 left-5 right-5">
-                      <p className="text-xs font-bold uppercase tracking-[0.14em] opacity-85">{c.stateName} · {REGION_LABEL[c.region]}</p>
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] opacity-85">{sName(c)} · {t.names.regions[c.region] ?? REGION_LABEL[c.region]}</p>
                       <p className="font-display text-4xl font-extrabold leading-none">{c.name}</p>
                     </div>
                     {top ? (
                       <>
                         <span className="absolute right-4 top-5 rotate-12 rounded-xl border-4 border-[#0aac23] bg-white/90 px-3 py-1 font-display text-xl font-extrabold text-[#0a7a1a]" style={{ opacity: likeOpacity }}>
-                          WANNA GO
+                          {W.wanna}
                         </span>
                         <span className="absolute left-4 top-24 -rotate-12 rounded-xl border-4 border-[#dc3c3d] bg-white/90 px-3 py-1 font-display text-xl font-extrabold text-[#b81f33]" style={{ opacity: nopeOpacity }}>
-                          SKIP
+                          {W.skip}
                         </span>
                       </>
                     ) : null}
@@ -149,16 +155,16 @@ export function SwipeDeck({ states, saved, onSave, onOpenState }: {
                     <p className="text-[15px] font-semibold leading-snug">{c.blurb}</p>
                     {s ? (
                       <p className="text-sm text-ink-soft">
-                        <span aria-hidden>🍽️</span> Try {s.foods[0]} · <span aria-hidden>🎉</span> {s.festivals[0]}
+                        <span aria-hidden>🍽️</span> {W.tryFood} {s.foods[0]} · <span aria-hidden>🎉</span> {s.festivals[0]}
                       </p>
                     ) : null}
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       {c.live ? (
-                        <span className="rounded-full bg-leaf-soft px-2.5 py-1 text-xs font-bold text-leaf">● Rides priced in {CITY_INFO[c.live].label}</span>
+                        <span className="rounded-full bg-leaf-soft px-2.5 py-1 text-xs font-bold text-leaf">{W.pricedIn(live(c.live))}</span>
                       ) : (
-                        <span className="rounded-full bg-paper px-2.5 py-1 text-xs font-semibold text-ink-soft">Inspiration only</span>
+                        <span className="rounded-full bg-paper px-2.5 py-1 text-xs font-semibold text-ink-soft">{W.inspiration}</span>
                       )}
-                      {saved(c.id) ? <span className="rounded-full bg-[#e0569b] px-2.5 py-1 text-xs font-bold text-white">♥ Saved</span> : null}
+                      {saved(c.id) ? <span className="rounded-full bg-[#e0569b] px-2.5 py-1 text-xs font-bold text-white">{W.saved}</span> : null}
                     </div>
                   </div>
                 </div>
@@ -168,41 +174,40 @@ export function SwipeDeck({ states, saved, onSave, onOpenState }: {
         </div>
 
         {!done ? (
-          <div className="mt-5 flex items-center justify-center gap-4" role="group" aria-label="Decide on this place">
-            <button type="button" onClick={() => decide("left")} aria-label={`Skip ${card?.name ?? ""}`} className="press grid h-14 w-14 place-items-center rounded-full border-2 border-ink bg-card text-2xl text-[#b81f33] shadow-[3px_3px_0_0_var(--color-ink)]">
+          <div className="mt-5 flex items-center justify-center gap-4" role="group" aria-label={W.decide}>
+            <button type="button" onClick={() => decide("left")} aria-label={W.skipAria(card?.name ?? "")} className="press grid h-14 w-14 place-items-center rounded-full border-2 border-ink bg-card text-2xl text-[#b81f33] shadow-[3px_3px_0_0_var(--color-ink)]">
               ✕
             </button>
-            <button type="button" onClick={() => card && onOpenState(card.stateId)} aria-label={`Open ${card?.stateName ?? ""} in the atlas`} className="press grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-card text-lg shadow-[3px_3px_0_0_var(--color-ink)]">
+            <button type="button" onClick={() => card && onOpenState(card.stateId)} aria-label={W.openAria(card ? sName(card) : "")} className="press grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-card text-lg shadow-[3px_3px_0_0_var(--color-ink)]">
               ℹ️
             </button>
-            <button type="button" onClick={() => decide("right")} aria-label={`Save ${card?.name ?? ""} to bucket list`} className="press grid h-14 w-14 place-items-center rounded-full border-2 border-ink bg-[#e0569b] text-2xl text-white shadow-[3px_3px_0_0_var(--color-ink)]">
+            <button type="button" onClick={() => decide("right")} aria-label={W.saveAria(card?.name ?? "")} className="press grid h-14 w-14 place-items-center rounded-full border-2 border-ink bg-[#e0569b] text-2xl text-white shadow-[3px_3px_0_0_var(--color-ink)]">
               ♥
             </button>
           </div>
         ) : null}
         <p className="mt-3 text-center text-xs text-ink-soft">
-          Drag the card → to save, ← to skip · or use the buttons · {Math.min(index + 1, deck.length)} / {deck.length}
+          {W.help(Math.min(index + 1, deck.length), deck.length)}
         </p>
       </div>
 
       <div className="space-y-4">
-        <h3 className="font-display text-2xl font-extrabold">Swipe India, build a bucket list</h3>
+        <h3 className="font-display text-2xl font-extrabold">{W.title}</h3>
         <p className="max-w-prose text-ink-soft">
-          Every card is a real place from all 28 states and 8 union territories. Drag right to save it, left to skip. Saved places land in your bucket list below
-          (kept on this device only). Places marked <strong className="text-leaf">rides priced</strong> open straight into Plan and Move.
+          {W.body} <strong className="text-leaf">{W.bodyPriced}</strong> {W.bodyEnd}
         </p>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => { setDeck(shuffle(deck)); setIndex(0); }} className="press rounded-full border-2 border-ink bg-auto px-4 py-2 text-sm font-bold text-on-auto shadow-[3px_3px_0_0_var(--color-ink)]">
-            🔀 Shuffle deck
+            {W.shuffle}
           </button>
           {card?.live ? (
-            <Link href={`/plan?q=${encodeURIComponent(`2 days in ${CITY_INFO[card.live].label}, budget 4000`)}`} className="press rounded-full border-2 border-ink bg-card px-4 py-2 text-sm font-bold shadow-[3px_3px_0_0_var(--color-ink)]">
-              Plan {CITY_INFO[card.live].label} →
+            <Link href={`/plan?q=${encodeURIComponent(t.planQuery(CITY_INFO[card.live].label))}`} className="press rounded-full border-2 border-ink bg-card px-4 py-2 text-sm font-bold shadow-[3px_3px_0_0_var(--color-ink)]">
+              {W.planCity(live(card.live))}
             </Link>
           ) : null}
         </div>
         <p className="rounded-2xl bg-paper p-3 text-xs text-ink-soft">
-          Keyboard: focus the buttons and press Enter. Screen readers hear the current card through a live region.
+          {W.keyboard}
         </p>
       </div>
     </div>

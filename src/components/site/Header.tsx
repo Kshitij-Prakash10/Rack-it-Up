@@ -37,7 +37,7 @@ export function Header({ theme }: { theme: Theme | null }) {
 
   // The landing page (/) has its own top bar.
   if (pathname === "/" || pathname === "/welcome") return null;
-  const here = pageLabel(pathname);
+  const here = pageLabel(pathname, t);
 
   return (
     <>
@@ -48,7 +48,7 @@ export function Header({ theme }: { theme: Theme | null }) {
             ref={menuButton}
             type="button"
             onClick={() => setOpen(true)}
-            aria-label="Open menu"
+            aria-label={t.shell.openMenu}
             aria-expanded={open}
             aria-controls="mobile-nav"
             className="press grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-card lg:hidden"
@@ -87,15 +87,15 @@ export function Header({ theme }: { theme: Theme | null }) {
           id="mobile-nav"
           role="dialog"
           aria-modal="true"
-          aria-label="Menu"
+          aria-label={t.shell.menu}
           inert={!open}
           className={`absolute inset-y-0 left-0 flex w-[86%] max-w-[320px] flex-col bg-paper p-4 shadow-2xl transition-transform duration-300 ease-out ${open ? "translate-x-0" : "-translate-x-full"}`}
         >
           <div className="mb-4 flex items-center justify-between">
             <span className="flex items-center gap-2 font-display text-lg font-extrabold">
-              <LogoMark /> Menu
+              <LogoMark /> {t.shell.menu}
             </span>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="press grid h-9 w-9 place-items-center rounded-xl border border-line text-lg">
+            <button type="button" onClick={() => setOpen(false)} aria-label={t.shell.closeMenu} className="press grid h-9 w-9 place-items-center rounded-xl border border-line text-lg">
               ✕
             </button>
           </div>

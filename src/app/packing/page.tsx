@@ -1,12 +1,13 @@
+import { getMessages } from "@/i18n/server";
 import type { Metadata } from "next";
 import { PackingList } from "@/components/tools/PackingList";
 import { getAtlas } from "@/features/explore";
 import { currentMonthIST } from "@/features/explore/seasons";
 
-export const metadata: Metadata = {
-  title: "Packing list",
-  description: "A smart packing checklist for any Indian state: season, altitude, permits and activities included.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getMessages();
+  return { title: t.titles.packing, description: t.titles.packingDesc };
+}
 
 export default function PackingPage() {
   return <PackingList states={getAtlas().states} defaultMonth={currentMonthIST()} />;
