@@ -10,7 +10,7 @@ import { asksForSightseeing, extractTripIntent } from "./tripIntent";
 const SYSTEM = `You convert a traveller's message (English, Hindi or Hinglish) about a trip in an Indian city into JSON constraints.
 Rules:
 - Only extract what the user said. Never compute prices, distances or durations.
-- originText / destinationText: copy the user's own words for the start and end place (e.g. "airport", "indiranagar hostel"); null if not mentioned. Leave originLandmarkId and destinationLandmarkId null — landmark IDs are resolved in code.
+- originText / destinationText: copy the user's own words for the start and end place (e.g. "airport", "indiranagar hostel"); null if not mentioned. Place names written in another script (Devanagari, Kannada, Tamil, ...) go in English letters ("कोरमंगला" = "Koramangala"), because code matches them by their English names. Leave originLandmarkId and destinationLandmarkId null — landmark IDs are resolved in code.
 - city: the city the trip happens in — the DESTINATION's city when the user travels between cities ("Hyderabad to Varanasi" = "varanasi"). One of bengaluru (Bangalore/BLR), delhi, mumbai, hyderabad, chennai, kolkata, jaipur, agra, varanasi, goa, mysuru (Mysore), pune, kochi (Cochin), udaipur, amritsar, rishikesh, puducherry (Pondicherry), ahmedabad, lucknow, chandigarh, ooty, shimla, manali, darjeeling, jodhpur, jaisalmer, hampi (Hosapete), madurai, thiruvananthapuram (Trivandrum), bhubaneswar (incl. Puri and Konark), guwahati; default "bengaluru".
 - days: trip length 1..7. "kal"/"aaj" say WHEN, not how long; "weekend" = 2; if no length is given use 2 for a sightseeing trip and 1 for a single A-to-B ride.
 - budgetInr: total budget as an integer in rupees ("3k" = 3000); null if none.

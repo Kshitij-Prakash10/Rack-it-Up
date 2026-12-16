@@ -7,11 +7,13 @@ import { errorMessage, isAbort, postJson } from "../api";
 import { formatInr, prettifyId } from "../format";
 import { useLandmarks } from "../landmarks";
 import { PromptBox } from "../PromptBox";
+import { planShareText, whatsappUrl } from "../share";
 import { Badge, Button, Card, ErrorState, OfflineBadge, Skeleton, SkeletonStack, Spinner } from "../ui";
 import { ConstraintChips } from "./ConstraintChips";
 import { ItineraryView } from "./Itinerary";
 import { BudgetSlider, Co2Badge, DiffBanner, TotalsCard } from "./PlanSummary";
 import { budgetSliderRange } from "./budget";
+import { planLink, type SharedTrip } from "./shareLink";
 
 type Phase = "idle" | "parsing" | "planning" | "rebudgeting";
 type Stage = "parse" | "plan" | "rebudget";
@@ -24,7 +26,7 @@ interface ShownPlan {
   sliderValue: number;
 }
 
-export function PlanView({ initialQuery }: { initialQuery: string }) {
+export function PlanView({ initialQuery, shared }: { initialQuery: string; shared?: SharedTrip }) {
   const { nameOf } = useLandmarks();
   const { t } = useI18n();
   const [phase, setPhase] = useState<Phase>(initialQuery ? "parsing" : "idle");
@@ -42,7 +44,7 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
 
   const ctrl = useRef<AbortController | null>(null);
   const seq = useRef(0); // bumps on every new request; late responses with an old id are ignored
-  const lastQuery = useRef(initialQuery);
+  const lastRun = useRef<{ text: string; shared?: SharedTrip }>({ text: initialQuery, shared });
   // Mirrors so callbacks fired later (debounced keyboard commits) never read stale state.
   const originalRef = useRef<ShownPlan | null>(null);
   const currentRef = useRef<ShownPlan | null>(null);
@@ -91,8 +93,9 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
     }
   }
 
-  async function run(text: string) {
-    lastQuery.current = text;
+  /** `from` holds the details of a shared link; a prompt typed here has none. */
+  async function run(text: string, from?: SharedTrip) {
+    lastRun.current = { text, shared: from };
     const req = begin();
     // A new query starts from nothing, so a failed parse can't rebuild the previous trip.
     setPhase("parsing");
@@ -108,14 +111,26 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
     try {
       const res = await postJson<ParseResponse>("/api/parse", { text, city: null }, { signal: req.signal });
       if (isStale(req.id)) return;
-      setConstraints(res.constraints);
+      const c = { ...res.constraints, ...from?.edits };
+      setConstraints(c);
       setParseSource(res.source);
-      await buildPlan(res.constraints, req);
+      await buildPlan(c, req);
+      if (from?.newBudget != null && !isStale(req.id)) openAtBudget(from.newBudget);
     } catch (e) {
       if (isAbort(e) || isStale(req.id)) return;
       setError({ stage: "parse", message: errorMessage(e) });
       setPhase("idle");
     }
+  }
+
+  /** Move the slider to a shared budget, if it is a position this plan's slider has. */
+  function openAtBudget(value: number) {
+    const base = originalRef.current?.budget;
+    if (base == null) return;
+    const { min, max, step } = budgetSliderRange(base);
+    if (value < min || value > max || (value - min) % step !== 0) return;
+    setSlider(value);
+    void applyBudget(value);
   }
 
   async function applyBudget(value: number) {
@@ -172,7 +187,7 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
   useEffect(() => {
     if (!initialQuery) return;
     // Deferred so state updates happen in a callback, not the effect body.
-    const t = setTimeout(() => void run(initialQuery), 0);
+    const t = setTimeout(() => void run(initialQuery, shared), 0);
     return () => {
       clearTimeout(t);
       ctrl.current?.abort();
@@ -193,9 +208,9 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
         <p className="mt-2 max-w-xl text-ink-soft">{t.plan.lede}</p>
       </div>
 
-      <PromptBox initial={initialQuery} busy={phase === "parsing" || phase === "planning"} onSubmit={run} />
+      <PromptBox initial={initialQuery} busy={phase === "parsing" || phase === "planning"} onSubmit={(text) => void run(text)} />
 
-      {error?.stage === "parse" ? <ErrorState title={t.plan.parseError} message={error.message} onRetry={() => run(lastQuery.current)} /> : null}
+      {error?.stage === "parse" ? <ErrorState title={t.plan.parseError} message={error.message} onRetry={() => run(lastRun.current.text, lastRun.current.shared)} /> : null}
 
       {phase === "parsing" ? (
         <div className="flex flex-wrap gap-2" role="status" aria-label={t.plan.understanding}>
@@ -270,6 +285,31 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
           <aside className="order-1 space-y-3 md:sticky md:top-20 md:order-2">
             <TotalsCard itinerary={plan.itinerary} budget={current?.budget ?? null} partySize={planned.partySize} />
             <Co2Badge co2g={plan.itinerary.totals.co2g} co2AllCabG={plan.itinerary.totals.co2AllCabG} />
+            <Button
+              variant="secondary"
+              className="w-full"
+              onClick={() => {
+                const it = plan.itinerary;
+                const text = planShareText(
+                  it,
+                  {
+                    heading: t.plan.heading(it.days, prettifyId(it.city)),
+                    day: t.plan.day,
+                    total: t.plan.shareTotal(formatInr(it.totals.totalInr)),
+                    estimates: t.plan.shareEstimates,
+                  },
+                  planLink(
+                    window.location.origin,
+                    lastRun.current.text,
+                    planned,
+                    current && original && current.sliderValue !== original.sliderValue ? current.sliderValue : null,
+                  ),
+                );
+                window.open(whatsappUrl(text), "_blank", "noopener,noreferrer");
+              }}
+            >
+              {t.plan.share}
+            </Button>
             {original?.budget != null ? (
               <BudgetSlider base={original.budget} value={slider} onInput={setSlider} onCommit={(v) => void applyBudget(v)} busy={phase === "rebudgeting"} />
             ) : null}

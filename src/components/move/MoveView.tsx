@@ -9,10 +9,13 @@ import { errorMessage, isAbort, postJson } from "../api";
 import { useLandmarks } from "../landmarks";
 import { fieldLabel, inputCls, LegPicker, Segmented, Toggle } from "../LegPicker";
 import { LegMap } from "../map/LegMap";
+import { SafetyCard } from "../SafetyCard";
+import { isLateRide } from "../share";
 import { Badge, Button, Card, ErrorState, SkeletonStack, Spinner, buttonClass } from "../ui";
 import { formatCo2, formatInrRange, formatMinutes } from "../format";
 import { MOVE_COPY } from "./copy";
 import type { SourceNames } from "./labels";
+import { DepartureStrip } from "./DepartureStrip";
 import { OptionCard } from "./OptionCard";
 import type { MoveInitial } from "./params";
 import { createRequestGate, matchHrefFor, resolveLeg, sameSnapshot, type MoveSnapshot } from "./resolve";
@@ -40,7 +43,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   // Results carry the exact inputs they were computed for; everything below the form reads only `data.snap`.
-  const [data, setData] = useState<{ res: TransportResponse; snap: MoveSnapshot } | null>(null);
+  const [data, setData] = useState<{ res: TransportResponse; snap: MoveSnapshot; request: TransportRequestInput } | null>(null);
   const [gate] = useState(createRequestGate);
   const autoRan = useRef(false);
 
@@ -57,7 +60,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
     apply();
   }
 
-  async function compare(overrides: Partial<{ preference: Preference }> = {}) {
+  async function compare(overrides: Partial<Pick<MoveSnapshot, "preference" | "at">> = {}) {
     if (!current) {
       // Correction or unavailable state is already on screen; nothing valid to send.
       gate.invalidate();
@@ -89,7 +92,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
     try {
       const res = await postJson<TransportResponse>("/api/transport", body, { signal: ticket.signal });
       if (!ticket.current()) return;
-      setData({ res, snap });
+      setData({ res, snap, request: body });
     } catch (e) {
       if (!ticket.current() || isAbort(e)) return;
       // Don't leave an earlier trip's fares next to this failure.
@@ -247,9 +250,9 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
 
       {stale ? <p className="text-sm text-ink-soft" role="status">{mc.stale(m.compare)}</p> : null}
 
-      {res && snap ? (
+      {shown && res && snap ? (
         <div className={`grid items-start gap-5 md:grid-cols-[1fr_340px] ${loading ? "opacity-60 transition-opacity" : ""}`} aria-busy={loading}>
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             {rec ? (
               <section className="rounded-[22px] bg-night p-4 text-on-night sm:p-5" aria-labelledby="rec-heading">
                 <div className="flex flex-wrap items-center gap-2">
@@ -288,6 +291,15 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
               </section>
             ) : null}
 
+            <DepartureStrip
+              request={shown.request}
+              disabled={loading}
+              onPick={(next) => {
+                edit(() => setAt(next));
+                void compare({ at: next });
+              }}
+            />
+
             <div className="flex flex-wrap gap-1.5">
               <Badge tone="metro">{m.routing[res.routingSource]}</Badge>
               {res.weather.source === "open-meteo" && res.weather.precipProbability !== null ? (
@@ -307,6 +319,17 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
 
           <aside className="space-y-3 md:sticky md:top-20">
             <LegMap from={pt(fromL)} to={pt(toL)} />
+            {rec && isLateRide(snap.at) ? (
+              <SafetyCard
+                rideText={m.rideMessage(
+                  rec.label,
+                  nameOf(snap.from),
+                  nameOf(snap.to),
+                  snap.at,
+                  `${rec.costEstimated ? "~" : ""}${formatInrRange(rec.costMinInr, rec.costMaxInr)}`,
+                )}
+              />
+            ) : null}
             {matchHref ? (
               <Card className="p-4">
                 <h2 className="text-lg font-bold">{m.alone}</h2>

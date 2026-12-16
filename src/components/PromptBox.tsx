@@ -14,6 +14,7 @@ import {
   transliterateTextWords,
   transliterateWord,
 } from "./transliterate";
+import { useVoiceInput } from "./useVoiceInput";
 import { Button, Spinner } from "./ui";
 
 export const HERO_PROMPTS = [
@@ -81,17 +82,23 @@ export function PromptBox({
   const activeLang = getPromptLanguage(langCode);
   const canTransliterate = supportsTransliteration(activeLang.code);
   const trimmed = text.trim();
+  const voice = useVoiceInput(activeLang.code, setText);
+  const { cancel: cancelVoice } = voice;
 
   const handleLangChange = useCallback((e: React.ChangeEvent<HTMLSelectElement>) => {
+    cancelVoice();
     setSavedLang(e.target.value as PromptLanguageCode);
-  }, []);
+  }, [cancelVoice]);
 
   /** Convert the English word just before the caret when the user hits Space. */
   const handleKeyDown = useCallback(
     async (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
-        if (trimmed && !busy) onSubmit(trimmed.slice(0, 500));
+        if (trimmed && !busy) {
+          cancelVoice();
+          onSubmit(trimmed.slice(0, 500));
+        }
         return;
       }
 
@@ -133,7 +140,7 @@ export function PromptBox({
         });
       }
     },
-    [activeLang.code, autoConvert, busy, canTransliterate, onSubmit, text, trimmed],
+    [activeLang.code, autoConvert, busy, canTransliterate, cancelVoice, onSubmit, text, trimmed],
   );
 
   const handleConvertAll = useCallback(async () => {
@@ -155,7 +162,10 @@ export function PromptBox({
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        if (trimmed && !busy) onSubmit(trimmed.slice(0, 500));
+        if (trimmed && !busy) {
+          cancelVoice();
+          onSubmit(trimmed.slice(0, 500));
+        }
       }}
       className="rounded-[22px] border-2 border-ink bg-card p-2 shadow-[5px_5px_0_0_var(--color-metro)]"
     >
@@ -267,11 +277,24 @@ export function PromptBox({
             </button>
           ))}
         </div>
-        <Button type="submit" disabled={!trimmed || busy} className="ml-auto">
-          {busy ? <Spinner /> : null}
-          {buttonText}
-        </Button>
+        <div className="ml-auto flex items-center gap-2">
+          {voice.supported ? (
+            <Button variant="secondary" aria-pressed={voice.listening} disabled={busy} onClick={() => (voice.listening ? voice.stop() : voice.start(text))}>
+              <span aria-hidden>{voice.listening ? "⏹" : "🎤"}</span>
+              {voice.listening ? t.prompt.stop : t.prompt.speak}
+            </Button>
+          ) : null}
+          <Button type="submit" disabled={!trimmed || busy}>
+            {busy ? <Spinner /> : null}
+            {buttonText}
+          </Button>
+        </div>
       </div>
+      {voice.listening || voice.error ? (
+        <p role="status" className="px-3 pb-1 text-xs text-ink-soft">
+          {voice.listening ? t.prompt.listening : voice.error === "blocked" ? t.prompt.micBlocked : t.prompt.voiceFailed}
+        </p>
+      ) : null}
     </form>
   );
 }
