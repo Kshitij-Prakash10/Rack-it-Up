@@ -4,6 +4,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { accountDatabase, accountsEnabled, createAccount, loginAccount, revokeAccountSession, sessionCookie, SESSION_MAX_AGE } from "@/lib/accounts/store";
+import { GUEST_COOKIE } from "@/lib/accounts/guest";
 import { rateLimited } from "@/lib/http/ratelimit";
 
 const credentials = z.object({
@@ -28,7 +29,7 @@ export async function submitAccount(mode: "login" | "signup", _state: string, fo
   } catch {
     return "Accounts are temporarily unavailable. Please try again.";
   }
-  redirect("/account");
+  redirect("/dashboard");
 }
 
 export async function signOut() {
@@ -38,4 +39,11 @@ export async function signOut() {
   if (token && accountsEnabled()) await accountDatabase().then((db) => revokeAccountSession(db, token)).catch(() => undefined);
   jar.set(sessionCookie.name, "", { ...sessionCookie.options, maxAge: 0 });
   redirect("/");
+}
+
+/** "Explore as a guest" on the welcome screen: remember the choice for a year, then show the home page. */
+export async function continueAsGuest(next: string) {
+  const jar = await cookies();
+  jar.set(GUEST_COOKIE, "1", { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 365 * 24 * 60 * 60 });
+  redirect(next === "/explore" ? "/explore" : "/");
 }

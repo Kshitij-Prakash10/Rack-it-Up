@@ -8,6 +8,29 @@ import { useCallback, useSyncExternalStore } from "react";
  */
 const listeners = new Map<string, Set<() => void>>();
 const memo = new Map<string, { raw: string | null; value: unknown }>();
+/** Observers of user writes (CloudSync pushes these to the signed-in account). */
+const writeObservers = new Set<(key: string, value: unknown) => void>();
+
+export function onStoredWrite(cb: (key: string, value: unknown) => void): () => void {
+  writeObservers.add(cb);
+  return () => void writeObservers.delete(cb);
+}
+
+/** Write a value and notify components, without telling write observers (used when applying server data). */
+export function writeStored(key: string, value: unknown, notifyObservers = false) {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    memo.set(key, { raw: JSON.stringify(value), value });
+  }
+  listeners.get(key)?.forEach((l) => l());
+  if (notifyObservers) writeObservers.forEach((o) => o(key, value));
+}
+
+/** Read the current stored value outside React. */
+export function readStored<T>(key: string, fallback: T, guard: (v: unknown) => v is T): T {
+  return read(key, fallback, guard);
+}
 
 function read<T>(key: string, fallback: T, guard: (v: unknown) => v is T): T {
   let raw: string | null = null;
@@ -55,13 +78,8 @@ export function useStored<T>(key: string, fallback: T, guard: (v: unknown) => v 
     (next: T | ((prev: T) => T)) => {
       const prev = read(key, fallback, guard);
       const v = typeof next === "function" ? (next as (p: T) => T)(prev) : next;
-      try {
-        window.localStorage.setItem(key, JSON.stringify(v));
-      } catch {
-        // storage full or blocked: keep working in memory for this page
-        memo.set(key, { raw: JSON.stringify(v), value: v });
-      }
-      listeners.get(key)?.forEach((l) => l());
+      // Storage full or blocked: writeStored keeps working in memory for this page.
+      writeStored(key, v, true);
     },
     [key, fallback, guard],
   );
@@ -71,6 +89,7 @@ export function useStored<T>(key: string, fallback: T, guard: (v: unknown) => v 
 export const isStringArray = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === "string");
 export const isString = (v: unknown): v is string => typeof v === "string";
 export const isNumber = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+export const isBoolean = (v: unknown): v is boolean => typeof v === "boolean";
 
 const EMPTY: string[] = [];
 

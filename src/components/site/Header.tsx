@@ -2,57 +2,71 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import type { Theme } from "@/i18n/config";
 import { useI18n } from "@/i18n/client";
 import { LogoMark } from "./Logo";
+import { pageLabel } from "./nav";
 import { LanguagePicker, ThemeToggle } from "./Preferences";
-
-const STOPS = ["explore", "plan", "move", "match", "account"] as const;
-const DOT: Record<(typeof STOPS)[number], string> = {
-  explore: "bg-[#e0569b]",
-  plan: "bg-auto",
-  move: "bg-metro",
-  match: "bg-leaf",
-  account: "bg-ink-soft",
-};
+import { SidebarNav } from "./Sidebar";
 
 export function Header({ theme }: { theme: Theme | null }) {
   const pathname = usePathname();
   const { t } = useI18n();
-  return (
-    <header className="sticky top-0 z-[1000] border-b border-line bg-paper/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5 sm:flex-nowrap">
-        <Link href="/" className="group flex items-center gap-2" aria-label={t.nav.home}>
-          <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-            <LogoMark />
-          </span>
-          <span className="font-display text-[17px] font-extrabold leading-none tracking-tight sm:hidden lg:inline">
-            SmartJourney<span className="text-metro"> AI</span>
-          </span>
-        </Link>
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
 
-        <nav aria-label={t.nav.main} className="relative order-last -mx-1 flex w-full justify-center overflow-x-auto no-scrollbar sm:order-none sm:mx-0 sm:w-auto">
-          <ol className="relative flex items-center gap-1 rounded-full border border-line bg-card/70 p-1 shadow-sm">
-            {STOPS.map((s) => {
-              const href = `/${s}`;
-              const active = pathname === href || (s === "account" && (pathname === "/login" || pathname === "/signup"));
-              return (
-                <li key={s}>
-                  <Link
-                    href={href}
-                    aria-current={active ? "page" : undefined}
-                    className={`press relative flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-bold transition-all duration-300 sm:text-sm ${
-                      active ? "bg-ink text-paper shadow-[0_6px_16px_-6px_rgba(30,21,55,0.6)]" : "text-ink-soft hover:bg-metro-soft hover:text-metro"
-                    }`}
-                  >
-                    <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${DOT[s]} ${active ? "sj-live-dot" : ""}`} />
-                    {t.nav[s]}
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
+  useEffect(() => {
+    if (!open) return;
+    panel.current?.querySelector<HTMLElement>("a,button")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+    };
+  }, [open]);
+
+  const here = pageLabel(pathname);
+
+  return (
+    <>
+    <header className="sticky top-0 z-[1000] border-b border-line bg-paper/80 backdrop-blur-md">
+      <div className="flex h-[60px] items-center justify-between gap-3 px-4">
+        <div className="flex min-w-0 items-center gap-2">
+          <button
+            ref={menuButton}
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            className="press grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-card lg:hidden"
+          >
+            <span aria-hidden className="flex flex-col gap-[3px]">
+              <span className="block h-0.5 w-4 rounded bg-ink" />
+              <span className="block h-0.5 w-3 rounded bg-ink" />
+              <span className="block h-0.5 w-4 rounded bg-ink" />
+            </span>
+          </button>
+          <Link href="/" className="group flex items-center gap-2" aria-label={t.nav.home}>
+            <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+              <LogoMark />
+            </span>
+            <span className="hidden font-display text-[17px] font-extrabold leading-none tracking-tight min-[400px]:inline">
+              SmartJourney<span className="text-metro"> AI</span>
+            </span>
+          </Link>
+          {here ? <span className="hidden truncate rounded-full bg-metro-soft px-2.5 py-1 text-xs font-bold text-metro md:inline">{here}</span> : null}
+        </div>
 
         <div className="flex items-center gap-1.5">
           <LanguagePicker />
@@ -62,5 +76,32 @@ export function Header({ theme }: { theme: Theme | null }) {
       {/* Reading progress: CSS scroll timeline, hidden where unsupported or with reduced motion. */}
       <div aria-hidden className="scroll-progress absolute inset-x-0 bottom-[-1px] h-[3px] bg-gradient-to-r from-metro via-[#e0569b] to-auto" />
     </header>
+
+      {/* Mobile drawer (outside the header: its backdrop-filter would trap a fixed child) */}
+      <div className={`fixed inset-0 z-[1100] lg:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
+        <div className={`absolute inset-0 bg-[#0f0b1a]/55 backdrop-blur-sm transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`} onClick={() => setOpen(false)} />
+        <div
+          ref={panel}
+          id="mobile-nav"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          inert={!open}
+          className={`absolute inset-y-0 left-0 flex w-[86%] max-w-[320px] flex-col bg-paper p-4 shadow-2xl transition-transform duration-300 ease-out ${open ? "translate-x-0" : "-translate-x-full"}`}
+        >
+          <div className="mb-4 flex items-center justify-between">
+            <span className="flex items-center gap-2 font-display text-lg font-extrabold">
+              <LogoMark /> Menu
+            </span>
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="press grid h-9 w-9 place-items-center rounded-xl border border-line text-lg">
+              ✕
+            </button>
+          </div>
+          <div className="min-h-0 flex-1">
+            <SidebarNav drawer onNavigate={() => setOpen(false)} />
+          </div>
+        </div>
+      </div>
+    </>
   );
 }

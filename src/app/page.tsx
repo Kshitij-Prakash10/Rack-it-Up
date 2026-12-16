@@ -1,4 +1,6 @@
+import { cookies } from "next/headers";
 import Link from "next/link";
+import { Welcome } from "@/components/account/Welcome";
 import { CITY_EMOJI } from "@/components/CityChips";
 import { regionColor, regionInk } from "@/components/explore/regionStyle";
 import { LandingPrompt } from "@/components/LandingPrompt";
@@ -6,6 +8,9 @@ import { CountUp } from "@/components/motion/CountUp";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { atlasStats, getAtlas } from "@/features/explore";
 import { getMessages } from "@/i18n/server";
+import { googleEnabled } from "@/lib/accounts/google";
+import { GUEST_COOKIE } from "@/lib/accounts/guest";
+import { accountsEnabled, sessionCookie } from "@/lib/accounts/store";
 import type { City } from "@/lib/schemas";
 import { CITY_INFO } from "@/lib/seed/cities";
 
@@ -150,6 +155,12 @@ export default async function Home() {
   const h = t.home;
   const { states } = getAtlas();
   const stats = atlasStats(states);
+
+  // First visit: sign in / register / Google / guest before the home page. Deep links (/plan?q=…) are never gated.
+  const jar = await cookies();
+  if (!jar.get(sessionCookie.name) && !jar.get(GUEST_COOKIE)) {
+    return <Welcome accounts={accountsEnabled()} google={googleEnabled()} stats={{ states: stats.states + stats.uts, cities: stats.cities, live: stats.liveCities }} />;
+  }
   const byCell = new Map(states.map((s) => [`${s.grid.row}:${s.grid.col}`, s]));
 
   return (
