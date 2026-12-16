@@ -34,10 +34,14 @@ export function busFare(t: Tariffs, km: number): number {
   return Math.round(Math.min(b.capInr, b.baseFareInr + Math.max(0, km - b.baseKm) * b.perKmInr));
 }
 
-/** Airport bus (Vayu Vajra) estimate, rounded to ₹10. */
+/**
+ * Airport bus (Vayu Vajra) estimate, rounded to ₹10 and then kept inside the
+ * tariff's [minInr, maxInr] (rounding alone turned Mumbai's ₹151 floor into ₹150).
+ */
 export function airportBusFare(t: Tariffs, km: number): number {
   const a = t.airportBus;
-  return Math.round(Math.min(a.maxInr, Math.max(a.minInr, km * a.perKmInr)) / 10) * 10;
+  const rounded = Math.round((Math.max(0, km) * a.perKmInr) / 10) * 10;
+  return Math.round(Math.min(a.maxInr, Math.max(a.minInr, rounded)));
 }
 
 export function cabSurge(t: Tariffs, departAt: string, multiplier: number): number {
