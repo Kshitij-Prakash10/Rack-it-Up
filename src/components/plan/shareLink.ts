@@ -1,4 +1,5 @@
 import { Preference, SafetyPref, type Constraints } from "@/lib/schemas";
+import { normalizeQuery } from "./handoff/store";
 
 /** The details a user can change on the Plan page. A shared link carries them, so edits survive the trip. */
 export type SharedEdits = Partial<Pick<Constraints, "days" | "budgetInr" | "partySize" | "preference" | "safety">>;
@@ -12,7 +13,11 @@ export interface SharedTrip {
 /** WhatsApp encodes the link a second time, so a long prompt in an Indian script could outgrow the URL limit. */
 const MAX_LINK_CHARS = 2000;
 
-/** Link that rebuilds this trip: the prompt, the edited details and the slider budget. */
+/**
+ * Link that rebuilds this trip: the prompt, the edited details and the slider budget.
+ * They go after the `#`, which browsers never send, so the request stays out of server
+ * and CDN logs (see handoff/store.ts). /plan clears them from the address bar.
+ */
 export function planLink(
   origin: string,
   query: string,
@@ -20,7 +25,7 @@ export function planLink(
   newBudget: number | null,
 ): string {
   const params: Array<[string, string]> = [
-    ["q", query.trim().slice(0, 500)],
+    ["q", normalizeQuery(query)],
     ["days", String(c.days)],
     ["budget", c.budgetInr === null ? "none" : String(c.budgetInr)],
     ["party", String(c.partySize)],
@@ -28,7 +33,7 @@ export function planLink(
     ["safety", c.safety],
   ];
   if (newBudget !== null) params.push(["newBudget", String(newBudget)]);
-  const link = `${origin}/plan?${params.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&")}`;
+  const link = `${origin}/plan#${params.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&")}`;
   return link.length <= MAX_LINK_CHARS ? link : origin;
 }
 
@@ -38,7 +43,15 @@ const intIn = (v: string | undefined, min: number, max: number): number | null =
   return n >= min && n <= max ? n : null;
 };
 
-/** Read the shared details from the URL. Missing or bad values are ignored, leaving what the prompt says. */
+/** Read a shared link's `#` part (without the `#`); null when it isn't a shared trip. */
+export function readSharedHash(hash: unknown): { query: string; trip: SharedTrip } | null {
+  if (typeof hash !== "string") return null;
+  const p = Object.fromEntries(new URLSearchParams(hash));
+  const query = normalizeQuery(p.q ?? "");
+  return query ? { query, trip: parseSharedTrip(p) } : null;
+}
+
+/** Read the shared details. Missing or bad values are ignored, leaving what the prompt says. */
 export function parseSharedTrip(
   p: Partial<Record<"days" | "budget" | "party" | "pref" | "safety" | "newBudget", string | undefined>>,
 ): SharedTrip {

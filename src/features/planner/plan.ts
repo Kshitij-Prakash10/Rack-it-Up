@@ -18,7 +18,8 @@ import { isCabOnly, mainMode, optionCost } from "./options";
 import { slotForTime } from "./fallback";
 import { resolvePlaceText, tripCity } from "./parse";
 import { rebudget } from "./rebudget";
-import { activityCapPerPerson, assembleDays, chooseStayLandmark, directRouteItems, mustVisitPlace, previousEvening, SLOT_TIMES, slotFor, templateItems, TRANSIT_KINDS, type ActivityDraft, type PlannerSeed } from "./template";
+import { activityCapPerPerson, assembleDays, chooseStayLandmark, dayOneBound, directRouteItems, mustVisitPlace, templateItems, type ActivityDraft, type PlannerPlace, type PlannerSeed } from "./template";
+import { DAY_MINUTES as DAY, dayOneStart, fitsSlot, minutesOfDay, openSlots, permittedSlots, placeMustVisit, placeVisit, previousEvening, putInSlot, SLOT_TIMES, slotList, TRANSIT_KINDS } from "./daySchedule";
 import { addMinutes, computeTotals, isWithinBudget } from "./totals";
 
 export function seedFor(city: City): PlannerSeed {
@@ -34,7 +35,8 @@ Rules:
 - 3 or 4 items per day using timeSlot morning_peak, midday, evening_peak, night (in that order). Prefer food items at midday and night.
 - Match the traveller's interests; when the budget is small prefer free or cheap places. Don't repeat a place.
 - Keep a day's places geographically close (same area names). Prefer candidates with a small kmFromStay; the list is sorted nearest first.
-- If a MUST-VISIT place is given, include it on day 1.
+- If a MUST-VISIT place is given, include it on the day and in the time slot named for it.
+- If day 1 starts at a given time, use only the time slots named as still open on day 1.
 - estCostInr: copy the candidate's costInr (do not add anything up). note: one short tip without numbers, prices, or safety and verification claims, or null.
 - title: the candidate's name.`;
 
@@ -66,24 +68,20 @@ function candidatesFor(seed: PlannerSeed, stayId: string): Candidate[] {
     .sort((a, b) => a.kmFromStay - b.kmFromStay || a.placeLandmarkId.localeCompare(b.placeLandmarkId));
 }
 
-/** Put the must-visit place on day 1 if the draft left it out, in the slot that suits it. */
+/**
+ * Keep the must-visit place in a draft at a time it can happen: its own slot if
+ * still open, else the first permitted slot on day 1 or a later day. Dropped
+ * when nothing fits; buildPlan explains the omission.
+ */
 export function ensureMustVisit(byDay: ActivityDraft[][], c: Constraints, seed: PlannerSeed): ActivityDraft[][] {
   const must = mustVisitPlace(c, seed);
-  if (!must || byDay.length === 0 || byDay.some((d) => d.some((i) => i.placeLandmarkId === must.landmarkId))) return byDay;
-  const slot = slotFor(must);
-  const order = ["early_morning", "morning_peak", "midday", "evening_peak", "night"];
-  const day1 = byDay[0].filter((i) => i.timeSlot !== slot);
-  day1.push({
-    timeSlot: slot,
-    title: must.name,
-    placeLandmarkId: must.landmarkId,
-    kind: must.kind,
-    estCostInr: must.costInr,
-    costEstimated: must.costEstimated,
-    note: null,
-  });
-  day1.sort((a, b) => order.indexOf(a.timeSlot) - order.indexOf(b.timeSlot));
-  return [day1, ...byDay.slice(1)];
+  if (!must || byDay.length === 0) return byDay;
+  return placeMustVisit(byDay, must, dayOneBound(c, seed));
+}
+
+/** Day 1 needs activities only when one of its activity slots is still open after the start bound. */
+function dayNeedsActivities(day: number, bound: number | null): boolean {
+  return day > 1 || openSlots(bound).length > 0;
 }
 
 /** Places offered to the model per plan (doubled for trips of 3+ days so days don't repeat). */
@@ -121,7 +119,8 @@ export function finalizeDraft(draft: LlmItineraryDraft, c: Constraints, seed: Pl
       },
     });
   }
-  if (byDay.some((d) => d.length === 0)) return null;
+  const bound = dayOneBound(c, seed);
+  if (byDay.some((d, i) => d.length === 0 && dayNeedsActivities(i + 1, bound))) return null;
   const slotRank = (s: string) => ["early_morning", "morning_peak", "midday", "evening_peak", "night"].indexOf(s);
   return byDay.map((d) =>
     d
@@ -135,6 +134,9 @@ async function llmItems(c: Constraints, seed: PlannerSeed): Promise<{ items: Iti
   const stay = chooseStayLandmark(c, seed);
   const must = mustVisitPlace(c, seed);
   const cap = activityCapPerPerson(c, seed);
+  const bound = dayOneBound(c, seed);
+  const placed = must ? placeVisit(must, c.days, bound) : null;
+  const open = openSlots(bound);
   // Only the nearest places (plus the must-visit), so the model can't send a day across the city.
   const all = candidatesFor(seed, stay);
   const candidates = all.filter((x, i) => i < NEAREST_CANDIDATES * Math.max(1, Math.min(2, c.days - 1)) || x.placeLandmarkId === must?.landmarkId);
@@ -145,7 +147,8 @@ async function llmItems(c: Constraints, seed: PlannerSeed): Promise<{ items: Iti
     `Budget: ${c.budgetInr === null ? "not given" : `₹${c.budgetInr} total for everything`}. Preference: ${c.preference}. Night safety: ${c.safety}.`,
     `Interests: ${c.interests.length ? c.interests.join(", ") : "general sightseeing"}.`,
     ...(cap === null ? [] : [`Activity budget: the chosen candidates' costInr must add up to at most ₹${Math.round(cap)} for the whole trip (per person). Prefer free and cheap places.`]),
-    ...(must ? [`MUST-VISIT on day 1 (the traveller's destination): ${must.name} (placeLandmarkId ${must.landmarkId}).`] : []),
+    ...(bound === null ? [] : [`Day 1 starts at ${c.departAt}. Day 1 time slots still open: ${open.join(", ") || "none (no day 1 items)"}.`]),
+    ...(must && placed ? [`MUST-VISIT on day ${placed.day}, timeSlot ${placed.slot} (the traveller's destination): ${must.name} (placeLandmarkId ${must.landmarkId}).`] : []),
     `Candidates (JSON): ${JSON.stringify(candidates)}`,
     `Return {"items":[...]} with day 1..${c.days}.`,
   ].join("\n");
@@ -158,7 +161,7 @@ async function llmItems(c: Constraints, seed: PlannerSeed): Promise<{ items: Iti
       const bad = d.items.filter((i) => i.placeLandmarkId !== null && !ids.has(i.placeLandmarkId)).map((i) => i.placeLandmarkId);
       if (bad.length) return `unknown placeLandmarkId(s): ${bad.slice(0, 5).join(", ")} — use only IDs from the candidate list`;
       const daysSeen = new Set(d.items.map((i) => i.day));
-      for (let day = 1; day <= c.days; day++) if (!daysSeen.has(day)) return `day ${day} has no items`;
+      for (let day = 1; day <= c.days; day++) if (!daysSeen.has(day) && dayNeedsActivities(day, bound)) return `day ${day} has no items`;
       return null;
     },
   });
@@ -173,13 +176,6 @@ async function llmItems(c: Constraints, seed: PlannerSeed): Promise<{ items: Iti
 }
 
 // ---------------------------------------------------------------- legs + totals
-
-const DAY = 24 * 60;
-
-function minutesOfDay(clock: string): number {
-  const [hours, minutes] = clock.split(":").map(Number);
-  return hours * 60 + minutes;
-}
 
 async function estimateLeg(c: Constraints, from: string, to: string, departAt: string, day: number, id: string) {
   const result = await compareLeg(
@@ -217,38 +213,81 @@ async function estimateLeg(c: Constraints, from: string, to: string, departAt: s
   return { leg, cabG: result.options.find(isCabOnly)?.co2g ?? chosen.co2g };
 }
 
-/** Schedule in absolute minutes relative to day 1. Convert to clock time only for routing and display. */
-export async function buildLegs(c: Constraints, city: City, draft: ItineraryItem[], direct = false) {
+const isActivity = (item: ItineraryItem) => item.kind === "food" || item.kind === "visit";
+
+/**
+ * Put a must-visit missed on an earlier day into this day's first permitted
+ * slot, replacing the activity planned there, and renumber the day.
+ */
+function carryInto(dayItems: ItineraryItem[], item: ItineraryItem, must: PlannerPlace, day: number, warnings: string[]): ItineraryItem[] {
+  const slot = permittedSlots(must).find((s) => fitsSlot(must, s, null));
+  if (!slot || dayItems.length === 0) {
+    warnings.push(`${item.title} could not be fitted into a later day and is left out.`);
+    return dayItems;
+  }
+  const firstAct = dayItems.findIndex(isActivity);
+  const lastAct = dayItems.findLastIndex(isActivity);
+  const lead = firstAct < 0 ? dayItems.slice(0, 1) : dayItems.slice(0, firstAct);
+  const acts = firstAct < 0 ? [] : dayItems.slice(firstAct, lastAct + 1);
+  let trail = firstAct < 0 ? dayItems.slice(1) : dayItems.slice(lastAct + 1);
+  if (trail.length === 0 && lead[0]?.kind === "stay") {
+    trail = [{ ...lead[0], timeSlot: "night", title: lead[0].title.replace(/^(Check in: |Start from )/, "Back to "), estCostInr: 0, costEstimated: false, note: null }];
+  }
+  const replaced = acts.find((a) => a.timeSlot === slot);
+  const merged = putInSlot(acts, { ...item, timeSlot: slot });
+  warnings.push(`Moved ${item.title} to day ${day}${replaced ? ` in place of ${replaced.title}` : ""}.`);
+  return [...lead, ...merged, ...trail].map((it, order) => ({ ...it, day, order, id: `d${day}-${order}` }));
+}
+
+/**
+ * Schedule in absolute minutes relative to day 1. Convert to clock time only
+ * for routing and display. Day 1's stated start bounds every ordinary
+ * departure; a hub arrival from 17:00 keeps its transfer the evening before.
+ */
+export async function buildLegs(c: Constraints, city: City, draft: ItineraryItem[], direct = false, must: PlannerPlace | null = null) {
   const places = getPlaces(city);
   const items: ItineraryItem[] = [];
   const legs: Leg[] = [];
   const warnings: string[] = [];
   let co2AllCabG = 0;
   let ready = 0;
+  let carried: ItineraryItem | null = null;
 
   schedule: for (let day = 1; day <= c.days; day++) {
     const start = (day - 1) * DAY;
-    const dayItems = draft.filter((item) => item.day === day).sort((a, b) => a.order - b.order);
+    let dayItems = draft.filter((item) => item.day === day).sort((a, b) => a.order - b.order);
+    if (carried && must) dayItems = carryInto(dayItems, carried, must, day, warnings);
+    carried = null;
     const first = dayItems[0];
     if (!first) continue;
     const transfer = first.kind === "transit";
     const origin = first.placeLandmarkId && getLandmark(city, first.placeLandmarkId);
-    const previous = !direct && transfer && origin && TRANSIT_KINDS.has(origin.kind) && previousEvening(c.departAt);
-    ready = Math.max(ready, start);
+    const atHub = Boolean(transfer && origin && TRANSIT_KINDS.has(origin.kind));
+    const previous = !direct && atHub && previousEvening(c.departAt);
+    const bound = day === 1 && !direct ? dayOneStart(c.departAt, atHub) : null;
+    ready = Math.max(ready, start, bound ?? 0);
     let from = first.placeLandmarkId;
     let legCount = 0;
     items.push(first);
 
+    const omit = (item: ItineraryItem, message: string) => {
+      const isMust = must && item.placeLandmarkId === must.landmarkId && item.title === must.name;
+      if (isMust && day < c.days) carried = item;
+      warnings.push(message);
+    };
+
     for (const item of dayItems.slice(1)) {
       const checkIn = transfer && item.order === 1;
-      const activity = item.kind === "food" || item.kind === "visit";
+      const activity = isActivity(item);
       const to = item.placeLandmarkId;
+      // The first ride after a stated start leaves at that time when it already falls in the stop's slot.
+      const leaveAtStart = bound !== null && legCount === 0 && ready === bound && slotForTime(addMinutes("00:00", bound)) === item.timeSlot;
       const depart = checkIn
         ? minutesOfDay(c.departAt ?? SLOT_TIMES[first.timeSlot]) - (previous ? DAY : 0)
-        : Math.max(ready, start + minutesOfDay(SLOT_TIMES[item.timeSlot]));
+        : leaveAtStart ? bound : Math.max(ready, start + minutesOfDay(SLOT_TIMES[item.timeSlot]));
       const departAt = addMinutes("00:00", depart);
       if (depart >= start + DAY || (activity && slotForTime(departAt) !== item.timeSlot)) {
-        warnings.push(`Day ${day} omitted ${item.title} because the planned time slot had passed.`);
+        omit(item, `Day ${day} omitted ${item.title} because the planned time slot had passed.`);
         continue;
       }
 
@@ -260,13 +299,13 @@ export async function buildLegs(c: Constraints, city: City, draft: ItineraryItem
           warnings.push(`Day ${day} travel to ${item.title.replace(/^(Arrive at |Check in: |Start from |Back to )/, "")} could not be estimated. The plan stops here and totals are partial.`);
           break schedule;
         }
-        warnings.push(`Day ${day} could not estimate travel to ${item.title}. The stop and ride are excluded from totals.`);
+        omit(item, `Day ${day} could not estimate travel to ${item.title}. The stop and ride are excluded from totals.`);
         continue;
       }
       const arrival = depart + (ride?.leg.minutes ?? 0);
       const duration = activity ? places.find((p) => p.landmarkId === to && p.name === item.title)?.durationMin : 0;
       if (duration === undefined || (activity && arrival + duration >= start + DAY)) {
-        warnings.push(`Day ${day} omitted ${item.title} because it could not be scheduled before midnight.`);
+        omit(item, `Day ${day} omitted ${item.title} because it could not be scheduled before midnight.`);
         continue;
       }
 
@@ -294,6 +333,24 @@ export async function buildLegs(c: Constraints, city: City, draft: ItineraryItem
     warnings.push("Night rules affect which walks and buses appear in your plan.");
   }
   return { items, legs, co2AllCabG, warnings };
+}
+
+/** Explain what a stated start time did to the draft: a must-visit moved or left out, or a day 1 with no sightseeing. */
+function startWarnings(c: Constraints, seed: PlannerSeed, draft: ItineraryItem[], must: PlannerPlace | null): string[] {
+  const bound = dayOneBound(c, seed);
+  const out: string[] = [];
+  if (must) {
+    const planned = draft.find((item) => item.placeLandmarkId === must.landmarkId && item.title === must.name);
+    if (!planned) {
+      out.push(`${must.name} is left out: its usual ${slotList(must)} visit doesn't fit ${bound === null ? "this trip" : `after your ${c.departAt} start`}.`);
+    } else if (planned.day > 1 && bound !== null) {
+      out.push(`${must.name} is planned for day ${planned.day} because day 1 starts at ${c.departAt}.`);
+    }
+  }
+  if (bound !== null && !draft.some((item) => item.day === 1 && isActivity(item))) {
+    out.push(`Day 1 starts at ${c.departAt}, so no sightseeing is planned that day.`);
+  }
+  return out;
 }
 
 export class PlannerLocationError extends Error {}
@@ -347,8 +404,10 @@ export async function buildPlan(input: Constraints): Promise<PlanResponse> {
   const route = direct && from && to ? directRouteItems(from, to, c.departAt ? slotForTime(c.departAt) : c.timeSlot ?? "morning_peak") : null;
   const llm = route ? null : await llmItems(c, seed);
   const draft = route ?? llm?.items ?? templateItems(c, seed);
+  const must = route ? null : mustVisitPlace(c, seed);
+  if (!route) warnings.push(...startWarnings(c, seed, draft, must));
 
-  const { items, legs, co2AllCabG, warnings: legWarnings } = await buildLegs(c, city, draft, route !== null);
+  const { items, legs, co2AllCabG, warnings: legWarnings } = await buildLegs(c, city, draft, route !== null, must);
   warnings.push(...legWarnings);
   const totals = computeTotals(items, legs, c.partySize, co2AllCabG);
   const withinBudget = isWithinBudget(totals.totalInr, c.budgetInr);

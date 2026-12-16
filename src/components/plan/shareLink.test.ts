@@ -1,23 +1,29 @@
 import { describe, expect, it } from "vitest";
-import { parseSharedTrip, planLink } from "./shareLink";
+import { parseSharedTrip, planLink, readSharedHash } from "./shareLink";
 
 const trip = { days: 2, budgetInr: 3000, partySize: 1, preference: "balanced", safety: "high" } as const;
 
 /** What the Plan page reads back from a link. */
-const open = (link: string) => {
-  const p = Object.fromEntries(new URL(link).searchParams);
-  return { q: p.q, ...parseSharedTrip(p) };
-};
+const open = (link: string) => readSharedHash(new URL(link).hash.slice(1));
 
 describe("shared plan links", () => {
   it("round-trips the prompt, edited details and slider budget", () => {
     const q = "Airport se Indiranagar & back, ₹3,000 100%";
-    expect(open(planLink("https://example.test", q, trip, 4500))).toEqual({ q, edits: trip, newBudget: 4500 });
+    expect(open(planLink("https://example.test", q, trip, 4500))).toEqual({ query: q, trip: { edits: trip, newBudget: 4500 } });
+  });
+
+  it("keeps the request out of everything the browser sends to the server", () => {
+    const url = new URL(planLink("https://example.test", "Goa trip", trip, null));
+    expect(url.pathname + url.search).toBe("/plan");
+  });
+
+  it("ignores a # that isn't a shared trip", () => {
+    for (const hash of ["", "top", "days=3", "q=%20", undefined]) expect(readSharedHash(hash)).toBeNull();
   });
 
   it("keeps 'no budget' and leaves out an unmoved slider", () => {
     expect(open(planLink("https://example.test", "Goa", { ...trip, budgetInr: null }, null))).toEqual({
-      q: "Goa", edits: { ...trip, budgetInr: null }, newBudget: null,
+      query: "Goa", trip: { edits: { ...trip, budgetInr: null }, newBudget: null },
     });
   });
 

@@ -1,6 +1,7 @@
 import type { City, Mode, Preference, SafetyPref, Segment, TransportOption } from "@/lib/schemas";
 import { haversineKm } from "@/lib/geo/haversine";
 import { getTariffs, hasTariffs, type Landmark, type Tariffs } from "@/lib/seed/load";
+import { autoAvailable, metroAvailable } from "./availability";
 import { segmentCo2g } from "./co2";
 import { airportBusFare, autoFare, busFare, cabFare, metroFare } from "./fares";
 import { inWindow, isNight, maxTrafficMultiplier, roadMinutes, trafficMultiplier, walkMinutes } from "./time";
@@ -128,12 +129,31 @@ function autoSeg(t: Tariffs, ctx: LegContext, km: number, carFreeFlowMin: number
   };
 }
 
-/** Access/egress between a landmark and its metro station or bus stop: walk if short, else auto. */
+function cabSeg(t: Tariffs, ctx: LegContext, km: number, carFreeFlowMin: number, mult: number): SegDraft {
+  const rideMin = carFreeFlowMin * mult;
+  const band = cabFare(t, km, ctx.departAt, rideMin, mult);
+  const vehicles = vehiclesFor(t, "cab", ctx.partySize);
+  return {
+    mode: "cab",
+    km,
+    minutes: t.cab.pickupWaitMin + rideMin,
+    minutesFreeFlow: t.cab.pickupWaitMin + carFreeFlowMin,
+    costMin: band.minInr * vehicles,
+    costMax: band.maxInr * vehicles,
+    costEstimated: true,
+    road: true,
+  };
+}
+
+/**
+ * Access/egress between a landmark and its metro station or bus stop: walk if
+ * short, else auto — or a cab where the city has no autos.
+ */
 function accessSeg(t: Tariffs, ctx: LegContext, km: number, walkMaxKm: number, mult: number): SegDraft | null {
   if (km <= 0.05) return null;
   if (km <= walkMaxKm) return walkSeg(t, km);
   const freeFlow = (km / Math.min(t.speeds.carFreeFlow.baseKmh, t.speeds.autoMaxKmh)) * 60;
-  return autoSeg(t, ctx, km, freeFlow, mult);
+  return autoAvailable(ctx.city) ? autoSeg(t, ctx, km, freeFlow, mult) : cabSeg(t, ctx, km, freeFlow, mult);
 }
 
 function isAirport(e: Endpoint) {
@@ -167,7 +187,7 @@ function buildDrafts(ctx: LegContext): Draft[] {
   // Metro (+ walk/auto access & egress)
   const fl = ctx.from.landmark;
   const tl = ctx.to.landmark;
-  if (fl?.metroStation && tl?.metroStation && fl.metroAccessKm !== null && tl.metroAccessKm !== null && fl.metroStation !== tl.metroStation) {
+  if (metroAvailable(t) && fl?.metroStation && tl?.metroStation && fl.metroAccessKm !== null && tl.metroAccessKm !== null && fl.metroStation !== tl.metroStation) {
     const m = t.metro;
     const inVehicleKm = haversineKm(ctx.from, ctx.to) * m.routeFactor;
     if (inVehicleKm >= m.minUsefulKm) {
@@ -223,7 +243,7 @@ function buildDrafts(ctx: LegContext): Draft[] {
       id: "airport_bus",
       label: makeLabel("Airport bus", segs, "bus"),
       segs,
-      sources: [...a.sourceIds, ...(last?.mode === "auto" ? t.auto.sourceIds : [])],
+      sources: [...a.sourceIds, ...(last?.mode === "auto" ? t.auto.sourceIds : last?.mode === "cab" ? t.cab.sourceIds : [])],
       nightBus: night ? a.nightPenalty : 0,
       excludedReason: null,
     });
@@ -255,8 +275,8 @@ function buildDrafts(ctx: LegContext): Draft[] {
     });
   }
 
-  // Auto (meter) is offered for city legs. Airport bus last-mile auto is priced separately.
-  if (!airportLeg && roadKm <= AUTO_MAX_KM) {
+  // Auto (meter) is offered for city legs where autos run. Airport bus last-mile auto is priced separately.
+  if (!airportLeg && roadKm <= AUTO_MAX_KM && autoAvailable(ctx.city)) {
     drafts.push({
       id: "auto",
       label: t.auto.estimated || !hasTariffs(ctx.city) ? "Auto (meter, est.)" : "Auto (meter)",

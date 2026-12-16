@@ -1,7 +1,7 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { CircleMarker, MapContainer, Polyline, TileLayer, Tooltip, useMap } from "react-leaflet";
 import type { LatLngBoundsExpression } from "leaflet";
 
@@ -19,13 +19,51 @@ function FitBounds({ a, b, c, d }: { a: number; b: number; c: number; d: number 
         [a, b],
         [c, d],
       ],
-      { padding: [36, 36] },
+      // Extra top room so the "straight line" badge does not cover a marker label.
+      { paddingTopLeft: [36, 64], paddingBottomRight: [36, 36] },
     );
   }, [map, a, b, c, d]);
   return null;
 }
 
-export default function LegMapInner({ from, to }: { from: MapPoint; to: MapPoint }) {
+/** No tile at all after this long counts as a failure (offline, blocked tile host). */
+export const TILE_TIMEOUT_MS = 6000;
+/** This many tile errors with zero successes counts as a failure before the timeout. */
+export const TILE_ERROR_LIMIT = 4;
+
+/** Calls onFail once when tiles clearly aren't arriving: many errors and no successes, or nothing in time. */
+function useTileWatch(onFail: (() => void) | undefined) {
+  const s = useRef({ loads: 0, errors: 0, done: false });
+  const fail = () => {
+    if (s.current.done || s.current.loads > 0) return;
+    s.current.done = true;
+    onFail?.();
+  };
+  const failRef = useRef(fail);
+  useEffect(() => {
+    failRef.current = fail;
+  });
+  useEffect(() => {
+    const id = setTimeout(() => failRef.current(), TILE_TIMEOUT_MS);
+    return () => clearTimeout(id);
+  }, []);
+  return {
+    tileload: () => {
+      s.current.loads += 1;
+    },
+    tileerror: () => {
+      s.current.errors += 1;
+      if (s.current.errors >= TILE_ERROR_LIMIT) fail();
+    },
+    // Fired once every visible tile has settled, errors included.
+    load: () => {
+      if (s.current.errors > 0) fail();
+    },
+  };
+}
+
+export default function LegMapInner({ from, to, onTilesFailed }: { from: MapPoint; to: MapPoint; onTilesFailed?: () => void }) {
+  const tileEvents = useTileWatch(onTilesFailed);
   const bounds: LatLngBoundsExpression = [
     [from.lat, from.lon],
     [to.lat, to.lon],
@@ -36,6 +74,7 @@ export default function LegMapInner({ from, to }: { from: MapPoint; to: MapPoint
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         maxZoom={19}
+        eventHandlers={tileEvents}
       />
       <FitBounds a={from.lat} b={from.lon} c={to.lat} d={to.lon} />
       <Polyline positions={bounds} pathOptions={{ color: "#6b2fa0", weight: 4, dashArray: "6 8", opacity: 0.9 }} />

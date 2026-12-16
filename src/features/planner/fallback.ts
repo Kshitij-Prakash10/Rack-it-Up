@@ -1,5 +1,6 @@
 import type { City, Constraints, Language, Preference, SafetyPref, TimeSlot } from "@/lib/schemas";
 import { cityIn } from "@/lib/seed/cities";
+import { extractTripIntent } from "./tripIntent";
 
 /**
  * Rule-based parser used when no LLM is available (or it fails).
@@ -213,9 +214,12 @@ export function parseWomenOnly(t: string): boolean {
   return new RegExp(String.raw`\b(?:(?:only|sirf|with)\s+${group}|${group}(?:[- ]only|\s+ke saath))\b`).test(t);
 }
 
-/** The destination's city wins ("Hyderabad to Varanasi" → varanasi), then any city named, then the app's hint. */
+/**
+ * The destination's city wins ("Hyderabad to Varanasi" → varanasi), then the city a
+ * directional phrase names ("sightseeing in Pune"), then any city named, then the app's hint.
+ */
 export function parseCity(t: string, hint: City | null, destinationText: string | null = null): City {
-  return cityIn(destinationText) ?? cityIn(t) ?? hint ?? "bengaluru";
+  return cityIn(destinationText) ?? cityIn(extractTripIntent(t).destinationText) ?? cityIn(t) ?? hint ?? "bengaluru";
 }
 
 function cleanPlace(words: string[]): string | null {

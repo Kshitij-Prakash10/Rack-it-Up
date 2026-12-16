@@ -1,10 +1,11 @@
 import { haversineKm } from "@/lib/geo/haversine";
 import { offlineRoute } from "@/lib/geo/route";
-import { getLandmark, getTariffs } from "@/lib/seed/load";
+import { getLandmark, getPlaces, getTariffs } from "@/lib/seed/load";
 import { scoreLeg } from "@/features/transport/scorer";
-import type { TransportOption } from "@/lib/schemas";
+import type { City, TransportOption } from "@/lib/schemas";
 import type { AlternativesFn, LegAlternative } from "./rebudget";
 import { mainMode, optionCost } from "./options";
+import type { DwellFn } from "./swapFeasibility";
 
 /**
  * Synchronous, offline option menu for a leg — the same routing inputs
@@ -46,3 +47,16 @@ export const defaultAlternatives: AlternativesFn = (leg, { city, partySize }) =>
   });
   return options.map(toAlternative);
 };
+
+/**
+ * Seeded time at each stop, as buildLegs schedules it: an activity waits its
+ * place's durationMin (matched by landmark and title); stay and transit stops
+ * take no time; an activity missing from the seed is unidentifiable (null).
+ */
+export function seededDwell(city: City): DwellFn {
+  const places = getPlaces(city);
+  return (item) => {
+    if (item.kind === "stay" || item.kind === "transit") return 0;
+    return places.find((p) => p.landmarkId === item.placeLandmarkId && p.name === item.title)?.durationMin ?? null;
+  };
+}

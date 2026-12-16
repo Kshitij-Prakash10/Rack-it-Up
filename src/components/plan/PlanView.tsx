@@ -26,7 +26,7 @@ interface ShownPlan {
   sliderValue: number;
 }
 
-export function PlanView({ initialQuery, shared }: { initialQuery: string; shared: SharedTrip }) {
+export function PlanView({ initialQuery, shared }: { initialQuery: string; shared?: SharedTrip }) {
   const { nameOf } = useLandmarks();
   const { t } = useI18n();
   const [phase, setPhase] = useState<Phase>(initialQuery ? "parsing" : "idle");
