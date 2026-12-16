@@ -12,7 +12,9 @@ const AUTH_ENDPOINT = "https://accounts.google.com/o/oauth2/v2/auth";
 const TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token";
 const ISSUERS = ["https://accounts.google.com", "accounts.google.com"];
 export const OAUTH_COOKIE = "sj_oauth";
-export const OAUTH_MAX_AGE = 10 * 60;
+export const OAUTH_MAX_AGE = 15 * 60;
+/** How many sign-in attempts we remember at once (double-clicks, a second tab, a retry after a Google error page). */
+const MAX_PENDING = 3;
 const TIMEOUT_MS = 10_000;
 
 function clientId() {
@@ -52,6 +54,42 @@ export const OAuthStateSchema = z.object({
   nonce: z.string().min(16).max(128),
   next: z.string().max(200),
 });
+
+/** Read the pending attempts from the cookie (also accepts the single-object format of earlier deployments). */
+export function readPending(raw: string | undefined): OAuthState[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    const list = Array.isArray(parsed) ? parsed : [parsed];
+    return list.flatMap((x) => {
+      const r = OAuthStateSchema.safeParse(x);
+      return r.success ? [r.data] : [];
+    });
+  } catch {
+    return [];
+  }
+}
+
+/** Add a new attempt, keeping the most recent few. */
+export function addPending(existing: OAuthState[], s: OAuthState): OAuthState[] {
+  return [...existing.filter((x) => x.state !== s.state), s].slice(-MAX_PENDING);
+}
+
+/**
+ * Where the sign-in must start so the cookie lands on the same host Google returns to.
+ * `host` is the address the browser used (X-Forwarded-Host on Vercel, else Host), not req.url's,
+ * which a Node server may build from its own hostname. Bounces at most once (`bounced=1`).
+ * Returns the URL to go to, or null to carry on here.
+ */
+export function canonicalStart(requestUrl: string, host: string | null): string | null {
+  const configured = process.env.AUTH_URL?.trim();
+  if (!configured || !host) return null;
+  const want = new URL(configured);
+  const here = new URL(requestUrl);
+  if (here.searchParams.has("bounced") || host.toLowerCase() === want.host.toLowerCase()) return null;
+  here.searchParams.set("bounced", "1");
+  return `${want.origin}${here.pathname}${here.search}`;
+}
 
 /** Only same-site relative paths ("/plan?q=…"), never "//evil.com" or absolute URLs. */
 export function safeNext(next: string | null | undefined): string {
@@ -136,7 +174,11 @@ export async function exchangeCode(code: string, s: OAuthState, redirect: string
     signal: AbortSignal.timeout(TIMEOUT_MS),
     cache: "no-store",
   });
-  if (!res.ok) throw new Error(`Token endpoint returned ${res.status}`);
+  if (!res.ok) {
+    // Google's error code (e.g. redirect_uri_mismatch, invalid_grant) is safe to log; never the body.
+    const err = await res.json().then((j: { error?: unknown }) => (typeof j.error === "string" ? j.error.slice(0, 40) : "")).catch(() => "");
+    throw new Error(`Token endpoint returned ${res.status}${err ? ` ${err}` : ""}`);
+  }
   const body = z.object({ id_token: z.string().min(10) }).parse(await res.json());
   return profileFromIdToken(body.id_token, { clientId: clientId(), nonce: s.nonce, nowSec: Math.floor(Date.now() / 1000) });
 }

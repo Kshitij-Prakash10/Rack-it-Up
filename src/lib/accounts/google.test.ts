@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createClient } from "@libsql/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { authorizationUrl, googleEnabled, newOAuthState, profileFromIdToken, redirectUri, safeNext } from "./google";
+import { addPending, authorizationUrl, canonicalStart, googleEnabled, newOAuthState, profileFromIdToken, readPending, redirectUri, safeNext } from "./google";
 import { createAccount, findSessionUser, initializeAccounts, loginAccount, readAccountData, signInWithIdentity, usernameBase, writeAccountData } from "./store";
 
 vi.mock("server-only", () => ({}));
@@ -59,6 +59,30 @@ describe("oauth helpers", () => {
     expect(redirectUri("http://localhost:3000/api/auth/google")).toBe("http://localhost:3000/api/auth/google/callback");
     vi.stubEnv("AUTH_URL", "https://smartjourney.example/");
     expect(redirectUri("https://preview.example/api/auth/google")).toBe("https://smartjourney.example/api/auth/google/callback");
+  });
+  it("remembers the last few attempts and reads the old single-attempt cookie", () => {
+    const a = newOAuthState("/a"), b = newOAuthState("/b"), c = newOAuthState("/c"), d = newOAuthState("/d");
+    let list = addPending([], a);
+    list = addPending(list, b);
+    list = addPending(list, c);
+    list = addPending(list, d);
+    expect(list.map((x) => x.next)).toEqual(["/b", "/c", "/d"]);
+    expect(readPending(JSON.stringify(list))).toHaveLength(3);
+    expect(readPending(JSON.stringify(a))).toEqual([a]);
+    expect(readPending("not json")).toEqual([]);
+    expect(readPending(undefined)).toEqual([]);
+    expect(readPending(JSON.stringify([a, { junk: 1 }]))).toEqual([a]);
+  });
+  it("bounces once to the AUTH_URL host, judged by the browser's host", () => {
+    vi.stubEnv("AUTH_URL", "https://smartjourney.example");
+    // req.url may name the server's own hostname; the Host header is what counts.
+    expect(canonicalStart("http://localhost:3000/api/auth/google?next=/x", "smartjourney.example")).toBeNull();
+    expect(canonicalStart("https://other.vercel.app/api/auth/google?next=/x", "other.vercel.app")).toBe("https://smartjourney.example/api/auth/google?next=%2Fx&bounced=1");
+    // Never loops: a bounced request carries on even if hosts still look different.
+    expect(canonicalStart("https://smartjourney.example/api/auth/google?next=/x&bounced=1", "weird-proxy")).toBeNull();
+    expect(canonicalStart("https://other.vercel.app/api/auth/google", null)).toBeNull();
+    vi.stubEnv("AUTH_URL", "");
+    expect(canonicalStart("https://other.vercel.app/api/auth/google", "other.vercel.app")).toBeNull();
   });
   it("is off without the client id, secret or database", () => {
     vi.stubEnv("AUTH_DATABASE_URL", "");
