@@ -32,7 +32,7 @@ export const TILE_TIMEOUT_MS = 6000;
 export const TILE_ERROR_LIMIT = 4;
 
 /** Calls onFail once when tiles clearly aren't arriving: many errors and no successes, or nothing in time. */
-function useTileWatch(onFail: (() => void) | undefined) {
+export function useTileWatch(onFail: (() => void) | undefined) {
   const s = useRef({ loads: 0, errors: 0, done: false });
   const fail = () => {
     if (s.current.done || s.current.loads > 0) return;

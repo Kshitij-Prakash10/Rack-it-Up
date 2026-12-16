@@ -226,6 +226,19 @@ input[type="range"].budget-range::-moz-range-thumb {
   .skeleton, .diff-in { animation: none; }
 }
 
+/* Numbered stops on the trip map */
+.trip-pin.leaflet-marker-icon {
+  display: grid;
+  place-items: center;
+  border: 3px solid #1e1537;
+  border-radius: 999px;
+  background: #ffc93c;
+  color: #1e1537;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+
 /* Leaflet sits inside rounded cards */
 .leaflet-container {
   font-family: var(--font-instrument), var(--font-mukta), var(--font-baloo-tamma), var(--font-mukta-malar), var(--font-baloo-tammudu), system-ui, sans-serif;

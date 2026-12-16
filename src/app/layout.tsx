@@ -55,6 +55,14 @@ export async function generateMetadata(): Promise<Metadata> {
       template: "%s · SmartJourney AI",
     },
     description: t.meta.description,
+    // The preview card shown when a link is shared; the image is opengraph-image.png.
+    openGraph: {
+      type: "website",
+      siteName: "SmartJourney AI",
+      title: "SmartJourney AI — Plan → Move → Match",
+      description: t.meta.description,
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 

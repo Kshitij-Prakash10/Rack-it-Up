@@ -1,8 +1,14 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { AccountForm } from "@/components/account/AccountForm";
+import { DEMO_COPY } from "@/components/home/demoCopy";
+import { planHref } from "@/components/home/examples";
+import { ButtonLink } from "@/components/ui";
 import { getMessages } from "@/i18n/server";
 import { accountDatabase, accountsEnabled, findAccountForSession, sessionCookie } from "@/lib/accounts/store";
+
+/** The hero journey (docs/DEMO_AND_PITCH.md). Kept in English so the rule-based parser reads it too. */
+const PRIYA_PROMPT = "Airport to Indiranagar at 10 pm, 2 days, ₹3,000 budget";
 
 /** Check the session itself, not just the cookie: an expired one must still reach the form. */
 async function signedIn(): Promise<boolean> {
@@ -19,13 +25,19 @@ async function signedIn(): Promise<boolean> {
 export default async function FrontPage() {
   // With accounts switched off there is nothing to sign in to.
   if (!accountsEnabled() || (await signedIn())) redirect("/home");
-  const { t } = await getMessages();
+  const { t, locale } = await getMessages();
+  const demo = DEMO_COPY[locale];
   return (
     <div className="grid items-center gap-8 lg:min-h-[60vh] lg:grid-cols-2 lg:gap-12">
       <div>
         <p className="font-display text-sm font-bold text-metro">{t.home.tagline}</p>
         <p className="mt-2 font-display text-4xl font-extrabold leading-tight sm:text-5xl">{t.home.title}</p>
         <p className="mt-3 hidden max-w-xl text-ink-soft sm:block sm:text-lg">{t.home.lede}</p>
+        <div className="mt-5 max-w-xl rounded-[20px] border border-metro/20 bg-metro-soft/65 p-4">
+          <p className="text-sm font-bold text-metro">{demo.kicker}</p>
+          <p className="mt-1">{demo.story}</p>
+          <ButtonLink href={planHref(PRIYA_PROMPT)} className="mt-3">{demo.open} <span aria-hidden>→</span></ButtonLink>
+        </div>
       </div>
       <AccountForm mode="login" enabled />
     </div>

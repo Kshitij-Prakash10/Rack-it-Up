@@ -6,6 +6,7 @@ import { useI18n } from "@/i18n/client";
 import { errorMessage, isAbort, postJson } from "../api";
 import { formatInr, prettifyId } from "../format";
 import { useLandmarks } from "../landmarks";
+import { TripMap } from "../map/TripMap";
 import { PromptBox } from "../PromptBox";
 import { planShareText, whatsappUrl } from "../share";
 import { Badge, Button, Card, ErrorState, OfflineBadge, Skeleton, SkeletonStack, Spinner } from "../ui";
@@ -13,6 +14,7 @@ import { ConstraintChips } from "./ConstraintChips";
 import { ItineraryView } from "./Itinerary";
 import { BudgetSlider, Co2Badge, DiffBanner, TotalsCard } from "./PlanSummary";
 import { budgetSliderRange } from "./budget";
+import { PlanProgress } from "./progress/PlanProgress";
 import { planLink, type SharedTrip } from "./shareLink";
 
 type Phase = "idle" | "parsing" | "planning" | "rebudgeting";
@@ -212,8 +214,10 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
 
       {error?.stage === "parse" ? <ErrorState title={t.plan.parseError} message={error.message} onRetry={() => run(lastRun.current.text, lastRun.current.shared)} /> : null}
 
+      {phase === "parsing" || phase === "planning" ? <PlanProgress stage={phase} /> : null}
+
       {phase === "parsing" ? (
-        <div className="flex flex-wrap gap-2" role="status" aria-label={t.plan.understanding}>
+        <div className="flex flex-wrap gap-2" aria-hidden>
           {[80, 110, 96, 130, 90].map((w) => (
             <Skeleton key={w} className="h-8 rounded-full!" style={{ width: w }} />
           ))}
@@ -252,7 +256,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
       ) : null}
 
       {phase === "planning" ? (
-        <div className="grid gap-4 md:grid-cols-[1fr_320px]">
+        <div className="grid gap-4 md:grid-cols-[1fr_320px]" aria-hidden>
           <SkeletonStack rows={5} label={t.plan.building} />
           <div className="space-y-3">
             <Skeleton className="h-40" />
@@ -263,7 +267,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
 
       {plan && planned && phase !== "planning" ? (
         <div className="grid items-start gap-5 md:grid-cols-[1fr_320px]">
-          <div className="order-2 space-y-4 md:order-1">
+          <div className="order-2 min-w-0 space-y-4 md:order-1">
             {showDiff && diff ? <DiffBanner result={diff.result} budget={diff.budget} onDismiss={() => setShowDiff(false)} /> : null}
             {error?.stage === "rebudget" ? (
               <ErrorState
@@ -272,6 +276,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
                 onRetry={error.budget !== undefined ? () => void applyBudget(error.budget as number) : undefined}
               />
             ) : null}
+            <TripMap itinerary={plan.itinerary} />
             <Card className="p-4 sm:p-5">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg font-bold">

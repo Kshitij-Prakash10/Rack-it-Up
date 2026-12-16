@@ -12,7 +12,7 @@ import { RouteSchematic } from "./RouteSchematic";
 // The schematic underneath is the loading state, so the dynamic chunk itself renders nothing while it loads.
 const Inner = dynamic(() => import("./LegMapInner"), { ssr: false, loading: () => null });
 
-class MapBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
+export class MapBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
