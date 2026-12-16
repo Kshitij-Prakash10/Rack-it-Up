@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { PlanView } from "@/components/plan/PlanView";
+import { PlanHandoff } from "@/components/plan/handoff/PlanHandoff";
+import { isHandoffToken, normalizeQuery } from "@/components/plan/handoff/store";
 import { firstParam } from "@/components/format";
 
 export const metadata: Metadata = {
@@ -9,6 +10,9 @@ export const metadata: Metadata = {
 
 export default async function PlanPage(props: PageProps<"/plan">) {
   const sp = await props.searchParams;
-  const q = (firstParam(sp.q) ?? "").trim().slice(0, 500);
-  return <PlanView key={q} initialQuery={q} />;
+  // `?q=` is the legacy link format; new links carry only an opaque one-time token (`?h=`).
+  const q = normalizeQuery(firstParam(sp.q) ?? "");
+  const h = firstParam(sp.h);
+  const token = isHandoffToken(h) ? h : null;
+  return <PlanHandoff key={`${q}|${token ?? ""}`} legacyQuery={q} token={token} />;
 }
