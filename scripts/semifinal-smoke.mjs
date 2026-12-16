@@ -16,12 +16,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** Checks that encode the review's expected behaviour and fail on the 4d5f9f9 base. */
-const KNOWN_FAILING = new Set([
-  "intercity.hyderabad-varanasi.plans-varanasi", // SF01 (passes on the rule-based fallback; prod LLM picked Hyderabad)
-  "unsupported.surat-alone.rejected", // SF01
-  "start-time.5pm.departs-after-17", // SF02
-  "sightseeing.bannerghatta-1day.more-than-one-transfer", // SF01 + SF02
-]);
+// SF01/SF02 fixes are integrated, so nothing is expected to fail. Add an id here only for a known, tracked bug.
+const KNOWN_FAILING = new Set([]);
 
 const MIN_GAP_MS = 500; // ≤ 2 requests per second
 const DEFAULT_TIMEOUT_MS = 30_000;

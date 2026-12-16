@@ -166,3 +166,21 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 - [x] T71 More cities: seed landmarks, places, fares and OSRM routes for Delhi, Mumbai, Hyderabad, Chennai, Kolkata, Jaipur, Agra, Varanasi, Goa and Mysuru; the plan's city comes from the destination (`schema:` City enum extended)
 - [x] T72 More travel data: 10 more cities (Pune, Kochi, Udaipur, Amritsar, Rishikesh, Puducherry, Ahmedabad, Lucknow, Chandigarh, Ooty), ~70 more places in the first 10, coordinates checked against OpenStreetMap (Nominatim) and Wikipedia, OSRM road tables for every city, Move works in every city, rule-based plans respect each place's time of day
 - [x] T73 Ten more destination cities: Shimla, Manali, Darjeeling, Jodhpur, Jaisalmer, Hampi, Madurai, Thiruvananthapuram, Bhubaneswar (with Puri and Konark) and Guwahati — researched landmarks (OSM/Wikipedia coordinates only), places with time-of-day slots and estimated costs, estimated fares (no metro), OSRM road tables (`schema:` City enum extended)
+
+### Semi-final batch (16 Dec, parallel agents, one branch each, integrated on one branch)
+
+- [x] SF01 Destination and trip intent: directional city phrases, unsupported destinations refused even when the model drops them, "sightseeing" kept, 500-character parse limit (12:07–12:16)
+- [x] SF02 Start times honoured on day 1 for stays and ordinary origins; must-visits only in seeded slots, moved or omitted with a warning (12:07–12:18)
+- [x] SF03 Re-budget never accepts a slower ride that breaks later fixed departures (12:07–12:17)
+- [x] SF04 Road audit script + report; 260 missing Bengaluru OSRM pairs filled (12:07–12:16)
+- [x] SF05 Move: city-aware defaults, foreign-ID correction, cancelled stale requests, results bound to the submitted inputs (12:07–14:22)
+- [x] SF06 Homepage fully localised; coverage counted from the seed (12:07–14:22)
+- [x] SF07 Printable / copyable / shareable trip receipt (12:07–14:22)
+- [x] SF08 Map labelled as straight line; SVG sketch when tiles fail (12:07–12:19)
+- [x] SF09 Match: Bengaluru-only fictional demo notice, API split shown as-is, unavailable state for other cities (12:07–14:23)
+- [x] SF10 Trip requests no longer in URLs (session handoff; old `?q=` links cleaned) (12:07–12:18)
+- [x] SF11 Account page: home city and night-travel default saved on this device (12:07–12:15)
+- [x] SF12 Transport audit: Mumbai airport-bus rounding, no autos in Shimla/Darjeeling, metro needs a fare table (12:07–12:13)
+- [x] SF13 `/api/health`: real readiness check, no env var names (12:07–12:11)
+- [x] SF14 `scripts/semifinal-smoke.mjs` + CI workflow + report (12:07–12:15)
+- [x] SF15 Judge-led pitch pack in `reports/semifinal-pitch/` (12:07–12:18)
