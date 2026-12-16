@@ -10,7 +10,8 @@ import { accountsEnabled } from "@/lib/accounts/store";
 import { City } from "@/lib/schemas";
 
 export const metadata: Metadata = {
-  title: "SmartJourney AI — Plan, move and explore India smarter",
+  // absolute: skip the layout's " · SmartJourney AI" suffix, the name is already in this title.
+  title: { absolute: "SmartJourney AI — Plan, move and explore India smarter" },
   description:
     "SmartJourney AI plans trips from one sentence, referees metro, bus, auto and cab on price, time, safety and CO₂, splits fares, and lets you explore all 36 Indian states and UTs.",
 };
