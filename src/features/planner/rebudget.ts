@@ -1,7 +1,8 @@
 import type { DiffEntry, Itinerary, Leg, Mode, Preference, RebudgetRequest, RebudgetResponse } from "@/lib/schemas";
 import { isNight } from "@/features/transport/time";
 import { computeTotals, inferPartySize, isWithinBudget } from "./totals";
-import { defaultAlternatives } from "./alternatives";
+import { defaultAlternatives, seededDwell } from "./alternatives";
+import { fitsSchedule, minutesFit, scheduleWindows, type DwellFn } from "./swapFeasibility";
 
 /**
  * Deterministic budget re-optimiser (ARCHITECTURE §3.4). No LLM, no network.
@@ -11,6 +12,9 @@ import { defaultAlternatives } from "./alternatives";
  * the best minutes saved / ₹ while it still fits. Night hard rule: never swap
  * INTO a walk segment > 500 m or a bus segment at night (applied to every
  * night leg — the itinerary doesn't carry the safety flag, so we stay strict).
+ * Schedule rule: departures are published and stay fixed, so a swap is only
+ * considered when its ride still arrives in time for the next departure
+ * (seeded visit time included) on the same calendar day — see swapFeasibility.
  */
 
 export interface LegAlternative {
@@ -49,7 +53,12 @@ function reasonFor(fromLabel: string, toLabel: string, day: number, deltaInr: nu
   return `Upgraded ${fromLabel} → ${toLabel} on day ${day}: ${-deltaMinutes} min faster for ₹${deltaInr} more.`;
 }
 
-export function rebudgetWith(req: RebudgetRequest, alternatives: AlternativesFn, partySize = inferPartySize(req.itinerary)): RebudgetResponse {
+export function rebudgetWith(
+  req: RebudgetRequest,
+  alternatives: AlternativesFn,
+  partySize = inferPartySize(req.itinerary),
+  dwell: DwellFn = seededDwell(req.itinerary.city),
+): RebudgetResponse {
   const it = req.itinerary;
   const budget = req.newBudgetInr;
   const preference: Preference = req.preference;
@@ -65,11 +74,12 @@ export function rebudgetWith(req: RebudgetRequest, alternatives: AlternativesFn,
   const original = new Map(it.legs.map((l) => [l.id, l]));
   const legs = it.legs.map((l) => ({ ...l }));
 
-  // Night rules constrain alternatives while preserving the original ride as a baseline.
-  const options = legs.map((leg) => {
+  // Night rules and the fixed schedule constrain alternatives while preserving the original ride as a baseline.
+  const windows = scheduleWindows(it, dwell);
+  const options = legs.map((leg, i) => {
     const night = isNight(it.city, leg.departAt);
     return alternatives(leg, { city: it.city, partySize }).filter((a) =>
-      !a.excluded && (!night || (a.maxWalkM <= 500 && !a.hasBus)),
+      !a.excluded && (!night || (a.maxWalkM <= 500 && !a.hasBus)) && minutesFit(windows[i], Math.round(a.minutes)),
     );
   });
 
@@ -115,6 +125,10 @@ export function rebudgetWith(req: RebudgetRequest, alternatives: AlternativesFn,
     }
   }
 
+  // Each leg's window is independent of the others because departures never move; re-check the whole timeline
+  // anyway and keep the original rides rather than publish one that misses a departure.
+  if (!fitsSchedule(windows, legs)) legs.splice(0, legs.length, ...it.legs.map((l) => ({ ...l })));
+
   const diff: DiffEntry[] = [];
   for (const leg of legs) {
     const before = original.get(leg.id)!;
@@ -144,7 +158,7 @@ export function rebudgetWith(req: RebudgetRequest, alternatives: AlternativesFn,
       .filter((i) => (i.kind === "visit" || i.kind === "food") && (i.estCostInr ?? 0) > 0)
       .sort((a, b) => (b.estCostInr ?? 0) - (a.estCostInr ?? 0))[0];
     const tip = priciest ? ` Skipping ${priciest.title} would save ~₹${(priciest.estCostInr ?? 0) * partySize}.` : "";
-    warnings.push(`Even with the cheapest legs that follow the night rules the trip is ~₹${totals.totalInr}, over your ₹${budget} budget.${tip}`);
+    warnings.push(`Even with the cheapest legs that follow the night rules and keep your timings the trip is ~₹${totals.totalInr}, over your ₹${budget} budget.${tip}`);
   }
 
   return {
