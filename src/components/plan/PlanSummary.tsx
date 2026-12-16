@@ -6,6 +6,7 @@ import { useI18n } from "@/i18n/client";
 import { Badge, Card } from "../ui";
 import { formatCo2, formatInr, formatMinutes } from "../format";
 import { budgetSliderRange, budgetStatus, budgetUsedPct, type BudgetStatus } from "./budget";
+import { TripReceipt } from "./receipt/TripReceipt";
 
 export function TotalsCard({ itinerary, budget, partySize }: { itinerary: Itinerary; budget: number | null; partySize: number }) {
   const { t } = useI18n();
@@ -54,6 +55,7 @@ export function TotalsCard({ itinerary, budget, partySize }: { itinerary: Itiner
           ))}
         </ul>
       ) : null}
+      <TripReceipt itinerary={itinerary} budget={budget} partySize={partySize} />
     </Card>
   );
 }
