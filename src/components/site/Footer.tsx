@@ -12,6 +12,9 @@ const PRODUCT = [
 ];
 
 const PLAY = [
+  { href: "/seasons", label: "Season finder" },
+  { href: "/passport", label: "Travel passport" },
+  { href: "/packing", label: "Packing list" },
   { href: "/explore?tab=swipe", label: "Swipe destinations" },
   { href: "/explore?tab=spin", label: "Spin the wheel" },
   { href: "/explore?tab=quiz", label: "Guess the state quiz" },
@@ -23,7 +26,7 @@ export function Footer() {
   return (
     <footer className="relative mt-20 overflow-hidden border-t border-line bg-card/60">
       <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-auto via-metro to-leaf" />
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Link href="/" className="inline-flex items-center gap-2">
             <LogoMark />
@@ -75,6 +78,16 @@ export function Footer() {
           <p>Explore India facts are general travel information for inspiration; check timings, permits and advisories before you go.</p>
           {f.serverEnglish ? <p>{f.serverEnglish}</p> : null}
         </div>
+      </div>
+      <div className="border-t border-line bg-paper/60">
+        <p className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-2 px-4 py-4 text-center text-sm font-semibold text-ink-soft">
+          <span>© 2026 SmartJourney AI</span>
+          <span aria-hidden>·</span>
+          <span>
+            Made with <span aria-hidden className="inline-block animate-pulse text-[#e0569b]">♥</span> by{" "}
+            <span className="text-gradient font-display text-base font-extrabold">Team SuperNova</span> <span aria-hidden>✦</span>
+          </span>
+        </p>
       </div>
     </footer>
   );
