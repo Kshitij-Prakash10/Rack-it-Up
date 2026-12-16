@@ -15,7 +15,7 @@ export function BackBar() {
   useEffect(() => {
     depth += 1;
   }, [pathname]);
-  if (pathname === "/") return null;
+  if (pathname === "/" || pathname === "/welcome") return null;
   const here = pageLabel(pathname);
 
   return (

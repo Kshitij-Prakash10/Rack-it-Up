@@ -23,6 +23,10 @@ type Packing = { checked: string[]; config: Record<string, unknown> };
 const isPacking = (v: unknown): v is Packing =>
   typeof v === "object" && v !== null && isStringArray((v as Packing).checked) && typeof (v as Packing).config === "object";
 
+export interface Trip { id: string; q: string; city: string; days: number; totalInr: number; budgetInr: number | null; savedAt: number }
+export const isTripList = (v: unknown): v is Trip[] =>
+  Array.isArray(v) && v.every((t) => typeof t === "object" && t !== null && typeof (t as Trip).id === "string" && typeof (t as Trip).q === "string" && typeof (t as Trip).savedAt === "number");
+
 /** Browser storage key ↔ account data key, with how to merge a device's data into the account on sign-in. */
 const SYNCED = [
   { local: "sj_bucket", remote: "bucket", guard: isStringArray, fallback: [] as string[], merge: (a: string[], b: string[]) => [...new Set([...a, ...b])].slice(-40) },
@@ -30,6 +34,7 @@ const SYNCED = [
   { local: "sj_quiz_best", remote: "quizBest", guard: isNumber, fallback: 0, merge: (a: number, b: number) => Math.max(a, b) },
   { local: "sj_home_city", remote: "home", guard: isString, fallback: "", merge: (a: string, b: string) => a || b },
   { local: "sj_packing", remote: "packing", guard: isPacking, fallback: null, merge: (a: Packing | null, b: Packing | null) => a ?? b },
+  { local: "sj_trips", remote: "trips", guard: isTripList, fallback: [] as Trip[], merge: (a: Trip[], b: Trip[]) => [...new Map([...b, ...a].map((t) => [t.id, t])).values()].sort((x, y) => y.savedAt - x.savedAt).slice(0, 20) },
 ] as const;
 
 async function push(remote: string, value: unknown) {

@@ -176,3 +176,6 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 - [x] **T78 Google sign-in + data sync** · A — `/api/auth/google` (+ `/callback`, PKCE, state/nonce cookie), `account_identities` + `account_data` tables, `GET/PUT /api/me`; off without `GOOGLE_CLIENT_*` or the database. ✅ Unit + route tests; register → sync → second device verified locally.
 - [x] **T79 Welcome screen + dashboard** · B — first visit to `/` shows Register / Sign in / Google / guest (`sj_guest` cookie); `/dashboard`, upgraded `/account`.
 - [x] **T80 Season finder, passport, packing list** · B/C — `/seasons`, `/passport`, `/packing` with pure, tested logic in `src/features/explore/{seasons,passport,packing}.ts`.
+- [x] **T81 Landing page** · B — `/welcome` (first visit to `/` redirects there): wordmark, benefits, how it works, interactive ride sample, Explore map, who it's for, trust, FAQ; sign up / log in / Google / guest inline; language + theme in its top bar.
+- [x] **T82 Settings + saved trips** · B — `/settings` (theme incl. device, language, reduce animations, compact sidebar, home city, export/clear data, deployment status); "Save trip" on plans synced as `trips`, listed on the dashboard.
+- [x] **T83 Vercel config** · A — `AUTH_URL` set for production; Turso already connected; Google setup steps in `docs/DEPLOY_SETUP.md`; `/api/health` reports `google`.

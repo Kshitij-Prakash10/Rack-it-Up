@@ -12,9 +12,10 @@ import { regionColor, regionInk, REGION_EMOJI } from "../explore/regionStyle";
 import { isNumber, isString, isStringArray, useBucket, useStored } from "../explore/useStored";
 import { CountUp } from "../motion/CountUp";
 import { TiltCard } from "../motion/TiltCard";
-import { useSession } from "../site/SessionProvider";
+import { isTripList, useSession, type Trip } from "../site/SessionProvider";
 
 const EMPTY: string[] = [];
+const NO_TRIPS: Trip[] = [];
 
 const TOOLS = [
   { href: "/plan", emoji: "📝", title: "Plan a trip", body: "One sentence → a priced day plan", accent: "var(--color-auto)" },
@@ -56,6 +57,7 @@ export function Dashboard({ states, month, dayOfYear, name }: { states: AtlasSta
   const [visited] = useStored<string[]>("sj_visited", EMPTY, isStringArray);
   const [quizBest] = useStored<number>("sj_quiz_best", 0, isNumber);
   const [home] = useStored<string>("sj_home_city", "", isString);
+  const [trips, setTrips] = useStored<Trip[]>("sj_trips", NO_TRIPS, isTripList);
 
   const cities = useMemo(() => flattenCities(states), [states]);
   const byId = useMemo(() => new Map(cities.map((c) => [c.id, c])), [cities]);
@@ -174,6 +176,31 @@ export function Dashboard({ states, month, dayOfYear, name }: { states: AtlasSta
           ) : null}
         </section>
       </div>
+
+      {/* Saved trips */}
+      <section className="space-y-3">
+        <div className="flex items-end justify-between">
+          <h2 className="font-display text-2xl font-extrabold">⭐ My saved trips</h2>
+          <Link href="/plan" className="text-sm font-bold text-metro hover:underline">Plan a new one →</Link>
+        </div>
+        {trips.length ? (
+          <ul className="stagger grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {trips.map((t) => (
+              <li key={t.id} className="flex flex-col rounded-2xl border border-line bg-card p-4">
+                <p className="text-xs font-bold uppercase tracking-wide text-metro">{CITY_INFO[t.city as City]?.label ?? t.city} · {t.days} day{t.days === 1 ? "" : "s"}</p>
+                <p className="mt-1 line-clamp-2 flex-1 font-semibold">“{t.q}”</p>
+                <p className="mt-2 text-sm text-ink-soft">~₹{t.totalInr.toLocaleString("en-IN")} est.{t.budgetInr ? ` of ₹${t.budgetInr.toLocaleString("en-IN")}` : ""}</p>
+                <div className="mt-3 flex gap-2">
+                  <Link href={`/plan?q=${encodeURIComponent(t.q)}`} className="press rounded-full bg-ink px-3 py-1.5 text-xs font-bold text-paper">Open plan →</Link>
+                  <button type="button" onClick={() => setTrips(trips.filter((x) => x.id !== t.id))} className="press rounded-full border border-line px-3 py-1.5 text-xs font-bold hover:border-signal" aria-label={`Remove saved trip ${t.q}`}>Remove</button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="rounded-2xl border border-dashed border-line p-5 text-sm text-ink-soft">No saved trips yet. Plan one and tap <strong>☆ Save trip</strong> — it shows up here{signedIn ? " and on all your devices" : ""}.</p>
+        )}
+      </section>
 
       {/* Tools */}
       <section className="space-y-3">

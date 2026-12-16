@@ -240,7 +240,7 @@ export async function signInWithIdentity(db: Client, identity: Identity): Promis
 }
 
 /** Keys a signed-in browser may sync. Values are validated by the API before they get here. */
-export const DATA_KEYS = ["bucket", "visited", "packing", "quizBest", "home"] as const;
+export const DATA_KEYS = ["bucket", "visited", "packing", "quizBest", "home", "trips"] as const;
 export type DataKey = (typeof DATA_KEYS)[number];
 
 export async function readAccountData(db: Client, accountId: string): Promise<Partial<Record<DataKey, unknown>>> {

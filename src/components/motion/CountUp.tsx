@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { lessMotion } from "./lessMotion";
 
 /** Counts from 0 to `to` the first time it scrolls into view. Screen readers get the final value. */
 export function CountUp({ to, duration = 1400, prefix = "", suffix = "", className = "" }: { to: number; duration?: number; prefix?: string; suffix?: string; className?: string }) {
@@ -8,7 +9,7 @@ export function CountUp({ to, duration = 1400, prefix = "", suffix = "", classNa
   const [value, setValue] = useState(to);
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || lessMotion()) return;
     let raf = 0;
     let started = false;
     const io = new IntersectionObserver(([entry]) => {

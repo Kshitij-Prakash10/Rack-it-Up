@@ -35,6 +35,8 @@ export function Header({ theme }: { theme: Theme | null }) {
     };
   }, [open]);
 
+  // The landing page (/welcome) has its own top bar.
+  if (pathname === "/welcome") return null;
   const here = pageLabel(pathname);
 
   return (

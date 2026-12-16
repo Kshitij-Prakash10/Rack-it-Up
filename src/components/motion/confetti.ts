@@ -1,8 +1,10 @@
+import { lessMotion } from "./lessMotion";
+
 const COLORS = ["#ffc93c", "#6b2fa0", "#1e8a4c", "#e0569b", "#c2410c", "#3b82f6"];
 
 /** Throw a short confetti burst from the centre of `host` (which must be position: relative). */
 export function confetti(host: HTMLElement | null, pieces = 26) {
-  if (!host || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!host || lessMotion()) return;
   for (let i = 0; i < pieces; i++) {
     const el = document.createElement("span");
     el.className = "sj-confetti";

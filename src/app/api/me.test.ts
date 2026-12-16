@@ -50,11 +50,14 @@ describe("/api/me", () => {
     expect((await PUT(put({ key: "visited", value: ["goa", "kerala"] }))).status).toBe(200);
     expect((await PUT(put({ key: "quizBest", value: 12 }))).status).toBe(200);
     expect((await PUT(put({ key: "visited", value: "goa" }))).status).toBe(400);
+    const trip = { id: "trip-1", q: "2 days in Jaipur, budget 4000", city: "jaipur", days: 2, totalInr: 3120, budgetInr: 4000, savedAt: 1 };
+    expect((await PUT(put({ key: "trips", value: [trip] }))).status).toBe(200);
+    expect((await PUT(put({ key: "trips", value: [{ ...trip, days: 0 }] }))).status).toBe(400);
     expect((await PUT(put({ key: "secrets", value: 1 }))).status).toBe(400);
     expect((await PUT(put({ key: "visited", value: [] }, "https://evil.example"))).status).toBe(403);
 
     const body = await (await GET(new Request("http://localhost/api/me"))).json();
-    expect(body).toMatchObject({ signedIn: true, user: { username: "me_test_user", provider: null }, data: { visited: ["goa", "kerala"], quizBest: 12 } });
+    expect(body).toMatchObject({ signedIn: true, user: { username: "me_test_user", provider: null }, data: { visited: ["goa", "kerala"], quizBest: 12, trips: [expect.objectContaining({ city: "jaipur" })] } });
     expect(body.user.id).toBeUndefined();
   });
 });

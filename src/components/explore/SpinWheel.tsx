@@ -5,6 +5,7 @@ import type { AtlasState } from "@/features/explore/atlas";
 import { REGION_LABEL } from "@/features/explore/shared";
 import { confetti } from "../motion/confetti";
 import { REGION_EMOJI, regionColor, regionInk } from "./regionStyle";
+import { lessMotion } from "../motion/lessMotion";
 
 const SEGMENTS = 12;
 const SLICE = 360 / SEGMENTS;
@@ -65,7 +66,7 @@ export function SpinWheel({ states, onOpenState }: { states: AtlasState[]; onOpe
 
   function run(v0: number) {
     cancelAnimationFrame(raf.current);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (lessMotion()) {
       rot.current += 720 + Math.random() * 360;
       paint();
       settle();

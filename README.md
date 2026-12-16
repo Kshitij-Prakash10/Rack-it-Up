@@ -15,6 +15,8 @@ Built for **Rack It Up 2026** (48-hour online hackathon by Rack'Em / Karma Enter
 ---
 
 > **Update (16 Dec, later):** a left sidebar with every section (collapsible; slide-in menu on phones), a Back button with breadcrumbs on every page, a welcome screen on first visit (Register / Sign in / Continue with Google / Explore as guest), **Google sign-in** (OAuth 2.0 + PKCE, no SDK), per-user data sync (`GET/PUT /api/me`: bucket list, passport, packing list, quiz best, home city), and four new pages: `/dashboard`, `/seasons` (where to go each month), `/passport` (stamp states, earn badges) and `/packing` (adaptive checklist). Made by **Team SuperNova**.
+>
+> **Front page (16 Dec):** opening the link now shows a full landing page at `/welcome` — the SmartJourney AI wordmark, what the app does and every benefit, a tap-to-explore ride sample, an Explore India map, FAQ, and **Sign up / Log in / Continue with Google / Continue as guest** right there, with the **language picker and light/dark toggle** in its top bar. Also new: **Settings** (`/settings`: theme incl. follow-device, language, reduce animations, compact sidebar, home city, export/clear data, deployment status), **Save trip** on plans (synced, listed on the dashboard), and `google` in `/api/health`. Vercel status and the 5-minute Google setup: [docs/DEPLOY_SETUP.md](docs/DEPLOY_SETUP.md).
 
 ## The problem statement :
 
@@ -169,7 +171,8 @@ Sources: [docs/DATA.md](docs/DATA.md).
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System diagram, module boundaries, API contracts, scoring formulas, LLM policy, external APIs, env vars, reliability checklist |
 | [docs/DATA.md](docs/DATA.md) | India seed data (tariffs, fares, speeds, CO2) with sources and dates; seed file schemas |
 | [docs/DEMO_AND_PITCH.md](docs/DEMO_AND_PITCH.md) | Priya story, 3-minute video script, deck outline, live-demo safeguards, submission checklist |
-| [docs/TASKS.md](docs/TASKS.md) | Task board (T01–T76) with owners, dependencies and acceptance criteria |
+| [docs/DEPLOY_SETUP.md](docs/DEPLOY_SETUP.md) | What's configured on Vercel and how to switch on Google sign-in |
+| [docs/TASKS.md](docs/TASKS.md) | Task board (T01–T83) with owners, dependencies and acceptance criteria |
 | [docs/VERIFY.md](docs/VERIFY.md) | Everything to verify by hand, with where to check |
 | [docs/PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md) | Original problem statement |
 | [reports/SmartJourney AI hackathon plan.md](reports/SmartJourney%20AI%20hackathon%20plan.md) | Synthesized research report (primary source for these docs) |

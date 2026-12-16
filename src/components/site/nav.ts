@@ -13,6 +13,7 @@ export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     items: [
       { href: "/", label: "Home", emoji: "🏠" },
       { href: "/dashboard", label: "My dashboard", emoji: "📊", hint: "Your trips & stats" },
+      { href: "/welcome", label: "About SmartJourney", emoji: "✨", hint: "What we do & why" },
     ],
   },
   {
@@ -40,12 +41,17 @@ export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
       { href: "/explore?tab=quiz", label: "State quiz", emoji: "🧠" },
     ],
   },
+  {
+    title: "You",
+    items: [{ href: "/settings", label: "Settings", emoji: "⚙️", hint: "Theme, language, data" }],
+  },
 ];
 
 /** Readable name of a page, for the back bar ("Back to Home"). */
 export function pageLabel(pathname: string): string {
   for (const g of NAV_GROUPS) for (const i of g.items) if (i.href === pathname) return i.label;
   if (pathname === "/account") return "Account";
+  if (pathname === "/settings") return "Settings";
   if (pathname === "/login") return "Sign in";
   if (pathname === "/signup") return "Create account";
   return "";

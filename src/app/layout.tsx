@@ -7,6 +7,8 @@ import { BackBar } from "@/components/site/BackBar";
 import { SessionProvider } from "@/components/site/SessionProvider";
 import { Sidebar } from "@/components/site/Sidebar";
 import { I18nProvider } from "@/i18n/client";
+import { cookies } from "next/headers";
+import { MOTION_COOKIE } from "@/components/motion/lessMotion";
 import { getMessages, getTheme } from "@/i18n/server";
 import "./globals.css";
 
@@ -70,11 +72,13 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const [{ locale }, theme] = await Promise.all([getMessages(), getTheme()]);
+  const [{ locale }, theme, jar] = await Promise.all([getMessages(), getTheme(), cookies()]);
+  const motion = jar.get(MOTION_COOKIE)?.value === "reduce" ? "reduce" : undefined;
   return (
     <html
       lang={locale}
       data-theme={theme ?? undefined}
+      data-motion={motion}
       className={`${display.variable} ${body.variable} ${devanagari.variable} ${kannada.variable} ${tamil.variable} ${telugu.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">

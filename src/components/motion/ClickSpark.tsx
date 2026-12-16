@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { lessMotion } from "./lessMotion";
 
 const COLORS = ["var(--color-auto)", "var(--color-metro)", "var(--color-leaf)", "#e0569b"];
 const TARGETS = "button, a, summary, [role='button'], [role='tab'], label:has(input)";
@@ -8,9 +9,8 @@ const TARGETS = "button, a, summary, [role='button'], [role='tab'], label:has(in
 /** A small ring-and-dots burst wherever a control is clicked or tapped. Decorative, mounted once in the layout. */
 export function ClickSpark() {
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onDown = (e: PointerEvent) => {
-      if (reduce.matches || e.button !== 0) return;
+      if (lessMotion() || e.button !== 0) return;
       const target = e.target instanceof Element ? e.target.closest(TARGETS) : null;
       if (!target || target.closest("[data-no-spark]")) return;
       const spawn = (cls: string, style: Partial<CSSStyleDeclaration> & Record<string, string>) => {

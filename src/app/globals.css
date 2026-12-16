@@ -546,3 +546,16 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .sj-stamp { animation: none; transform: rotate(-12deg); }
 }
+
+/* Settings → "Reduce animations": same effect as the device's reduced-motion preference. */
+:root[data-motion="reduce"] { scroll-behavior: auto; }
+:root[data-motion="reduce"] :is(.sj-page, .sj-rise, .sj-pop, .sj-grow, .sj-float, .sj-dash, .sj-marquee, .text-gradient,
+  .sj-blob, .sj-spark, .sj-spark-dot, .sj-confetti, .sj-shake, .sj-live-dot, .reveal, .sj-stamp, .sj-type-caret, .stagger > *) {
+  animation: none !important;
+}
+:root[data-motion="reduce"] :is(.tilt, .press) { transform: none !important; transition: none !important; }
+
+/* Typing caret on the landing page. */
+@keyframes sj-caret { 50% { opacity: 0; } }
+.sj-type-caret { animation: sj-caret 1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .sj-type-caret { animation: none; } }
