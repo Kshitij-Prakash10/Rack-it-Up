@@ -26,7 +26,8 @@ Meet **Priya**: 20, a student from Indore, landing at Bengaluru airport at 10 pm
 | **Plan: Trip Planner** | The LLM writes a thin, structured JSON itinerary. Code recomputes every cost and total and checks business rules. A **budget slider** re-optimises the legs and shows a diff, e.g. "Upgraded Airport bus + auto → Cab (app) on day 1: 33 min faster for ₹1,135 more". | **Solid** |
 | **Match: Companion Matcher** | "Split the ride, not your safety." It finds people on the **same leg** within ±20 min, using seeded fictional profiles. Hard filters (18+, opt-in same-gender) run before similarity scoring. It shows the per-head fare and has safety-by-design UI: first name only, masked connect, public pickup points, share-trip and report/block. | **Thin** |
 | Hinglish input, CO2 badge, map | Polish | Polish / last |
-| Voice, offline, emergency assistant, live replanning, translation, KYC | Not built in the hackathon | **Roadmap** |
+| **Semi-final additions** | **"Leave at a better time?"** scores our pick at seven times around yours and only suggests one that is no slower and no dearer (never after dark when night rules are on). **Voice input** in browsers that support speech recognition. **Share on WhatsApp** with a link that rebuilds the trip. A **late-ride card** to send your ride to someone you trust or call 112. | Added 16 Dec |
+| Offline mode, emergency assistant, live replanning, KYC | Not built in the hackathon | **Roadmap** |
 
 Design rule: **code owns every rupee, minute and gram of CO2. The LLM only translates intent in and explanations out.**
 
@@ -62,7 +63,7 @@ Full checklist: [docs/DEMO_AND_PITCH.md §5](docs/DEMO_AND_PITCH.md#5-unstop-sub
 
 - **Next.js** (App Router, TypeScript, Tailwind), a single app on **Vercel**. Route handlers run on the Node runtime.
 - **Vercel AI SDK + Zod** for structured LLM output. Provider chain: Gemini / Groq / OpenAI / OpenRouter → fallback provider → rule-based fallback (parse fixtures in `DEMO_MODE`).
-- **JSON seed data** in the repo for Bengaluru fares, speeds, CO2, landmarks, places and fictional profiles. No database.
+- **JSON seed data** in the repo for 31 cities: fares, speeds, CO2, landmarks and places, plus fictional profiles for Bengaluru. The only database is the optional one for accounts.
 - **OSRM** (public FOSSGIS server) for routing on Move, with a committed cache and haversine × detour as fallbacks. Plan and re-budget always route offline (cache or haversine). **Open-Meteo** for rain.
 - **react-leaflet** with OpenStreetMap tiles (`tile.openstreetmap.org`), loaded client-only.
 - **Vitest** for pure logic. **`DEMO_MODE`** and **`/api/health`** for reliability.
@@ -77,10 +78,10 @@ src/features/matcher/    filters, score, split, explanation (+ tests)
 src/lib/schemas/         Zod contracts (frozen)
 src/lib/ai/client.ts     the only way to call an LLM
 src/lib/geo/             OSRM, committed cache, haversine, weather, warm-cache CLI (warmCache.ts)
-data/seed/bengaluru/     tariffs, landmarks, places, profiles
+data/seed/<city>/        tariffs, landmarks, places (31 cities); profiles for Bengaluru only
 data/cache/osrm/         committed road routes for all landmark pairs (OSRM)
 data/fixtures/           parse fixtures for DEMO_MODE
-docs/                    plan, architecture, data, demo, tasks, verify
+docs/                    plan, architecture, data, demo, interfaces, problem statement
 ```
 
 ## Getting started
@@ -94,7 +95,7 @@ pnpm typecheck && pnpm lint && pnpm test
 ```
 
 Pages: `/` (prompt), `/plan` (itinerary + budget slider + CO2), `/move` (ride comparison), `/match` (split the ride).
-API: `GET /api/health`, `GET /api/landmarks`, `POST /api/parse`, `/api/plan`, `/api/plan/rebudget`, `/api/transport`, `/api/match` — contracts in `src/lib/schemas/`.
+API: `GET /api/health`, `GET /api/landmarks`, `POST /api/parse`, `/api/plan`, `/api/plan/rebudget`, `/api/transport`, `/api/transport/times`, `/api/match` — contracts in `src/lib/schemas/` (the `times` response type is in `src/features/transport/departures.ts`).
 
 ### Optional accounts
 
@@ -129,11 +130,11 @@ The app deploys as-is: no `vercel.json` and no build settings to change. It buil
 
 ### Data sources: what's live, estimated and mocked
 
-Every price comes from the seed JSON in `data/seed/bengaluru/` (sources in [docs/DATA.md](docs/DATA.md)), and the app labels estimates **"~₹ est."**. The only external calls are free, keyless APIs: OSRM (routing on Move), Open-Meteo (rain) and OSM tiles (map), plus an optional LLM. Each has a timeout and an offline fallback.
+Every price comes from the seed JSON in `data/seed/<city>/` (sources in [docs/DATA.md](docs/DATA.md)), and the app labels estimates **"~₹ est."**. The only external calls are free, keyless APIs: OSRM (routing on Move), Open-Meteo (rain) and OSM tiles (map), plus an optional LLM. Each has a timeout and an offline fallback.
 
 | Data | Status |
 |---|---|
-| Routes and durations | **Real road distances and drive times** from OpenStreetMap (OSRM) for all 1,260 pairs of the 36 Bengaluru landmarks, committed in `data/cache/osrm/bengaluru.json`, so Plan, re-budget and Move use them with no network call. Refresh with `pnpm dlx tsx src/lib/geo/warmCache.ts --all` (one OSRM table request). Off-landmark points use live OSRM, else straight-line × detour. Traffic is an **estimate** (calibrated time-of-day multiplier), labelled "est. traffic". |
+| Routes and durations | **Real road distances and drive times** from OpenStreetMap (OSRM) for all 1,892 pairs of the 44 Bengaluru landmarks, committed in `data/cache/osrm/bengaluru.json` (each other city has its own cache file), so Plan, re-budget and Move use them with no network call. Refresh with `pnpm dlx tsx src/lib/geo/warmCache.ts --all` (one OSRM table request). Off-landmark points use live OSRM, else straight-line × detour. Traffic is an **estimate** (calibrated time-of-day multiplier), labelled "est. traffic". |
 | Auto tariffs (Bengaluru) | Official notified tariff (as reported); still "~₹ est." on straight-line distances. Not offered for airport legs. |
 | Metro fares | Reported slabs. Some zones are estimated and labelled "approx." |
 | Bus and cab fares | **Estimated** ranges, labelled "~₹ est.". Airport cabs include an estimated ₹200 toll and pickup fee. |
@@ -163,7 +164,8 @@ Sources: [docs/DATA.md](docs/DATA.md).
 - [x] Audit fixes #10–#15 and T66
 - [x] Vercel production deploy with an LLM key: <https://rack-it-up-zeta.vercel.app>
 - [x] Planning and Move in 31 cities; ride matching pilot in Bengaluru
-- [x] Semi-final fixes (16 Dec) — **244 unit tests** in 26 files (`pnpm test`)
+- [x] Semi-final fixes (16 Dec)
+- [x] Departure times, voice input, shareable plans and late-ride card (16 Dec) — **766 unit tests** in 44 files (`pnpm test`)
 
 
 **AI contributor** · OpenAI Codex assisted with the Wave 1 audit fixes and verification.
@@ -174,4 +176,4 @@ License: _TBD_ (the team hasn't picked one yet).
 
 ## Roadmap
 
-Saved trips, verified sign-in, ride matching beyond Bengaluru, ONDC-ready ticketing (not integrated today), a one-college pilot, voice input.
+Saved trips, verified sign-in, ride matching beyond Bengaluru, ONDC-ready ticketing (not integrated today), a one-college pilot, spoken answers.
