@@ -251,7 +251,7 @@ export function PromptBox({
         maxLength={500}
         autoFocus={autoFocus}
         placeholder={placeholderText}
-        className="block w-full resize-none rounded-2xl bg-transparent px-3 py-2.5 text-[17px] leading-snug text-ink placeholder:text-ink-soft/70 focus:outline-none"
+        className="block min-h-[7.5rem] sm:min-h-0 w-full resize-none rounded-2xl bg-transparent px-3 py-2.5 text-[17px] leading-snug text-ink placeholder:text-ink-soft/70 focus:outline-none"
       />
       <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1">
         <div className="flex min-w-0 max-w-full flex-wrap gap-1.5">

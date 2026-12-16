@@ -56,7 +56,7 @@ const MODULES = [
     key: "move",
     href: "/move",
     badge: "02 · Move",
-    bullets: ["Official & ~est. fare labels", "Time-of-day traffic scaling", "Night-safe scoring after 21:00"],
+    bullets: ["Official & ~est. fare labels", "Time-of-day traffic scaling", "Night rules after 21:00"],
     stat: "Ranked by ₹ + time + CO₂",
     dot: "bg-metro",
     topBar: "bg-metro",
@@ -74,33 +74,34 @@ const MODULES = [
   },
 ] as const;
 
+// What Move returns for this leg at 21:40; update these if fares or routing change.
 const EXAMPLE_OPTIONS = [
   {
-    mode: "Metro + Auto",
-    fare: "₹78",
-    time: "44 min",
-    co2: "0.4 kg CO₂",
+    mode: "Metro + walk",
+    fare: "₹30",
+    time: "25 min",
+    co2: "0.1 kg CO₂",
     badge: "Best pick",
     winner: true,
-    note: "Saves ₹342 vs cab · Night-safe corridor",
+    note: "Saves ₹105–278 vs cab",
   },
   {
-    mode: "Auto-rickshaw",
-    fare: "₹240",
-    time: "39 min",
-    co2: "1.1 kg CO₂",
+    mode: "Auto (meter)",
+    fare: "₹98",
+    time: "14 min",
+    co2: "0.4 kg CO₂",
     badge: "Faster",
     winner: false,
     note: "Official notified meter tariff",
   },
   {
     mode: "Cab",
-    fare: "₹420",
-    time: "36 min",
-    co2: "2.3 kg CO₂",
+    fare: "₹135–308",
+    time: "14 min",
+    co2: "0.5 kg CO₂",
     badge: "~₹ est.",
     winner: false,
-    note: "Split 2 ways → ₹210/head with Match",
+    note: "Split the fare with Match",
   },
 ] as const;
 
@@ -114,7 +115,7 @@ const TRUST_PILLARS = [
     desc: "Official tariffs where available; estimates clearly tagged ~₹ est.",
   },
   {
-    title: "Night-safe by default",
+    title: "Night rules after 9 PM",
     desc: "Long walks and late buses rank lower automatically after 21:00.",
   },
   {
@@ -453,22 +454,15 @@ export default async function Home() {
             Ready to plan your next trip?
           </h2>
           <p className="mt-1 text-sm text-ink-soft">
-            No account needed: plan, compare and split rides as a guest. Sign up or log in if you
-            want an account.
+            No account needed: plan, compare and split rides as a guest.
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5">
           <Link
-            href="/signup"
+            href="/plan"
             className="rounded-full bg-metro px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-night"
           >
-            Sign up free →
-          </Link>
-          <Link
-            href="/login"
-            className="rounded-full border border-ink/20 bg-card px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:border-ink"
-          >
-            Log in
+            Plan my trip →
           </Link>
         </div>
       </section>
