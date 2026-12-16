@@ -33,6 +33,6 @@ describe("shared plan links", () => {
   });
 
   it("falls back to the home page when the link would be too long to send", () => {
-    expect(planLink("https://example.test", "क".repeat(500), trip, null)).toBe("https://example.test");
+    expect(planLink("https://example.test", "क".repeat(500), trip, null)).toBe("https://example.test/home");
   });
 });

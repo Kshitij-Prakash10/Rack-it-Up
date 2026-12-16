@@ -94,12 +94,12 @@ pnpm dev                     # http://localhost:3000
 pnpm typecheck && pnpm lint && pnpm test
 ```
 
-Pages: `/` (prompt), `/plan` (itinerary + budget slider + CO2), `/move` (ride comparison), `/match` (split the ride).
+Pages: `/` (sign in, or continue as a guest), `/home` (prompt), `/plan` (itinerary + budget slider + CO2), `/move` (ride comparison), `/match` (split the ride).
 API: `GET /api/health`, `GET /api/landmarks`, `POST /api/parse`, `/api/plan`, `/api/plan/rebudget`, `/api/transport`, `/api/transport/times`, `/api/match` — contracts in `src/lib/schemas/` (the `times` response type is in `src/features/transport/departures.ts`).
 
 ### Optional accounts
 
-Use `/signup` to create a username and password, or `/login` to sign in. Plan, Move and Match are available to guests. For local testing, run `mkdir -p .data` and set `AUTH_DATABASE_URL=file:./.data/accounts.db` in `.env.local`. The app creates the tables on first use.
+The front page (`/`) offers sign-in; use `/signup` to create a username and password. Signed-in visitors, and deployments without an accounts database, go straight to `/home`. Plan, Move and Match are available to guests. For local testing, run `mkdir -p .data` and set `AUTH_DATABASE_URL=file:./.data/accounts.db` in `.env.local`. The app creates the tables on first use.
 
 On Vercel, set `AUTH_DATABASE_URL` to a hosted libSQL/Turso database URL and `AUTH_DATABASE_TOKEN` to its server-side token. Use a separate database for previews. Accounts stay unavailable when the database settings are missing. Password reset and email recovery are outside this flow.
 
@@ -124,7 +124,7 @@ The app deploys as-is: no `vercel.json` and no build settings to change. It buil
 4. Deploy. Every push to `main` redeploys production; every PR gets a preview URL.
 5. **After each deploy**, check:
    - `/api/health` returns `ok: true`, the provider you expect (or `null` for rule-based mode), `accounts: true` if you configured Turso, and the deployed `commit`.
-   - The hero journey: on `/`, pick "Airport to Indiranagar at 10 pm…" → **Plan** shows ₹3,000 or less → **Compare** opens Move with "Our pick" → **Match** finds ride partners.
+   - The hero journey: on `/`, choose **Continue as a guest**, then on `/home` pick "Airport to Indiranagar at 10 pm…" → **Plan** shows ₹3,000 or less → **Compare** opens Move with "Our pick" → **Match** finds ride partners.
    - `/signup` creates an account and `/account` shows it (only if accounts are on).
    - The dark-mode toggle and language picker persist after a reload.
 
