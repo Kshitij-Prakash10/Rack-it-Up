@@ -15,6 +15,8 @@ import {
   transliterateWord,
 } from "./transliterate";
 import { Button, Spinner } from "./ui";
+import { speechLang } from "./voice/speech";
+import { VoiceButton } from "./voice/VoiceButton";
 
 export const HERO_PROMPTS = [
   "Airport se Indiranagar hostel raat 10 baje, 2 din Bangalore ghoomna hai, budget 3000, safe travel chahiye",
@@ -267,7 +269,13 @@ export function PromptBox({
             </button>
           ))}
         </div>
-        <Button type="submit" disabled={!trimmed || busy} className="ml-auto">
+        <VoiceButton
+          lang={speechLang(activeLang.code)}
+          getText={() => textareaRef.current?.value ?? text}
+          setText={setText}
+          className="ml-auto"
+        />
+        <Button type="submit" disabled={!trimmed || busy}>
           {busy ? <Spinner /> : null}
           {buttonText}
         </Button>

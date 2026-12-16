@@ -6,6 +6,9 @@ import { ACTIVITIES, GROUPS, packingList, type Activity } from "@/features/explo
 import { MONTH_NAMES, monthsFromBestTime } from "@/features/explore/seasons";
 import { useStored } from "../explore/useStored";
 import { confetti } from "../motion/confetti";
+import { useI18n } from "@/i18n/client";
+import { speechLang } from "../voice/speech";
+import { VoiceButton } from "../voice/VoiceButton";
 
 interface Config {
   stateId: string;
@@ -28,6 +31,7 @@ const isSavedOrNull = (v: unknown): v is Saved | null => v === null || isSaved(v
 export function PackingList({ states, defaultMonth }: { states: AtlasState[]; defaultMonth: number }) {
   const [saved, setSaved] = useStored<Saved | null>("sj_packing", NONE, isSavedOrNull);
   const [draft, setDraft] = useState("");
+  const { locale } = useI18n();
   const host = useRef<HTMLDivElement>(null);
 
   const c = saved?.config ?? {};
@@ -176,6 +180,7 @@ export function PackingList({ states, defaultMonth }: { states: AtlasState[]; de
             className="flex gap-2 print:hidden"
           >
             <input value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={40} placeholder={config.custom.length >= 12 ? "12 custom items max" : "Add your own item…"} disabled={config.custom.length >= 12} className="min-w-0 flex-1 rounded-full border border-line bg-card px-4 py-2.5 text-sm" aria-label="Add your own item" />
+            <VoiceButton lang={speechLang(locale)} getText={() => ""} setText={(t) => setDraft(t.slice(0, 40))} />
             <button type="submit" className="press rounded-full bg-auto px-4 py-2 text-sm font-extrabold text-on-auto" disabled={!draft.trim()}>Add</button>
           </form>
           {config.custom.length ? (

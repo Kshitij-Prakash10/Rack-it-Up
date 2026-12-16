@@ -35,8 +35,8 @@ export function Header({ theme }: { theme: Theme | null }) {
     };
   }, [open]);
 
-  // The landing page (/welcome) has its own top bar.
-  if (pathname === "/welcome") return null;
+  // The landing page (/) has its own top bar.
+  if (pathname === "/" || pathname === "/welcome") return null;
   const here = pageLabel(pathname);
 
   return (
@@ -59,7 +59,7 @@ export function Header({ theme }: { theme: Theme | null }) {
               <span className="block h-0.5 w-4 rounded bg-ink" />
             </span>
           </button>
-          <Link href="/" className="group flex items-center gap-2" aria-label={t.nav.home}>
+          <Link href="/home" className="group flex items-center gap-2" aria-label={t.nav.home}>
             <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
               <LogoMark />
             </span>

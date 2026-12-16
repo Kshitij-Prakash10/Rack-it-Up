@@ -111,7 +111,7 @@ export function SidebarNav({ drawer = false, onNavigate }: { drawer?: boolean; o
 export function Sidebar() {
   const [collapsed] = useStored("sj_nav_collapsed", FALSE, isBoolean);
   const pathname = usePathname();
-  if (pathname === "/welcome") return null;
+  if (pathname === "/" || pathname === "/welcome") return null;
   // The outer column stretches the full page height (border + tint); the inner panel stays in view while scrolling.
   return (
     <div className={`hidden shrink-0 border-r border-line bg-card/50 transition-[width] duration-300 lg:block ${collapsed ? "w-[76px]" : "w-[248px]"}`}>

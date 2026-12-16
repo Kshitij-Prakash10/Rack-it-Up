@@ -4,6 +4,9 @@ import { useId, useMemo, useRef, useState } from "react";
 import type { AtlasState } from "@/features/explore/atlas";
 import { searchAtlas, type SearchHit } from "@/features/explore/search";
 import { regionColor, regionInk } from "./regionStyle";
+import { useI18n } from "@/i18n/client";
+import { speechLang } from "../voice/speech";
+import { VoiceButton } from "../voice/VoiceButton";
 
 const EXAMPLES = ["Manali", "biryani", "Hornbill", "backwaters", "Ladakh", "Taj Mahal"];
 
@@ -11,6 +14,7 @@ const EXAMPLES = ["Manali", "biryani", "Hornbill", "backwaters", "Ladakh", "Taj 
 export function AtlasSearch({ states, onSelect }: { states: AtlasState[]; onSelect: (hit: SearchHit) => void }) {
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+  const { locale } = useI18n();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -64,6 +68,16 @@ export function AtlasSearch({ states, onSelect }: { states: AtlasState[]; onSele
           }}
           placeholder="Search a state, city, dish or festival…"
           className="min-w-0 flex-1 bg-transparent text-[16px] font-medium text-ink placeholder:text-ink-soft/70 focus:outline-none"
+        />
+        <VoiceButton
+          size="sm"
+          lang={speechLang(locale)}
+          getText={() => ""}
+          setText={(t) => {
+            setQ(t);
+            setActive(0);
+            setOpen(true);
+          }}
         />
         {q ? (
           <button type="button" onClick={() => setQ("")} aria-label="Clear search" className="press grid h-6 w-6 place-items-center rounded-full bg-paper text-xs font-bold text-ink-soft hover:text-ink">

@@ -11,9 +11,9 @@ export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
   {
     title: "Start",
     items: [
-      { href: "/", label: "Home", emoji: "🏠" },
+      { href: "/home", label: "Home", emoji: "🏠" },
       { href: "/dashboard", label: "My dashboard", emoji: "📊", hint: "Your trips & stats" },
-      { href: "/welcome", label: "About SmartJourney", emoji: "✨", hint: "What we do & why" },
+      { href: "/", label: "About SmartJourney", emoji: "✨", hint: "What we do & why" },
     ],
   },
   {

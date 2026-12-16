@@ -90,6 +90,7 @@ const FAQ = [
   { q: "Where do the fares come from?", a: "Official notified tariffs where available (for example auto meters and metro slabs). Bus and cab fares are estimated ranges and labelled ~₹ est." },
   { q: "Which languages can I use?", a: "The app speaks English, हिन्दी, ಕನ್ನಡ, தமிழ், తెలుగు and मराठी, and you can type trips in Hinglish." },
   { q: "Is ride-splitting real?", a: "Match shows how a split works using clearly labelled fictional demo profiles in Bengaluru. Always meet at public places and use your own judgement." },
+  { q: "Can I speak instead of typing?", a: "Yes. Tap the 🎙️ mic next to the trip box, the Explore search or the packing list and just talk — in English, Hinglish or your language. It filters background noise, stops by itself when you pause, and you can review the text before sending. Works in Chrome, Edge and Safari; your browser's speech service turns the audio into text." },
   { q: "Does it work on my phone?", a: "Yes. It's built mobile-first, with touch-friendly drag, swipe and spin, and light and dark themes." },
 ] as const;
 
@@ -128,7 +129,7 @@ function AuthCard({ accounts, google, user, mode, setMode }: { accounts: boolean
         <h2 className="font-display text-2xl font-extrabold">Welcome back, {user.name}</h2>
         <p className="text-sm text-ink-soft">You&apos;re signed in. Your saves are synced.</p>
         <Link href="/dashboard" className="press block rounded-full border-2 border-ink bg-auto px-5 py-3 font-extrabold text-on-auto shadow-[3px_3px_0_0_var(--color-ink)]">Open my dashboard →</Link>
-        <Link href="/" className="block text-sm font-bold text-metro hover:underline">Go to the home page</Link>
+        <Link href="/home" className="block text-sm font-bold text-metro hover:underline">Go to the home page</Link>
       </div>
     );
   }
@@ -181,7 +182,7 @@ export function Landing({ theme, accounts, google, user, stats, headlines, tiles
       {/* Top bar: brand, sections, language, theme, sign-in */}
       <header className="sticky top-0 z-[1000] -mx-4 border-b border-line bg-paper/80 px-4 backdrop-blur-md sm:-mx-6 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-3">
-          <Link href="/welcome" className="group flex items-center gap-2" aria-label="SmartJourney AI">
+          <Link href="/" className="group flex items-center gap-2" aria-label="SmartJourney AI">
             <span className="transition-transform group-hover:-rotate-6 group-hover:scale-110"><LogoMark /></span>
             <span className="hidden whitespace-nowrap font-display text-lg font-extrabold tracking-tight min-[430px]:inline">Smart<span className="text-metro">Journey</span> AI</span>
           </Link>
@@ -240,6 +241,7 @@ export function Landing({ theme, accounts, google, user, stats, headlines, tiles
             <li>✓ {stats.live} cities with ride pricing</li>
             <li>✓ 6 languages + Hinglish</li>
             <li>✓ Works without an account</li>
+            <li>✓ 🎙️ Speak instead of typing</li>
           </ul>
         </div>
 

@@ -4,7 +4,6 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { accountDatabase, accountsEnabled, createAccount, loginAccount, revokeAccountSession, sessionCookie, SESSION_MAX_AGE } from "@/lib/accounts/store";
-import { GUEST_COOKIE } from "@/lib/accounts/guest";
 import { rateLimited } from "@/lib/http/ratelimit";
 
 const credentials = z.object({
@@ -41,9 +40,7 @@ export async function signOut() {
   redirect("/");
 }
 
-/** "Explore as a guest" on the welcome screen: remember the choice for a year, then show the home page. */
+/** "Continue as guest" on the landing page: no account, nothing stored on the server. */
 export async function continueAsGuest(next: string) {
-  const jar = await cookies();
-  jar.set(GUEST_COOKIE, "1", { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 365 * 24 * 60 * 60 });
-  redirect(next === "/explore" ? "/explore" : "/");
+  redirect(next === "/explore" ? "/explore" : "/home");
 }
