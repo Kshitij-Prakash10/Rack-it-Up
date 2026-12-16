@@ -1,0 +1,67 @@
+name: semifinal-checks
+
+on:
+  pull_request:
+    branches: [semifinal, main]
+  push:
+    branches: [semifinal, main]
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Deployment to smoke-test (e.g. a Vercel preview URL)"
+        required: true
+        default: "https://rack-it-up-zeta.vercel.app"
+      strict:
+        description: "Treat known-failing checks as failures"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: semifinal-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: typecheck, lint, test, build
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      # No version input: pnpm/action-setup reads "packageManager" from package.json.
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      # No AI keys in CI: the build and tests exercise the rule-based fallback.
+      - run: pnpm build
+
+  smoke:
+    name: smoke test a deployment
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Inputs go through env, never straight into the shell line.
+      - name: Run semifinal smoke script
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+          STRICT: ${{ inputs.strict }}
+        run: |
+          if [ "$STRICT" = "true" ]; then
+            node scripts/semifinal-smoke.mjs "$BASE_URL" --strict
+          else
+            node scripts/semifinal-smoke.mjs "$BASE_URL"
+          fi

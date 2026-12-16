@@ -1,9 +1,11 @@
 import { generateStructured } from "@/lib/ai/client";
-import { cityIn } from "@/lib/seed/cities";
+import { cityIn, onlyNamesCity } from "@/lib/seed/cities";
 import { getPlaces, resolveLandmark } from "@/lib/seed/load";
 import { City as CityEnum, Constraints, type City, type ParseRequest, type ParseResponse } from "@/lib/schemas";
 import { isNight } from "@/features/transport/time";
+import { otherCityIn } from "./coverage";
 import { fallbackParse } from "./fallback";
+import { asksForSightseeing, extractTripIntent } from "./tripIntent";
 
 const SYSTEM = `You convert a traveller's message (English, Hindi or Hinglish) about a trip in an Indian city into JSON constraints.
 Rules:
@@ -47,7 +49,67 @@ function cityOfPlace(city: City, text: string | null): City | null {
  * destination names ("Charminar"), else the same for the start, else `city`.
  */
 export function tripCity(city: City, originText: string | null, destinationText: string | null): City {
-  return cityIn(destinationText) ?? cityOfPlace(city, destinationText) ?? cityOfPlace(city, originText) ?? cityIn(originText) ?? city;
+  return namedCity(city, originText, destinationText) ?? cityOfPlace(city, destinationText) ?? cityOfPlace(city, originText) ?? cityIn(originText) ?? city;
+}
+
+/**
+ * The city the destination names, unless it is a local landmark of the start's city
+ * that only shares a city's name ("Fort Kochi to Kashi Art Cafe" stays in Kochi).
+ */
+function namedCity(city: City, originText: string | null, destinationText: string | null): City | null {
+  const named = cityIn(destinationText);
+  if (!named || !destinationText || !originText?.trim() || onlyNamesCity(destinationText, named) || resolveLandmark(named, destinationText)) return named;
+  const local = cityIn(originText) ?? cityOfPlace(city, originText);
+  return local && local !== named && resolveLandmark(local, destinationText) ? local : named;
+}
+
+/** The supported or unsupported city a place text names, lowercase, or null. */
+function cityNamed(text: string | null): string | null {
+  return cityIn(text) ?? otherCityIn(text)?.toLowerCase() ?? null;
+}
+
+/**
+ * Explicit intent in the traveller's own words beats a model's (or the rules')
+ * guess: "Hyderabad to Varanasi" plans Varanasi and keeps "Hyderabad" as the
+ * origin for the intercity note; "sightseeing in Surat" keeps "Surat" so the
+ * planner refuses it. A start or end that is a place in the named city stays.
+ * "sightseeing" is kept as an interest only when the traveller said it.
+ */
+export function applyTripIntent(text: string, input: Constraints): Constraints {
+  const intent = extractTripIntent(text);
+  let { originText, destinationText } = input;
+  const dest = intent.destinationText;
+  const destKey = cityNamed(dest);
+  const destCity = cityIn(dest);
+  if (dest && destKey) {
+    const keep = destCity
+      ? tripCity(input.city, originText, destinationText) === destCity && !(cityNamed(destinationText) && cityNamed(destinationText) !== destKey)
+      : cityNamed(destinationText) === destKey;
+    if (!keep) destinationText = dest;
+  }
+  const origin = intent.originText;
+  const originKey = cityNamed(origin);
+  const originCity = cityIn(origin);
+  if (origin && originKey && originKey !== destKey) {
+    const named = cityNamed(originText);
+    const keep = originText?.trim()
+      && (named === originKey
+        || (named === null && ((originCity && resolveLandmark(originCity, originText)) || (destCity && resolveLandmark(destCity, originText)))));
+    if (!keep) originText = origin;
+  }
+  const explicit = asksForSightseeing(text);
+  let interests = input.interests.filter((tag) => explicit || tag !== "sightseeing");
+  if (explicit && interests.length === 0) interests = ["sightseeing"];
+  const moved = originText !== input.originText || destinationText !== input.destinationText;
+  return {
+    ...input,
+    originText,
+    destinationText,
+    originLandmarkId: moved ? null : input.originLandmarkId,
+    destinationLandmarkId: moved ? null : input.destinationLandmarkId,
+    city: destCity && destinationText === dest ? destCity : input.city,
+    interests,
+  };
 }
 
 function withLandmarks(input: Constraints): Constraints {
@@ -87,13 +149,13 @@ export async function parseRequest(req: ParseRequest): Promise<ParseResponse> {
 
   if (llm) {
     const c = llm.data;
-    const constraints = cityFromMessage(req, withLandmarks({
+    const constraints = cityFromMessage(req, withLandmarks(applyTripIntent(req.text, {
       ...c,
       interests: c.interests.map((s) => s.toLowerCase().trim()).filter(Boolean).slice(0, 6),
-    }));
+    })));
     return { constraints: withNightRules(constraints), source: "live", provider: llm.provider };
   }
 
-  const constraints = cityFromMessage(req, withLandmarks(fallbackParse(req.text, req.city)));
+  const constraints = cityFromMessage(req, withLandmarks(applyTripIntent(req.text, fallbackParse(req.text, req.city))));
   return { constraints: withNightRules(constraints), source: "fallback", provider: null };
 }
