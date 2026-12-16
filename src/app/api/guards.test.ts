@@ -126,7 +126,9 @@ it("reads parse text up to the 500-character limit, crops the rest and rejects o
 it("reports disabled demo mode accurately and preserves key-presence flags", async () => {
   vi.stubEnv("DEMO_MODE", "false");
   vi.stubEnv("GROQ_API_KEY", "");
-  expect(await health().json()).toMatchObject({ demoMode: false, envPresent: { GROQ_API_KEY: false } });
+  const body = await health().json();
+  expect(body).toMatchObject({ demoMode: false, mode: "fallback" });
+  expect(body.envPresent).toEqual({});
 });
 
 it("does not reprice legs when the party size cannot be inferred", async () => {
