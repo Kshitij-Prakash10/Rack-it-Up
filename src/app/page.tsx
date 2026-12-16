@@ -1,131 +1,34 @@
 import Link from "next/link";
 import { LandingPrompt } from "@/components/LandingPrompt";
+import { CoverageSection } from "@/components/home/CoverageSection";
+import { seedCoverage } from "@/components/home/coverage";
+import { ExamplePrompts } from "@/components/home/ExamplePrompts";
 import { getMessages } from "@/i18n/server";
 
-const STEPS = [
-  {
-    num: "01",
-    title: "Ask in one sentence",
-    brief:
-      "Type your trip naturally in English or Hinglish — include your budget, days, and travel time.",
-    tag: "e.g. “2 days Bengaluru, ₹3000”",
-    accent: "bg-auto text-on-auto",
-    ring: "border-auto-deep/40",
-  },
-  {
-    num: "02",
-    title: "Get a priced day plan",
-    brief:
-      "SmartJourney builds a realistic itinerary with every cost totaled in code. Drag the budget slider to re-optimize live.",
-    tag: "Live ₹ diff updates",
-    accent: "bg-metro text-white",
-    ring: "border-metro/40",
-  },
-  {
-    num: "03",
-    title: "Compare every mode",
-    brief:
-      "See metro, bus, auto, cab, and walking ranked side by side on fare, minutes, traffic, CO₂, and night safety.",
-    tag: "Clear reason for #1",
-    accent: "bg-night text-on-night",
-    ring: "border-ink/30",
-  },
-  {
-    num: "04",
-    title: "Split the ride safely",
-    brief:
-      "Find peers heading the same leg within ±20 min. Share costs using first-name-only profiles and public pickup points.",
-    tag: "18+ & masked requests",
-    accent: "bg-leaf text-white",
-    ring: "border-leaf/40",
-  },
+const STEP_STYLES = [
+  { accent: "bg-auto text-on-auto", ring: "border-auto-deep/40" },
+  { accent: "bg-metro text-white", ring: "border-metro/40" },
+  { accent: "bg-night text-on-night", ring: "border-ink/30" },
+  { accent: "bg-leaf text-white", ring: "border-leaf/40" },
 ] as const;
 
 const MODULES = [
-  {
-    key: "plan",
-    href: "/plan",
-    badge: "01 · Plan",
-    bullets: ["Hinglish & English parser", "Deterministic cost totals", "Live budget slider diff"],
-    stat: "Auto-recalculates every ₹",
-    dot: "bg-auto",
-    topBar: "bg-auto",
-    linkClass: "text-ink hover:text-metro",
-  },
-  {
-    key: "move",
-    href: "/move",
-    badge: "02 · Move",
-    bullets: ["Official & ~est. fare labels", "Time-of-day traffic scaling", "Night-safe scoring after 21:00"],
-    stat: "Ranked by ₹ + time + CO₂",
-    dot: "bg-metro",
-    topBar: "bg-metro",
-    linkClass: "text-metro hover:text-ink",
-  },
-  {
-    key: "match",
-    href: "/match",
-    badge: "03 · Match",
-    bullets: ["First name & college only", "Opt-in same-gender filter", "Public pickup points & report"],
-    stat: "Cut fare up to 50%",
-    dot: "bg-leaf",
-    topBar: "bg-leaf",
-    linkClass: "text-leaf hover:text-ink",
-  },
-] as const;
-
-const EXAMPLE_OPTIONS = [
-  {
-    mode: "Metro + Auto",
-    fare: "₹78",
-    time: "44 min",
-    co2: "0.4 kg CO₂",
-    badge: "Best pick",
-    winner: true,
-    note: "Saves ₹342 vs cab · Night-safe corridor",
-  },
-  {
-    mode: "Auto-rickshaw",
-    fare: "₹240",
-    time: "39 min",
-    co2: "1.1 kg CO₂",
-    badge: "Faster",
-    winner: false,
-    note: "Official notified meter tariff",
-  },
-  {
-    mode: "Cab",
-    fare: "₹420",
-    time: "36 min",
-    co2: "2.3 kg CO₂",
-    badge: "~₹ est.",
-    winner: false,
-    note: "Split 2 ways → ₹210/head with Match",
-  },
-] as const;
-
-const TRUST_PILLARS = [
-  {
-    title: "₹0 commission",
-    desc: "We don’t sell tickets or take a cut from any operator.",
-  },
-  {
-    title: "Transparent estimates",
-    desc: "Official tariffs where available; estimates clearly tagged ~₹ est.",
-  },
-  {
-    title: "Night-safe by default",
-    desc: "Long walks and late buses rank lower automatically after 21:00.",
-  },
-  {
-    title: "Privacy-first Match",
-    desc: "First name only, masked connect, and public pickup landmarks.",
-  },
+  { key: "plan", href: "/plan", dot: "bg-auto", topBar: "bg-auto", linkClass: "text-ink hover:text-metro" },
+  { key: "move", href: "/move", dot: "bg-metro", topBar: "bg-metro", linkClass: "text-metro hover:text-ink" },
+  { key: "match", href: "/match", dot: "bg-leaf", topBar: "bg-leaf", linkClass: "text-leaf hover:text-ink" },
 ] as const;
 
 export default async function Home() {
   const { t } = await getMessages();
   const h = t.home;
+  const coverage = seedCoverage();
+  const s = h.sample;
+  /** Illustrative card, not a computed result: labelled as a sample in the UI. */
+  const sampleOptions = [
+    { id: "metro", mode: `${t.modes.metro} + ${t.modes.auto}`, fare: "₹78", time: s.minutes(44), co2: "0.4 kg CO₂", badge: s.best, winner: true, note: s.saves },
+    { id: "auto", mode: t.modes.auto, fare: "₹240", time: s.minutes(39), co2: "1.1 kg CO₂", badge: s.faster, winner: false, note: s.official },
+    { id: "cab", mode: t.modes.cab, fare: "₹420", time: s.minutes(36), co2: "2.3 kg CO₂", badge: t.common.est, winner: false, note: s.split },
+  ];
 
   return (
     <div className="space-y-16 pb-4">
@@ -169,10 +72,10 @@ export default async function Home() {
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-2 rounded-full border border-leaf/25 bg-leaf-soft px-3 py-1 text-xs font-bold text-leaf">
                 <span aria-hidden className="h-2 w-2 rounded-full bg-leaf" />
-                {h.badge}
+                {h.badge(coverage.plan.length)}
               </span>
               <span className="inline-flex items-center rounded-full border border-line bg-paper px-3 py-1 text-xs font-semibold text-ink-soft">
-                Neutral · Budget-first · Hinglish ready
+                {h.tagline}
               </span>
             </div>
 
@@ -187,51 +90,53 @@ export default async function Home() {
               <LandingPrompt />
             </div>
 
+            <ExamplePrompts m={h.examples} />
+
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-ink-soft">
               <span className="inline-flex items-center gap-1.5">
                 <span aria-hidden className="h-2 w-2 rounded-full bg-auto" />
-                ₹0 commission
+                {h.chips.commission}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span aria-hidden className="h-2 w-2 rounded-full bg-metro" />
-                Night rules after 21:00
+                {h.chips.night}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span aria-hidden className="h-2 w-2 rounded-full bg-leaf" />
-                CO₂ compared vs cab
+                {h.chips.co2}
               </span>
               <a
                 href="#how-it-works"
                 className="text-metro underline decoration-metro/35 underline-offset-4 hover:decoration-metro"
               >
-                See how it works ↓
+                {h.seeHow}
               </a>
             </div>
           </div>
 
           {/* Live visual preview card */}
           <aside
-            aria-label="Sample comparison preview"
+            aria-label={s.label}
             className="rounded-[24px] border border-line bg-paper/90 p-4 shadow-sm sm:p-5"
           >
             <div className="flex items-center justify-between gap-2 border-b border-line pb-3">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-metro">
-                  Sample Decision
+                  {s.kicker}
                 </p>
                 <p className="font-display text-base font-extrabold text-ink">
-                  MG Road → Indiranagar
+                  {s.route}
                 </p>
               </div>
               <span className="rounded-full bg-night px-2.5 py-1 text-[11px] font-bold text-auto">
-                9:40 pm
+                {s.time}
               </span>
             </div>
 
             <ul className="mt-3 space-y-2.5">
-              {EXAMPLE_OPTIONS.map((opt) => (
+              {sampleOptions.map((opt) => (
                 <li
-                  key={opt.mode}
+                  key={opt.id}
                   className={`rounded-2xl border p-3 transition-colors ${
                     opt.winner ? "border-metro bg-card shadow-sm" : "border-line bg-card/65"
                   }`}
@@ -264,9 +169,9 @@ export default async function Home() {
             </ul>
 
             <div className="mt-3 flex items-center justify-between rounded-xl bg-leaf-soft px-3 py-2 text-xs font-semibold text-leaf">
-              <span>SmartJourney explains every ranking</span>
+              <span>{s.footer}</span>
               <Link href="/move" className="underline underline-offset-2 hover:text-ink">
-                Try Move →
+                {s.tryMove}
               </Link>
             </div>
           </aside>
@@ -284,12 +189,11 @@ export default async function Home() {
               id="how-heading"
               className="font-display mt-1 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl"
             >
-              From one sentence to your smartest ride.
+              {h.howTitle}
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-ink-soft">
-            A quick 4-step look at how SmartJourney turns everyday travel decisions into clear,
-            budget-safe recommendations.
+            {h.howBody}
           </p>
         </div>
 
@@ -300,16 +204,16 @@ export default async function Home() {
           />
 
           <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((step) => (
+            {h.steps.map((step, i) => (
               <li
-                key={step.num}
-                className={`relative flex flex-col rounded-[22px] border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-ink/40 hover:shadow-md ${step.ring}`}
+                key={i}
+                className={`relative flex flex-col rounded-[22px] border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-ink/40 hover:shadow-md ${STEP_STYLES[i % STEP_STYLES.length].ring}`}
               >
                 <div className="mb-4 flex items-center justify-between">
                   <span
-                    className={`relative z-10 inline-flex h-10 w-10 items-center justify-center rounded-full font-display text-sm font-extrabold shadow-sm ${step.accent}`}
+                    className={`relative z-10 inline-flex h-10 w-10 items-center justify-center rounded-full font-display text-sm font-extrabold shadow-sm ${STEP_STYLES[i % STEP_STYLES.length].accent}`}
                   >
-                    {step.num}
+                    {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="rounded-full bg-paper px-2.5 py-1 text-[11px] font-semibold text-ink-soft">
                     {step.tag}
@@ -326,15 +230,14 @@ export default async function Home() {
 
         <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-metro/20 bg-metro-soft/65 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm leading-relaxed text-ink">
-            <strong className="font-display font-extrabold text-metro">In short:</strong> Code owns
-            every rupee, minute, and gram of CO₂ — the AI simply understands your sentence and
-            explains the winner in plain language.
+            <strong className="font-display font-extrabold text-metro">{h.inShortLabel}</strong>{" "}
+            {h.inShort}
           </p>
           <Link
             href="/plan"
             className="inline-flex shrink-0 items-center justify-center rounded-full bg-night px-4 py-2 text-xs font-bold text-on-night transition-colors hover:bg-metro"
           >
-            Try a sample plan →
+            {h.trySample}
           </Link>
         </div>
       </section>
@@ -343,18 +246,18 @@ export default async function Home() {
       <section aria-labelledby="modules-heading">
         <div className="mb-6">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">
-            One app, three tools
+            {h.modulesKicker}
           </p>
           <h2
             id="modules-heading"
             className="font-display mt-1 text-3xl font-extrabold tracking-tight text-ink"
           >
-            Plan → Move → Match
+            {t.nav.plan} → {t.nav.move} → {t.nav.match}
           </h2>
         </div>
 
         <div className="grid gap-5 md:grid-cols-3">
-          {MODULES.map((m) => (
+          {MODULES.map((m, i) => (
             <Link
               key={m.href}
               href={m.href}
@@ -365,10 +268,10 @@ export default async function Home() {
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-soft">
                     <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${m.dot}`} />
-                    {m.badge}
+                    {`0${i + 1} · ${t.nav[m.key]}`}
                   </span>
                   <span className="rounded-full bg-paper px-2.5 py-0.5 text-[11px] font-semibold text-ink-soft">
-                    {m.stat}
+                    {h.modules[m.key].stat}
                   </span>
                 </div>
 
@@ -383,7 +286,7 @@ export default async function Home() {
                 </p>
 
                 <ul className="mt-4 space-y-1.5 border-t border-line pt-4 text-xs font-medium text-ink-soft">
-                  {m.bullets.map((b) => (
+                  {h.modules[m.key].bullets.map((b) => (
                     <li key={b} className="flex items-center gap-2">
                       <span aria-hidden className="font-bold text-leaf">
                         ✓
@@ -404,11 +307,14 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 4. TRUST / REFEREE SECTION */}
+      {/* 4. COVERAGE — counted from the seed */}
+      <CoverageSection t={t} coverage={coverage} />
+
+      {/* 5. TRUST / REFEREE SECTION */}
       <section className="grid gap-8 rounded-[28px] bg-night px-6 py-8 text-on-night sm:px-10 sm:py-10 lg:grid-cols-[1.1fr_1.1fr] lg:items-center">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-auto">
-            Built for everyday India
+            {h.refereeKicker}
           </p>
           <h2 className="font-display mt-2 text-3xl font-extrabold leading-tight sm:text-4xl">
             {h.refereeTitle}
@@ -422,19 +328,19 @@ export default async function Home() {
               href="/move"
               className="rounded-full bg-auto px-5 py-2.5 text-sm font-bold text-on-auto transition-transform hover:scale-[1.02]"
             >
-              Compare rides now
+              {h.compareNow}
             </Link>
             <Link
               href="/match"
               className="rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-bold text-on-night transition-colors hover:bg-white/20"
             >
-              Explore ride Match
+              {h.exploreMatch}
             </Link>
           </div>
         </div>
 
         <div className="grid gap-3.5 sm:grid-cols-2">
-          {TRUST_PILLARS.map((pillar) => (
+          {h.pillars.map((pillar) => (
             <div
               key={pillar.title}
               className="rounded-2xl border border-white/12 bg-white/[0.06] p-4"
@@ -446,15 +352,14 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 5. BOTTOM CTA BANNER */}
+      {/* 6. BOTTOM CTA BANNER */}
       <section className="flex flex-col items-start justify-between gap-5 rounded-[24px] border border-metro/25 bg-gradient-to-r from-metro-soft via-card to-leaf-soft/60 px-6 py-7 sm:flex-row sm:items-center sm:px-9">
         <div>
           <h2 className="font-display text-2xl font-extrabold text-ink sm:text-3xl">
-            Ready to plan your next trip?
+            {h.ctaTitle}
           </h2>
           <p className="mt-1 text-sm text-ink-soft">
-            No account needed: plan, compare and split rides as a guest. Sign up or log in if you
-            want an account.
+            {h.ctaBody}
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5">
@@ -462,13 +367,13 @@ export default async function Home() {
             href="/signup"
             className="rounded-full bg-metro px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-night"
           >
-            Sign up free →
+            {h.signup}
           </Link>
           <Link
             href="/login"
             className="rounded-full border border-ink/20 bg-card px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:border-ink"
           >
-            Log in
+            {h.login}
           </Link>
         </div>
       </section>
