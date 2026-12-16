@@ -7,6 +7,8 @@
 >
 > **Status update (13 Dec, T66):** items fixed since are marked **Fixed #PR** in §6. Audit-fix PRs: #10 (T60), #14 (T61), #13 (T62), #12 (T63), #11 (T64), #15 (T65). Everything was verified locally (offline mode), not on prod.
 
+> **Status update (16 Dec, semi-final upgrade, T72–T76):** Explore India (`/explore`, `GET /api/explore`, `data/india/atlas.json`), Move in all 11 seeded cities (city chips, city-aware defaults; fixes the 400 `invalid_leg` when comparing a Delhi plan leg, which used to send `city: bengaluru`), the `city_not_covered` guard (previously "3 days in Shimla" silently planned Bengaluru), a CSS/pointer-event motion system and a landing-page refresh. **252 tests** (28 files) pass, `next build` passes; verified locally on the production build in offline mode (no LLM key; OSM tiles blocked in the sandbox). Remaining gaps: Match profiles are Bengaluru-only; Explore copy is English-only; atlas coordinates are approximate.
+
 ---
 
 ## 1. TL;DR

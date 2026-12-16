@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Baloo_Tamma_2, Baloo_Tammudu_2, Bricolage_Grotesque, Instrument_Sans, Mukta, Mukta_Malar } from "next/font/google";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { ClickSpark } from "@/components/motion/ClickSpark";
 import { I18nProvider } from "@/i18n/client";
 import { getMessages, getTheme } from "@/i18n/server";
 import "./globals.css";
@@ -76,8 +77,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <I18nProvider locale={locale}>
           <Header theme={theme} />
-          <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-6 pt-6 sm:pt-10">{children}</main>
+          <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-6 pt-6 sm:pt-10">{children}</main>
           <Footer />
+          <ClickSpark />
         </I18nProvider>
       </body>
     </html>

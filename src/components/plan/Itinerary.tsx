@@ -39,8 +39,9 @@ function rowsForDay(items: ItineraryItem[], legs: Leg[]): Row[] {
   return rows;
 }
 
-function LegRow({ leg, constraints, nameOf, highlighted }: {
+function LegRow({ leg, city, constraints, nameOf, highlighted }: {
   leg: Leg;
+  city: string;
   constraints: CompareConstraints;
   nameOf: (id: string) => string;
   highlighted: boolean;
@@ -64,6 +65,7 @@ function LegRow({ leg, constraints, nameOf, highlighted }: {
           href={{
             pathname: "/move",
             query: {
+              city,
               from: leg.fromLandmarkId,
               to: leg.toLandmarkId,
               at: leg.departAt,
@@ -137,7 +139,7 @@ export function ItineraryView({ itinerary, constraints, nameOf, changedLegIds }:
             <ol>
               {rowsForDay(items, legs).map((r) =>
                 r.type === "item" ? <ItemRow key={r.item.id} item={r.item} /> : (
-                  <LegRow key={r.leg.id} leg={r.leg} constraints={constraints} nameOf={nameOf} highlighted={changedLegIds.has(r.leg.id)} />
+                  <LegRow key={r.leg.id} leg={r.leg} city={itinerary.city} constraints={constraints} nameOf={nameOf} highlighted={changedLegIds.has(r.leg.id)} />
                 ),
               )}
             </ol>

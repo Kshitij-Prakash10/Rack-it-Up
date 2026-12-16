@@ -49,7 +49,8 @@ function load(): Promise<LandmarkLite[]> {
   return inflight;
 }
 
-export function useLandmarks(): { landmarks: LandmarkLite[]; loading: boolean; offline: boolean; nameOf: (id: string) => string; byId: (id: string) => LandmarkLite | undefined } {
+/** All landmarks (for names) plus the pickable ones in `city` (Move, Match). */
+export function useLandmarks(city: string = "bengaluru"): { landmarks: LandmarkLite[]; loading: boolean; offline: boolean; nameOf: (id: string) => string; byId: (id: string) => LandmarkLite | undefined } {
   const [state, setState] = useState<{ list: LandmarkLite[]; loading: boolean; offline: boolean }>(() =>
     cache ? { list: cache, loading: false, offline: false } : { list: FALLBACK, loading: true, offline: false },
   );
@@ -67,7 +68,7 @@ export function useLandmarks(): { landmarks: LandmarkLite[]; loading: boolean; o
 
   const byId = (id: string) => state.list.find((l) => l.id === id);
   const nameOf = (id: string) => byId(id)?.name ?? prettifyId(id);
-  // Pickers (Move, Match) work in Bengaluru; names resolve for every city's plan.
-  const pickable = state.list.filter((l) => (l.city ?? "bengaluru") === "bengaluru");
+  // Pickers show one city's landmarks; names resolve for every city's plan.
+  const pickable = state.list.filter((l) => (l.city ?? "bengaluru") === city);
   return { landmarks: pickable, loading: state.loading, offline: state.offline, nameOf, byId };
 }

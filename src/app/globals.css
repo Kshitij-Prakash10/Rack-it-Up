@@ -86,6 +86,38 @@
   }
 }
 
+
+/* Explore India region identity (dataviz reference slots 1–7, fixed order, validated). */
+:root {
+  --rg-north: #257de0;
+  --rg-central: #f47230;
+  --rg-east: #00b894;
+  --rg-west: #f2a600;
+  --rg-south: #ee7fac;
+  --rg-northeast: #008a17;
+  --rg-islands: #6a4ce2;
+}
+:root[data-theme="dark"] {
+  --rg-north: #338ced;
+  --rg-central: #e76624;
+  --rg-east: #00a888;
+  --rg-west: #d28e05;
+  --rg-south: #e24d8b;
+  --rg-northeast: #0aac23;
+  --rg-islands: #9887ef;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --rg-north: #338ced;
+    --rg-central: #e76624;
+    --rg-east: #00a888;
+    --rg-west: #d28e05;
+    --rg-south: #e24d8b;
+    --rg-northeast: #0aac23;
+    --rg-islands: #9887ef;
+  }
+}
+
 @theme inline {
   --color-paper: var(--sj-paper);
   --color-card: var(--sj-card);
@@ -239,5 +271,265 @@ input[type="range"].budget-range::-moz-range-thumb {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .leaflet-tile-pane {
     filter: invert(1) hue-rotate(200deg) brightness(0.85) contrast(0.9) saturate(0.6);
+  }
+}
+
+/* ───────────────────────── Motion system ─────────────────────────
+   Everything here is decoration: content is visible without it, and
+   prefers-reduced-motion turns it all off (see the block at the end). */
+
+html {
+  scroll-behavior: smooth;
+}
+::selection {
+  background: var(--color-auto);
+  color: var(--sj-on-auto);
+}
+
+/* Page enter (src/app/template.tsx remounts on every route change). */
+@keyframes sj-page-in {
+  from { opacity: 0; transform: translateY(12px); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.sj-page {
+  animation: sj-page-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+/* Staggered entrance: set --i on each child. */
+@keyframes sj-rise {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.sj-rise {
+  animation: sj-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+@keyframes sj-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  70% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.sj-pop {
+  animation: sj-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 28ms);
+}
+
+/* Bars grow from their baseline. */
+@keyframes sj-grow {
+  from { transform: scaleX(0); }
+}
+.sj-grow {
+  transform-origin: left center;
+  animation: sj-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+}
+
+@keyframes sj-float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-12px) rotate(var(--r, 0deg)); }
+}
+.sj-float {
+  animation: sj-float 5s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.8s);
+}
+
+/* Moving dashes on transit lines. */
+@keyframes sj-dash {
+  to { stroke-dashoffset: -240; }
+}
+.sj-dash {
+  animation: sj-dash 6s linear infinite;
+}
+
+@keyframes sj-marquee {
+  to { transform: translateX(-50%); }
+}
+.sj-marquee {
+  animation: sj-marquee 40s linear infinite;
+}
+.sj-marquee-wrap:hover .sj-marquee {
+  animation-play-state: paused;
+}
+
+/* Gradient headline that slowly shifts. */
+@keyframes sj-shine {
+  to { background-position: 200% center; }
+}
+.text-gradient {
+  background-image: linear-gradient(90deg, var(--color-metro), #e0569b, var(--color-auto-deep), var(--color-leaf), var(--color-metro));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sj-shine 8s linear infinite;
+}
+
+/* Soft blobs behind heroes. */
+@keyframes sj-blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.08); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+.sj-blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(48px);
+  opacity: 0.35;
+  animation: sj-blob 14s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Press feedback for anything tappable. */
+.press {
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.press:active {
+  transform: scale(0.96);
+}
+
+/* 3D tilt (TiltCard sets --rx/--ry/--mx/--my from the pointer). */
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+  transform-style: preserve-3d;
+}
+.tilt-glare {
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.18), transparent 45%);
+}
+
+/* Click burst (ClickSpark). */
+@keyframes sj-spark {
+  from { opacity: 0.9; transform: translate(-50%, -50%) scale(0.2); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+.sj-spark {
+  position: fixed;
+  z-index: 2000;
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  border: 2px solid var(--color-auto);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-metro) 25%, transparent);
+  pointer-events: none;
+  animation: sj-spark 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes sj-spark-dot {
+  from { opacity: 1; transform: translate(-50%, -50%) rotate(var(--a)) translateX(4px) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateX(30px) scale(0.4); }
+}
+.sj-spark-dot {
+  position: fixed;
+  z-index: 2000;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  pointer-events: none;
+  animation: sj-spark-dot 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Confetti for wins (quiz, swipe). */
+@keyframes sj-confetti {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); }
+}
+.sj-confetti {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: sj-confetti 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes sj-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+.sj-shake {
+  animation: sj-shake 0.4s ease-in-out;
+}
+
+@keyframes sj-pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-leaf) 55%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+.sj-live-dot {
+  animation: sj-pulse-ring 1.8s ease-out infinite;
+}
+
+
+/* Children rise in one after another. */
+.stagger > * {
+  animation: sj-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.stagger > *:nth-child(2) { animation-delay: 60ms; }
+.stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(6) { animation-delay: 300ms; }
+.stagger > *:nth-child(7) { animation-delay: 360ms; }
+.stagger > *:nth-child(8) { animation-delay: 420ms; }
+.stagger > *:nth-child(9) { animation-delay: 480ms; }
+.stagger > *:nth-child(10) { animation-delay: 540ms; }
+.stagger > *:nth-child(11) { animation-delay: 600ms; }
+.stagger > *:nth-child(12) { animation-delay: 660ms; }
+
+/* Scroll-driven reveal and progress bar: pure CSS, so nothing is hidden without JS
+   and browsers without scroll timelines simply show the content. */
+@keyframes sj-reveal {
+  from { opacity: 0; transform: translateY(36px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sj-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.scroll-progress {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: sj-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
+  }
+  .scroll-progress {
+    animation: sj-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* Drag surfaces never scroll the page while being dragged. */
+.drag-surface {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Hide scrollbars on horizontal chip rows. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sj-page, .sj-rise, .sj-pop, .sj-grow, .sj-float, .sj-dash, .sj-marquee, .text-gradient,
+  .sj-blob, .sj-spark, .sj-spark-dot, .sj-confetti, .sj-shake, .sj-live-dot, .reveal, .stagger > * {
+    animation: none !important;
+  }
+  .tilt, .press {
+    transform: none !important;
+    transition: none !important;
+  }
+  .scroll-progress {
+    display: none;
   }
 }

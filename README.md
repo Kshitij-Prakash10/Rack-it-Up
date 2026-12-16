@@ -8,6 +8,8 @@ Built for **Rack It Up 2026** (48-hour online hackathon by Rack'Em / Karma Enter
 
 > **Status: MVP built (13 Dec 2026).** Plan, Move and Match work end to end, with or without an LLM key (rule-based fallbacks). Deploys to Vercel with zero config. The live link, video and deck will be added here.
 >
+> **Semi-final upgrade (16 Dec 2026):** new **Explore India** — all 28 states and 8 union territories, 190+ cities and places, an interactive tile map, a drag-to-swipe city deck, a flick-to-spin trip wheel, a guess-the-state quiz and a drag-to-rank bucket list. **Move now works in all 11 seeded cities**, Plan refuses uncovered places honestly (“Shimla isn't covered yet”) instead of silently planning Bengaluru, and the whole UI has click, drag and scroll motion (respecting reduced-motion). No new dependencies.
+>
 > **No login or accounts.** Nothing is stored server-side; companion profiles are fictional demo data. Verified sign-in (college email OTP, DigiLocker) is on the roadmap.
 
 ---
@@ -25,6 +27,9 @@ Meet **Priya**: 20, a student from Indore, landing at Bengaluru airport at 10 pm
 | **Move: Transport Companion** (hero) | A deterministic TypeScript scorer ranks walk, metro, bus, auto and cab, plus combinations such as bus + last-mile auto. It uses official tariffs where available, OSRM durations scaled by time-of-day traffic, and CO2 per mode. After 21:00, long walks are excluded and late buses rank lower; rain adds a penalty. The LLM only parses the request and writes a one- or two-sentence reason from the scorer's numbers. | **Solid** |
 | **Plan: Trip Planner** | The LLM writes a thin, structured JSON itinerary. Code recomputes every cost and total and checks business rules. A **budget slider** re-optimises the legs and shows a diff, e.g. "Upgraded Airport bus + auto → Cab (app) on day 1: 33 min faster for ₹1,135 more". | **Solid** |
 | **Match: Companion Matcher** | "Split the ride, not your safety." It finds people on the **same leg** within ±20 min, using seeded fictional profiles. Hard filters (18+, opt-in same-gender) run before similarity scoring. It shows the per-head fare and has safety-by-design UI: first name only, masked connect, public pickup points, share-trip and report/block. | **Thin** |
+| **Explore India** (`/explore`) | Every state and UT with capital, languages, best season, food, festivals, a fun fact, travel tips (permits/advisories) and 4–8 cities each. Tile-map cartogram with keyboard navigation, instant search (“biryani” → Telangana, “bombay” → Mumbai), **swipe deck** (drag right to save), **spin wheel** (drag-fling with momentum), **quiz** (dish → festival → landmark clues, 3/2/1 points, best score saved), **bucket list** (drag to reorder, saved on the device). Cities we price link straight into Plan and Move. | **New** |
+| **Honest coverage guard** | Plan names an uncovered place (“3 days in Shimla”) → `422 city_not_covered` with the state and nearest covered cities, shown as a friendly card with “Explore Himachal Pradesh →” and one-tap covered-city plans. | **New** |
+| **Move in 11 cities** | City chips (Bengaluru, Delhi, Mumbai, Hyderabad, Chennai, Kolkata, Jaipur, Agra, Varanasi, Goa, Mysuru), city-aware landmarks and defaults, and race-bar charts of fare and door-to-door minutes. Compare links from a Delhi plan now open Delhi. | **New** |
 | Hinglish input, CO2 badge, map | Polish | Polish / last |
 | Voice, offline, emergency assistant, live replanning, translation, KYC | Not built in the hackathon | **Roadmap** |
 
@@ -52,6 +57,7 @@ Full checklist: [docs/DEMO_AND_PITCH.md §5](docs/DEMO_AND_PITCH.md#5-unstop-sub
 
 ## How it works
 
+0. **Explore:** browse India state by state, play the swipe/spin/quiz games, and save places. Cities with priced rides open straight into Plan.
 1. **Parse:** your sentence (English or Hinglish) becomes structured constraints (origin, destination, days, budget, start time, night rules). An LLM does this when a key is set; otherwise a rule-based parser.
 2. **Plan:** an LLM (or a template) picks places from our seeded list; code prices every leg and activity, adds the totals and fits the plan to your budget.
 3. **Move:** a tested TypeScript scorer ranks every way to make a leg on fare, minutes, estimated traffic, walking and CO2, with night rules after 21:00. The reason text is written only from the scorer's numbers.
@@ -65,19 +71,24 @@ Full checklist: [docs/DEMO_AND_PITCH.md §5](docs/DEMO_AND_PITCH.md#5-unstop-sub
 - **JSON seed data** in the repo for Bengaluru fares, speeds, CO2, landmarks, places and fictional profiles. No database.
 - **OSRM** (public FOSSGIS server) for routing on Move, with a committed cache and haversine × detour as fallbacks. Plan and re-budget always route offline (cache or haversine). **Open-Meteo** for rain.
 - **react-leaflet** with OpenStreetMap tiles (`tile.openstreetmap.org`), loaded client-only.
+- **Motion without libraries:** CSS keyframes, scroll-driven animations (`animation-timeline`, inside `@supports`), pointer events for every drag (swipe, wheel fling, bucket reorder), `useSyncExternalStore` over `localStorage`. All motion is disabled under `prefers-reduced-motion`.
 - **Vitest** for pure logic. **`DEMO_MODE`** and **`/api/health`** for reliability.
 
 ## Repo structure
 
 ```
-src/app/                 pages (/, /plan, /move, /match) + api/{health,landmarks,parse,plan,plan/rebudget,transport,match}
+src/app/                 pages (/, /explore, /plan, /move, /match) + api/{health,landmarks,parse,plan,plan/rebudget,transport,match,explore}
+src/features/explore/    India atlas loader + schema, search ranking, coverage guard (+ tests)
+src/components/explore/  tile map, state panel, swipe deck, spin wheel, quiz, bucket list
+src/components/motion/   click sparks, tilt cards, count-up, confetti
 src/features/planner/    itinerary prompt, validation, recompute, re-budget
 src/features/transport/  fares, time, CO2, scorer (+ tests), grounded reason
 src/features/matcher/    filters, score, split, explanation (+ tests)
 src/lib/schemas/         Zod contracts (frozen)
 src/lib/ai/client.ts     the only way to call an LLM
 src/lib/geo/             OSRM, committed cache, haversine, weather, warm-cache CLI (warmCache.ts)
-data/seed/bengaluru/     tariffs, landmarks, places, profiles
+data/seed/<city>/        tariffs, landmarks, places (11 cities); profiles (Bengaluru)
+data/india/atlas.json    36 states/UTs, 190+ cities: facts, food, festivals, tips, tile-map grid
 data/cache/osrm/         committed road routes for all landmark pairs (OSRM)
 data/fixtures/           parse fixtures for DEMO_MODE
 docs/                    plan, architecture, data, demo, tasks, verify
@@ -93,8 +104,8 @@ pnpm dev                     # http://localhost:3000
 pnpm typecheck && pnpm lint && pnpm test
 ```
 
-Pages: `/` (prompt), `/plan` (itinerary + budget slider + CO2), `/move` (ride comparison), `/match` (split the ride).
-API: `GET /api/health`, `GET /api/landmarks`, `POST /api/parse`, `/api/plan`, `/api/plan/rebudget`, `/api/transport`, `/api/match` — contracts in `src/lib/schemas/`.
+Pages: `/` (prompt), `/explore` (India atlas + games; `?state=kerala`, `?tab=swipe|spin|quiz|bucket`), `/plan` (itinerary + budget slider + CO2), `/move` (ride comparison), `/match` (split the ride).
+API: `GET /api/health`, `GET /api/landmarks`, `GET /api/explore` (`?q=`, `?region=`, `?state=`), `POST /api/parse`, `/api/plan`, `/api/plan/rebudget`, `/api/transport`, `/api/match` — contracts in `src/lib/schemas/`.
 
 ### Optional accounts
 
@@ -138,7 +149,8 @@ Every price comes from the seed JSON in `data/seed/bengaluru/` (sources in [docs
 | Metro fares | Reported slabs. Some zones are estimated and labelled "approx." |
 | Bus and cab fares | **Estimated** ranges, labelled "~₹ est.". Airport cabs include an estimated ₹200 toll and pickup fee. |
 | CO2 factors | Bus, auto and taxi are sourced. Metro is **estimated**. |
-| Companion profiles | **Fictional demo data** |
+| Companion profiles | **Fictional demo data** (Bengaluru only) |
+| Explore India atlas | General travel information written for the demo (capitals, languages, seasons, food, festivals); city coordinates are **approximate** and used only for straight-line “km from home”. Not used for any fare. |
 
 Sources: [docs/DATA.md](docs/DATA.md).
 
@@ -153,7 +165,7 @@ Sources: [docs/DATA.md](docs/DATA.md).
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System diagram, module boundaries, API contracts, scoring formulas, LLM policy, external APIs, env vars, reliability checklist |
 | [docs/DATA.md](docs/DATA.md) | India seed data (tariffs, fares, speeds, CO2) with sources and dates; seed file schemas |
 | [docs/DEMO_AND_PITCH.md](docs/DEMO_AND_PITCH.md) | Priya story, 3-minute video script, deck outline, live-demo safeguards, submission checklist |
-| [docs/TASKS.md](docs/TASKS.md) | Task board (T01–T66) with owners, dependencies and acceptance criteria |
+| [docs/TASKS.md](docs/TASKS.md) | Task board (T01–T76) with owners, dependencies and acceptance criteria |
 | [docs/VERIFY.md](docs/VERIFY.md) | Everything to verify by hand, with where to check |
 | [docs/PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md) | Original problem statement |
 | [reports/SmartJourney AI hackathon plan.md](reports/SmartJourney%20AI%20hackathon%20plan.md) | Synthesized research report (primary source for these docs) |
@@ -166,6 +178,7 @@ Sources: [docs/DATA.md](docs/DATA.md).
 - [x] Seed data, geo fallbacks, fares, scorer, grounded reason, `/api/transport` (M1)
 - [x] Parser, planner, rebudget, matcher, all UI pages (M2, M3)
 - [x] Audit fixes #10–#15 and T66 — **200 unit tests** in 23 files (`pnpm test`, 13 Dec)
+- [x] Semi-final upgrade (16 Dec): Explore India, Move in 11 cities, coverage guard, motion system (T72–T76)
 - [ ] Vercel production deploy + LLM key (T02)
 - [ ] M5 demo-ready · M6 video + deck · M7 submitted
 
@@ -178,4 +191,4 @@ License: _TBD_ (the team hasn't picked one yet).
 
 ## Roadmap
 
-Verified sign-in and accounts, ONDC-ready ticketing (not integrated today), more cities after Bengaluru, a one-college pilot, voice input.
+Verified sign-in, ONDC-ready ticketing (not integrated today), ride pricing for more Explore cities (Shimla, Kochi, Udaipur… are browse-only today), Match profiles beyond Bengaluru, translated Explore copy, a one-college pilot, voice input.

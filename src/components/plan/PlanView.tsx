@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Constraints, ParseResponse, PlanResponse, RebudgetResponse, Source } from "@/lib/schemas";
 import { useI18n } from "@/i18n/client";
-import { errorMessage, isAbort, postJson } from "../api";
+import { ApiClientError, errorMessage, isAbort, postJson } from "../api";
+import { CoverageNotice, readCoverage, type CoverageDetails } from "./CoverageNotice";
 import { formatInr, prettifyId } from "../format";
 import { useLandmarks } from "../landmarks";
 import { PromptBox } from "../PromptBox";
@@ -28,7 +29,7 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
   const { nameOf } = useLandmarks();
   const { t } = useI18n();
   const [phase, setPhase] = useState<Phase>(initialQuery ? "parsing" : "idle");
-  const [error, setError] = useState<{ stage: Stage; message: string; budget?: number } | null>(null);
+  const [error, setError] = useState<{ stage: Stage; message: string; budget?: number; coverage?: CoverageDetails | null } | null>(null);
   const [parseSource, setParseSource] = useState<Source | null>(null);
   const [constraints, setConstraints] = useState<Constraints | null>(null);
   const [planned, setPlanned] = useState<Constraints | null>(null);
@@ -113,7 +114,8 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
       await buildPlan(res.constraints, req);
     } catch (e) {
       if (isAbort(e) || isStale(req.id)) return;
-      setError({ stage: "parse", message: errorMessage(e) });
+      const coverage = e instanceof ApiClientError && e.code === "city_not_covered" ? readCoverage(e.details) : null;
+      setError({ stage: "parse", message: errorMessage(e), coverage });
       setPhase("idle");
     }
   }
@@ -189,13 +191,20 @@ export function PlanView({ initialQuery }: { initialQuery: string }) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl font-extrabold sm:text-5xl">{t.plan.title}</h1>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">01 · Trip planner</p>
+        <h1 className="mt-1 text-4xl font-extrabold sm:text-5xl">
+          {t.plan.title} <span className="text-gradient">in one sentence</span>
+        </h1>
         <p className="mt-2 max-w-xl text-ink-soft">{t.plan.lede}</p>
       </div>
 
       <PromptBox initial={initialQuery} busy={phase === "parsing" || phase === "planning"} onSubmit={run} />
 
-      {error?.stage === "parse" ? <ErrorState title={t.plan.parseError} message={error.message} onRetry={() => run(lastQuery.current)} /> : null}
+      {error?.stage === "parse" && error.coverage ? (
+        <CoverageNotice hit={error.coverage} message={error.message} />
+      ) : error?.stage === "parse" ? (
+        <ErrorState title={t.plan.parseError} message={error.message} onRetry={() => run(lastQuery.current)} />
+      ) : null}
 
       {phase === "parsing" ? (
         <div className="flex flex-wrap gap-2" role="status" aria-label={t.plan.understanding}>

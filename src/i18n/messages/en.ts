@@ -17,6 +17,7 @@ export const en = {
     move: "Move",
     match: "Match",
     account: "Account",
+    explore: "Explore",
   },
   prefs: {
     language: "Language",
@@ -36,7 +37,7 @@ export const en = {
     serverEnglish: null as string | null,
   },
   home: {
-    badge: "Now in Bengaluru",
+    badge: "Now in 11 Indian cities",
     title: "Kahaan jaana hai?",
     lede: "Tell us the trip in one line. We plan the days, pick the cheapest sensible way to get around, explain why — and find someone to split the ride with.",
     howHeading: "How it works",

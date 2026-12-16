@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { Preference, SafetyPref, TransportRequestInput, TransportResponse } from "@/lib/schemas";
+import type { City, Preference, SafetyPref, TransportRequestInput, TransportResponse } from "@/lib/schemas";
+import { CITY_INFO } from "@/lib/seed/cities";
+import { CityChips } from "../CityChips";
+import { RaceBars } from "./RaceBars";
 import { useI18n } from "@/i18n/client";
 import { errorMessage, isAbort, postJson } from "../api";
 import { useLandmarks } from "../landmarks";
@@ -12,7 +15,7 @@ import { Badge, Button, Card, ErrorState, SkeletonStack, Spinner, buttonClass } 
 import { formatCo2, formatInrRange, formatMinutes } from "../format";
 import type { SourceNames } from "./labels";
 import { OptionCard } from "./OptionCard";
-import type { MoveInitial } from "./params";
+import { CITY_DEFAULT_LEG, type MoveInitial } from "./params";
 
 const PREFS: ReadonlyArray<Preference> = ["balanced", "cheapest", "fastest", "greenest", "safest"];
 
@@ -20,7 +23,8 @@ const PREFS: ReadonlyArray<Preference> = ["balanced", "cheapest", "fastest", "gr
 const RAIN_WARN_PCT = 60;
 
 export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourceNames: SourceNames }) {
-  const { landmarks, byId, nameOf, offline } = useLandmarks();
+  const [city, setCity] = useState<City>(initial.city);
+  const { landmarks, byId, nameOf, offline } = useLandmarks(city);
   const { t } = useI18n();
   const m = t.move;
   const [from, setFrom] = useState(initial.from);
@@ -31,11 +35,14 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
   const [partySize, setPartySize] = useState(initial.partySize);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [data, setData] = useState<{ res: TransportResponse; from: string; to: string; at: string; partySize: number } | null>(null);
+  const [data, setData] = useState<{ res: TransportResponse; city: City; from: string; to: string; at: string; partySize: number } | null>(null);
   const ctrl = useRef<AbortController | null>(null);
 
-  async function compare(overrides: Partial<{ preference: Preference }> = {}) {
-    if (from === to) {
+  async function compare(overrides: Partial<{ preference: Preference; city: City; from: string; to: string }> = {}) {
+    const legCity = overrides.city ?? city;
+    const legFrom = overrides.from ?? from;
+    const legTo = overrides.to ?? to;
+    if (legFrom === legTo) {
       setError(t.common.samePlace);
       setLoading(false);
       return;
@@ -46,9 +53,9 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
     setLoading(true);
     setError(null);
     const body: TransportRequestInput = {
-      city: "bengaluru",
-      fromLandmarkId: from,
-      toLandmarkId: to,
+      city: legCity,
+      fromLandmarkId: legFrom,
+      toLandmarkId: legTo,
       from: null,
       to: null,
       departAt: at,
@@ -59,7 +66,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
     };
     try {
       const res = await postJson<TransportResponse>("/api/transport", body, { signal: c.signal });
-      setData({ res, from, to, at, partySize });
+      setData({ res, city: legCity, from: legFrom, to: legTo, at, partySize });
     } catch (e) {
       if (isAbort(e)) return;
       setError(errorMessage(e));
@@ -85,12 +92,16 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
   const fromL = byId(data?.from ?? from);
   const toL = byId(data?.to ?? to);
   const pt = (l: typeof fromL) => (l && l.lat !== null && l.lon !== null ? { lat: l.lat, lon: l.lon, label: l.name } : null);
-  const matchHref = `/match?from=${encodeURIComponent(data?.from ?? from)}&to=${encodeURIComponent(data?.to ?? to)}&at=${encodeURIComponent(data?.at ?? at)}`;
+  const shownCity = data?.city ?? city;
+  const matchHref = `/match?city=${shownCity}&from=${encodeURIComponent(data?.from ?? from)}&to=${encodeURIComponent(data?.to ?? to)}&at=${encodeURIComponent(data?.at ?? at)}`;
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl font-extrabold sm:text-5xl">{m.title}</h1>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">02 · Ride referee · 11 cities</p>
+        <h1 className="mt-1 text-4xl font-extrabold sm:text-5xl">
+          {m.title} <span className="text-gradient">in {CITY_INFO[city].label}</span>
+        </h1>
         <p className="mt-2 max-w-xl text-ink-soft">{m.lede}</p>
       </div>
 
@@ -102,6 +113,16 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
             void compare();
           }}
         >
+          <CityChips
+            value={city}
+            onChange={(c) => {
+              const leg = CITY_DEFAULT_LEG[c];
+              setCity(c);
+              setFrom(leg.from);
+              setTo(leg.to);
+              void compare({ city: c, from: leg.from, to: leg.to });
+            }}
+          />
           <LegPicker from={from} to={to} onFrom={setFrom} onTo={setTo} landmarks={landmarks} />
           {offline ? <p className="text-xs text-ink-soft">{m.fewPlaces}</p> : null}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-[140px_120px_1fr]">
@@ -147,7 +168,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
         <div className={`grid items-start gap-5 md:grid-cols-[1fr_340px] ${loading ? "opacity-60 transition-opacity" : ""}`} aria-busy={loading}>
           <div className="space-y-4">
             {rec ? (
-              <section className="rounded-[22px] bg-night p-4 text-on-night sm:p-5" aria-labelledby="rec-heading">
+              <section className="sj-rise relative overflow-hidden rounded-[22px] bg-night p-4 text-on-night sm:p-5" aria-labelledby="rec-heading">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-sm text-on-night/70">{t.common.at(nameOf(data!.from), nameOf(data!.to), data!.at)}</p>
                   <span className="ml-auto">
@@ -194,7 +215,9 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
               <Badge>{m.traffic(res.estTrafficLabel)}</Badge>
             </div>
 
-            <ol className="space-y-3" aria-label={m.allOptions}>
+            <RaceBars options={res.options} recommendedId={res.recommendedId} />
+
+            <ol className="stagger space-y-3" aria-label={m.allOptions}>
               {options.map((o) => (
                 <OptionCard key={o.id} option={o} recommended={o.id === res.recommendedId} routingSource={res.routingSource} sourceNames={sourceNames} />
               ))}
@@ -205,10 +228,18 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
             <LegMap from={pt(fromL)} to={pt(toL)} />
             <Card className="p-4">
               <h2 className="text-lg font-bold">{m.alone}</h2>
-              <p className="mt-1 text-sm text-ink-soft">{m.aloneBody(data!.at)}</p>
-              <Link href={matchHref} className={buttonClass("primary", "md", "mt-3 w-full")}>
-                {m.findSplit}
-              </Link>
+              {shownCity === "bengaluru" ? (
+                <>
+                  <p className="mt-1 text-sm text-ink-soft">{m.aloneBody(data!.at)}</p>
+                  <Link href={matchHref} className={buttonClass("primary", "md", "mt-3 w-full")}>
+                    {m.findSplit}
+                  </Link>
+                </>
+              ) : (
+                <p className="mt-1 text-sm text-ink-soft">
+                  Ride-split demo profiles are Bengaluru-only for now, so Match isn&apos;t shown for {CITY_INFO[shownCity].label}. Fares and rankings above are live for this city.
+                </p>
+              )}
             </Card>
           </aside>
         </div>

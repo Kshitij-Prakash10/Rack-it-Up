@@ -266,3 +266,17 @@ The planetarium, Vidyarthi Bhavan, Ranga Shankara and Someshwara Temple have ded
 Rules: ~40 profiles; mix of genders/age bands/styles; ≥ 2 women students on Airport → Indiranagar within 20 min of 22:00 for the hero; legs store **time of day only** so they match on any date (incl. 20 Dec); use clearly fictional names and generic/fictional colleges (don't imply real institutions endorse the app).
 
 All seed files are validated by Zod at load (`src/lib/seed/load.ts`) and by one Vitest test, so a bad edit fails CI, not the demo.
+
+---
+
+## 9. India atlas (`data/india/atlas.json`, added 16 Dec 2026)
+
+Display data for **Explore India**; it never feeds a fare, minute or CO2 number.
+
+- **Scope:** 28 states + 8 union territories (post-2019 J&K/Ladakh split, DNH&DD merged 2020; Andaman & Nicobar capital shown as Sri Vijaya Puram, renamed 2024). Each has capital, main languages, tagline, best time, famous-for, foods, festivals, a fun fact, an optional tip (inner-line permits, protected-area permits, monsoon advisories), a tile-map cell, and 4–8 cities/places.
+- **Provenance:** general knowledge written for the demo (accessed 16 Dec 2026), **not** an official source. The page and footer say "check timings, permits and advisories with official sources".
+- **Coordinates are approximate** (city centre, ~2 decimals). They are used only for the straight-line "km from home" hint, rounded to 10 km.
+- **`live`** links an atlas city to one of the 11 priced cities (`City` enum). A test asserts the live set equals the enum and each live city sits near its seeded landmarks.
+- **Tile map:** a cartogram, deliberately not a boundary map (no borders drawn), so it carries no boundary claims.
+- **Regions** follow the Zonal Councils loosely (UP/UK central, Rajasthan north, islands separate) and are for colour grouping only.
+- Validated by Zod at load and in `src/features/explore/atlas.test.ts` (counts, unique ids/codes/cells, ≥170 cities).
