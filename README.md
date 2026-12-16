@@ -8,7 +8,7 @@ Built for **Rack It Up 2026** (48-hour online hackathon by Rack'Em / Karma Enter
 
 > **Status: MVP built (13 Dec 2026).** Plan, Move and Match work end to end, with or without an LLM key (rule-based fallbacks). Deploys to Vercel with zero config. The live link, video and deck will be added here.
 >
-> **No login or accounts.** Nothing is stored server-side; companion profiles are fictional demo data. Verified sign-in (college email OTP, DigiLocker) is on the roadmap.
+> **No account needed.** Everything works as a guest. An optional username and password account exists, but it does not save trips yet. Companion profiles are fictional demo data. Verified sign-in (college email OTP, DigiLocker) is on the roadmap.
 
 ---
 
@@ -148,16 +148,11 @@ Sources: [docs/DATA.md](docs/DATA.md).
 |---|---|
 | [AGENTS.md](AGENTS.md) | Rules for humans and AI coding agents working in parallel (read first) |
 | [CLAUDE.md](CLAUDE.md) | Claude Code notes (imports AGENTS.md) |
-| [docs/PROJECT_REVIEW.md](docs/PROJECT_REVIEW.md) | Current state, known issues, next steps (review of 12 Dec 2026, fixes marked with PR numbers) |
 | [docs/PLAN.md](docs/PLAN.md) | Positioning, scope and cut list, 48h timeline by role, milestones, risks, post-hack plan |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System diagram, module boundaries, API contracts, scoring formulas, LLM policy, external APIs, env vars, reliability checklist |
 | [docs/DATA.md](docs/DATA.md) | India seed data (tariffs, fares, speeds, CO2) with sources and dates; seed file schemas |
 | [docs/DEMO_AND_PITCH.md](docs/DEMO_AND_PITCH.md) | Priya story, 3-minute video script, deck outline, live-demo safeguards, submission checklist |
-| [docs/TASKS.md](docs/TASKS.md) | Task board (T01–T66) with owners, dependencies and acceptance criteria |
-| [docs/VERIFY.md](docs/VERIFY.md) | Everything to verify by hand, with where to check |
 | [docs/PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md) | Original problem statement |
-| [reports/SmartJourney AI hackathon plan.md](reports/SmartJourney%20AI%20hackathon%20plan.md) | Synthesized research report (primary source for these docs) |
-| [research_notes/](research_notes/README.md) | Raw research notes (taken from search snippets; verify before quoting) |
 
 ## Status
 
@@ -165,9 +160,10 @@ Sources: [docs/DATA.md](docs/DATA.md).
 - [x] Scaffold, contracts, AI client with fallbacks (T01, T03, T04, T16)
 - [x] Seed data, geo fallbacks, fares, scorer, grounded reason, `/api/transport` (M1)
 - [x] Parser, planner, rebudget, matcher, all UI pages (M2, M3)
-- [x] Audit fixes #10–#15 and T66 — **200 unit tests** in 23 files (`pnpm test`, 13 Dec)
-- [ ] Vercel production deploy + LLM key (T02)
-- [ ] M5 demo-ready · M6 video + deck · M7 submitted
+- [x] Audit fixes #10–#15 and T66
+- [x] Vercel production deploy with an LLM key: <https://rack-it-up-zeta.vercel.app>
+- [x] Planning and Move in 31 cities; ride matching pilot in Bengaluru
+- [x] Semi-final fixes (16 Dec) — **244 unit tests** in 26 files (`pnpm test`)
 
 
 **AI contributor** · OpenAI Codex assisted with the Wave 1 audit fixes and verification.
@@ -178,4 +174,4 @@ License: _TBD_ (the team hasn't picked one yet).
 
 ## Roadmap
 
-Verified sign-in and accounts, ONDC-ready ticketing (not integrated today), more cities after Bengaluru, a one-college pilot, voice input.
+Saved trips, verified sign-in, ride matching beyond Bengaluru, ONDC-ready ticketing (not integrated today), a one-college pilot, voice input.

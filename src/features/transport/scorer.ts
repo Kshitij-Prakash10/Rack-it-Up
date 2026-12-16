@@ -60,6 +60,8 @@ const LAST_MILE_WALK_MAX_KM = 0.8;
 const MIN_BUS_KM = 1.5;
 const AUTO_MAX_KM = 20;
 const HIGH_SAFETY_CITY_BUS_MULTIPLIER = 2;
+// Assumption: ordinary city buses; airport buses are modelled separately and run all night.
+const CITY_BUS_HOURS = { from: "05:00", to: "23:30" };
 const AIRPORT_CAB_SURCHARGE_INR = 200; // Estimated toll and pickup fee, needs check.
 
 /** Weights for this leg: safety ×2 at night, then renormalized to sum 1. */
@@ -265,10 +267,11 @@ function buildDrafts(ctx: LegContext): Draft[] {
       walkSeg(t, b.accessWalkKm),
     ];
     const nightBus = night ? b.nightPenalty : 0;
+    const running = inWindow(ctx.departAt, CITY_BUS_HOURS);
     drafts.push({
       id: "bus", label: "Bus + walk", segs, sources: b.sourceIds,
       nightBus: nightBus * (ctx.safety === "high" ? HIGH_SAFETY_CITY_BUS_MULTIPLIER : 1),
-      excludedReason: null,
+      excludedReason: running ? null : `City bus not assumed to run at ${ctx.departAt} (assumed service ${CITY_BUS_HOURS.from}–${CITY_BUS_HOURS.to}; check locally)`,
     });
   }
 

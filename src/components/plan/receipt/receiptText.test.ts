@@ -24,7 +24,7 @@ describe("trip receipt text", () => {
     expect(m.totals).toEqual(RECEIPT_FIXTURE.totals);
     const text = formatReceiptText(m, t, rc);
     expect(text).toContain("Trip total: ₹2,117");
-    expect(text).toContain("Activities & food: ₹1,890");
+    expect(text).toContain("Stay, activities & food: ₹1,890");
     expect(text).toContain("Getting around: ₹227");
     // Naive sums of the rows (630 activities, 2,857 grand total) must not appear.
     expect(text).not.toContain("₹630");

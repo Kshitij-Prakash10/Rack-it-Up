@@ -296,7 +296,7 @@ export async function buildLegs(c: Constraints, city: City, draft: ItineraryItem
         : null;
       if (!from || !to || (from !== to && !ride)) {
         if (item.kind === "stay" || item.kind === "transit") {
-          warnings.push(`Day ${day} travel to ${item.title.replace(/^(Arrive at |Check in: |Back to )/, "")} could not be estimated. The plan stops here and totals are partial.`);
+          warnings.push(`Day ${day} travel to ${item.title.replace(/^(Arrive at |Check in: |Start from |Back to )/, "")} could not be estimated. The plan stops here and totals are partial.`);
           break schedule;
         }
         omit(item, `Day ${day} could not estimate travel to ${item.title}. The stop and ride are excluded from totals.`);
@@ -414,7 +414,8 @@ export async function buildPlan(input: Constraints): Promise<PlanResponse> {
   if (items.some((i) => i.costEstimated) || legs.length > 0) warnings.push("Prices are estimates (~₹ est.) from published tariffs and typical costs.");
 
   const itinerary: Itinerary = { city, days: c.days, budgetInr: c.budgetInr, items, legs, totals, withinBudget, warnings };
-  const source = llm ? "live" : "fallback";
+  // A direct A-to-B route needs no model, so it must not be reported as "AI offline".
+  const source = route || llm ? "live" : "fallback";
   if (c.budgetInr === null || withinBudget) return { itinerary, source };
 
   const adjusted = rebudget({ itinerary: { ...itinerary, budgetInr: null }, newBudgetInr: c.budgetInr, preference: c.preference }, c.partySize);

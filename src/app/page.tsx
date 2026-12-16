@@ -25,9 +25,9 @@ export default async function Home() {
   const s = h.sample;
   /** Illustrative card, not a computed result: labelled as a sample in the UI. */
   const sampleOptions = [
-    { id: "metro", mode: `${t.modes.metro} + ${t.modes.auto}`, fare: "₹78", time: s.minutes(44), co2: "0.4 kg CO₂", badge: s.best, winner: true, note: s.saves },
-    { id: "auto", mode: t.modes.auto, fare: "₹240", time: s.minutes(39), co2: "1.1 kg CO₂", badge: s.faster, winner: false, note: s.official },
-    { id: "cab", mode: t.modes.cab, fare: "₹420", time: s.minutes(36), co2: "2.3 kg CO₂", badge: t.common.est, winner: false, note: s.split },
+    { id: "metro", mode: `${t.modes.metro} + ${t.modes.walk}`, fare: "₹30", time: s.minutes(25), co2: "0.1 kg CO₂", badge: s.best, winner: true, note: s.saves },
+    { id: "auto", mode: t.modes.auto, fare: "₹98", time: s.minutes(14), co2: "0.4 kg CO₂", badge: s.faster, winner: false, note: s.official },
+    { id: "cab", mode: t.modes.cab, fare: "₹135–308", time: s.minutes(14), co2: "0.5 kg CO₂", badge: t.common.est, winner: false, note: s.split },
   ];
 
   return (
@@ -364,16 +364,10 @@ export default async function Home() {
         </div>
         <div className="flex flex-wrap gap-2.5">
           <Link
-            href="/signup"
+            href="/plan"
             className="rounded-full bg-metro px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-night"
           >
             {h.signup}
-          </Link>
-          <Link
-            href="/login"
-            className="rounded-full border border-ink/20 bg-card px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:border-ink"
-          >
-            {h.login}
           </Link>
         </div>
       </section>

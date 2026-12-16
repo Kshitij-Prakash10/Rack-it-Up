@@ -64,9 +64,9 @@ export const en = {
       minutes: (n: number) => `${n} min`,
       best: "Best pick",
       faster: "Faster",
-      saves: "Saves ₹342 vs cab · main-road route",
+      saves: "Saves ₹105–278 vs cab · main-road route",
       official: "Official notified meter tariff",
-      split: "Split 2 ways → ₹210/head with Match",
+      split: "Split the fare with Match",
       footer: "SmartJourney explains every ranking",
       tryMove: "Try Move →",
     },
@@ -155,8 +155,8 @@ export const en = {
       { title: "Privacy-first Match", desc: "First name only, masked connect, and public pickup landmarks." },
     ],
     ctaTitle: "Ready to plan your next trip?",
-    ctaBody: "No account needed: plan, compare and split rides as a guest. Sign up or log in if you want an account.",
-    signup: "Sign up free →",
+    ctaBody: "No account needed: plan, compare and split rides as a guest.",
+    signup: "Plan my trip →",
     login: "Log in",
     points: [
       "Hinglish and English understood",
@@ -242,7 +242,7 @@ export const en = {
   },
   totals: {
     title: "Trip total",
-    activities: "Activities & food",
+    activities: "Stay, activities & food",
     transport: "Getting around",
     group: (people: number) =>
       people > 1 ? `Total for ${people} people: entry and food for each person, plus each ride's full fare.` : "Total for 1 person.",
