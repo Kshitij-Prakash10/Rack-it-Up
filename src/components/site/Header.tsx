@@ -7,7 +7,7 @@ import { useI18n } from "@/i18n/client";
 import { LogoMark } from "./Logo";
 import { LanguagePicker, ThemeToggle } from "./Preferences";
 
-const STOPS = ["plan", "move", "match", "account"] as const;
+const STOPS = ["account", "plan", "move", "match"] as const;
 
 export function Header({ theme }: { theme: Theme | null }) {
   const pathname = usePathname();
