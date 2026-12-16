@@ -6,7 +6,7 @@
 
 Built for **Rack It Up 2026** (48-hour online hackathon by Rack'Em / Karma Enterprises) · Theme: **AI for Everyday India**
 
-> **Status: MVP built (13 Dec 2026).** Plan, Move and Match work end to end, with or without an LLM key (rule-based fallbacks). Deploys to Vercel with zero config. The live link, video and deck will be added here.
+> **Live: <https://rack-it-up-zeta.vercel.app>** — tap **See Priya's plan** on the front page for a full example in one tap. Plan, Move and Match work end to end, with or without an LLM key (rule-based fallbacks).
 >
 > **No account needed.** Everything works as a guest. An optional username and password account exists, but it does not save trips yet. Companion profiles are fictional demo data. Verified sign-in (college email OTP, DigiLocker) is on the roadmap.
 
@@ -26,7 +26,7 @@ Meet **Priya**: 20, a student from Indore, landing at Bengaluru airport at 10 pm
 | **Plan: Trip Planner** | The LLM writes a thin, structured JSON itinerary. Code recomputes every cost and total and checks business rules. A **budget slider** re-optimises the legs and shows a diff, e.g. "Upgraded Airport bus + auto → Cab (app) on day 1: 33 min faster for ₹1,135 more". | **Solid** |
 | **Match: Companion Matcher** | "Split the ride, not your safety." It finds people on the **same leg** within ±20 min, using seeded fictional profiles. Hard filters (18+, opt-in same-gender) run before similarity scoring. It shows the per-head fare and has safety-by-design UI: first name only, masked connect, public pickup points, share-trip and report/block. | **Thin** |
 | Hinglish input, CO2 badge, map | Polish | Polish / last |
-| **Semi-final additions** | **"Leave at a better time?"** scores our pick at seven times around yours and only suggests one that is no slower and no dearer (never after dark when night rules are on). **Voice input** in browsers that support speech recognition. **Share on WhatsApp** with a link that rebuilds the trip. A **late-ride card** to send your ride to someone you trust or call 112. | Added 16 Dec |
+| **Semi-final additions** | A **trip map** on Plan with numbered stops and rides coloured by mode. **"Leave at a better time?"** scores our pick at seven times around yours and only suggests one that is no slower and no dearer (never after dark when night rules are on). **Voice input** in browsers that support speech recognition. **Share on WhatsApp** with a link that rebuilds the trip. A **late-ride card** to send your ride to someone you trust or call 112. | Added 16 Dec |
 | Offline mode, emergency assistant, live replanning, KYC | Not built in the hackathon | **Roadmap** |
 
 Design rule: **code owns every rupee, minute and gram of CO2. The LLM only translates intent in and explanations out.**
@@ -43,9 +43,9 @@ Design rule: **code owns every rupee, minute and gram of CO2. The LLM only trans
 | Sponsor tracks | Not pursued (team decision, 12 Dec) |
 
 **Submission checklist (Unstop):**
-- [ ] Project name + theme (AI for Everyday India)
-- [ ] Live deployed link
-- [ ] Public code repository
+- [x] Project name + theme (AI for Everyday India)
+- [x] Live deployed link
+- [x] Public code repository
 - [ ] Demo video, ≤ 3 minutes
 - [ ] Presentation (PPT/PDF) on the **official Rack It Up template** (a 10-slide maximum is *unverified*)
 
@@ -165,7 +165,7 @@ Sources: [docs/DATA.md](docs/DATA.md).
 - [x] Vercel production deploy with an LLM key: <https://rack-it-up-zeta.vercel.app>
 - [x] Planning and Move in 31 cities; ride matching pilot in Bengaluru
 - [x] Semi-final fixes (16 Dec)
-- [x] Departure times, voice input, shareable plans and late-ride card (16 Dec) — **766 unit tests** in 44 files (`pnpm test`)
+- [x] Departure times, voice input, shareable plans and late-ride card (16 Dec) — **770 unit tests** in 45 files (`pnpm test`)
 
 
 **AI contributor** · OpenAI Codex assisted with the Wave 1 audit fixes and verification.

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { Constraints, Itinerary, ItineraryItem, Leg } from "@/lib/schemas";
 import { useI18n } from "@/i18n/client";
+import { stopOrder } from "../map/tripStops";
 import { EstBadge } from "../ui";
 import { formatCo2, formatInr, formatMinutes, MODE_META } from "../format";
 
@@ -84,12 +85,13 @@ function LegRow({ leg, constraints, nameOf, highlighted }: {
   );
 }
 
-function ItemRow({ item }: { item: ItineraryItem }) {
+/** `stop` is the place's number on the trip map. */
+function ItemRow({ item, stop }: { item: ItineraryItem; stop: number | null }) {
   const { t } = useI18n();
   return (
     <li className="relative pl-11">
       <span aria-hidden className="absolute bottom-0 left-[18px] top-0 w-[3px] bg-metro/20" />
-      <span aria-hidden className="absolute left-[9px] top-4 z-10 grid h-[21px] w-[21px] place-items-center rounded-full border-[3px] border-ink bg-card" />
+      <span aria-hidden className="absolute left-[7px] top-4 z-10 grid h-[25px] w-[25px] place-items-center rounded-full border-[3px] border-ink bg-card text-[11px] font-extrabold leading-none">{stop}</span>
       <div className="py-2.5">
         <p className="text-xs font-medium text-ink-soft">{t.slots[item.timeSlot] ?? item.timeSlot}</p>
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -125,6 +127,8 @@ export function ItineraryView({ itinerary, constraints, nameOf, changedLegIds }:
       {days.map((day) => {
         const items = itinerary.items.filter((i) => i.day === day);
         const legs = itinerary.legs.filter((l) => l.day === day);
+        const order = stopOrder(itinerary, day);
+        const stopOf = (id: string | null) => (id ? order.indexOf(id) + 1 || null : null);
         const dayTransport = legs.reduce((s, l) => s + l.costInr, 0);
         return (
           <section key={day} aria-labelledby={`day-${day}`}>
@@ -138,7 +142,7 @@ export function ItineraryView({ itinerary, constraints, nameOf, changedLegIds }:
             </div>
             <ol>
               {rowsForDay(items, legs).map((r) =>
-                r.type === "item" ? <ItemRow key={r.item.id} item={r.item} /> : (
+                r.type === "item" ? <ItemRow key={r.item.id} item={r.item} stop={stopOf(r.item.placeLandmarkId)} /> : (
                   <LegRow key={r.leg.id} leg={r.leg} constraints={{ ...constraints, city: itinerary.city }} nameOf={nameOf} highlighted={changedLegIds.has(r.leg.id)} />
                 ),
               )}

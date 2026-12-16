@@ -1,0 +1,62 @@
+"use client";
+
+import "leaflet/dist/leaflet.css";
+import L from "leaflet";
+import { Fragment, useEffect, useState } from "react";
+import { MapContainer, Marker, Polyline, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
+import { MODE_META } from "../format";
+import { useTileWatch } from "./LegMapInner";
+import { spreadPins, type TripLine, type TripStop } from "./tripStops";
+
+function Fit({ stops }: { stops: TripStop[] }) {
+  const map = useMap();
+  useEffect(() => {
+    map.fitBounds(stops.map((s) => [s.lat, s.lon] as [number, number]), { padding: [36, 36], maxZoom: 15 });
+  }, [map, stops]);
+  return null;
+}
+
+// The number is the only HTML here; names go through Leaflet's text options and React.
+const PIN = 28;
+const pin = (n: number, [dx, dy]: [number, number]) =>
+  L.divIcon({ className: "trip-pin", html: String(n), iconSize: [PIN, PIN], iconAnchor: [PIN / 2 - dx, PIN / 2 - dy] });
+
+/** Pins that would overlap at this zoom are nudged apart; the lines still end at the real places. */
+function Pins({ stops }: { stops: TripStop[] }) {
+  const map = useMap();
+  const [zoom, setZoom] = useState(() => map.getZoom());
+  useMapEvents({ zoomend: () => setZoom(map.getZoom()) });
+  const nudges = spreadPins(stops.map((s) => map.project([s.lat, s.lon], zoom)), PIN + 1);
+  return stops.map((s, i) => (
+    // The list below the map names every stop, so markers don't add tab stops.
+    <Marker key={s.id} position={[s.lat, s.lon]} icon={pin(s.n, nudges[i])} keyboard={false} alt={s.label}>
+      <Tooltip key={nudges[i].join()} direction="top" offset={[nudges[i][0], nudges[i][1] - PIN / 2]}>{s.label}</Tooltip>
+    </Marker>
+  ));
+}
+
+export default function TripMapInner({ stops, lines, onTilesFailed }: { stops: TripStop[]; lines: TripLine[]; onTilesFailed: () => void }) {
+  const tileEvents = useTileWatch(onTilesFailed);
+  return (
+    <MapContainer center={[stops[0].lat, stops[0].lon]} zoom={12} scrollWheelZoom={false} className="h-full w-full">
+      <TileLayer
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        maxZoom={19}
+        eventHandlers={tileEvents}
+      />
+      <Fit stops={stops} />
+      {lines.map(({ id, mode, from, to }) => {
+        const positions: Array<[number, number]> = [[from.lat, from.lon], [to.lat, to.lon]];
+        return (
+          <Fragment key={`${id}-${mode}`}>
+            {/* White edge, so dark cab lines stay visible on the night map. */}
+            <Polyline positions={positions} pathOptions={{ color: "#ffffff", weight: 8, opacity: 0.9 }} interactive={false} />
+            <Polyline positions={positions} pathOptions={{ color: MODE_META[mode].color, weight: 5, dashArray: mode === "walk" ? "2 9" : undefined }} interactive={false} />
+          </Fragment>
+        );
+      })}
+      <Pins stops={stops} />
+    </MapContainer>
+  );
+}
