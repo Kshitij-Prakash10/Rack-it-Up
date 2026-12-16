@@ -1,4 +1,5 @@
 import { generateStructured } from "@/lib/ai/client";
+import { CityNotCoveredError, uncoveredDestination, uncoveredPlace } from "@/features/explore/coverage";
 import { cityIn } from "@/lib/seed/cities";
 import { getPlaces, resolveLandmark } from "@/lib/seed/load";
 import { City as CityEnum, Constraints, type City, type ParseRequest, type ParseResponse } from "@/lib/schemas";
@@ -58,7 +59,19 @@ function withLandmarks(input: Constraints): Constraints {
   };
 }
 
+/** Refuse places we can't price (checked in code, before and after parsing) instead of silently planning the default city. */
+function assertCovered(c: Constraints): Constraints {
+  if (c.destinationText && !c.destinationLandmarkId) {
+    const hit = uncoveredDestination(c.destinationText);
+    if (hit) throw new CityNotCoveredError(hit);
+  }
+  return c;
+}
+
 export async function parseRequest(req: ParseRequest): Promise<ParseResponse> {
+  const named = req.city ? null : uncoveredPlace(req.text);
+  if (named) throw new CityNotCoveredError(named);
+
   const llm = await generateStructured({
     feature: "parse",
     schema: Constraints,
@@ -68,12 +81,12 @@ export async function parseRequest(req: ParseRequest): Promise<ParseResponse> {
 
   if (llm) {
     const c = llm.data;
-    const constraints = withLandmarks({
+    const constraints = assertCovered(withLandmarks({
       ...c,
       interests: c.interests.map((s) => s.toLowerCase().trim()).filter(Boolean).slice(0, 6),
-    });
+    }));
     return { constraints, source: "live", provider: llm.provider };
   }
 
-  return { constraints: withLandmarks(fallbackParse(req.text, req.city)), source: "fallback", provider: null };
+  return { constraints: assertCovered(withLandmarks(fallbackParse(req.text, req.city))), source: "fallback", provider: null };
 }

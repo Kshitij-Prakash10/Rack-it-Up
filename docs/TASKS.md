@@ -164,3 +164,11 @@ Roles: **A** AI/backend · **B** frontend · **C** data/maps · **D** pitch/demo
 - [ ] **T54 Finalist prep** · all · 18–19 Dec — tech check on 19 Dec; rehearse ×3; [live-demo safeguards](DEMO_AND_PITCH.md#4-live-demo-safeguards-demo-day-sun-20-dec-online). ✅ Tech check passed.
 - [ ] **T55 Demo Day** · all · Sun 20 Dec — live online demo from prod with DEMO_MODE ready. ✅ Delivered.
 - [x] T71 More cities: seed landmarks, places, fares and OSRM routes for Delhi, Mumbai, Hyderabad, Chennai, Kolkata, Jaipur, Agra, Varanasi, Goa and Mysuru; the plan's city comes from the destination (`schema:` City enum extended)
+
+## Semi-final upgrade (16 Dec)
+
+- [x] **T72 India atlas data** · C/B — `data/india/atlas.json` (28 states + 8 UTs, 190+ cities, facts, food, festivals, tips, tile grid) + `src/features/explore` loader, search and tests. ✅ Schema test, live cities = `City` enum.
+- [x] **T73 `GET /api/explore`** · A — list / `?q=` / `?region=` / `?state=`; cached, rate-limited; `/api/health` reports atlas stats. ✅ API tests.
+- [x] **T74 Coverage guard** · A — `422 city_not_covered` with state + suggestions for uncovered places; Plan shows a coverage card. ✅ Shimla → 422, Ooty → suggests Chennai, hero prompt unaffected.
+- [x] **T75 Move in 11 cities** · B — city chips, city-aware landmarks/defaults, `?city=`, Compare links carry the itinerary's city, race-bar charts. ✅ Delhi leg compares; helpers tests.
+- [x] **T76 Explore page + motion system + landing refresh** · B — `/explore` (tile map, state panel, swipe deck, spin wheel, quiz, bucket list), click sparks, tilt cards, count-up, scroll reveals, page transitions, reduced-motion off-switch. ✅ Playwright drag checks (swipe save/skip, wheel fling, bucket reorder), mobile + dark screenshots.

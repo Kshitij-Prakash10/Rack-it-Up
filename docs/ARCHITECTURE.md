@@ -270,7 +270,23 @@ HealthResponse = { ok: boolean, provider: string | null, fallbackProvider: strin
                    demoMode: boolean, commit: string | null, envPresent: Record<string, boolean>, time: string }
 ```
 
-Error shape for every route: `{ error: { code: string, message: string }, fallbackUsed: boolean }` with HTTP 4xx/5xx. UI routes should rarely see it — fallbacks first.
+Since 16 Dec `/api/health` also returns `cities` (the 11 priced cities) and `atlas` (`{ states, uts, cities, liveCities }`); the schema is non-strict, so this is additive.
+
+### 3.8 `GET /api/explore` (T73) — India atlas, no LLM, no external calls
+
+```ts
+// ?state=<id>  → { state: AtlasState }            (404 unknown_state)
+// ?q=<≤60>&region=<Region>&limit=<1..50> → { query, hits: SearchHit[] }
+// (no params)  → { stats, note, states: compact[] } // each with cities count + liveCities
+// 400 invalid_request on bad params; Cache-Control: public, max-age=3600, s-maxage=86400; rate-limited
+```
+Module: `src/features/explore/` — `atlas.ts` (Zod schema + lazy loader of `data/india/atlas.json`), `search.ts` (pure ranking: exact 100 > prefix 85 > word-prefix 70 > substring 50; capital ×0.7; food/festival/famous-for 35), `shared.ts` (client-safe helpers, no JSON import), `coverage.ts` (below). Not part of `src/lib/schemas` — the atlas is display data and never feeds a fare.
+
+### 3.9 Coverage guard (T74)
+
+`POST /api/parse` (and the planner's parse step) refuse places the atlas knows but we don't price: `422 { error: { code: "city_not_covered", message, details: { place, stateId, stateName, suggestions: City[] } }, fallbackUsed: false }`. Matching is deterministic (longest atlas city/state name first, word-boundary, an ambiguity stoplist such as "puri"/"gaya", and every seeded landmark name excluded), runs before and after the LLM, and never fires when the text names a priced city or `city` is given explicitly. The UI shows a coverage card linking to `/explore?state=…` and to covered-city plans.
+
+Error shape for every route: `{ error: { code: string, message: string, details?: object }, fallbackUsed: boolean }` with HTTP 4xx/5xx. UI routes should rarely see it — fallbacks first.
 
 ---
 

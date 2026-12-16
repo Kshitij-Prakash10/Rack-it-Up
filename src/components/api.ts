@@ -4,12 +4,15 @@ export class ApiClientError extends Error {
   readonly status: number;
   readonly code: string;
   readonly fallbackUsed: boolean;
-  constructor(message: string, status: number, code: string, fallbackUsed = false) {
+  /** Optional structured context from the server, e.g. the state for `city_not_covered`. */
+  readonly details: Record<string, unknown> | null;
+  constructor(message: string, status: number, code: string, fallbackUsed = false, details: Record<string, unknown> | null = null) {
     super(message);
     this.name = "ApiClientError";
     this.status = status;
     this.code = code;
     this.fallbackUsed = fallbackUsed;
+    this.details = details;
   }
 }
 
@@ -18,12 +21,13 @@ interface RequestOpts {
   timeoutMs?: number;
 }
 
-function readError(json: unknown): { code: string; message: string; fallbackUsed: boolean } | null {
+function readError(json: unknown): { code: string; message: string; fallbackUsed: boolean; details: Record<string, unknown> | null } | null {
   if (!json || typeof json !== "object" || !("error" in json)) return null;
   const err = (json as { error: unknown; fallbackUsed?: unknown }).error;
   if (!err || typeof err !== "object") return null;
-  const e = err as { code?: unknown; message?: unknown };
+  const e = err as { code?: unknown; message?: unknown; details?: unknown };
   return {
+    details: e.details && typeof e.details === "object" ? (e.details as Record<string, unknown>) : null,
     code: typeof e.code === "string" ? e.code : "error",
     message: typeof e.message === "string" ? e.message : "Something went wrong",
     fallbackUsed: (json as { fallbackUsed?: unknown }).fallbackUsed === true,
@@ -61,7 +65,7 @@ async function request<T>(url: string, init: RequestInit, opts: RequestOpts = {}
 
   if (!res.ok) {
     const err = readError(json);
-    if (err) throw new ApiClientError(err.message, res.status, err.code, err.fallbackUsed);
+    if (err) throw new ApiClientError(err.message, res.status, err.code, err.fallbackUsed, err.details);
     if (res.status === 404) throw new ApiClientError("This feature isn't available yet (endpoint not found).", 404, "not_found");
     throw new ApiClientError(`Request failed (${res.status}). Try again.`, res.status, "http_error");
   }

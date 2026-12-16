@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { AI_KEY_ENVS, demoMode, providerSummary } from "@/lib/ai/providers";
 import { accountsEnabled } from "@/lib/accounts/store";
+import { atlasStats } from "@/features/explore";
+import { City } from "@/lib/schemas";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,6 +16,9 @@ export function GET() {
     demoMode: demoMode(),
     // True only when the accounts database is configured (Vercel needs a libsql:// URL plus a token).
     accounts: accountsEnabled(),
+    // Cities with full Plan → Move → Match pricing, and the Explore India atlas size.
+    cities: City.options,
+    atlas: atlasStats(),
     commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
     envPresent,
     time: new Date().toISOString(),
