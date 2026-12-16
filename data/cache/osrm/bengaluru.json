@@ -6528,6 +6528,1046 @@
     "someshwara_temple__bangalore_fort__driving": {
       "km": 8.058,
       "minutes": 9.2
+    },
+    "ksr_station__smvt__driving": {
+      "km": 10.725,
+      "minutes": 13.7
+    },
+    "ksr_station__kr_puram_station__driving": {
+      "km": 13.781,
+      "minutes": 16
+    },
+    "ksr_station__brahmins_coffee_bar__driving": {
+      "km": 3.612,
+      "minutes": 6.2
+    },
+    "ksr_station__bangalore_fort__driving": {
+      "km": 3.464,
+      "minutes": 5.9
+    },
+    "cubbon_park__smvt__driving": {
+      "km": 8.204,
+      "minutes": 11.4
+    },
+    "cubbon_park__kr_puram_station__driving": {
+      "km": 11.26,
+      "minutes": 13.8
+    },
+    "cubbon_park__brahmins_coffee_bar__driving": {
+      "km": 5.865,
+      "minutes": 7.6
+    },
+    "cubbon_park__bangalore_fort__driving": {
+      "km": 4.159,
+      "minutes": 5.9
+    },
+    "lalbagh__smvt__driving": {
+      "km": 10.893,
+      "minutes": 14.1
+    },
+    "lalbagh__kr_puram_station__driving": {
+      "km": 13.949,
+      "minutes": 16.5
+    },
+    "lalbagh__brahmins_coffee_bar__driving": {
+      "km": 2.725,
+      "minutes": 3.8
+    },
+    "lalbagh__bangalore_fort__driving": {
+      "km": 2.341,
+      "minutes": 3.2
+    },
+    "church_street__smvt__driving": {
+      "km": 6.659,
+      "minutes": 8.9
+    },
+    "church_street__kr_puram_station__driving": {
+      "km": 9.715,
+      "minutes": 11.3
+    },
+    "church_street__brahmins_coffee_bar__driving": {
+      "km": 7.1,
+      "minutes": 8.1
+    },
+    "church_street__bangalore_fort__driving": {
+      "km": 5.394,
+      "minutes": 6.4
+    },
+    "bangalore_palace__smvt__driving": {
+      "km": 7.824,
+      "minutes": 11.7
+    },
+    "bangalore_palace__kr_puram_station__driving": {
+      "km": 11.683,
+      "minutes": 16.5
+    },
+    "bangalore_palace__brahmins_coffee_bar__driving": {
+      "km": 7.636,
+      "minutes": 12.8
+    },
+    "bangalore_palace__bangalore_fort__driving": {
+      "km": 6.979,
+      "minutes": 11.2
+    },
+    "vv_puram__smvt__driving": {
+      "km": 11.471,
+      "minutes": 15.1
+    },
+    "vv_puram__kr_puram_station__driving": {
+      "km": 14.527,
+      "minutes": 17.5
+    },
+    "vv_puram__brahmins_coffee_bar__driving": {
+      "km": 1.682,
+      "minutes": 3.2
+    },
+    "vv_puram__bangalore_fort__driving": {
+      "km": 2.189,
+      "minutes": 3.1
+    },
+    "ulsoor_lake__smvt__driving": {
+      "km": 4.646,
+      "minutes": 7.4
+    },
+    "ulsoor_lake__kr_puram_station__driving": {
+      "km": 6.657,
+      "minutes": 8.4
+    },
+    "ulsoor_lake__brahmins_coffee_bar__driving": {
+      "km": 10.575,
+      "minutes": 12.5
+    },
+    "ulsoor_lake__bangalore_fort__driving": {
+      "km": 8.869,
+      "minutes": 10.9
+    },
+    "commercial_street__smvt__driving": {
+      "km": 5.242,
+      "minutes": 7.5
+    },
+    "commercial_street__kr_puram_station__driving": {
+      "km": 9.263,
+      "minutes": 11.2
+    },
+    "commercial_street__brahmins_coffee_bar__driving": {
+      "km": 7.975,
+      "minutes": 9.4
+    },
+    "commercial_street__bangalore_fort__driving": {
+      "km": 6.269,
+      "minutes": 7.7
+    },
+    "iskcon__smvt__driving": {
+      "km": 13.885,
+      "minutes": 17.5
+    },
+    "iskcon__kr_puram_station__driving": {
+      "km": 19.175,
+      "minutes": 22
+    },
+    "iskcon__brahmins_coffee_bar__driving": {
+      "km": 8.779,
+      "minutes": 11.5
+    },
+    "iskcon__bangalore_fort__driving": {
+      "km": 8.82,
+      "minutes": 11.4
+    },
+    "tipu_palace__smvt__driving": {
+      "km": 10.399,
+      "minutes": 12.9
+    },
+    "tipu_palace__kr_puram_station__driving": {
+      "km": 13.455,
+      "minutes": 15.3
+    },
+    "tipu_palace__brahmins_coffee_bar__driving": {
+      "km": 1.496,
+      "minutes": 2.3
+    },
+    "tipu_palace__bangalore_fort__driving": {
+      "km": 0.461,
+      "minutes": 0.5
+    },
+    "malleshwaram__smvt__driving": {
+      "km": 10.756,
+      "minutes": 13.7
+    },
+    "malleshwaram__kr_puram_station__driving": {
+      "km": 14.886,
+      "minutes": 17.7
+    },
+    "malleshwaram__brahmins_coffee_bar__driving": {
+      "km": 7.199,
+      "minutes": 11
+    },
+    "malleshwaram__bangalore_fort__driving": {
+      "km": 6.344,
+      "minutes": 10.2
+    },
+    "jayanagar__smvt__driving": {
+      "km": 13.894,
+      "minutes": 17.6
+    },
+    "jayanagar__kr_puram_station__driving": {
+      "km": 16.95,
+      "minutes": 20
+    },
+    "jayanagar__brahmins_coffee_bar__driving": {
+      "km": 4.813,
+      "minutes": 6.1
+    },
+    "jayanagar__bangalore_fort__driving": {
+      "km": 5.321,
+      "minutes": 5.9
+    },
+    "brigade_road__smvt__driving": {
+      "km": 6.271,
+      "minutes": 9
+    },
+    "brigade_road__kr_puram_station__driving": {
+      "km": 8.459,
+      "minutes": 10.2
+    },
+    "brigade_road__brahmins_coffee_bar__driving": {
+      "km": 6.831,
+      "minutes": 8.9
+    },
+    "brigade_road__bangalore_fort__driving": {
+      "km": 5.125,
+      "minutes": 7.2
+    },
+    "ub_city__smvt__driving": {
+      "km": 7.515,
+      "minutes": 10.5
+    },
+    "ub_city__kr_puram_station__driving": {
+      "km": 10.571,
+      "minutes": 12.8
+    },
+    "ub_city__brahmins_coffee_bar__driving": {
+      "km": 5.564,
+      "minutes": 7.6
+    },
+    "ub_city__bangalore_fort__driving": {
+      "km": 3.858,
+      "minutes": 6
+    },
+    "vidhana_soudha__smvt__driving": {
+      "km": 7.978,
+      "minutes": 10.6
+    },
+    "vidhana_soudha__kr_puram_station__driving": {
+      "km": 11.034,
+      "minutes": 12.9
+    },
+    "vidhana_soudha__brahmins_coffee_bar__driving": {
+      "km": 5.67,
+      "minutes": 6.8
+    },
+    "vidhana_soudha__bangalore_fort__driving": {
+      "km": 3.964,
+      "minutes": 5.1
+    },
+    "visvesvaraya_museum__smvt__driving": {
+      "km": 7.132,
+      "minutes": 9.8
+    },
+    "visvesvaraya_museum__kr_puram_station__driving": {
+      "km": 10.188,
+      "minutes": 12.2
+    },
+    "visvesvaraya_museum__brahmins_coffee_bar__driving": {
+      "km": 7.012,
+      "minutes": 7.8
+    },
+    "visvesvaraya_museum__bangalore_fort__driving": {
+      "km": 5.306,
+      "minutes": 6.2
+    },
+    "kr_market__smvt__driving": {
+      "km": 9.858,
+      "minutes": 12.6
+    },
+    "kr_market__kr_puram_station__driving": {
+      "km": 12.914,
+      "minutes": 15
+    },
+    "kr_market__brahmins_coffee_bar__driving": {
+      "km": 2.387,
+      "minutes": 3.2
+    },
+    "kr_market__bangalore_fort__driving": {
+      "km": 0.577,
+      "minutes": 0.9
+    },
+    "bull_temple__smvt__driving": {
+      "km": 12.729,
+      "minutes": 16.7
+    },
+    "bull_temple__kr_puram_station__driving": {
+      "km": 15.785,
+      "minutes": 19
+    },
+    "bull_temple__brahmins_coffee_bar__driving": {
+      "km": 1.581,
+      "minutes": 2.5
+    },
+    "bull_temple__bangalore_fort__driving": {
+      "km": 3.099,
+      "minutes": 4.4
+    },
+    "shivajinagar__smvt__driving": {
+      "km": 6.001,
+      "minutes": 7.4
+    },
+    "shivajinagar__kr_puram_station__driving": {
+      "km": 9.359,
+      "minutes": 11.7
+    },
+    "shivajinagar__brahmins_coffee_bar__driving": {
+      "km": 7.051,
+      "minutes": 8.6
+    },
+    "shivajinagar__bangalore_fort__driving": {
+      "km": 5.345,
+      "minutes": 6.9
+    },
+    "mantri_mall__smvt__driving": {
+      "km": 9.858,
+      "minutes": 12.4
+    },
+    "mantri_mall__kr_puram_station__driving": {
+      "km": 13.717,
+      "minutes": 17.2
+    },
+    "mantri_mall__brahmins_coffee_bar__driving": {
+      "km": 5.394,
+      "minutes": 8.6
+    },
+    "mantri_mall__bangalore_fort__driving": {
+      "km": 5.136,
+      "minutes": 7.9
+    },
+    "orion_mall__smvt__driving": {
+      "km": 12.825,
+      "minutes": 15.8
+    },
+    "orion_mall__kr_puram_station__driving": {
+      "km": 18.114,
+      "minutes": 20.4
+    },
+    "orion_mall__brahmins_coffee_bar__driving": {
+      "km": 7.719,
+      "minutes": 9.9
+    },
+    "orion_mall__bangalore_fort__driving": {
+      "km": 7.759,
+      "minutes": 9.8
+    },
+    "phoenix_marketcity__smvt__driving": {
+      "km": 9.1,
+      "minutes": 11.9
+    },
+    "phoenix_marketcity__kr_puram_station__driving": {
+      "km": 5.42,
+      "minutes": 7.1
+    },
+    "phoenix_marketcity__brahmins_coffee_bar__driving": {
+      "km": 18.842,
+      "minutes": 21.1
+    },
+    "phoenix_marketcity__bangalore_fort__driving": {
+      "km": 17.136,
+      "minutes": 19.4
+    },
+    "whitefield__smvt__driving": {
+      "km": 14.502,
+      "minutes": 18.4
+    },
+    "whitefield__kr_puram_station__driving": {
+      "km": 10.823,
+      "minutes": 13.6
+    },
+    "whitefield__brahmins_coffee_bar__driving": {
+      "km": 24.244,
+      "minutes": 27.6
+    },
+    "whitefield__bangalore_fort__driving": {
+      "km": 22.539,
+      "minutes": 25.9
+    },
+    "hsr_layout__smvt__driving": {
+      "km": 14.06,
+      "minutes": 17
+    },
+    "hsr_layout__kr_puram_station__driving": {
+      "km": 16.071,
+      "minutes": 18
+    },
+    "hsr_layout__brahmins_coffee_bar__driving": {
+      "km": 12.875,
+      "minutes": 15.9
+    },
+    "hsr_layout__bangalore_fort__driving": {
+      "km": 12.852,
+      "minutes": 15.1
+    },
+    "electronic_city__smvt__driving": {
+      "km": 21.289,
+      "minutes": 26.9
+    },
+    "electronic_city__kr_puram_station__driving": {
+      "km": 23.3,
+      "minutes": 27.8
+    },
+    "electronic_city__brahmins_coffee_bar__driving": {
+      "km": 18.662,
+      "minutes": 23.8
+    },
+    "electronic_city__bangalore_fort__driving": {
+      "km": 18.26,
+      "minutes": 22.9
+    },
+    "yeshwanthpur__smvt__driving": {
+      "km": 12.792,
+      "minutes": 17.2
+    },
+    "yeshwanthpur__kr_puram_station__driving": {
+      "km": 16.922,
+      "minutes": 21.3
+    },
+    "yeshwanthpur__brahmins_coffee_bar__driving": {
+      "km": 9.19,
+      "minutes": 11.8
+    },
+    "yeshwanthpur__bangalore_fort__driving": {
+      "km": 9.231,
+      "minutes": 11.7
+    },
+    "bannerghatta_park__smvt__driving": {
+      "km": 26.727,
+      "minutes": 31.1
+    },
+    "bannerghatta_park__kr_puram_station__driving": {
+      "km": 28.738,
+      "minutes": 32.1
+    },
+    "bannerghatta_park__brahmins_coffee_bar__driving": {
+      "km": 20.583,
+      "minutes": 22.6
+    },
+    "bannerghatta_park__bangalore_fort__driving": {
+      "km": 21.091,
+      "minutes": 22.5
+    },
+    "hebbal__smvt__driving": {
+      "km": 11.231,
+      "minutes": 14
+    },
+    "hebbal__kr_puram_station__driving": {
+      "km": 13.04,
+      "minutes": 18.8
+    },
+    "hebbal__brahmins_coffee_bar__driving": {
+      "km": 11.483,
+      "minutes": 14.2
+    },
+    "hebbal__bangalore_fort__driving": {
+      "km": 10.826,
+      "minutes": 12.6
+    },
+    "silk_board__smvt__driving": {
+      "km": 13.494,
+      "minutes": 17.1
+    },
+    "silk_board__kr_puram_station__driving": {
+      "km": 15.505,
+      "minutes": 18.1
+    },
+    "silk_board__brahmins_coffee_bar__driving": {
+      "km": 9.579,
+      "minutes": 10.7
+    },
+    "silk_board__bangalore_fort__driving": {
+      "km": 10.086,
+      "minutes": 10.6
+    },
+    "marathahalli__smvt__driving": {
+      "km": 10.701,
+      "minutes": 13.8
+    },
+    "marathahalli__kr_puram_station__driving": {
+      "km": 9.388,
+      "minutes": 11.5
+    },
+    "marathahalli__brahmins_coffee_bar__driving": {
+      "km": 16.501,
+      "minutes": 20.4
+    },
+    "marathahalli__bangalore_fort__driving": {
+      "km": 14.796,
+      "minutes": 18.7
+    },
+    "btm_layout__smvt__driving": {
+      "km": 12.562,
+      "minutes": 15.5
+    },
+    "btm_layout__kr_puram_station__driving": {
+      "km": 14.573,
+      "minutes": 16.5
+    },
+    "btm_layout__brahmins_coffee_bar__driving": {
+      "km": 8.68,
+      "minutes": 10.7
+    },
+    "btm_layout__bangalore_fort__driving": {
+      "km": 8.227,
+      "minutes": 10.4
+    },
+    "smvt__ksr_station__driving": {
+      "km": 10.644,
+      "minutes": 14.3
+    },
+    "smvt__cubbon_park__driving": {
+      "km": 7.76,
+      "minutes": 11.3
+    },
+    "smvt__lalbagh__driving": {
+      "km": 11.135,
+      "minutes": 14.5
+    },
+    "smvt__church_street__driving": {
+      "km": 7.394,
+      "minutes": 10.9
+    },
+    "smvt__bangalore_palace__driving": {
+      "km": 7.963,
+      "minutes": 13.1
+    },
+    "smvt__vv_puram__driving": {
+      "km": 12.514,
+      "minutes": 16.2
+    },
+    "smvt__ulsoor_lake__driving": {
+      "km": 5.101,
+      "minutes": 8.2
+    },
+    "smvt__commercial_street__driving": {
+      "km": 5.293,
+      "minutes": 8.5
+    },
+    "smvt__iskcon__driving": {
+      "km": 12.345,
+      "minutes": 17
+    },
+    "smvt__tipu_palace__driving": {
+      "km": 11.386,
+      "minutes": 14.7
+    },
+    "smvt__malleshwaram__driving": {
+      "km": 9.74,
+      "minutes": 13.9
+    },
+    "smvt__jayanagar__driving": {
+      "km": 14.607,
+      "minutes": 19.1
+    },
+    "smvt__brigade_road__driving": {
+      "km": 7.754,
+      "minutes": 11.5
+    },
+    "smvt__ub_city__driving": {
+      "km": 8.77,
+      "minutes": 12.8
+    },
+    "smvt__vidhana_soudha__driving": {
+      "km": 8.436,
+      "minutes": 13.7
+    },
+    "smvt__visvesvaraya_museum__driving": {
+      "km": 8.956,
+      "minutes": 13.1
+    },
+    "smvt__kr_market__driving": {
+      "km": 10.497,
+      "minutes": 13.7
+    },
+    "smvt__bull_temple__driving": {
+      "km": 13.851,
+      "minutes": 17.4
+    },
+    "smvt__shivajinagar__driving": {
+      "km": 5.923,
+      "minutes": 8.1
+    },
+    "smvt__mantri_mall__driving": {
+      "km": 10.024,
+      "minutes": 13.4
+    },
+    "smvt__orion_mall__driving": {
+      "km": 12.412,
+      "minutes": 15.3
+    },
+    "smvt__phoenix_marketcity__driving": {
+      "km": 8.363,
+      "minutes": 11.1
+    },
+    "smvt__whitefield__driving": {
+      "km": 13.977,
+      "minutes": 15.9
+    },
+    "smvt__hsr_layout__driving": {
+      "km": 15.473,
+      "minutes": 20.1
+    },
+    "smvt__electronic_city__driving": {
+      "km": 23.561,
+      "minutes": 29.8
+    },
+    "smvt__yeshwanthpur__driving": {
+      "km": 14.544,
+      "minutes": 18.6
+    },
+    "smvt__bannerghatta_park__driving": {
+      "km": 26.408,
+      "minutes": 33.3
+    },
+    "smvt__hebbal__driving": {
+      "km": 10.126,
+      "minutes": 15.3
+    },
+    "smvt__silk_board__driving": {
+      "km": 15.809,
+      "minutes": 21.1
+    },
+    "smvt__marathahalli__driving": {
+      "km": 10.075,
+      "minutes": 13.5
+    },
+    "smvt__btm_layout__driving": {
+      "km": 14.819,
+      "minutes": 19.1
+    },
+    "smvt__kr_puram_station__driving": {
+      "km": 5.797,
+      "minutes": 7.8
+    },
+    "smvt__brahmins_coffee_bar__driving": {
+      "km": 12.669,
+      "minutes": 15.9
+    },
+    "smvt__bangalore_fort__driving": {
+      "km": 10.963,
+      "minutes": 14.2
+    },
+    "kr_puram_station__ksr_station__driving": {
+      "km": 13.945,
+      "minutes": 16.4
+    },
+    "kr_puram_station__cubbon_park__driving": {
+      "km": 11.241,
+      "minutes": 13.3
+    },
+    "kr_puram_station__lalbagh__driving": {
+      "km": 14.616,
+      "minutes": 16.5
+    },
+    "kr_puram_station__church_street__driving": {
+      "km": 9.75,
+      "minutes": 12.5
+    },
+    "kr_puram_station__bangalore_palace__driving": {
+      "km": 12.298,
+      "minutes": 17.3
+    },
+    "kr_puram_station__vv_puram__driving": {
+      "km": 15.994,
+      "minutes": 18.2
+    },
+    "kr_puram_station__ulsoor_lake__driving": {
+      "km": 6.986,
+      "minutes": 9.3
+    },
+    "kr_puram_station__commercial_street__driving": {
+      "km": 9.043,
+      "minutes": 11
+    },
+    "kr_puram_station__iskcon__driving": {
+      "km": 18.418,
+      "minutes": 21
+    },
+    "kr_puram_station__tipu_palace__driving": {
+      "km": 14.867,
+      "minutes": 16.7
+    },
+    "kr_puram_station__malleshwaram__driving": {
+      "km": 15.711,
+      "minutes": 17.5
+    },
+    "kr_puram_station__jayanagar__driving": {
+      "km": 18.087,
+      "minutes": 21.1
+    },
+    "kr_puram_station__brigade_road__driving": {
+      "km": 9.639,
+      "minutes": 12.6
+    },
+    "kr_puram_station__ub_city__driving": {
+      "km": 11.126,
+      "minutes": 14.2
+    },
+    "kr_puram_station__vidhana_soudha__driving": {
+      "km": 11.853,
+      "minutes": 16
+    },
+    "kr_puram_station__visvesvaraya_museum__driving": {
+      "km": 11.312,
+      "minutes": 14.6
+    },
+    "kr_puram_station__kr_market__driving": {
+      "km": 13.978,
+      "minutes": 15.7
+    },
+    "kr_puram_station__bull_temple__driving": {
+      "km": 17.332,
+      "minutes": 19.4
+    },
+    "kr_puram_station__shivajinagar__driving": {
+      "km": 9.624,
+      "minutes": 12.2
+    },
+    "kr_puram_station__mantri_mall__driving": {
+      "km": 14.564,
+      "minutes": 16.5
+    },
+    "kr_puram_station__orion_mall__driving": {
+      "km": 16.747,
+      "minutes": 19.5
+    },
+    "kr_puram_station__phoenix_marketcity__driving": {
+      "km": 2.673,
+      "minutes": 3.9
+    },
+    "kr_puram_station__whitefield__driving": {
+      "km": 8.287,
+      "minutes": 8.8
+    },
+    "kr_puram_station__hsr_layout__driving": {
+      "km": 17.358,
+      "minutes": 21.3
+    },
+    "kr_puram_station__electronic_city__driving": {
+      "km": 25.446,
+      "minutes": 30.9
+    },
+    "kr_puram_station__yeshwanthpur__driving": {
+      "km": 18.879,
+      "minutes": 22.8
+    },
+    "kr_puram_station__bannerghatta_park__driving": {
+      "km": 28.293,
+      "minutes": 34.4
+    },
+    "kr_puram_station__hebbal__driving": {
+      "km": 14.464,
+      "minutes": 19.7
+    },
+    "kr_puram_station__silk_board__driving": {
+      "km": 17.694,
+      "minutes": 22.2
+    },
+    "kr_puram_station__marathahalli__driving": {
+      "km": 7.464,
+      "minutes": 11.8
+    },
+    "kr_puram_station__btm_layout__driving": {
+      "km": 16.704,
+      "minutes": 20.2
+    },
+    "kr_puram_station__smvt__driving": {
+      "km": 6.408,
+      "minutes": 8.8
+    },
+    "kr_puram_station__brahmins_coffee_bar__driving": {
+      "km": 16.15,
+      "minutes": 17.9
+    },
+    "kr_puram_station__bangalore_fort__driving": {
+      "km": 14.444,
+      "minutes": 16.2
+    },
+    "brahmins_coffee_bar__ksr_station__driving": {
+      "km": 3.631,
+      "minutes": 5.2
+    },
+    "brahmins_coffee_bar__cubbon_park__driving": {
+      "km": 5.422,
+      "minutes": 7.7
+    },
+    "brahmins_coffee_bar__lalbagh__driving": {
+      "km": 2.378,
+      "minutes": 4.2
+    },
+    "brahmins_coffee_bar__church_street__driving": {
+      "km": 5.927,
+      "minutes": 9
+    },
+    "brahmins_coffee_bar__bangalore_palace__driving": {
+      "km": 7.69,
+      "minutes": 12.8
+    },
+    "brahmins_coffee_bar__vv_puram__driving": {
+      "km": 1.811,
+      "minutes": 2.7
+    },
+    "brahmins_coffee_bar__ulsoor_lake__driving": {
+      "km": 8.873,
+      "minutes": 12.7
+    },
+    "brahmins_coffee_bar__commercial_street__driving": {
+      "km": 6.857,
+      "minutes": 9.4
+    },
+    "brahmins_coffee_bar__iskcon__driving": {
+      "km": 8.521,
+      "minutes": 10.3
+    },
+    "brahmins_coffee_bar__tipu_palace__driving": {
+      "km": 1.105,
+      "minutes": 2.2
+    },
+    "brahmins_coffee_bar__malleshwaram__driving": {
+      "km": 7.692,
+      "minutes": 7.9
+    },
+    "brahmins_coffee_bar__jayanagar__driving": {
+      "km": 4.719,
+      "minutes": 6
+    },
+    "brahmins_coffee_bar__brigade_road__driving": {
+      "km": 5.712,
+      "minutes": 10.1
+    },
+    "brahmins_coffee_bar__ub_city__driving": {
+      "km": 6.45,
+      "minutes": 9.7
+    },
+    "brahmins_coffee_bar__vidhana_soudha__driving": {
+      "km": 6.076,
+      "minutes": 9.7
+    },
+    "brahmins_coffee_bar__visvesvaraya_museum__driving": {
+      "km": 4.529,
+      "minutes": 6.1
+    },
+    "brahmins_coffee_bar__kr_market__driving": {
+      "km": 1.746,
+      "minutes": 3
+    },
+    "brahmins_coffee_bar__bull_temple__driving": {
+      "km": 1.463,
+      "minutes": 2.3
+    },
+    "brahmins_coffee_bar__shivajinagar__driving": {
+      "km": 6.39,
+      "minutes": 9.1
+    },
+    "brahmins_coffee_bar__mantri_mall__driving": {
+      "km": 6.546,
+      "minutes": 6.9
+    },
+    "brahmins_coffee_bar__orion_mall__driving": {
+      "km": 8.942,
+      "minutes": 10.1
+    },
+    "brahmins_coffee_bar__phoenix_marketcity__driving": {
+      "km": 17.126,
+      "minutes": 20.8
+    },
+    "brahmins_coffee_bar__whitefield__driving": {
+      "km": 22.74,
+      "minutes": 25.6
+    },
+    "brahmins_coffee_bar__hsr_layout__driving": {
+      "km": 12.949,
+      "minutes": 16.2
+    },
+    "brahmins_coffee_bar__electronic_city__driving": {
+      "km": 19.916,
+      "minutes": 24.5
+    },
+    "brahmins_coffee_bar__yeshwanthpur__driving": {
+      "km": 11.443,
+      "minutes": 13.6
+    },
+    "brahmins_coffee_bar__bannerghatta_park__driving": {
+      "km": 20.773,
+      "minutes": 23.7
+    },
+    "brahmins_coffee_bar__hebbal__driving": {
+      "km": 12.661,
+      "minutes": 16
+    },
+    "brahmins_coffee_bar__silk_board__driving": {
+      "km": 12.128,
+      "minutes": 15.5
+    },
+    "brahmins_coffee_bar__marathahalli__driving": {
+      "km": 18.838,
+      "minutes": 23.2
+    },
+    "brahmins_coffee_bar__btm_layout__driving": {
+      "km": 8.736,
+      "minutes": 10.6
+    },
+    "brahmins_coffee_bar__smvt__driving": {
+      "km": 11.504,
+      "minutes": 15.1
+    },
+    "brahmins_coffee_bar__kr_puram_station__driving": {
+      "km": 14.56,
+      "minutes": 17.5
+    },
+    "brahmins_coffee_bar__bangalore_fort__driving": {
+      "km": 1.566,
+      "minutes": 2.7
+    },
+    "bangalore_fort__ksr_station__driving": {
+      "km": 2.917,
+      "minutes": 4
+    },
+    "bangalore_fort__cubbon_park__driving": {
+      "km": 3.856,
+      "minutes": 5
+    },
+    "bangalore_fort__lalbagh__driving": {
+      "km": 2.185,
+      "minutes": 2.8
+    },
+    "bangalore_fort__church_street__driving": {
+      "km": 4.361,
+      "minutes": 6.2
+    },
+    "bangalore_fort__bangalore_palace__driving": {
+      "km": 6.125,
+      "minutes": 10.1
+    },
+    "bangalore_fort__vv_puram__driving": {
+      "km": 2.307,
+      "minutes": 3.1
+    },
+    "bangalore_fort__ulsoor_lake__driving": {
+      "km": 7.307,
+      "minutes": 10
+    },
+    "bangalore_fort__commercial_street__driving": {
+      "km": 5.291,
+      "minutes": 6.6
+    },
+    "bangalore_fort__iskcon__driving": {
+      "km": 7.369,
+      "minutes": 9.6
+    },
+    "bangalore_fort__tipu_palace__driving": {
+      "km": 1.179,
+      "minutes": 1.6
+    },
+    "bangalore_fort__malleshwaram__driving": {
+      "km": 5.217,
+      "minutes": 6.4
+    },
+    "bangalore_fort__jayanagar__driving": {
+      "km": 5.215,
+      "minutes": 6.3
+    },
+    "bangalore_fort__brigade_road__driving": {
+      "km": 4.146,
+      "minutes": 7.4
+    },
+    "bangalore_fort__ub_city__driving": {
+      "km": 4.884,
+      "minutes": 7
+    },
+    "bangalore_fort__vidhana_soudha__driving": {
+      "km": 4.51,
+      "minutes": 7
+    },
+    "bangalore_fort__visvesvaraya_museum__driving": {
+      "km": 2.963,
+      "minutes": 3.4
+    },
+    "bangalore_fort__kr_market__driving": {
+      "km": 0.18,
+      "minutes": 0.3
+    },
+    "bangalore_fort__bull_temple__driving": {
+      "km": 3.535,
+      "minutes": 4.6
+    },
+    "bangalore_fort__shivajinagar__driving": {
+      "km": 4.824,
+      "minutes": 6.4
+    },
+    "bangalore_fort__mantri_mall__driving": {
+      "km": 4.07,
+      "minutes": 5.4
+    },
+    "bangalore_fort__orion_mall__driving": {
+      "km": 7.79,
+      "minutes": 9.4
+    },
+    "bangalore_fort__phoenix_marketcity__driving": {
+      "km": 15.56,
+      "minutes": 18.1
+    },
+    "bangalore_fort__whitefield__driving": {
+      "km": 21.174,
+      "minutes": 22.9
+    },
+    "bangalore_fort__hsr_layout__driving": {
+      "km": 11.696,
+      "minutes": 15
+    },
+    "bangalore_fort__electronic_city__driving": {
+      "km": 18.165,
+      "minutes": 23
+    },
+    "bangalore_fort__yeshwanthpur__driving": {
+      "km": 10.07,
+      "minutes": 12.9
+    },
+    "bangalore_fort__bannerghatta_park__driving": {
+      "km": 21.048,
+      "minutes": 23.3
+    },
+    "bangalore_fort__hebbal__driving": {
+      "km": 11.095,
+      "minutes": 13.3
+    },
+    "bangalore_fort__silk_board__driving": {
+      "km": 10.413,
+      "minutes": 14.3
+    },
+    "bangalore_fort__marathahalli__driving": {
+      "km": 17.272,
+      "minutes": 20.5
+    },
+    "bangalore_fort__btm_layout__driving": {
+      "km": 7.942,
+      "minutes": 10.3
+    },
+    "bangalore_fort__smvt__driving": {
+      "km": 9.938,
+      "minutes": 12.4
+    },
+    "bangalore_fort__kr_puram_station__driving": {
+      "km": 12.994,
+      "minutes": 14.8
+    },
+    "bangalore_fort__brahmins_coffee_bar__driving": {
+      "km": 2.353,
+      "minutes": 3
     }
   }
 }
