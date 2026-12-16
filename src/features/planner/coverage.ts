@@ -1,12 +1,14 @@
+import { City } from "@/lib/schemas";
 import { cityIn } from "@/lib/seed/cities";
+import { getPlaces, normalizeText, resolveLandmark } from "@/lib/seed/load";
 
 /**
  * Service coverage. A trip that names a city we have no seed data for must be
- * refused honestly instead of silently planned somewhere else. Pure: no I/O.
+ * refused honestly instead of silently planned somewhere else. Pure: reads only bundled seed data.
  */
 
 // Major Indian cities and states (supported ones are skipped by otherCityIn) (lowercase, common spellings).
-const OTHER_PLACES = [
+export const UNSUPPORTED_PLACES: readonly string[] = [
   "mumbai", "bombay", "delhi", "new delhi", "noida", "gurgaon", "gurugram", "faridabad", "ghaziabad",
   "hyderabad", "secunderabad", "chennai", "madras", "kolkata", "calcutta", "pune", "ahmedabad", "surat",
   "vadodara", "jaipur", "udaipur", "jodhpur", "lucknow", "kanpur", "varanasi", "banaras", "benaras", "agra",
@@ -30,6 +32,16 @@ function normalise(text: string): string {
 export function otherCityIn(text: string | null | undefined): string | null {
   if (!text || cityIn(text)) return null;
   const t = normalise(text);
-  const hit = [...OTHER_PLACES].sort((a, b) => b.length - a.length).find((p) => t.includes(` ${p} `));
-  return hit ? hit.replace(/\b\w/g, (ch) => ch.toUpperCase()) : null;
+  const hit = [...UNSUPPORTED_PLACES].sort((a, b) => b.length - a.length).find((p) => t.includes(` ${p} `));
+  if (!hit || isLocalLandmark(text, hit)) return null;
+  return hit.replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+/** "Gujarat Science City", "Kerala Folklore Museum": a seeded landmark whose own name carries the place word. */
+function isLocalLandmark(text: string, word: string): boolean {
+  return City.options.some((city) => {
+    if (getPlaces(city).length === 0) return false;
+    const hit = resolveLandmark(city, text);
+    return Boolean(hit && [hit.name, ...hit.aliases].some((name) => ` ${normalizeText(name)} `.includes(` ${word} `)));
+  });
 }

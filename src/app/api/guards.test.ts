@@ -43,6 +43,17 @@ it.each([
   expect(await response.json()).toMatchObject({ error: { code: "unsupported_location" } });
 });
 
+it("refuses an unsupported destination named only in the message", async () => {
+  const ip = "192.0.2.41";
+  const parsed = await post(parse, { text: "Plan 2 days of sightseeing in Surat, budget ₹5,000 for one person, with culture and local food." }, ip);
+  expect(parsed.status).toBe(200);
+  const { constraints } = await parsed.json();
+  expect(constraints).toMatchObject({ destinationText: "Surat", budgetInr: 5000 });
+  const response = await post(plan, { constraints }, ip);
+  expect(response.status).toBe(400);
+  expect(await response.json()).toMatchObject({ error: { code: "unsupported_location", message: expect.stringMatching(/can't plan Surat yet/) } });
+});
+
 it("validates rebudget limits in the standard error shape", async () => {
   const ip = "192.0.2.1";
   const itinerary = await heroItinerary(ip);
@@ -94,9 +105,13 @@ it("returns Retry-After for the ninth request and leaves the window unchanged", 
   expect((await post(rebudget, body, ip)).status).toBe(200);
 });
 
-it("caps parse text and rejects oversized prompt bodies without a Content-Length header", async () => {
+it("reads parse text up to the 500-character limit, crops the rest and rejects oversized prompt bodies without a Content-Length header", async () => {
   const ip = "192.0.2.4";
-  const text = "Explore Bengaluru for 4 days ".padEnd(300, " ") + " budget 9999";
+  const within = "Explore Bengaluru for 4 days".padEnd(320, ".") + " budget 9999";
+  const kept = await post(parse, { text: within }, ip);
+  expect(kept.status).toBe(200);
+  expect(await kept.json()).toMatchObject({ source: "fallback", constraints: { days: 4, budgetInr: 9999 } });
+  const text = "Explore Bengaluru for 4 days".padEnd(500, ".") + " budget 9999";
   const cropped = await post(parse, { text }, ip);
   expect(cropped.status).toBe(200);
   expect(await cropped.json()).toMatchObject({ source: "fallback", constraints: { days: 4, budgetInr: null } });
