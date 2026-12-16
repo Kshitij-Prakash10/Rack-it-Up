@@ -8,6 +8,7 @@ import { REGION_EMOJI, regionColor, regionInk } from "./regionStyle";
 import { useI18n } from "@/i18n/client";
 import type { Messages } from "@/i18n/messages";
 import { stateName } from "@/i18n/names";
+import { atlasEn } from "@/i18n/atlas/display";
 
 const ROUNDS = 8;
 const POINTS = [3, 2, 1] as const;
@@ -26,18 +27,23 @@ interface Question {
   clues: Clue[];
 }
 
-/** A clue must not give the answer away (e.g. "Goan fish curry" for Goa, "Kashmiri…" for J&K). */
-function safe(state: AtlasState, items: string[]): string | null {
-  const stems = [...state.name.split(/[^A-Za-z]+/), state.capital]
+/**
+ * A clue must not give the answer away (e.g. "Goan fish curry" for Goa, "Kashmiri…" for J&K).
+ * Checked on the English text; the clue shown is the same item in the UI language.
+ */
+function safe(state: AtlasState, key: "foods" | "festivals" | "famousFor"): string | null {
+  const en = atlasEn(state);
+  const stems = [...state.name.split(/[^A-Za-z]+/), en.capital]
     .filter((w) => w.length >= 3 && !["and", "Pradesh", "Islands"].includes(w))
     .map((w) => w.slice(0, 4).toLowerCase());
-  return items.find((x) => !stems.some((st) => x.toLowerCase().includes(st))) ?? null;
+  const i = en[key].findIndex((x) => !stems.some((st) => x.toLowerCase().includes(st)));
+  return i < 0 ? null : (state[key][i] ?? en[key][i]);
 }
 
 export function cluesFor(state: AtlasState): Clue[] {
-  const food = safe(state, state.foods);
-  const fest = safe(state, state.festivals);
-  const fame = safe(state, state.famousFor);
+  const food = safe(state, "foods");
+  const fest = safe(state, "festivals");
+  const fame = safe(state, "famousFor");
   return [
     { icon: "🍛", kind: "plate", label: "On the plate", text: food ?? `Its capital starts with “${state.capital[0]}”`, hint: food ? undefined : { capital: state.capital[0] } },
     { icon: "🎉", kind: "celebrate", label: "They celebrate", text: fest ?? `Best time to visit: ${state.bestTime}`, hint: fest ? undefined : { bestTime: state.bestTime } },

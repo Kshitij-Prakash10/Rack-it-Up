@@ -3,6 +3,8 @@
 import { useId, useMemo, useRef, useState } from "react";
 import type { AtlasState } from "@/features/explore/atlas";
 import { searchAtlas, type SearchHit } from "@/features/explore/search";
+import { flattenCities } from "@/features/explore/shared";
+import { atlasEn, cityLabel } from "@/i18n/atlas/display";
 import { regionColor, regionInk } from "./regionStyle";
 import { useI18n } from "@/i18n/client";
 import type { Messages } from "@/i18n/messages";
@@ -11,16 +13,28 @@ import { VoiceButton } from "../voice/VoiceButton";
 
 const EXAMPLES = ["Manali", "biryani", "Hornbill", "backwaters", "Ladakh", "Taj Mahal"];
 
+/** An English atlas phrase (capital, dish, festival, sight) of this state in the UI language. */
+function localText(s: AtlasState | undefined, x: string): string {
+  if (!s) return x;
+  const en = atlasEn(s);
+  if (x === en.capital) return s.capital;
+  for (const k of ["famousFor", "foods", "festivals"] as const) {
+    const i = en[k].indexOf(x);
+    if (i >= 0) return s[k][i] ?? x;
+  }
+  return x;
+}
+
 /** The hit's second line in the UI language (search.ts builds it in English). */
-function localSub(h: SearchHit, t: Messages): string {
+function localSub(h: SearchHit, t: Messages, s: AtlasState | undefined): string {
   const S = t.explore.search;
   if (h.kind === "city") return t.names.states[h.stateId] ?? h.sub;
   const typed = /^(State|Union territory) · capital (.+)$/.exec(h.sub);
-  if (typed) return S.stateSub(typed[1] === "State" ? t.names.state : t.names.ut, typed[2]);
+  if (typed) return S.stateSub(typed[1] === "State" ? t.names.state : t.names.ut, localText(s, typed[2]));
   const known = /^Known for (.+)$/.exec(h.sub);
-  if (known) return S.knownFor(known[1]);
+  if (known) return S.knownFor(localText(s, known[1]));
   const cap = /^Capital (.+)$/.exec(h.sub);
-  return cap ? S.capital(cap[1]) : h.sub;
+  return cap ? S.capital(localText(s, cap[1])) : h.sub;
 }
 
 /** Accessible combobox over the atlas (instant, in the browser; same ranking as GET /api/explore?q=). */
@@ -32,16 +46,20 @@ export function AtlasSearch({ states, onSelect }: { states: AtlasState[]; onSele
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  // Search the English text (what people type, and what search.ts can normalise); show the UI language.
+  const searchable = useMemo(() => states.map((s) => ({ ...s, ...atlasEn(s) })), [states]);
+  const byId = useMemo(() => new Map(states.map((s) => [s.id, s])), [states]);
+  const labels = useMemo(() => new Map(flattenCities(states).map((c) => [c.id, cityLabel(c)])), [states]);
   const hits = useMemo(() => {
-    const found = searchAtlas(states, q, { limit: 8 });
+    const found = searchAtlas(searchable, q, { limit: 8 });
     // Also match state names typed in the UI language (e.g. "गोवा").
     const needle = q.trim().toLowerCase();
     if (!needle || locale === "en") return found;
     const extra = states
       .filter((s) => (t.names.states[s.id] ?? "").toLowerCase().includes(needle) && !found.some((h) => h.kind === "state" && h.id === s.id))
-      .map((s): SearchHit => ({ kind: "state", id: s.id, stateId: s.id, name: s.name, sub: `${s.type === "ut" ? "Union territory" : "State"} · capital ${s.capital}`, code: s.code, region: s.region, live: s.cities.find((c) => c.live)?.live ?? null, score: 100 }));
+      .map((s): SearchHit => ({ kind: "state", id: s.id, stateId: s.id, name: s.name, sub: `${s.type === "ut" ? "Union territory" : "State"} · capital ${atlasEn(s).capital}`, code: s.code, region: s.region, live: s.cities.find((c) => c.live)?.live ?? null, score: 100 }));
     return [...extra, ...found].slice(0, 8);
-  }, [states, q, locale, t]);
+  }, [states, searchable, q, locale, t]);
   const listId = `${id}-list`;
 
   function choose(hit: SearchHit | undefined) {
@@ -130,9 +148,9 @@ export function AtlasSearch({ states, onSelect }: { states: AtlasState[]; onSele
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-bold text-ink">
                   {h.kind === "state" ? "🗺️ " : "📍 "}
-                  {h.kind === "state" ? (t.names.states[h.id] ?? h.name) : h.name}
+                  {h.kind === "state" ? (t.names.states[h.id] ?? h.name) : (labels.get(h.id) ?? h.name)}
                 </span>
-                <span className="block truncate text-xs text-ink-soft">{localSub(h, t)}</span>
+                <span className="block truncate text-xs text-ink-soft">{localSub(h, t, byId.get(h.stateId))}</span>
               </span>
               {h.live ? <span className="shrink-0 rounded-full bg-leaf-soft px-2 py-0.5 text-[10px] font-bold text-leaf">{S.ridesPriced}</span> : null}
             </li>

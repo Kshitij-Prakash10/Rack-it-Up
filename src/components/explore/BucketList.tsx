@@ -6,6 +6,7 @@ import type { CityRef } from "@/features/explore/shared";
 import { CITY_INFO } from "@/lib/seed/cities";
 import { regionColor, regionInk } from "./regionStyle";
 import { useI18n } from "@/i18n/client";
+import { cityLabel } from "@/i18n/atlas/display";
 
 /**
  * Saved cities, reorderable by dragging the ⠿ handle (pointer events, works with touch)
@@ -83,7 +84,7 @@ export function BucketList({ items, onMove, onRemove, onClear, onOpenState }: {
             >
               <button
                 type="button"
-                aria-label={B.drag(c.name)}
+                aria-label={B.drag(cityLabel(c))}
                 data-no-spark
                 onPointerDown={(e) => onDown(e, c.id, index)}
                 onPointerMove={onMoveP}
@@ -97,7 +98,7 @@ export function BucketList({ items, onMove, onRemove, onClear, onOpenState }: {
                 {index + 1}
               </span>
               <button type="button" onClick={() => onOpenState(c.stateId)} className="min-w-0 flex-1 text-left">
-                <span className="block truncate font-bold">{c.name}</span>
+                <span className="block truncate font-bold">{cityLabel(c)}</span>
                 <span className="block truncate text-xs text-ink-soft">{t.names.states[c.stateId] ?? c.stateName}</span>
               </button>
               {c.live ? (
@@ -106,13 +107,13 @@ export function BucketList({ items, onMove, onRemove, onClear, onOpenState }: {
                 </Link>
               ) : null}
               <span className="flex shrink-0 gap-1">
-                <button type="button" aria-label={B.up(c.name)} disabled={index === 0} onClick={() => onMove(index, index - 1)} className="press h-8 w-8 rounded-full border border-line text-sm disabled:opacity-30">
+                <button type="button" aria-label={B.up(cityLabel(c))} disabled={index === 0} onClick={() => onMove(index, index - 1)} className="press h-8 w-8 rounded-full border border-line text-sm disabled:opacity-30">
                   ↑
                 </button>
-                <button type="button" aria-label={B.down(c.name)} disabled={index === items.length - 1} onClick={() => onMove(index, index + 1)} className="press h-8 w-8 rounded-full border border-line text-sm disabled:opacity-30">
+                <button type="button" aria-label={B.down(cityLabel(c))} disabled={index === items.length - 1} onClick={() => onMove(index, index + 1)} className="press h-8 w-8 rounded-full border border-line text-sm disabled:opacity-30">
                   ↓
                 </button>
-                <button type="button" aria-label={B.remove(c.name)} onClick={() => onRemove(c.id)} className="press h-8 w-8 rounded-full border border-line text-sm hover:border-signal">
+                <button type="button" aria-label={B.remove(cityLabel(c))} onClick={() => onRemove(c.id)} className="press h-8 w-8 rounded-full border border-line text-sm hover:border-signal">
                   ✕
                 </button>
               </span>

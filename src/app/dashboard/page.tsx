@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Dashboard } from "@/components/dashboard/Dashboard";
 import { SessionSync } from "@/components/site/SessionSync";
 import { getAtlas } from "@/features/explore";
+import { localizeStates } from "@/i18n/atlas/localize";
 import { currentMonthIST } from "@/features/explore/seasons";
 import { currentUser } from "@/lib/accounts/session";
 
@@ -13,13 +14,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
-  const user = await currentUser();
+  const [user, { locale }] = await Promise.all([currentUser(), getMessages()]);
   const now = new Date();
   return (
     <>
       <SessionSync signedIn={Boolean(user)} />
       <Dashboard
-        states={getAtlas().states}
+        states={localizeStates(getAtlas().states, locale)}
         month={currentMonthIST(now)}
         dayOfYear={Math.floor((now.getTime() + 330 * 60_000) / 86_400_000)}
         name={user ? (user.displayName ?? user.username) : null}
