@@ -1,5 +1,6 @@
 import { haversineKm } from "@/lib/geo/haversine";
 import type { Constraints, ItineraryItem, TimeSlot } from "@/lib/schemas";
+import { dayOneStart, DAY_MINUTES, placeVisit, permittedSlots, previousEvening, slotStart, TRANSIT_KINDS } from "./daySchedule";
 import { slotForTime } from "./fallback";
 
 /**
@@ -33,24 +34,11 @@ export interface PlannerSeed {
   landmark: (id: string) => PlannerLandmark | undefined;
 }
 
-/** Representative clock time for each slot (legs depart at the target item's slot time). */
-export const SLOT_TIMES: Record<TimeSlot, string> = {
-  early_morning: "06:30",
-  morning_peak: "09:30",
-  midday: "13:00",
-  evening_peak: "17:30",
-  night: "21:00",
-  late_night: "23:00",
-};
-
-export function previousEvening(departAt: string | null): boolean {
-  return departAt !== null && departAt >= "17:00";
-}
+export { previousEvening, SLOT_TIMES, TRANSIT_KINDS } from "./daySchedule";
 
 export const DEFAULT_STAY_LANDMARK = "indiranagar";
 /** rough per-leg transport allowance used only to size the activity budget */
 const LEG_ALLOWANCE_INR = 120;
-export const TRANSIT_KINDS = new Set(["airport", "station", "bus_stand"]);
 
 const INTEREST_SYNONYMS: Record<string, string[]> = {
   food: ["food", "cafes", "street_food"],
@@ -103,8 +91,18 @@ export function mustVisitPlace(c: Constraints, seed: PlannerSeed): PlannerPlace 
 
 /** Activity slot that suits a place: its first best slot that we schedule, else the default for its kind. */
 export function slotFor(place: PlannerPlace): TimeSlot {
-  const scheduled: TimeSlot[] = ["morning_peak", "midday", "evening_peak", "night"];
-  return place.bestSlots.find((s) => scheduled.includes(s)) ?? (place.kind === "food" ? "midday" : "morning_peak");
+  return permittedSlots(place)[0];
+}
+
+/** True when the trip starts at an airport/station/bus stand other than the stay (an arrival transfer). */
+export function startsAtHub(c: Constraints, seed: PlannerSeed): boolean {
+  const origin = c.originLandmarkId ? seed.landmark(c.originLandmarkId) : undefined;
+  return Boolean(origin && origin.id !== chooseStayLandmark(c, seed) && TRANSIT_KINDS.has(origin.kind));
+}
+
+/** Earliest minute of day 1 for ordinary departures and activities (null = unbounded). */
+export function dayOneBound(c: Constraints, seed: PlannerSeed): number | null {
+  return dayOneStart(c.departAt, startsAtHub(c, seed));
 }
 
 export function findStayPlace(seed: PlannerSeed, landmarkId: string): PlannerPlace | null {
@@ -180,7 +178,7 @@ export function assembleDays(c: Constraints, seed: PlannerSeed, activitiesByDay:
     }
     const startSlot = activities[0]?.timeSlot === "early_morning" ? "early_morning" : "morning_peak";
     push({
-      timeSlot: day === 1 && startsElsewhere && c.departAt ? slotForTime(c.departAt) : startSlot,
+      timeSlot: day === 1 && c.departAt ? slotForTime(c.departAt) : startSlot,
       title: day === 1 ? `Check in: ${stayName}` : `Start from ${stayName}`,
       placeLandmarkId: stayLandmark ? stayLm : null,
       kind: "stay",
@@ -191,7 +189,8 @@ export function assembleDays(c: Constraints, seed: PlannerSeed, activitiesByDay:
     activities.forEach(push);
     if (day === activitiesByDay.length && destination && TRANSIT_KINDS.has(destination.kind)) {
       push({ timeSlot: "night", title: `Arrive at ${destination.name}`, placeLandmarkId: destination.id, kind: "transit", estCostInr: 0, costEstimated: false, note: null });
-    } else {
+    } else if (activities.length > 0) {
+      // A day with nothing planned (a late start) has no ride back to the place it already ends at.
       push({ timeSlot: "night", title: `Back to ${stayName}`, placeLandmarkId: stayLandmark ? stayLm : null, kind: "stay", estCostInr: 0, costEstimated: false, note: null });
     }
   });
@@ -221,8 +220,9 @@ export function templateItems(c: Constraints, seed: PlannerSeed): ItineraryItem[
   const plan = perDayCap !== null && perDayCap < 350 ? TIGHT_DAY : FULL_DAY;
 
   const used = new Set<string>();
+  const bound = dayOneBound(c, seed);
   const must = mustVisitPlace(c, seed);
-  const mustSlot = must ? slotFor(must) : null;
+  const placed = must ? placeVisit(must, days, bound) : null;
   if (must) used.add(must.id);
   const byDay: ActivityDraft[][] = [];
   for (let day = 1; day <= days; day++) {
@@ -230,14 +230,19 @@ export function templateItems(c: Constraints, seed: PlannerSeed): ItineraryItem[
     let prev = stayLandmark;
     let remaining = perDayCap;
     const dayTags = new Set<string>();
-    const dayPlan = day === 1 && must && mustSlot
-      ? [...plan.filter((sp) => sp.slot !== mustSlot), { slot: mustSlot, kind: must.kind as "visit" | "food" }]
+    const dayBound = day === 1 ? bound : null;
+    const mustSlot = must && placed?.day === day ? placed.slot : null;
+    const open = plan.filter((sp) => slotStart(sp.slot, dayBound) !== null);
+    const dayPlan = must && mustSlot
+      ? [...open.filter((sp) => sp.slot !== mustSlot), { slot: mustSlot, kind: must.kind as "visit" | "food" }]
           .sort((a, b) => FULL_DAY.findIndex((x) => x.slot === a.slot) - FULL_DAY.findIndex((x) => x.slot === b.slot))
-      : plan;
+      : open;
     for (const sp of dayPlan) {
-      const pick = day === 1 && must && sp.slot === mustSlot
+      // Only visits that finish before midnight when started at this slot's time.
+      const maxDuration = DAY_MINUTES - 1 - (slotStart(sp.slot, dayBound) ?? DAY_MINUTES);
+      const pick = must && sp.slot === mustSlot
         ? must
-        : pickPlace(seed, sp, { used, tags, dayTags, prev, remaining, stay: stayLandmark });
+        : pickPlace(seed, sp, { used, tags, dayTags, prev, remaining, stay: stayLandmark, maxDuration });
       if (!pick) continue;
       used.add(pick.id);
       pick.interests.forEach((t) => dayTags.add(t));
@@ -262,11 +267,11 @@ export function templateItems(c: Constraints, seed: PlannerSeed): ItineraryItem[
 function pickPlace(
   seed: PlannerSeed,
   sp: SlotPlan,
-  ctx: { used: Set<string>; tags: Set<string>; dayTags: Set<string>; prev: PlannerLandmark | undefined; remaining: number | null; stay: PlannerLandmark | undefined },
+  ctx: { used: Set<string>; tags: Set<string>; dayTags: Set<string>; prev: PlannerLandmark | undefined; remaining: number | null; stay: PlannerLandmark | undefined; maxDuration: number },
 ): PlannerPlace | null {
   // Only places that suit this time of day (or the slot next to it): no breakfast at night, no sunset at 9 am.
   const fits = (p: PlannerPlace) => p.bestSlots.includes(sp.slot) || p.bestSlots.some((b) => NEIGHBOUR_SLOTS[sp.slot].includes(b));
-  const pool = seed.places.filter((p) => p.kind !== "stay" && !ctx.used.has(p.id) && fits(p));
+  const pool = seed.places.filter((p) => p.kind !== "stay" && !ctx.used.has(p.id) && fits(p) && p.durationMin <= ctx.maxDuration);
   if (pool.length === 0) return null;
   const scored = pool.map((p) => {
     let s = 0;
