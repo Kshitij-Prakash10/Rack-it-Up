@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { destinationLinks } from "@/features/explore/destinations";
+import { destinationLabels } from "./destinationLabels";
 import type { AtlasCity, AtlasState } from "@/features/explore/atlas";
 import { citySlug, REGION_LABEL } from "@/features/explore/shared";
 import { haversineKm } from "@/lib/geo/haversine";
@@ -34,6 +37,9 @@ function crowFlies(home: { lat: number; lon: number } | null, c: AtlasCity): num
   return km < 15 ? 0 : Math.round(km / 10) * 10;
 }
 
+const FILTERS = ["all", "plan", "transport", "heritage", "nature", "beach", "spiritual"] as const;
+type Filter = (typeof FILTERS)[number];
+
 export function StatePanel({ state, home, homeLabel, saved, onToggleSave }: {
   state: AtlasState;
   home: { lat: number; lon: number } | null;
@@ -42,9 +48,20 @@ export function StatePanel({ state, home, homeLabel, saved, onToggleSave }: {
   onToggleSave: (id: string, name: string) => void;
 }) {
   const s = state;
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const L = destinationLabels[locale];
+  const [filter, setFilter] = useState<Filter>("all");
   const P = t.explore.panel;
   const liveCities = Array.from(new Set(s.cities.map((c) => c.live).filter((c): c is City => c !== null)));
+  const cities = s.cities.map((city) => {
+    const id = `${s.id}/${citySlug(city.name)}`;
+    return { destination: city, id, ...destinationLinks(id, city, t.planQuery) };
+  }).filter((entry) => {
+    if (filter === "all") return true;
+    if (filter === "plan") return Boolean(entry.planHref);
+    if (filter === "transport") return Boolean(entry.moveHref);
+    return entry.route?.category === filter;
+  });
   return (
     <article key={s.id} aria-labelledby="state-title" className="sj-rise overflow-hidden rounded-[24px] border border-line bg-card shadow-[0_24px_60px_-36px_rgba(30,21,55,0.45)]">
       <header className="relative overflow-hidden p-5 sm:p-6" style={{ background: regionColor(s.region), color: regionInk(s.region) }}>
@@ -104,17 +121,22 @@ export function StatePanel({ state, home, homeLabel, saved, onToggleSave }: {
         <section aria-labelledby="cities-title">
           <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
             <h3 id="cities-title" className="text-lg font-extrabold">
-              {P.cities(s.cities.length)}
+              {P.cities(cities.length)}
             </h3>
             {homeLabel ? <span className="text-xs text-ink-soft">{P.distances(homeLabel)}</span> : null}
           </div>
+          <select aria-label={L.filter} value={filter} onChange={(e) => setFilter(e.target.value as Filter)} className="mb-3 max-w-full rounded-xl border border-line bg-card px-3 py-2 text-sm text-ink">
+            {FILTERS.map((option) => (
+              <option key={option} value={option}>{option === "all" ? t.explore.all : L[option]}</option>
+            ))}
+          </select>
+          {cities.length === 0 ? <p className="text-sm text-ink-soft" role="status">{L.empty}</p> : null}
           <ul className="stagger grid gap-2.5 sm:grid-cols-2">
-            {s.cities.map((c) => {
-              const id = `${s.id}/${citySlug(c.name)}`;
+            {cities.map(({ destination: c, id, route, city, planHref, moveHref }) => {
               const km = crowFlies(home, c);
               const isSaved = saved(id);
               return (
-                <li key={id} className="group relative flex flex-col rounded-2xl border border-line bg-paper/60 p-3.5 transition-all hover:-translate-y-0.5 hover:border-metro/50 hover:bg-card hover:shadow-md">
+                <li key={id} id={id} tabIndex={-1} className="scroll-mt-24 group relative flex flex-col rounded-2xl border border-line bg-paper/60 p-3.5 transition-all hover:-translate-y-0.5 hover:border-metro/50 hover:bg-card hover:shadow-md">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <p className="font-display text-base font-extrabold leading-tight">{cityLabel(c)}</p>
@@ -138,22 +160,21 @@ export function StatePanel({ state, home, homeLabel, saved, onToggleSave }: {
                         {km === 0 ? P.inHome(homeLabel ?? "") : `≈ ${km.toLocaleString("en-IN")} km`}
                       </span>
                     ) : null}
-                    {c.live ? (
-                      <>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-leaf-soft px-2 py-0.5 font-bold text-leaf">
-                          <span aria-hidden className="sj-live-dot h-1.5 w-1.5 rounded-full bg-leaf" /> {P.liveIn(cityName(t, c.live, CITY_INFO[c.live].label))}
-                        </span>
-                        <Link href={`/plan?q=${encodeURIComponent(t.planQuery(CITY_INFO[c.live].label))}`} className="ml-auto font-bold text-metro underline-offset-4 hover:underline">
-                          {P.plan}
-                        </Link>
-                        <Link href={`/move?city=${c.live}`} className="font-bold text-metro underline-offset-4 hover:underline">
-                          {P.rides}
-                        </Link>
-                      </>
-                    ) : (
-                      <span className="rounded-full bg-card px-2 py-0.5 font-semibold text-ink-soft ring-1 ring-line">{P.soon}</span>
-                    )}
+                    {planHref ? <span className="rounded-full bg-leaf-soft px-2 py-0.5 font-bold text-leaf">{L.plan}</span> : null}
+                    {moveHref ? <span className="rounded-full bg-leaf-soft px-2 py-0.5 font-bold text-leaf">{L.transport}</span> : null}
+                    {!city ? <span className="rounded-full bg-card px-2 py-0.5 font-semibold text-ink-soft">{L.discovery}</span> : null}
                   </div>
+                  {route ? (
+                    <div className="mt-2 space-y-1 text-xs text-ink-soft">
+                      {route.toName !== c.name ? <p className="font-semibold text-ink">{route.toName}</p> : null}
+                      <p>{L.region} · {cityName(t, route.city, CITY_INFO[route.city].label)}</p>
+                      <p>{L.suggestedFrom} · {route.fromName}</p>
+                    </div>
+                  ) : null}
+                  {city ? <div className="mt-2 flex flex-wrap gap-x-4 text-sm">
+                    {planHref ? <Link href={planHref} aria-label={`${P.plan} · ${cityLabel(c)}`} className="py-1 font-bold text-metro hover:underline">{P.plan}</Link> : null}
+                    {moveHref ? <Link href={moveHref} aria-label={`${P.rides} · ${cityLabel(c)}`} className="py-1 font-bold text-metro hover:underline">{P.rides}</Link> : null}
+                  </div> : null}
                 </li>
               );
             })}

@@ -4,6 +4,7 @@ import { useId, useMemo, useRef, useState } from "react";
 import type { AtlasState } from "@/features/explore/atlas";
 import { searchAtlas, type SearchHit } from "@/features/explore/search";
 import { flattenCities } from "@/features/explore/shared";
+import { destinationLabels } from "./destinationLabels";
 import { atlasEn, cityLabel } from "@/i18n/atlas/display";
 import { regionColor, regionInk } from "./regionStyle";
 import { useI18n } from "@/i18n/client";
@@ -96,7 +97,7 @@ export function AtlasSearch({ states, onSelect }: { states: AtlasState[]; onSele
             if (e.key === "ArrowDown") {
               e.preventDefault();
               setOpen(true);
-              setActive((a) => Math.min(a + 1, hits.length - 1));
+              setActive((a) => Math.max(0, Math.min(a + 1, hits.length - 1)));
             } else if (e.key === "ArrowUp") {
               e.preventDefault();
               setActive((a) => Math.max(a - 1, 0));
@@ -152,7 +153,7 @@ export function AtlasSearch({ states, onSelect }: { states: AtlasState[]; onSele
                 </span>
                 <span className="block truncate text-xs text-ink-soft">{localSub(h, t, byId.get(h.stateId))}</span>
               </span>
-              {h.live ? <span className="shrink-0 rounded-full bg-leaf-soft px-2 py-0.5 text-[10px] font-bold text-leaf">{S.ridesPriced}</span> : null}
+              {h.live ? <span className="shrink-0 rounded-full bg-leaf-soft px-2 py-0.5 text-[10px] font-bold text-leaf">{destinationLabels[locale].transport}</span> : null}
             </li>
           ))}
         </ul>

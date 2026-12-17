@@ -116,6 +116,7 @@
         { "name": "Panaji", "aliases": ["panjim"], "lat": 15.5, "lon": 73.83, "blurb": "Capital with the colourful Fontainhas quarter", "live": "goa" },
         { "name": "Old Goa", "aliases": [], "lat": 15.5, "lon": 73.91, "blurb": "UNESCO churches including Bom Jesus", "live": "goa" },
         { "name": "Margao", "aliases": ["madgaon"], "lat": 15.28, "lon": 73.96, "blurb": "Market town and rail hub of South Goa", "live": "goa" },
+        { "name": "Colva", "aliases": ["colva beach"], "lat": 15.28579, "lon": 73.91054, "blurb": "South Goa beach west of Margao", "live": "goa" },
         { "name": "Mapusa", "aliases": [], "lat": 15.59, "lon": 73.81, "blurb": "Friday market town in North Goa", "live": "goa" },
         { "name": "Vasco da Gama", "aliases": ["vasco"], "lat": 15.4, "lon": 73.81, "blurb": "Port town beside Dabolim airport", "live": "goa" }
       ]
@@ -133,7 +134,7 @@
       "grid": { "row": 3, "col": 1 },
       "cities": [
         { "name": "Ahmedabad", "aliases": ["amdavad"], "lat": 23.03, "lon": 72.58, "blurb": "India's first UNESCO World Heritage City", "live": "ahmedabad" },
-        { "name": "Gandhinagar", "aliases": [], "lat": 23.22, "lon": 72.65, "blurb": "Planned green capital with Akshardham", "live": null },
+        { "name": "Gandhinagar", "aliases": [], "lat": 23.22, "lon": 72.65, "blurb": "Planned green capital with Akshardham", "live": "ahmedabad" },
         { "name": "Vadodara", "aliases": ["baroda"], "lat": 22.31, "lon": 73.18, "blurb": "Laxmi Vilas Palace and a garba-mad Navratri", "live": null },
         { "name": "Surat", "aliases": [], "lat": 21.17, "lon": 72.83, "blurb": "Diamond and textile city with legendary street food", "live": null },
         { "name": "Bhuj", "aliases": [], "lat": 23.24, "lon": 69.67, "blurb": "Gateway to the Rann of Kutch and its craft villages", "live": null },
@@ -213,6 +214,8 @@
       "cities": [
         { "name": "Bengaluru", "aliases": ["bangalore"], "lat": 12.97, "lon": 77.59, "blurb": "Garden city of cafés, pubs and startups", "live": "bengaluru" },
         { "name": "Mysuru", "aliases": ["mysore"], "lat": 12.3, "lon": 76.64, "blurb": "Palace city of Dasara and silk", "live": "mysuru" },
+        { "name": "Srirangapatna", "aliases": ["srirangapattana", "daria daulat bagh"], "lat": 12.417, "lon": 76.694, "blurb": "Island town with Tipu Sultan’s summer palace", "live": "mysuru" },
+        { "name": "Ranganathittu", "aliases": ["ranganathittu bird sanctuary"], "lat": 12.42807, "lon": 76.65364, "blurb": "Bird sanctuary on islands in the Kaveri River", "live": "mysuru" },
         { "name": "Hampi", "aliases": [], "lat": 15.34, "lon": 76.46, "blurb": "Boulder-strewn ruins of Vijayanagara", "live": "hampi" },
         { "name": "Madikeri", "aliases": ["coorg", "kodagu"], "lat": 12.42, "lon": 75.74, "blurb": "Misty heart of Coorg's coffee country", "live": null },
         { "name": "Gokarna", "aliases": [], "lat": 14.55, "lon": 74.32, "blurb": "Temple town with quiet beaches", "live": null },
@@ -234,10 +237,11 @@
       "grid": { "row": 6, "col": 1 },
       "cities": [
         { "name": "Kochi", "aliases": ["cochin", "fort kochi"], "lat": 9.93, "lon": 76.27, "blurb": "Chinese fishing nets, art cafés and the Biennale", "live": "kochi" },
+        { "name": "Mattancherry", "aliases": ["dutch palace", "jew town"], "lat": 9.95835, "lon": 76.25918, "blurb": "Kochi neighbourhood around Mattancherry Palace", "live": "kochi" },
         { "name": "Thiruvananthapuram", "aliases": ["trivandrum"], "lat": 8.52, "lon": 76.94, "blurb": "Capital with the Padmanabhaswamy Temple", "live": "thiruvananthapuram" },
         { "name": "Alappuzha", "aliases": ["alleppey"], "lat": 9.5, "lon": 76.34, "blurb": "Houseboats on the backwaters", "live": null },
         { "name": "Munnar", "aliases": [], "lat": 10.09, "lon": 77.06, "blurb": "Rolling tea estates in the Western Ghats", "live": null },
-        { "name": "Varkala", "aliases": [], "lat": 8.73, "lon": 76.71, "blurb": "Cliff-top beach town", "live": null },
+        { "name": "Varkala", "aliases": [], "lat": 8.73, "lon": 76.71, "blurb": "Cliff-top beach town", "live": "thiruvananthapuram" },
         { "name": "Kozhikode", "aliases": ["calicut"], "lat": 11.26, "lon": 75.78, "blurb": "Malabar biryani and halwa street", "live": null },
         { "name": "Thekkady", "aliases": [], "lat": 9.6, "lon": 77.16, "blurb": "Periyar Tiger Reserve and spice gardens", "live": null }
       ]
@@ -372,8 +376,8 @@
       "grid": { "row": 4, "col": 4 },
       "cities": [
         { "name": "Bhubaneswar", "aliases": [], "lat": 20.3, "lon": 85.82, "blurb": "Temple city of the Lingaraj", "live": "bhubaneswar" },
-        { "name": "Puri", "aliases": [], "lat": 19.81, "lon": 85.83, "blurb": "Jagannath Temple and the Rath Yatra", "live": null },
-        { "name": "Konark", "aliases": [], "lat": 19.89, "lon": 86.09, "blurb": "UNESCO Sun Temple shaped like a chariot", "live": null },
+        { "name": "Puri", "aliases": [], "lat": 19.81, "lon": 85.83, "blurb": "Jagannath Temple and the Rath Yatra", "live": "bhubaneswar" },
+        { "name": "Konark", "aliases": [], "lat": 19.89, "lon": 86.09, "blurb": "UNESCO Sun Temple shaped like a chariot", "live": "bhubaneswar" },
         { "name": "Cuttack", "aliases": [], "lat": 20.46, "lon": 85.88, "blurb": "Silver filigree (tarakasi) city", "live": null },
         { "name": "Gopalpur", "aliases": [], "lat": 19.26, "lon": 84.91, "blurb": "Quiet old port and beach town", "live": null }
       ]
@@ -410,6 +414,7 @@
       "grid": { "row": 2, "col": 1 },
       "cities": [
         { "name": "Jaipur", "aliases": [], "lat": 26.91, "lon": 75.79, "blurb": "The Pink City of Hawa Mahal and Amber Fort", "live": "jaipur" },
+        { "name": "Amer", "aliases": ["amber", "amber fort", "amer fort"], "lat": 26.9855, "lon": 75.8513, "blurb": "Fort town north of Jaipur", "live": "jaipur" },
         { "name": "Udaipur", "aliases": [], "lat": 24.59, "lon": 73.71, "blurb": "City of lakes and palaces", "live": "udaipur" },
         { "name": "Jodhpur", "aliases": [], "lat": 26.24, "lon": 73.02, "blurb": "Blue city beneath Mehrangarh Fort", "live": "jodhpur" },
         { "name": "Jaisalmer", "aliases": [], "lat": 26.92, "lon": 70.91, "blurb": "Golden fort and Thar desert dunes", "live": "jaisalmer" },
@@ -511,6 +516,7 @@
       "grid": { "row": 2, "col": 4 },
       "cities": [
         { "name": "Agra", "aliases": [], "lat": 27.18, "lon": 78.01, "blurb": "The Taj Mahal and Agra Fort", "live": "agra" },
+        { "name": "Sikandra", "aliases": ["akbar tomb", "akbar’s tomb"], "lat": 27.2206, "lon": 77.9505, "blurb": "Agra neighbourhood with the tomb of Akbar", "live": "agra" },
         { "name": "Fatehpur Sikri", "aliases": [], "lat": 27.09, "lon": 77.66, "blurb": "Akbar's red-sandstone capital", "live": "agra" },
         { "name": "Varanasi", "aliases": ["banaras", "kashi", "benares"], "lat": 25.32, "lon": 82.97, "blurb": "Ganga aarti on the ghats of Kashi", "live": "varanasi" },
         { "name": "Sarnath", "aliases": [], "lat": 25.38, "lon": 83.02, "blurb": "Where the Buddha gave his first sermon", "live": "varanasi" },
@@ -534,7 +540,7 @@
       "cities": [
         { "name": "Dehradun", "aliases": [], "lat": 30.32, "lon": 78.03, "blurb": "Capital in the Doon valley", "live": null },
         { "name": "Rishikesh", "aliases": [], "lat": 30.09, "lon": 78.27, "blurb": "Yoga, ashrams and river rafting", "live": "rishikesh" },
-        { "name": "Haridwar", "aliases": [], "lat": 29.95, "lon": 78.16, "blurb": "Ganga aarti at Har Ki Pauri", "live": null },
+        { "name": "Haridwar", "aliases": [], "lat": 29.95, "lon": 78.16, "blurb": "Ganga aarti at Har Ki Pauri", "live": "rishikesh" },
         { "name": "Nainital", "aliases": [], "lat": 29.38, "lon": 79.46, "blurb": "Lake town of the Kumaon hills", "live": null },
         { "name": "Mussoorie", "aliases": [], "lat": 30.46, "lon": 78.07, "blurb": "'Queen of the hills'", "live": null },
         { "name": "Auli", "aliases": [], "lat": 30.53, "lon": 79.57, "blurb": "Ski slopes facing Nanda Devi", "live": null },

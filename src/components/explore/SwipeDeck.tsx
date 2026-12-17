@@ -5,6 +5,7 @@ import { useMemo, useRef, useState, type PointerEvent } from "react";
 import type { AtlasState } from "@/features/explore/atlas";
 import { flattenCities, REGION_LABEL, type CityRef } from "@/features/explore/shared";
 import { CITY_INFO } from "@/lib/seed/cities";
+import { destinationLinks } from "@/features/explore/destinations";
 import { confetti } from "../motion/confetti";
 import { REGION_EMOJI, regionColor, regionInk } from "./regionStyle";
 import { useI18n } from "@/i18n/client";
@@ -54,6 +55,7 @@ export function SwipeDeck({ states, saved, onSave, onOpenState }: {
   const stage = useRef<HTMLDivElement>(null);
 
   const card = deck[index];
+  const planHref = card ? destinationLinks(card.id, card, t.planQuery).planHref : null;
   const done = index >= deck.length;
 
   function decide(dir: "left" | "right") {
@@ -201,9 +203,9 @@ export function SwipeDeck({ states, saved, onSave, onOpenState }: {
           <button type="button" onClick={() => { setDeck(shuffle(deck)); setIndex(0); }} className="press rounded-full border-2 border-ink bg-auto px-4 py-2 text-sm font-bold text-on-auto shadow-[3px_3px_0_0_var(--color-ink)]">
             {W.shuffle}
           </button>
-          {card?.live ? (
-            <Link href={`/plan?q=${encodeURIComponent(t.planQuery(CITY_INFO[card.live].label))}`} className="press rounded-full border-2 border-ink bg-card px-4 py-2 text-sm font-bold shadow-[3px_3px_0_0_var(--color-ink)]">
-              {W.planCity(live(card.live))}
+          {card && planHref ? (
+            <Link href={planHref} className="press rounded-full border-2 border-ink bg-card px-4 py-2 text-sm font-bold shadow-[3px_3px_0_0_var(--color-ink)]">
+              {W.planCity(cityLabel(card))}
             </Link>
           ) : null}
         </div>

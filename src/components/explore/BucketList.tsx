@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState, type PointerEvent } from "react";
 import type { CityRef } from "@/features/explore/shared";
-import { CITY_INFO } from "@/lib/seed/cities";
+import { destinationLinks } from "@/features/explore/destinations";
 import { regionColor, regionInk } from "./regionStyle";
 import { useI18n } from "@/i18n/client";
 import { cityLabel } from "@/i18n/atlas/display";
@@ -24,6 +24,7 @@ export function BucketList({ items, onMove, onRemove, onClear, onOpenState }: {
   const list = useRef<HTMLOListElement>(null);
   const { t } = useI18n();
   const B = t.explore.bucket;
+  const plans = Object.fromEntries(items.map((city) => [city.id, destinationLinks(city.id, city, t.planQuery).planHref]));
 
   if (items.length === 0) {
     return (
@@ -101,8 +102,8 @@ export function BucketList({ items, onMove, onRemove, onClear, onOpenState }: {
                 <span className="block truncate font-bold">{cityLabel(c)}</span>
                 <span className="block truncate text-xs text-ink-soft">{t.names.states[c.stateId] ?? c.stateName}</span>
               </button>
-              {c.live ? (
-                <Link href={`/plan?q=${encodeURIComponent(t.planQuery(CITY_INFO[c.live].label))}`} className="press hidden rounded-full bg-leaf-soft px-3 py-1 text-xs font-bold sm:inline-block">
+              {plans[c.id] ? (
+                <Link href={plans[c.id]!} className="press hidden rounded-full bg-leaf-soft px-3 py-1 text-xs font-bold sm:inline-block">
                   {B.planIt}
                 </Link>
               ) : null}
