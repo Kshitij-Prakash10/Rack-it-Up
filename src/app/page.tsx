@@ -44,14 +44,14 @@ export default async function FrontPage(props: PageProps<"/">) {
   ];
   return (
     <div className="relative isolate">
-      {/* Warm sunrise wash behind the hero; static, so it never competes with the route. */}
-      <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 -z-10 h-[420px] w-[min(520px,90vw)] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-auto)_55%,transparent),transparent)] opacity-70 blur-2xl" />
+      {/* Warm sunrise wash behind the hero; drifts once on load, static under reduced motion. */}
+      <div aria-hidden className="sj-sunrise pointer-events-none absolute -left-24 -top-24 -z-10 h-[420px] w-[min(520px,90vw)] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-auto)_55%,transparent),transparent)] opacity-70 blur-2xl" />
       <div aria-hidden className="pointer-events-none absolute right-0 top-40 -z-10 h-[340px] w-[min(380px,80vw)] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-metro)_40%,transparent),transparent)] opacity-60 blur-2xl" />
 
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_410px] lg:gap-12 lg:pt-6">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-xs font-bold">
-            <span aria-hidden className="h-2 w-2 rounded-full bg-leaf" />
+            <span aria-hidden className="sj-live-dot h-2 w-2 rounded-full bg-leaf" />
             {L.pill}
           </p>
           <h1 className="mt-5 font-display text-[clamp(2.9rem,7vw,4.6rem)] font-extrabold leading-[0.9] tracking-[-0.035em]">
@@ -74,9 +74,14 @@ export default async function FrontPage(props: PageProps<"/">) {
           <div className="mt-6 max-w-xl">
             <TypedPrompt prompts={L.prompts} label={L.typeIt} />
           </div>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap items-start gap-3">
             <ButtonLink href="/home" variant="primary">{L.getStarted}</ButtonLink>
-            <ButtonLink href={planHref(PRIYA_PROMPT)} variant="secondary">{demo.open}</ButtonLink>
+            <div className="flex flex-col gap-1">
+              <ButtonLink href={planHref(PRIYA_PROMPT)} variant="secondary">{demo.open}</ButtonLink>
+              <span className="px-2 text-[11px] font-medium text-ink-soft">
+                2 days · {cityName(t, "bengaluru", cityLabel("bengaluru"))} · Night rules on
+              </span>
+            </div>
           </div>
           <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-semibold text-ink-soft">
             {L.checks(seedCoverage().move.length).map((c) => (

@@ -245,13 +245,18 @@ input[type="range"].budget-range::-moz-range-thumb {
   background: var(--sj-map);
 }
 
+/* Editorial warm-paper map tint on light OSM tiles; routes and markers stay crisp. */
+.leaflet-tile-pane {
+  filter: saturate(0.45) contrast(0.95) brightness(1.03) sepia(0.08);
+}
+
 /* Night map: invert the OSM tiles into a dim street map that matches the aubergine sky. */
 :root[data-theme="dark"] .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(200deg) brightness(0.85) contrast(0.9) saturate(0.6);
+  filter: invert(1) hue-rotate(200deg) brightness(0.76) contrast(1.04) saturate(0.5);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .leaflet-tile-pane {
-    filter: invert(1) hue-rotate(200deg) brightness(0.85) contrast(0.9) saturate(0.6);
+    filter: invert(1) hue-rotate(200deg) brightness(0.76) contrast(1.04) saturate(0.5);
   }
 }
 
@@ -390,3 +395,137 @@ input[type="range"].budget-range::-moz-range-thumb {
 .sj-drive { animation: sj-drive 2.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
 @media (prefers-reduced-motion: reduce) { .sj-drive { animation: none; left: calc(50% - 1.5rem); } }
 :root[data-motion="reduce"] .sj-drive { animation: none; left: calc(50% - 1.5rem); }
+
+/* Lift & motion tokens (Final UI Redesign Plan §2.2 & §4.8) */
+:root {
+  --lift-press: 4px 4px 0 0 var(--color-ink);
+  --lift-soft: 0 12px 32px -18px rgb(30 21 55 / 0.22);
+  --line-soft: color-mix(in oklab, var(--color-line) 85%, transparent);
+  --t-press: 140ms;
+  --t-move: 340ms;
+  --t-scene: 600ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-theme="dark"] {
+  --lift-soft: 0 16px 36px -18px rgb(0 0 0 / 0.55);
+}
+
+/* Smooth disclosure collapse for RequestBar */
+.sj-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--t-move) var(--ease-out);
+}
+.sj-collapse-open {
+  grid-template-rows: 1fr;
+}
+
+/* FareMeter rolling digit column */
+.sj-meter-col {
+  transition: transform 320ms var(--ease-out);
+  will-change: transform;
+}
+
+/* React 19.3 ViewTransition choreography */
+::view-transition-group(.rerank) {
+  animation-duration: 360ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-group(.morph) {
+  animation-duration: 380ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-group(.nav-pill) {
+  animation-duration: 280ms;
+  animation-timing-function: var(--ease-out);
+}
+@keyframes sj-slide-left-out { to { opacity: 0; transform: translateX(-18px); } }
+@keyframes sj-slide-left-in { from { opacity: 0; transform: translateX(18px); } }
+@keyframes sj-slide-right-out { to { opacity: 0; transform: translateX(18px); } }
+@keyframes sj-slide-right-in { from { opacity: 0; transform: translateX(-18px); } }
+::view-transition-old(.nav-forward) { animation: 220ms var(--ease-out) both sj-slide-left-out; }
+::view-transition-new(.nav-forward) { animation: 280ms var(--ease-out) both sj-slide-left-in; }
+::view-transition-old(.nav-back) { animation: 220ms var(--ease-out) both sj-slide-right-out; }
+::view-transition-new(.nav-back) { animation: 280ms var(--ease-out) both sj-slide-right-in; }
+
+/* Ambient travel motion (§4.9) */
+@keyframes sj-sunrise {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to { opacity: 0.7; transform: none; }
+}
+.sj-sunrise {
+  animation: sj-sunrise 1.2s var(--ease-out) both;
+}
+
+@keyframes sj-rain-fall {
+  0% { transform: translate(12px, -24px); opacity: 0; }
+  20% { opacity: 0.55; }
+  85% { opacity: 0.35; }
+  100% { transform: translate(-18px, 110px); opacity: 0; }
+}
+.sj-rain-streak {
+  animation: sj-rain-fall 0.9s linear 2 both;
+}
+
+@keyframes sj-stamp-in {
+  0% { opacity: 0; transform: scale(1.22) rotate(-10deg); }
+  70% { opacity: 1; transform: scale(0.97) rotate(-5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-6deg); }
+}
+.sj-stamp-in {
+  animation: sj-stamp-in 380ms var(--ease-out) both;
+}
+
+@keyframes sj-pin-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(107, 47, 160, 0.55); }
+  100% { box-shadow: 0 0 0 14px rgba(107, 47, 160, 0); }
+}
+.trip-pin-active.leaflet-marker-icon {
+  transform-origin: center;
+  background: var(--color-metro);
+  color: #ffffff;
+  border-color: var(--color-auto);
+  z-index: 900 !important;
+  animation: sj-pin-pulse 1.3s ease-out infinite;
+}
+
+/* Scroll-driven metro route line on /home (progressive enhancement) */
+@keyframes sj-scroll-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes sj-station-arrive {
+  from { opacity: 0.2; transform: translateX(-10px); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  .sj-scroll-track {
+    transform-origin: top;
+    animation: sj-scroll-grow linear both;
+    animation-timeline: view(block 85% 15%);
+  }
+  .sj-station-reveal {
+    animation: sj-station-arrive linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+
+/* Reduced motion: every new animation gets a clean static end state */
+@media (prefers-reduced-motion: reduce) {
+  .sj-collapse, .sj-meter-col { transition: none !important; }
+  .sj-sunrise, .sj-rain-streak, .sj-stamp-in, .trip-pin-active.leaflet-marker-icon, .sj-scroll-track, .sj-station-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+:root[data-motion="reduce"] :is(.sj-collapse, .sj-meter-col) { transition: none !important; }
+:root[data-motion="reduce"] :is(.sj-sunrise, .sj-rain-streak, .sj-stamp-in, .trip-pin-active.leaflet-marker-icon, .sj-scroll-track, .sj-station-reveal) {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}

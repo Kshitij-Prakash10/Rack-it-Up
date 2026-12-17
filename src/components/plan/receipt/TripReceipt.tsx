@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Itinerary } from "@/lib/schemas";
 import { useI18n } from "@/i18n/client";
+import { ReceiptIcon, ShareIcon } from "../../icons";
 import { Button, EstBadge } from "../../ui";
 import { formatCo2, formatInr, formatMinutes } from "../../format";
 import { useLandmarks } from "../../landmarks";
@@ -82,7 +83,7 @@ export function TripReceipt({ itinerary, budget, partySize }: { itinerary: Itine
         title={rc.openAria}
         onClick={() => setOpen(true)}
       >
-        <span aria-hidden>🧾</span>
+        <ReceiptIcon size={15} className="text-metro" />
         {rc.open}
       </Button>
       {open
@@ -143,6 +144,8 @@ function ReceiptDialog({ itinerary, budget, partySize, onClose }: {
   };
 
   const f = t.footer;
+  const stampLabel = statusText(model.status, t);
+  const stampTone = model.status.kind === "over" ? "border-signal text-signal bg-signal-soft/70" : "border-leaf text-leaf bg-leaf-soft/70";
   return (
     <div id={ROOT_ID}>
       <style>{PRINT_CSS}</style>
@@ -150,38 +153,50 @@ function ReceiptDialog({ itinerary, budget, partySize, onClose }: {
         ref={dialog}
         aria-labelledby={headingId}
         onClose={onClose}
-        className="m-auto max-h-[92dvh] w-[calc(100vw-1rem)] max-w-2xl overflow-hidden rounded-[20px] border border-line bg-card p-0 text-ink shadow-xl backdrop:bg-black/50"
+        className="m-auto max-h-[92dvh] w-[calc(100vw-1rem)] max-w-2xl overflow-hidden rounded-[26px] border-2 border-ink bg-card p-0 text-ink shadow-[8px_8px_0_0_var(--color-ink)] backdrop:bg-black/50"
       >
-        <div data-receipt-body className="max-h-[92dvh] overflow-y-auto p-4 sm:p-6">
+        <div data-receipt-body className="relative max-h-[92dvh] overflow-y-auto p-4 sm:p-6">
+          {/* Perforated ticket stub notches matching AuthTabs */}
+          <span aria-hidden data-receipt-screen-only className="pointer-events-none absolute -left-[11px] top-[102px] h-5 w-5 rounded-full border-2 border-ink bg-paper [clip-path:inset(0_0_0_50%)]" />
+          <span aria-hidden data-receipt-screen-only className="pointer-events-none absolute -right-[11px] top-[102px] h-5 w-5 rounded-full border-2 border-ink bg-paper [clip-path:inset(0_50%_0_0)]" />
+
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-ink-soft">SmartJourney AI</p>
+              <p className="text-xs font-semibold text-metro">SmartJourney AI · Fare stub</p>
               <h2 id={headingId} className="text-2xl font-extrabold leading-tight">{rc.heading}</h2>
               <p className="mt-0.5 text-sm text-ink-soft">{t.plan.heading(model.days, model.cityName)}</p>
             </div>
-            <button
-              type="button"
-              data-receipt-screen-only
-              onClick={() => dialog.current?.close()}
-              aria-label={rc.close}
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-xl text-ink-soft hover:bg-metro-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-metro"
-            >
-              <span aria-hidden>×</span>
-            </button>
+            <div className="flex items-center gap-2">
+              {model.status.kind !== "none" ? (
+                <span className={`sj-stamp-in hidden rounded-lg border-2 px-2.5 py-1 font-display text-xs font-extrabold sm:inline-block ${stampTone}`}>
+                  {stampLabel}
+                </span>
+              ) : null}
+              <button
+                type="button"
+                data-receipt-screen-only
+                onClick={() => dialog.current?.close()}
+                aria-label={rc.close}
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-xl text-ink-soft hover:bg-metro-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-metro"
+              >
+                <span aria-hidden>×</span>
+              </button>
+            </div>
           </div>
 
-          <div data-receipt-screen-only className="mt-3 flex flex-wrap gap-2">
+          <div aria-hidden data-receipt-screen-only className="my-4 border-t-2 border-dashed border-line" />
+
+          <div data-receipt-screen-only className="flex flex-wrap gap-2">
             <Button size="sm" title={rc.printAria} onClick={() => window.print()} className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-metro">
-              <span aria-hidden>🖨️</span>
+              <ReceiptIcon size={14} />
               {rc.print}
             </Button>
             <Button size="sm" variant="secondary" title={rc.copyAria} onClick={() => void copy()} className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-metro">
-              <span aria-hidden>📋</span>
               {rc.copy}
             </Button>
             {canShare ? (
               <Button size="sm" variant="secondary" title={rc.shareAria} onClick={() => void share()} className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-metro">
-                <span aria-hidden>↗</span>
+                <ShareIcon size={14} />
                 {rc.share}
               </Button>
             ) : null}

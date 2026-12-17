@@ -1,12 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Itinerary } from "@/lib/schemas";
 import { useI18n } from "@/i18n/client";
 import { MODE_META } from "../format";
 import { useLandmarks } from "../landmarks";
 import { Segmented } from "../LegPicker";
+import { lessMotion } from "../motion/lessMotion";
 import { Card } from "../ui";
 import { MAP_COPY } from "./copy";
 import { MapBoundary } from "./LegMap";
@@ -16,18 +17,51 @@ import { tripDay } from "./tripStops";
 const Inner = dynamic(() => import("./TripMapInner"), { ssr: false, loading: () => null });
 
 /** One day of the plan on a map: numbered stops and rides in their mode's colour. Hidden when there is nothing to draw. */
-export function TripMap({ itinerary }: { itinerary: Itinerary }) {
+export function TripMap({
+  itinerary,
+  activeLandmarkId = null,
+  onHoverLandmark,
+  onPickLandmark,
+}: {
+  itinerary: Itinerary;
+  activeLandmarkId?: string | null;
+  onHoverLandmark?: (id: string | null) => void;
+  onPickLandmark?: (id: string) => void;
+}) {
   const { t, locale } = useI18n();
   const c = TRIP_MAP_COPY[locale];
   const shared = MAP_COPY[locale];
   const { all } = useLandmarks();
   const [picked, setPicked] = useState(1);
   const [tilesFailed, setTilesFailed] = useState(false);
+  const [replaying, setReplaying] = useState(false);
+  const [replayIdx, setReplayIdx] = useState<number>(-1);
   const day = Math.min(picked, itinerary.days);
   const { stops, lines } = useMemo(() => {
     const places = new Map(all.map((l) => [l.id, l]));
     return tripDay(itinerary, day, (id) => places.get(id));
   }, [itinerary, day, all]);
+
+  useEffect(() => {
+    if (!replaying || stops.length < 2) return;
+    if (lessMotion()) {
+      const stopTimer = window.setTimeout(() => setReplaying(false), 0);
+      return () => window.clearTimeout(stopTimer);
+    }
+    const id = window.setInterval(() => {
+      setReplayIdx((cur) => {
+        const next = cur + 1;
+        if (next >= stops.length) {
+          setReplaying(false);
+          onHoverLandmark?.(null);
+          return -1;
+        }
+        onHoverLandmark?.(stops[next].id);
+        return next;
+      });
+    }, 650);
+    return () => window.clearInterval(id);
+  }, [replaying, stops, onHoverLandmark]);
 
   // A one-day trip with nothing to draw (or no place list) has no use for a map.
   if (stops.length < 2 && itinerary.days === 1) return null;
@@ -35,20 +69,59 @@ export function TripMap({ itinerary }: { itinerary: Itinerary }) {
 
   const modes = [...new Set(lines.map((l) => l.mode))];
   const days = Array.from({ length: itinerary.days }, (_, i) => String(i + 1));
+  const shownActive = replaying && replayIdx >= 0 && stops[replayIdx] ? stops[replayIdx].id : activeLandmarkId;
   return (
     <MapBoundary fallback={null}>
       <Card className="p-4 sm:p-5">
-        <div className="mb-3">
-          <h2 className="text-lg font-bold">{c.title}</h2>
-          <p className="text-sm text-ink-soft">{c.hint}</p>
+        <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-bold">{c.title}</h2>
+            <p className="text-sm text-ink-soft">{c.hint}</p>
+          </div>
+          {stops.length >= 2 ? (
+            <button
+              type="button"
+              onClick={() => {
+                if (replaying) {
+                  setReplaying(false);
+                  setReplayIdx(-1);
+                  onHoverLandmark?.(null);
+                } else {
+                  setReplayIdx(0);
+                  onHoverLandmark?.(stops[0].id);
+                  setReplaying(true);
+                }
+              }}
+              className="press rounded-full border border-line bg-paper px-3 py-1 text-xs font-bold text-ink transition-colors hover:border-metro hover:text-metro"
+            >
+              {replaying ? "■ Stop replay" : "▶ Replay day"}
+            </button>
+          ) : null}
         </div>
         {days.length > 1 ? (
           <div className="mb-3">
-            <Segmented label={c.pickDay} value={String(day)} options={days.map((d) => ({ value: d, label: t.plan.day(Number(d)) }))} onChange={(d) => setPicked(Number(d))} />
+            <Segmented
+              label={c.pickDay}
+              value={String(day)}
+              options={days.map((d) => ({ value: d, label: t.plan.day(Number(d)) }))}
+              onChange={(d) => {
+                setReplaying(false);
+                setReplayIdx(-1);
+                setPicked(Number(d));
+              }}
+            />
           </div>
         ) : null}
         <div className="relative isolate h-72 overflow-hidden rounded-[16px] border border-line bg-paper sm:h-80">
-          {stops.length > 0 ? <Inner stops={stops} lines={lines} onTilesFailed={() => setTilesFailed(true)} /> : null}
+          {stops.length > 0 ? (
+            <Inner
+              stops={stops}
+              lines={lines}
+              activeLandmarkId={shownActive}
+              onPickLandmark={onPickLandmark}
+              onTilesFailed={() => setTilesFailed(true)}
+            />
+          ) : null}
           <span className="pointer-events-none absolute right-2 top-2 z-[500] rounded-full bg-card/95 px-2 py-0.5 text-xs font-medium text-ink-soft shadow-sm">
             {shared.lineLabel}
           </span>

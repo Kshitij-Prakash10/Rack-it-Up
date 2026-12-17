@@ -6,11 +6,13 @@ import { useI18n } from "@/i18n/client";
 import { ApiClientError, errorMessage, isAbort, postJson } from "../api";
 import { formatInr, prettifyId } from "../format";
 import { useLandmarks } from "../landmarks";
+import { MoonIcon, PinIcon, ShareIcon } from "../icons";
 import { TripMap } from "../map/TripMap";
+import { lessMotion } from "../motion/lessMotion";
 import { PromptBox } from "../PromptBox";
 import { planShareText, whatsappUrl } from "../share";
 import { TravelLoader } from "../travel/TravelLoader";
-import { Badge, Button, Card, ErrorState, OfflineBadge, Skeleton, SkeletonStack, Spinner } from "../ui";
+import { Badge, Button, Card, ErrorState, OfflineBadge, RequestBar, Skeleton, SkeletonStack, Spinner } from "../ui";
 import { ConstraintChips } from "./ConstraintChips";
 import { CoverageNotice, readCoverage, type CoverageDetails } from "./CoverageNotice";
 import { ItineraryView } from "./Itinerary";
@@ -45,6 +47,8 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
   // The last rebudget result vs the original plan, and whether its summary is showing.
   const [diff, setDiff] = useState<{ result: RebudgetResponse; budget: number } | null>(null);
   const [showDiff, setShowDiff] = useState(false);
+  const [requestOpen, setRequestOpen] = useState(!initialQuery);
+  const [activeLandmarkId, setActiveLandmarkId] = useState<string | null>(null);
 
   const ctrl = useRef<AbortController | null>(null);
   const seq = useRef(0); // bumps on every new request; late responses with an old id are ignored
@@ -206,60 +210,146 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
   const busy = phase !== "idle";
   const offlineParse = parseSource === "fallback" || parseSource === "fixture";
 
+  const hasPlan = Boolean(plan && planned && phase !== "planning");
+
+  function pickLandmarkFromMap(id: string) {
+    setActiveLandmarkId(id);
+    const el = document.getElementById(`stop-${id}`);
+    if (el) {
+      el.scrollIntoView({ behavior: lessMotion() ? "auto" : "smooth", block: "center" });
+      el.focus({ preventScroll: true });
+    }
+  }
+
+  function jumpToChangedLeg() {
+    const el = document.querySelector<HTMLElement>('[data-leg-changed="true"]');
+    el?.scrollIntoView({ behavior: lessMotion() ? "auto" : "smooth", block: "center" });
+  }
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div>
-        <h1 className="text-4xl font-extrabold sm:text-5xl">{t.plan.title}</h1>
-        <p className="mt-2 max-w-xl text-ink-soft">{t.plan.lede}</p>
+        <h1 className="text-3xl font-extrabold sm:text-4xl">{t.plan.title}</h1>
+        <p className="mt-1 max-w-xl text-sm text-ink-soft sm:text-base">{t.plan.lede}</p>
       </div>
 
-      <PromptBox initial={initialQuery} busy={phase === "parsing" || phase === "planning"} onSubmit={(text) => void run(text)} />
-
-      {error?.stage === "parse" && error.coverage ? <CoverageNotice hit={error.coverage} message={error.message} /> : null}
-      {error?.stage === "parse" && !error.coverage ? <ErrorState title={t.plan.parseError} message={error.message} onRetry={() => run(lastRun.current.text, lastRun.current.shared)} /> : null}
-
-      {phase === "parsing" || phase === "planning" ? <PlanProgress stage={phase} /> : null}
-
-      {phase === "parsing" ? (
-        <div className="flex flex-wrap gap-2" aria-hidden>
-          {[80, 110, 96, 130, 90].map((w) => (
-            <Skeleton key={w} className="h-8 rounded-full!" style={{ width: w }} />
-          ))}
-        </div>
-      ) : null}
-
-      {constraints && phase !== "parsing" ? (
-        <Card className="p-4">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg font-bold">{t.plan.understood}</h2>
-            <div className="flex items-center gap-1.5">
+      {hasPlan && plan && planned ? (
+        <RequestBar
+          expanded={requestOpen}
+          onToggle={() => setRequestOpen((o) => !o)}
+          editLabel="Edit trip"
+          doneLabel="Hide"
+          summary={
+            <>
+              <span className="inline-flex items-center gap-1.5 font-bold text-ink">
+                <PinIcon size={15} className="text-metro" />
+                {prettifyId(plan.itinerary.city)}
+              </span>
+              <span className="text-ink-soft">
+                {plan.itinerary.days} {plan.itinerary.days === 1 ? "day" : "days"}
+              </span>
+              {current?.budget != null ? <span className="font-semibold text-ink">{formatInr(current.budget)}</span> : null}
+              {planned.safety === "high" ? (
+                <Badge tone="metro">
+                  <MoonIcon size={12} />
+                  Night rules on
+                </Badge>
+              ) : null}
               {offlineParse ? <OfflineBadge source={parseSource} /> : <Badge tone="metro">{t.plan.readByAi}</Badge>}
-            </div>
+            </>
+          }
+        >
+          <div className="space-y-4">
+            <PromptBox
+              initial={lastRun.current.text || initialQuery}
+              busy={phase === "parsing" || phase === "planning"}
+              onSubmit={(text) => {
+                setRequestOpen(false);
+                void run(text);
+              }}
+            />
+            {constraints ? (
+              <div>
+                <h2 className="mb-2 text-sm font-bold text-ink">{t.plan.understood}</h2>
+                <ConstraintChips value={constraints} onChange={setConstraints} nameOf={nameOf} />
+                {dirty ? (
+                  <div className="mt-3 flex items-center gap-2">
+                    <Button
+                      size="sm"
+                      disabled={busy}
+                      onClick={() => {
+                        setRequestOpen(false);
+                        void buildPlan(constraints, begin());
+                      }}
+                    >
+                      {t.plan.update}
+                    </Button>
+                    <span className="text-sm text-ink-soft">{t.plan.changed}</span>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
           </div>
-          <ConstraintChips value={constraints} onChange={setConstraints} nameOf={nameOf} />
-          {dirty || (!plan && phase === "idle") ? (
-            <div className="mt-3 flex items-center gap-2">
-              <Button
-                size="sm"
-                disabled={busy}
-                onClick={() => {
-                  void buildPlan(constraints, begin());
-                }}
-              >
-                {phase === "planning" ? <Spinner /> : null}
-                {plan ? t.plan.update : t.plan.build}
-              </Button>
-              {dirty ? <span className="text-sm text-ink-soft">{t.plan.changed}</span> : null}
+        </RequestBar>
+      ) : (
+        <>
+          <PromptBox
+            initial={initialQuery}
+            busy={phase === "parsing" || phase === "planning"}
+            onSubmit={(text) => {
+              setRequestOpen(false);
+              void run(text);
+            }}
+          />
+
+          {error?.stage === "parse" && error.coverage ? <CoverageNotice hit={error.coverage} message={error.message} /> : null}
+          {error?.stage === "parse" && !error.coverage ? <ErrorState title={t.plan.parseError} message={error.message} onRetry={() => run(lastRun.current.text, lastRun.current.shared)} /> : null}
+
+          {phase === "parsing" || phase === "planning" ? <PlanProgress stage={phase} /> : null}
+
+          {phase === "parsing" ? (
+            <div className="flex flex-wrap gap-2" aria-hidden>
+              {[80, 110, 96, 130, 90].map((w) => (
+                <Skeleton key={w} className="h-8 rounded-full!" style={{ width: w }} />
+              ))}
             </div>
           ) : null}
-        </Card>
-      ) : null}
+
+          {constraints && phase !== "parsing" ? (
+            <Card className="p-4">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-lg font-bold">{t.plan.understood}</h2>
+                <div className="flex items-center gap-1.5">
+                  {offlineParse ? <OfflineBadge source={parseSource} /> : <Badge tone="metro">{t.plan.readByAi}</Badge>}
+                </div>
+              </div>
+              <ConstraintChips value={constraints} onChange={setConstraints} nameOf={nameOf} />
+              {dirty || (!plan && phase === "idle") ? (
+                <div className="mt-3 flex items-center gap-2">
+                  <Button
+                    size="sm"
+                    disabled={busy}
+                    onClick={() => {
+                      setRequestOpen(false);
+                      void buildPlan(constraints, begin());
+                    }}
+                  >
+                    {phase === "planning" ? <Spinner /> : null}
+                    {plan ? t.plan.update : t.plan.build}
+                  </Button>
+                  {dirty ? <span className="text-sm text-ink-soft">{t.plan.changed}</span> : null}
+                </div>
+              ) : null}
+            </Card>
+          ) : null}
+        </>
+      )}
 
       {error?.stage === "plan" ? (
         <ErrorState title={t.plan.planError} message={error.message} onRetry={() => constraints && buildPlan(constraints, begin())} />
       ) : null}
 
-      {phase === "planning" ? <TravelLoader /> : null}
+      {phase === "planning" ? <TravelLoader vehicle="auto" /> : null}
       {phase === "planning" ? (
         <div className="grid gap-4 md:grid-cols-[1fr_320px]" aria-hidden>
           <SkeletonStack rows={5} label={t.plan.building} />
@@ -270,10 +360,9 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
         </div>
       ) : null}
 
-      {plan && planned && phase !== "planning" ? (
-        <div className="grid items-start gap-5 md:grid-cols-[1fr_320px]">
+      {hasPlan && plan && planned ? (
+        <div className="grid items-start gap-5 md:grid-cols-[1fr_330px]">
           <div className="order-2 min-w-0 space-y-4 md:order-1">
-            {showDiff && diff ? <DiffBanner result={diff.result} budget={diff.budget} onDismiss={() => setShowDiff(false)} /> : null}
             {error?.stage === "rebudget" ? (
               <ErrorState
                 title={t.plan.rebudgetError(formatInr(error.budget ?? slider))}
@@ -281,7 +370,12 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
                 onRetry={error.budget !== undefined ? () => void applyBudget(error.budget as number) : undefined}
               />
             ) : null}
-            <TripMap itinerary={plan.itinerary} />
+            <TripMap
+              itinerary={plan.itinerary}
+              activeLandmarkId={activeLandmarkId}
+              onHoverLandmark={setActiveLandmarkId}
+              onPickLandmark={pickLandmarkFromMap}
+            />
             <Card className="p-4 sm:p-5">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg font-bold">
@@ -289,15 +383,34 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
                 </h2>
                 <OfflineBadge source={plan.source} />
               </div>
-              <ItineraryView itinerary={plan.itinerary} constraints={planned} nameOf={nameOf} changedLegIds={changedLegIds} />
+              <ItineraryView
+                itinerary={plan.itinerary}
+                constraints={planned}
+                nameOf={nameOf}
+                changedLegIds={changedLegIds}
+                activeLandmarkId={activeLandmarkId}
+                onHoverLandmark={setActiveLandmarkId}
+              />
             </Card>
           </div>
           <aside className="order-1 space-y-3 md:sticky md:top-20 md:order-2">
             <TotalsCard itinerary={plan.itinerary} budget={current?.budget ?? null} partySize={planned.partySize} />
+            {original?.budget != null ? (
+              <BudgetSlider base={original.budget} value={slider} onInput={setSlider} onCommit={(v) => void applyBudget(v)} busy={phase === "rebudgeting"} />
+            ) : null}
+            {phase === "rebudgeting" ? <TravelLoader vehicle="auto" /> : null}
+            {showDiff && diff ? (
+              <DiffBanner
+                result={diff.result}
+                budget={diff.budget}
+                onDismiss={() => setShowDiff(false)}
+                onJumpToChanges={jumpToChangedLeg}
+              />
+            ) : null}
             <Co2Badge co2g={plan.itinerary.totals.co2g} co2AllCabG={plan.itinerary.totals.co2AllCabG} />
             <Button
               variant="secondary"
-              className="w-full"
+              className="w-full border-leaf/40 text-leaf hover:border-leaf hover:bg-leaf-soft hover:text-leaf"
               onClick={() => {
                 const it = plan.itinerary;
                 const text = planShareText(
@@ -318,11 +431,9 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
                 window.open(whatsappUrl(text), "_blank", "noopener,noreferrer");
               }}
             >
+              <ShareIcon size={15} />
               {t.plan.share}
             </Button>
-            {original?.budget != null ? (
-              <BudgetSlider base={original.budget} value={slider} onInput={setSlider} onCommit={(v) => void applyBudget(v)} busy={phase === "rebudgeting"} />
-            ) : null}
           </aside>
         </div>
       ) : null}

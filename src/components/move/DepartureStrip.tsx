@@ -6,6 +6,7 @@ import type { TransportRequestInput } from "@/lib/schemas";
 import { useI18n } from "@/i18n/client";
 import { postJson } from "../api";
 import { formatInr, formatInrRange, formatMinutes } from "../format";
+import { MoonIcon } from "../icons";
 import { Card } from "../ui";
 
 /** Our pick at nearby departure times. An extra: if it can't load, the comparison stands without it. */
@@ -31,6 +32,7 @@ export function DepartureStrip({ request, disabled, onPick }: { request: Transpo
   const s = times.suggestion;
   // Fares are estimates, so the saving is shown to the nearest ₹10.
   const inrSaved = s ? Math.round(s.inrSaved / 10) * 10 : 0;
+  const maxMin = Math.max(...times.slots.map((slot) => slot.minutes), 1);
 
   return (
     <Card className={`p-4 ${stale ? "opacity-60" : ""}`} aria-busy={stale}>
@@ -45,6 +47,8 @@ export function DepartureStrip({ request, disabled, onPick }: { request: Transpo
       <ul className="mt-3 flex gap-2 overflow-x-auto p-1">
         {times.slots.map((slot) => {
           const chosen = slot.at === request.departAt;
+          const isBest = slot.at === s?.at;
+          const barPct = Math.max(18, Math.round((slot.minutes / maxMin) * 100));
           return (
             <li key={slot.at} className="shrink-0">
               <button
@@ -55,12 +59,12 @@ export function DepartureStrip({ request, disabled, onPick }: { request: Transpo
                 onClick={() => {
                   if (!chosen && !disabled && !stale) onPick(slot.at);
                 }}
-                className={`h-full w-32 rounded-[14px] border p-2.5 text-left text-sm ${
-                  chosen ? "border-2 border-ink bg-paper" : slot.at === s?.at ? "border-2 border-leaf bg-leaf-soft" : "border-line bg-card hover:bg-paper"
+                className={`press relative flex h-full w-32 flex-col overflow-hidden rounded-[14px] border p-2.5 text-left text-sm transition-colors ${
+                  chosen ? "border-2 border-ink bg-paper" : isBest ? "border-2 border-leaf bg-leaf-soft" : "border-line bg-card hover:bg-paper"
                 }`}
               >
-                <span className="block font-bold">
-                  {slot.at} {slot.night ? <span aria-hidden>🌙</span> : null}
+                <span className="flex items-center gap-1 font-bold">
+                  {slot.at} {slot.night ? <MoonIcon size={13} className="text-metro" /> : null}
                 </span>
                 <span className="block font-semibold">{formatMinutes(slot.minutes)}</span>
                 <span className="block">
@@ -68,6 +72,12 @@ export function DepartureStrip({ request, disabled, onPick }: { request: Transpo
                   {formatInrRange(slot.costMinInr, slot.costMaxInr)}
                 </span>
                 <span className="mt-0.5 block text-xs text-ink-soft">{slot.label}</span>
+                <span aria-hidden className="mt-auto block h-1.5 w-full overflow-hidden rounded-full bg-line/60 pt-0">
+                  <span
+                    className={`block h-full rounded-full transition-[width] duration-300 ${isBest ? "bg-leaf" : chosen ? "bg-metro" : "bg-ink-soft/45"}`}
+                    style={{ width: `${barPct}%` }}
+                  />
+                </span>
               </button>
             </li>
           );

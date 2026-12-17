@@ -38,3 +38,19 @@ export function groupLabel(partySize: number): string {
   const n = Math.max(1, Math.round(partySize));
   return n === 1 ? "1 person" : `${n} people`;
 }
+
+export interface BudgetPreset {
+  id: "tight" | "yours" | "comfort";
+  value: number;
+}
+
+/** Computed slider presets snapped to the slider grid: Tight (-25%), Yours, Comfort (+50%). */
+export function budgetPresets(budget: number): BudgetPreset[] {
+  const { min, max, step, initialValue } = budgetSliderRange(budget);
+  const snap = (raw: number) => Math.max(min, Math.min(max, Math.round(raw / step) * step));
+  return [
+    { id: "tight", value: snap(budget * 0.75) },
+    { id: "yours", value: initialValue },
+    { id: "comfort", value: snap(budget * 1.5) },
+  ];
+}

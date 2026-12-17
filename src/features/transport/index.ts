@@ -64,7 +64,10 @@ const NO_WEATHER: WeatherResult = { precipProbability: null, source: "none" };
  * Full comparison for one leg. network=false → no OSRM/Open-Meteo calls
  * (committed cache or haversine only); withReason=false → template reason, no LLM.
  */
-export async function compareLeg(req: TransportRequest, opts: { network?: boolean; withReason?: boolean } = {}): Promise<TransportResponse> {
+export async function compareLeg(
+  req: TransportRequest,
+  opts: { network?: boolean; withReason?: boolean; precipProbabilityOverride?: number | null } = {},
+): Promise<TransportResponse> {
   const network = opts.network ?? false;
   const withReason = opts.withReason ?? false;
   const from = resolveEndpoint(req, "from");
@@ -90,9 +93,16 @@ export async function compareLeg(req: TransportRequest, opts: { network?: boolea
   }
   const partySize = Math.min(6, Math.max(1, Math.round(req.partySize ?? 1)));
 
+  const weatherPromise: Promise<WeatherResult> =
+    opts.precipProbabilityOverride !== undefined
+      ? Promise.resolve({ precipProbability: opts.precipProbabilityOverride, source: "none" })
+      : network && req.rainCheck
+        ? precipProbability(from, req.departAt)
+        : Promise.resolve(NO_WEATHER);
+
   const [road, weather] = await Promise.all([
     getRoute({ city: req.city, from, to, fromId: from.landmark?.id, toId: to.landmark?.id, profile: "driving", network }),
-    network && req.rainCheck ? precipProbability(from, req.departAt) : Promise.resolve(NO_WEATHER),
+    weatherPromise,
   ]);
   const walkKm = Math.min(road.km, directKm * getTariffs(req.city).detourFactor);
 
