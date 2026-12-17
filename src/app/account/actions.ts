@@ -3,33 +3,34 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import type { AccountError } from "@/components/account/copy";
 import { accountDatabase, accountsEnabled, createAccount, loginAccount, revokeAccountSession, sessionCookie, SESSION_MAX_AGE } from "@/lib/accounts/store";
 import { rateLimited } from "@/lib/http/ratelimit";
+import { getMessages } from "@/i18n/server";
 
 const credentials = z.object({
   username: z.string().trim().toLowerCase().regex(/^[a-z0-9_-]{3,24}$/),
   password: z.string().min(12).max(128),
 });
 
-export async function submitAccount(mode: "login" | "signup", _state: AccountError | null, form: FormData): Promise<AccountError> {
-  if (mode !== "login" && mode !== "signup") return "invalid";
-  if (!accountsEnabled()) return "disabled";
-  if (rateLimited({ headers: await headers() }, "account", 10)) return "rateLimited";
+export async function submitAccount(mode: "login" | "signup", _state: string, form: FormData): Promise<string> {
+  const e = (await getMessages()).t.auth.action;
+  if (mode !== "login" && mode !== "signup") return e.invalidAction;
+  if (!accountsEnabled()) return e.unavailable;
+  if (rateLimited({ headers: await headers() }, "account", 10)) return e.rateLimited;
   const parsed = credentials.safeParse({ username: form.get("username"), password: form.get("password") });
-  if (!parsed.success) return "invalid";
+  if (!parsed.success) return e.invalid;
 
   try {
     const db = await accountDatabase();
     const { username, password } = parsed.data;
     const token = mode === "signup" ? await createAccount(db, username, password) : await loginAccount(db, username, password);
-    if (!token) return mode === "signup" ? "taken" : "wrong";
+    if (!token) return mode === "signup" ? e.taken : e.wrong;
     const jar = await cookies();
     jar.set(sessionCookie.name, token, { ...sessionCookie.options, maxAge: SESSION_MAX_AGE });
   } catch {
-    return "unavailable";
+    return e.down;
   }
-  redirect("/home");
+  redirect("/dashboard");
 }
 
 export async function signOut() {
@@ -39,4 +40,9 @@ export async function signOut() {
   if (token && accountsEnabled()) await accountDatabase().then((db) => revokeAccountSession(db, token)).catch(() => undefined);
   jar.set(sessionCookie.name, "", { ...sessionCookie.options, maxAge: 0 });
   redirect("/");
+}
+
+/** "Continue as guest" on the landing page: no account, nothing stored on the server. */
+export async function continueAsGuest(next: string) {
+  redirect(next === "/explore" ? "/explore" : "/home");
 }

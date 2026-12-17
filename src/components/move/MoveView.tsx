@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { City, type Preference, type SafetyPref, type TransportRequestInput, type TransportResponse } from "@/lib/schemas";
+import type { City, Preference, SafetyPref, TransportRequestInput, TransportResponse } from "@/lib/schemas";
 import { CITY_INFO } from "@/lib/seed/cities";
+import { CityChips } from "../CityChips";
+import { RaceBars } from "./RaceBars";
 import { useI18n } from "@/i18n/client";
 import { errorMessage, isAbort, postJson } from "../api";
 import { useLandmarks } from "../landmarks";
@@ -133,7 +135,10 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl font-extrabold sm:text-5xl">{m.title}</h1>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{t.ui.moveKicker}</p>
+        <h1 className="mt-1 text-4xl font-extrabold sm:text-5xl">
+          {m.title} <span className="text-gradient">{t.ui.moveTitleEm(t.names.cities[city] ?? cityLabel)}</span>
+        </h1>
         <p className="mt-2 max-w-xl text-ink-soft">{m.lede}</p>
       </div>
 
@@ -145,30 +150,19 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
             void compare();
           }}
         >
-          <label className="block max-w-xs">
-            <span className={fieldLabel}>{m.city}</span>
-            <select
-              className={inputCls}
-              value={city}
-              onChange={(e) => {
-                const next = e.target.value as City;
-                edit(() => {
-                  setCity(next);
-                  setCityInvalid(false);
-                  // Endpoints and results belong to the old city: drop them and resolve the new city's defaults.
-                  setFrom(null);
-                  setTo(null);
-                  setData(null);
-                });
-              }}
-            >
-              {City.options.map((c) => (
-                <option key={c} value={c}>
-                  {CITY_INFO[c].label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <CityChips
+            value={city}
+            onChange={(next) =>
+              edit(() => {
+                setCity(next);
+                setCityInvalid(false);
+                // Endpoints and results belong to the old city: drop them and resolve the new city's defaults.
+                setFrom(null);
+                setTo(null);
+                setData(null);
+              })
+            }
+          />
           {cityInvalid ? <p className="text-xs text-ink-soft">{mc.badCity}</p> : null}
           <LegPicker
             from={legFrom}
@@ -254,7 +248,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
         <div className={`grid items-start gap-5 md:grid-cols-[1fr_340px] ${loading ? "opacity-60 transition-opacity" : ""}`} aria-busy={loading}>
           <div className="min-w-0 space-y-4">
             {rec ? (
-              <section className="rounded-[22px] bg-night p-4 text-on-night sm:p-5" aria-labelledby="rec-heading">
+              <section className="sj-rise relative overflow-hidden rounded-[22px] bg-night p-4 text-on-night sm:p-5" aria-labelledby="rec-heading">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-sm text-on-night/70">{t.common.at(nameOf(snap.from), nameOf(snap.to), snap.at)}</p>
                   <span className="ml-auto">
@@ -310,7 +304,9 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
               <Badge>{m.traffic(res.estTrafficLabel)}</Badge>
             </div>
 
-            <ol className="space-y-3" aria-label={m.allOptions}>
+            <RaceBars options={res.options} recommendedId={res.recommendedId} />
+
+            <ol className="stagger space-y-3" aria-label={m.allOptions}>
               {options.map((o) => (
                 <OptionCard key={o.id} option={o} recommended={o.id === res.recommendedId} routingSource={res.routingSource} sourceNames={sourceNames} />
               ))}
@@ -330,15 +326,21 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
                 )}
               />
             ) : null}
-            {matchHref ? (
-              <Card className="p-4">
-                <h2 className="text-lg font-bold">{m.alone}</h2>
-                <p className="mt-1 text-sm text-ink-soft">{m.aloneBody(snap.at)}</p>
-                <Link href={matchHref} className={buttonClass("primary", "md", "mt-3 w-full")}>
-                  {m.findSplit}
-                </Link>
-              </Card>
-            ) : null}
+            <Card className="p-4">
+              <h2 className="text-lg font-bold">{m.alone}</h2>
+              {matchHref ? (
+                <>
+                  <p className="mt-1 text-sm text-ink-soft">{m.aloneBody(snap.at)}</p>
+                  <Link href={matchHref} className={buttonClass("primary", "md", "mt-3 w-full")}>
+                    {m.findSplit}
+                  </Link>
+                </>
+              ) : (
+                <p className="mt-1 text-sm text-ink-soft">
+                  Ride-split demo profiles are Bengaluru-only for now, so Match isn&apos;t shown for {CITY_INFO[snap.city].label}. Fares and rankings above are live for this city.
+                </p>
+              )}
+            </Card>
           </aside>
         </div>
       ) : null}

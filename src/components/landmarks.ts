@@ -49,7 +49,8 @@ function load(): Promise<LandmarkLite[]> {
   return inflight;
 }
 
-export function useLandmarks(): { landmarks: LandmarkLite[]; all: LandmarkLite[]; loading: boolean; offline: boolean; nameOf: (id: string) => string; byId: (id: string) => LandmarkLite | undefined } {
+/** All landmarks (for names), plus the pickable ones in `city` (Bengaluru by default, where Match works). */
+export function useLandmarks(city: string = "bengaluru"): { landmarks: LandmarkLite[]; all: LandmarkLite[]; loading: boolean; offline: boolean; nameOf: (id: string) => string; byId: (id: string) => LandmarkLite | undefined } {
   const [state, setState] = useState<{ list: LandmarkLite[]; loading: boolean; offline: boolean }>(() =>
     cache ? { list: cache, loading: false, offline: false } : { list: FALLBACK, loading: true, offline: false },
   );
@@ -67,8 +68,8 @@ export function useLandmarks(): { landmarks: LandmarkLite[]; all: LandmarkLite[]
 
   const byId = (id: string) => state.list.find((l) => l.id === id);
   const nameOf = (id: string) => byId(id)?.name ?? prettifyId(id);
-  // `landmarks`: Bengaluru (Match works there); `all`: every city (Move filters by its city picker). Names resolve for every city.
-  const pickable = state.list.filter((l) => (l.city ?? "bengaluru") === "bengaluru");
+  // `landmarks`: one city's places for pickers; `all`: every city (Move filters by its city picker). Names resolve for every city.
+  const pickable = state.list.filter((l) => (l.city ?? "bengaluru") === city);
   return { landmarks: pickable, all: state.list, loading: state.loading, offline: state.offline, nameOf, byId };
 }
 

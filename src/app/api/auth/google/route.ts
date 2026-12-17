@@ -8,7 +8,7 @@ export const maxDuration = 10;
 
 /** Step 1 of "Continue with Google": remember state/PKCE/nonce in a short-lived httpOnly cookie, then go to Google. */
 export async function GET(req: Request) {
-  const back = (error: string) => NextResponse.redirect(new URL(`/?error=${error}`, req.url), 303);
+  const back = (error: string) => NextResponse.redirect(new URL(`/login?error=${error}`, req.url), 303);
   if (!googleEnabled()) return back("google_unavailable");
 
   // Google returns to AUTH_URL's host; start there too, or the cookie set below would be on another host.
@@ -17,7 +17,7 @@ export async function GET(req: Request) {
 
   if (rateLimited(req, "account", 10)) return back("rate_limited");
 
-  const s = newOAuthState(new URL(req.url).searchParams.get("next") ?? "/account");
+  const s = newOAuthState(new URL(req.url).searchParams.get("next") ?? "/dashboard");
   const jar = await cookies();
   jar.set(OAUTH_COOKIE, JSON.stringify(addPending(readPending(jar.get(OAUTH_COOKIE)?.value), s)), {
     httpOnly: true,

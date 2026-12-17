@@ -3,11 +3,15 @@ import { Baloo_Tamma_2, Baloo_Tammudu_2, Bricolage_Grotesque, Instrument_Sans, M
 import { LiveBackground } from "@/components/background/LiveBackground";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { ClickSpark } from "@/components/motion/ClickSpark";
+import { BackBar } from "@/components/site/BackBar";
+import { SessionProvider } from "@/components/site/SessionProvider";
+import { Sidebar } from "@/components/site/Sidebar";
 import { I18nProvider } from "@/i18n/client";
 import { THEME_COLOR } from "@/i18n/config";
-import { getMessages, getTheme } from "@/i18n/server";
 import { cookies } from "next/headers";
 import { MOTION_COOKIE } from "@/components/motion/lessMotion";
+import { getMessages, getTheme } from "@/i18n/server";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -70,6 +74,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/** The browser bar follows the page background (THEME_COLOR), and the chosen theme when there is one. */
 export async function generateViewport(): Promise<Viewport> {
   const theme = await getTheme();
   return {
@@ -84,20 +89,31 @@ export async function generateViewport(): Promise<Viewport> {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [{ locale }, theme, jar] = await Promise.all([getMessages(), getTheme(), cookies()]);
-  const reduceMotion = jar.get(MOTION_COOKIE)?.value === "reduce";
+  const motion = jar.get(MOTION_COOKIE)?.value === "reduce" ? "reduce" : undefined;
   return (
     <html
       lang={locale}
       data-theme={theme ?? undefined}
-      data-motion={reduceMotion ? "reduce" : undefined}
+      data-motion={motion}
       className={`${display.variable} ${body.variable} ${devanagari.variable} ${kannada.variable} ${tamil.variable} ${telugu.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <I18nProvider locale={locale}>
-          <LiveBackground />
-          <Header theme={theme} />
-          <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-6 pt-6 sm:pt-10">{children}</main>
-          <Footer />
+          <SessionProvider>
+            <LiveBackground />
+            <Header theme={theme} />
+            <div className="flex flex-1">
+              <Sidebar />
+              <div className="flex min-w-0 flex-1 flex-col">
+                <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-6 pt-5 sm:px-6 sm:pt-7">
+                  <BackBar />
+                  {children}
+                </main>
+                <Footer />
+              </div>
+            </div>
+            <ClickSpark />
+          </SessionProvider>
         </I18nProvider>
       </body>
     </html>

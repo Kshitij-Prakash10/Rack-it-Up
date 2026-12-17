@@ -18,6 +18,6 @@ export default async function ExplorePage(props: PageProps<"/explore">) {
   const wanted = firstParam(sp.state);
   const initialState = wanted && states.some((s) => s.id === wanted) ? wanted : null;
   const initialTab = parseTab(firstParam(sp.tab));
-  // Keyed so ?tab= links switch tabs on client-side navigation.
+  // Keyed so sidebar links (?tab=quiz) switch tabs on client-side navigation.
   return <ExploreIndia key={`${initialTab}:${initialState ?? ""}`} states={states} initialState={initialState} initialTab={initialTab} />;
 }

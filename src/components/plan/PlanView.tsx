@@ -17,6 +17,7 @@ import { ItineraryView } from "./Itinerary";
 import { BudgetSlider, Co2Badge, DiffBanner, TotalsCard } from "./PlanSummary";
 import { budgetSliderRange } from "./budget";
 import { PlanProgress } from "./progress/PlanProgress";
+import { SaveTrip } from "./SaveTrip";
 import { planLink, type SharedTrip } from "./shareLink";
 
 type Phase = "idle" | "parsing" | "planning" | "rebudgeting";
@@ -49,6 +50,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
   const ctrl = useRef<AbortController | null>(null);
   const seq = useRef(0); // bumps on every new request; late responses with an old id are ignored
   const lastRun = useRef<{ text: string; shared?: SharedTrip }>({ text: initialQuery, shared });
+  const [shownQuery, setShownQuery] = useState(initialQuery);
   // Mirrors so callbacks fired later (debounced keyboard commits) never read stale state.
   const originalRef = useRef<ShownPlan | null>(null);
   const currentRef = useRef<ShownPlan | null>(null);
@@ -100,6 +102,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
   /** `from` holds the details of a shared link; a prompt typed here has none. */
   async function run(text: string, from?: SharedTrip) {
     lastRun.current = { text, shared: from };
+    setShownQuery(text);
     const req = begin();
     // A new query starts from nothing, so a failed parse can't rebuild the previous trip.
     setPhase("parsing");
@@ -209,7 +212,10 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl font-extrabold sm:text-5xl">{t.plan.title}</h1>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{t.ui.planKicker}</p>
+        <h1 className="mt-1 text-4xl font-extrabold sm:text-5xl">
+          {t.plan.title} <span className="text-gradient">{t.ui.planTitleEm}</span>
+        </h1>
         <p className="mt-2 max-w-xl text-ink-soft">{t.plan.lede}</p>
       </div>
 
@@ -287,7 +293,10 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
                 <h2 className="text-lg font-bold">
                   {t.plan.heading(plan.itinerary.days, prettifyId(plan.itinerary.city))}
                 </h2>
-                <OfflineBadge source={plan.source} />
+                <span className="flex items-center gap-2">
+                  <SaveTrip query={shownQuery} itinerary={plan.itinerary} />
+                  <OfflineBadge source={plan.source} />
+                </span>
               </div>
               <ItineraryView itinerary={plan.itinerary} constraints={planned} nameOf={nameOf} changedLegIds={changedLegIds} />
             </Card>

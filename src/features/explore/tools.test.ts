@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getAtlas } from "./atlas";
 import { packingList } from "./packing";
+import { passportBadges } from "./passport";
 import { currentMonthIST, inSeason, monthsFromBestTime } from "./seasons";
 
 const states = getAtlas().states;
@@ -48,5 +49,20 @@ describe("packing list", () => {
   it("never repeats an item", () => {
     const all = packingList({ ...base, stateId: "sikkim", region: "northeast", month: 6, days: 9, tip: "permits", activities: ["city", "temples", "beach", "trek", "snow", "wildlife"] });
     expect(new Set(all.map((i) => i.id)).size).toBe(all.length);
+  });
+});
+
+describe("passport badges", () => {
+  it("counts progress and ignores unknown ids", () => {
+    const none = passportBadges(states, ["atlantis"]);
+    expect(none.every((b) => !b.earned)).toBe(true);
+    const some = passportBadges(states, ["goa", "odisha", "delhi", "kerala", "ladakh"]);
+    const by = Object.fromEntries(some.map((b) => [b.id, b]));
+    expect(by.first.earned && by.five.earned && by.coasts.earned).toBe(true);
+    expect(by.ten).toMatchObject({ have: 5, need: 10, earned: false });
+    expect(by.uts).toMatchObject({ have: 2, need: 8 });
+  });
+  it("awards everything when all states are visited", () => {
+    expect(passportBadges(states, states.map((s) => s.id)).every((b) => b.earned)).toBe(true);
   });
 });

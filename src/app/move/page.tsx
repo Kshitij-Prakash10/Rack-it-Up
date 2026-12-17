@@ -1,3 +1,4 @@
+import { getMessages } from "@/i18n/server";
 import type { Metadata } from "next";
 import { MoveView } from "@/components/move/MoveView";
 import { parseMoveParams } from "@/components/move/params";
@@ -6,10 +7,10 @@ import { firstParam } from "@/components/format";
 import { City } from "@/lib/schemas";
 import { getTariffs } from "@/lib/seed/load";
 
-export const metadata: Metadata = {
-  title: "Move",
-  description: "Compare metro, bus, auto, cab and walking for one trip on fare, time, estimated traffic and CO2.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getMessages();
+  return { title: t.titles.move, description: t.titles.moveDesc };
+}
 
 // Publisher names for the fare sources, so option cards don't show raw seed IDs.
 const SOURCE_NAMES: SourceNames = Object.fromEntries(

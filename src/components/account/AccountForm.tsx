@@ -1,12 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { submitAccount } from "@/app/account/actions";
-import { Button, ButtonLink, Card } from "@/components/ui";
+import { Button, Card } from "@/components/ui";
 import { useI18n } from "@/i18n/client";
-import { ACCOUNT_COPY } from "./copy";
-import { PREFS_COPY } from "./preferences/copy";
 
 const inputClass = "mt-1 block w-full rounded-xl border border-line bg-paper px-3 py-2.5 focus-visible:outline-2 focus-visible:outline-metro";
 
@@ -21,86 +19,88 @@ function GoogleG() {
   );
 }
 
-/** "Continue with Google": a plain link, so the route handler starts the OAuth flow (never prefetched). */
-function GoogleButton({ label }: { label: string }) {
+/** "Continue with Google". A plain link: the route handler starts the OAuth flow (never prefetched). */
+export function GoogleButton({ enabled, next = "/dashboard" }: { enabled: boolean; next?: string }) {
+  const { t } = useI18n();
+  if (!enabled) {
+    return (
+      <div className="space-y-1">
+        <span aria-disabled className="flex w-full cursor-not-allowed items-center justify-center gap-3 rounded-full border border-line bg-card px-5 py-3 font-semibold text-ink-soft opacity-60">
+          <GoogleG /> {t.auth.google}
+        </span>
+        <p className="text-center text-xs text-ink-soft">{t.auth.googleOff}</p>
+      </div>
+    );
+  }
   return (
     <a
-      href="/api/auth/google?next=%2Faccount"
-      className="flex w-full items-center justify-center gap-3 rounded-full border-2 border-ink bg-white px-5 py-3 font-bold text-[#1f1f1f] shadow-[3px_3px_0_0_var(--color-ink)] transition hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_0_var(--color-ink)] focus-visible:outline-2 focus-visible:outline-metro"
+      href={`/api/auth/google?next=${encodeURIComponent(next)}`}
+      className="press flex w-full items-center justify-center gap-3 rounded-full border-2 border-ink bg-white px-5 py-3 font-bold text-[#1f1f1f] shadow-[3px_3px_0_0_var(--color-ink)] transition hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_0_var(--color-ink)]"
     >
-      <GoogleG /> {label}
+      <GoogleG /> {t.auth.google}
     </a>
   );
 }
 
-function Shell({ embedded, children }: { embedded: boolean; children: React.ReactNode }) {
-  if (embedded) return <div className="w-full space-y-5">{children}</div>;
-  return <Card className="mx-auto w-full max-w-md space-y-5 p-5 sm:p-7">{children}</Card>;
+export function Divider({ label }: { label?: string }) {
+  const { t } = useI18n();
+  return (
+    <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-ink-soft">
+      <span className="h-px flex-1 bg-line" /> {label ?? t.auth.or} <span className="h-px flex-1 bg-line" />
+    </div>
+  );
 }
 
-/** `embedded`: shown inside the front page's Sign up / Log in tabs, so the tabs replace the title and the switch link. */
-export function AccountForm({ mode, enabled, google = false, notice, embedded = false }: { mode: "login" | "signup"; enabled: boolean; google?: boolean; notice?: string; embedded?: boolean }) {
-  const [error, action, pending] = useActionState(submitAccount.bind(null, mode), null);
-  const { locale, t } = useI18n();
-  const message = notice ? t.auth.errors[notice] : undefined;
-  const c = ACCOUNT_COPY[locale];
-  const p = PREFS_COPY[locale];
+/** Username + password form for sign-in or registration. */
+export function AuthForm({ mode, enabled }: { mode: "login" | "signup"; enabled: boolean }) {
+  const [error, action, pending] = useActionState(submitAccount.bind(null, mode), "");
+  const [show, setShow] = useState(false);
   const signup = mode === "signup";
-  const title = signup ? p.signUp : p.signIn;
-
+  const { t } = useI18n();
+  const A = t.auth;
+  if (!enabled) return <p className="rounded-xl bg-paper p-3 text-sm text-ink-soft">{A.usernameOff}</p>;
   return (
-    <Shell embedded={embedded}>
-      {embedded ? (
-        <div>
-          <h2 className="font-display text-2xl font-extrabold">{signup ? t.landing.createFree : t.landing.welcome}</h2>
-          <p className="mt-1 text-sm text-ink-soft">{signup ? t.landing.signupSub : t.landing.loginSub}</p>
-        </div>
-      ) : (
-        <h1 className="font-display text-3xl font-extrabold">{title}</h1>
-      )}
-      {message ? <p role="alert" className="rounded-xl border border-signal/30 bg-signal-soft p-3 text-sm font-semibold">{message}</p> : null}
-      {enabled && google ? (
-        <>
-          <GoogleButton label={t.auth.google} />
-          <div className="flex items-center gap-3 text-sm text-ink-soft" aria-hidden>
-            <span className="h-px flex-1 bg-line" />
-            {c.or}
-            <span className="h-px flex-1 bg-line" />
-          </div>
-        </>
-      ) : null}
-      {enabled ? (
-        <>
-          <form action={action} className="space-y-4">
-            <label className="block text-sm font-semibold">
-              {c.username}
-              <input className={inputClass} name="username" required minLength={3} maxLength={24} pattern="[A-Za-z0-9_\-]{3,24}" title={c.usernameHint} autoComplete="username" autoCapitalize="none" spellCheck={false} aria-describedby={signup ? "username-hint" : undefined} />
-            </label>
-            {signup ? <p id="username-hint" className="-mt-2 text-sm text-ink-soft">{c.usernameHint}</p> : null}
-            <label className="block text-sm font-semibold">
-              {c.password}
-              <input className={inputClass} name="password" type="password" required minLength={12} maxLength={128} autoComplete={signup ? "new-password" : "current-password"} aria-describedby={signup ? "password-hint" : undefined} />
-            </label>
-            {signup ? <p id="password-hint" className="-mt-2 text-sm text-ink-soft">{c.passwordHint}</p> : null}
-            {error ? <p role="alert" className="text-sm font-semibold text-signal">{error === "disabled" ? p.accountsOff : c.errors[error]}</p> : null}
-            <Button type="submit" className="w-full" disabled={pending}>{pending ? c.wait : title}</Button>
-          </form>
-          {embedded ? null : (
-            <Link className="block text-sm font-semibold text-metro underline-offset-4 hover:underline" href={signup ? "/" : "/signup"}>
-              {signup ? c.haveAccount : p.signUp}
-            </Link>
-          )}
-          <div className="flex items-center gap-3 text-sm text-ink-soft" aria-hidden>
-            <span className="h-px flex-1 bg-line" />
-            {c.or}
-            <span className="h-px flex-1 bg-line" />
-          </div>
-        </>
-      ) : <p className="text-sm text-ink-soft">{p.accountsOff}</p>}
+    <form action={action} className="space-y-4">
+      <label className="block text-sm font-semibold">
+        {A.username}
+        <input className={inputClass} name="username" required minLength={3} maxLength={24} pattern="[A-Za-z0-9_\-]{3,24}" autoComplete="username" autoCapitalize="none" spellCheck={false} aria-describedby={signup ? `${mode}-username-hint` : undefined} />
+      </label>
+      {signup ? <p id={`${mode}-username-hint`} className="-mt-2 text-sm text-ink-soft">{A.usernameHint}</p> : null}
+      <label className="block text-sm font-semibold">
+        {A.password}
+        <span className="relative block">
+          <input className={`${inputClass} pr-16`} name="password" type={show ? "text" : "password"} required minLength={12} maxLength={128} autoComplete={signup ? "new-password" : "current-password"} aria-describedby={signup ? `${mode}-password-hint` : undefined} />
+          <button type="button" onClick={() => setShow(!show)} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-xs font-bold text-metro hover:bg-metro-soft" aria-pressed={show}>
+            {show ? A.hide : A.show}
+          </button>
+        </span>
+      </label>
+      {signup ? <p id={`${mode}-password-hint`} className="-mt-2 text-sm text-ink-soft">{A.passwordHint}</p> : null}
+      {error ? <p role="alert" className="sj-shake text-sm font-semibold text-signal">{error}</p> : null}
+      <Button type="submit" className="w-full" disabled={pending}>{pending ? A.wait : signup ? A.create : A.signIn}</Button>
+    </form>
+  );
+}
+
+export function AccountForm({ mode, enabled, google, error }: { mode: "login" | "signup"; enabled: boolean; google: boolean; error?: string }) {
+  const signup = mode === "signup";
+  const { t } = useI18n();
+  const A = t.auth;
+  const message = error ? A.errors[error] : undefined;
+  return (
+    <Card className="sj-rise mx-auto max-w-md space-y-5 p-5 sm:p-7">
       <div>
-        <ButtonLink href="/home" className="w-full">{c.guest}</ButtonLink>
-        <p className="mt-2 text-center text-sm text-ink-soft">{c.guestNote}</p>
+        <h1 className="font-display text-3xl font-extrabold">{signup ? A.createTitle : A.welcome}</h1>
+        <p className="mt-1 text-sm text-ink-soft">{signup ? A.createSub : A.signInSub}</p>
       </div>
-    </Shell>
+      {message ? <p role="alert" className="rounded-xl border border-signal/30 bg-signal-soft p-3 text-sm font-semibold">{message}</p> : null}
+      <GoogleButton enabled={google} />
+      <Divider />
+      <AuthForm mode={mode} enabled={enabled} />
+      <Link className="block text-sm font-semibold text-metro underline-offset-4 hover:underline" href={signup ? "/login" : "/signup"}>
+        {signup ? A.haveAccount : A.newHere}
+      </Link>
+      <Link href="/explore" className="block text-sm font-semibold text-ink-soft underline-offset-4 hover:underline">{A.guest}</Link>
+    </Card>
   );
 }
