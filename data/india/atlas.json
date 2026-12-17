@@ -15,7 +15,7 @@
       "tip": null,
       "grid": { "row": 5, "col": 3 },
       "cities": [
-        { "name": "Visakhapatnam", "aliases": ["vizag"], "lat": 17.69, "lon": 83.22, "blurb": "Port city with beaches and a submarine museum on RK Beach", "live": null },
+        { "name": "Visakhapatnam", "aliases": ["vizag"], "lat": 17.69, "lon": 83.22, "blurb": "Port city with beaches and a submarine museum on RK Beach", "live": "visakhapatnam" },
         { "name": "Vijayawada", "aliases": [], "lat": 16.51, "lon": 80.65, "blurb": "Kanaka Durga temple above the Krishna river", "live": null },
         { "name": "Tirupati", "aliases": ["tirumala"], "lat": 13.63, "lon": 79.42, "blurb": "Gateway to the Tirumala hill temple", "live": null },
         { "name": "Amaravati", "aliases": [], "lat": 16.51, "lon": 80.52, "blurb": "Capital region on the Krishna, near an ancient Buddhist stupa site", "live": null },
@@ -259,7 +259,7 @@
       "grid": { "row": 3, "col": 2 },
       "cities": [
         { "name": "Bhopal", "aliases": [], "lat": 23.26, "lon": 77.41, "blurb": "City of lakes", "live": null },
-        { "name": "Indore", "aliases": [], "lat": 22.72, "lon": 75.86, "blurb": "Street-food capital and repeat 'cleanest city' winner", "live": null },
+        { "name": "Indore", "aliases": [], "lat": 22.72, "lon": 75.86, "blurb": "Street-food capital and repeat 'cleanest city' winner", "live": "indore" },
         { "name": "Gwalior", "aliases": [], "lat": 26.22, "lon": 78.18, "blurb": "Hilltop fort and the music heritage of Tansen", "live": null },
         { "name": "Ujjain", "aliases": [], "lat": 23.18, "lon": 75.78, "blurb": "Mahakaleshwar Jyotirlinga and the Kumbh", "live": null },
         { "name": "Khajuraho", "aliases": [], "lat": 24.85, "lon": 79.93, "blurb": "UNESCO temples with intricate carvings", "live": null },
@@ -647,7 +647,7 @@
       "tip": null,
       "grid": { "row": 0, "col": 2 },
       "cities": [
-        { "name": "Srinagar", "aliases": [], "lat": 34.08, "lon": 74.8, "blurb": "Dal Lake houseboats and Mughal gardens", "live": null },
+        { "name": "Srinagar", "aliases": [], "lat": 34.08, "lon": 74.8, "blurb": "Dal Lake houseboats and Mughal gardens", "live": "srinagar" },
         { "name": "Jammu", "aliases": [], "lat": 32.73, "lon": 74.86, "blurb": "City of temples and the winter capital", "live": null },
         { "name": "Gulmarg", "aliases": [], "lat": 34.05, "lon": 74.38, "blurb": "Gondola rides and skiing", "live": null },
         { "name": "Pahalgam", "aliases": [], "lat": 34.02, "lon": 75.32, "blurb": "Valley of shepherds on the Lidder river", "live": null },
@@ -667,7 +667,7 @@
       "tip": "Spend 24–48 hours acclimatising in Leh before going higher; some border areas need permits.",
       "grid": { "row": 0, "col": 3 },
       "cities": [
-        { "name": "Leh", "aliases": [], "lat": 34.15, "lon": 77.58, "blurb": "Leh Palace and the old town", "live": null },
+        { "name": "Leh", "aliases": [], "lat": 34.15, "lon": 77.58, "blurb": "Leh Palace and the old town", "live": "leh" },
         { "name": "Kargil", "aliases": [], "lat": 34.56, "lon": 76.13, "blurb": "Gateway to Zanskar and the Suru Valley", "live": null },
         { "name": "Diskit", "aliases": ["nubra"], "lat": 34.55, "lon": 77.56, "blurb": "Nubra's dunes and double-humped camels", "live": null },
         { "name": "Spangmik", "aliases": ["pangong"], "lat": 33.93, "lon": 78.43, "blurb": "Shore of colour-changing Pangong Tso", "live": null },

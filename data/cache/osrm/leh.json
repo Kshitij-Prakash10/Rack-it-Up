@@ -1,0 +1,533 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "ixl_airport__ixl_bus_stand__driving": {
+   "km": 3.41,
+   "minutes": 4.1
+  },
+  "ixl_airport__ixl_main_bazaar__driving": {
+   "km": 5.218,
+   "minutes": 6.5
+  },
+  "ixl_airport__ixl_palace__driving": {
+   "km": 5.156,
+   "minutes": 5.8
+  },
+  "ixl_airport__ixl_shanti_stupa__driving": {
+   "km": 6.357,
+   "minutes": 8.5
+  },
+  "ixl_airport__ixl_changspa__driving": {
+   "km": 5.375,
+   "minutes": 6.2
+  },
+  "ixl_airport__ixl_hall_of_fame__driving": {
+   "km": 0.897,
+   "minutes": 1.9
+  },
+  "ixl_airport__ixl_spituk__driving": {
+   "km": 4.468,
+   "minutes": 4.5
+  },
+  "ixl_airport__ixl_shey__driving": {
+   "km": 15.177,
+   "minutes": 19.8
+  },
+  "ixl_airport__ixl_thiksey__driving": {
+   "km": 21.38,
+   "minutes": 30.5
+  },
+  "ixl_airport__ixl_magnetic_hill__driving": {
+   "km": 25.235,
+   "minutes": 18.7
+  },
+  "ixl_airport__ixl_sangam__driving": {
+   "km": 30.747,
+   "minutes": 24.3
+  },
+  "ixl_bus_stand__ixl_airport__driving": {
+   "km": 3.43,
+   "minutes": 4.5
+  },
+  "ixl_bus_stand__ixl_main_bazaar__driving": {
+   "km": 2.139,
+   "minutes": 4.1
+  },
+  "ixl_bus_stand__ixl_palace__driving": {
+   "km": 1.501,
+   "minutes": 2.7
+  },
+  "ixl_bus_stand__ixl_shanti_stupa__driving": {
+   "km": 4.399,
+   "minutes": 6.7
+  },
+  "ixl_bus_stand__ixl_changspa__driving": {
+   "km": 1.72,
+   "minutes": 3.0
+  },
+  "ixl_bus_stand__ixl_hall_of_fame__driving": {
+   "km": 2.923,
+   "minutes": 3.6
+  },
+  "ixl_bus_stand__ixl_spituk__driving": {
+   "km": 7.468,
+   "minutes": 6.9
+  },
+  "ixl_bus_stand__ixl_shey__driving": {
+   "km": 12.781,
+   "minutes": 20.0
+  },
+  "ixl_bus_stand__ixl_thiksey__driving": {
+   "km": 18.983,
+   "minutes": 30.7
+  },
+  "ixl_bus_stand__ixl_magnetic_hill__driving": {
+   "km": 28.235,
+   "minutes": 21.1
+  },
+  "ixl_bus_stand__ixl_sangam__driving": {
+   "km": 33.748,
+   "minutes": 26.7
+  },
+  "ixl_main_bazaar__ixl_airport__driving": {
+   "km": 5.23,
+   "minutes": 6.8
+  },
+  "ixl_main_bazaar__ixl_bus_stand__driving": {
+   "km": 2.154,
+   "minutes": 4.1
+  },
+  "ixl_main_bazaar__ixl_palace__driving": {
+   "km": 2.676,
+   "minutes": 4.6
+  },
+  "ixl_main_bazaar__ixl_shanti_stupa__driving": {
+   "km": 5.574,
+   "minutes": 8.5
+  },
+  "ixl_main_bazaar__ixl_changspa__driving": {
+   "km": 2.895,
+   "minutes": 4.9
+  },
+  "ixl_main_bazaar__ixl_hall_of_fame__driving": {
+   "km": 4.723,
+   "minutes": 5.9
+  },
+  "ixl_main_bazaar__ixl_spituk__driving": {
+   "km": 9.268,
+   "minutes": 9.2
+  },
+  "ixl_main_bazaar__ixl_shey__driving": {
+   "km": 14.375,
+   "minutes": 22.2
+  },
+  "ixl_main_bazaar__ixl_thiksey__driving": {
+   "km": 20.577,
+   "minutes": 32.9
+  },
+  "ixl_main_bazaar__ixl_magnetic_hill__driving": {
+   "km": 30.035,
+   "minutes": 23.4
+  },
+  "ixl_main_bazaar__ixl_sangam__driving": {
+   "km": 35.547,
+   "minutes": 29.0
+  },
+  "ixl_palace__ixl_airport__driving": {
+   "km": 5.168,
+   "minutes": 6.2
+  },
+  "ixl_palace__ixl_bus_stand__driving": {
+   "km": 1.501,
+   "minutes": 2.9
+  },
+  "ixl_palace__ixl_main_bazaar__driving": {
+   "km": 2.676,
+   "minutes": 4.9
+  },
+  "ixl_palace__ixl_shanti_stupa__driving": {
+   "km": 2.842,
+   "minutes": 4.6
+  },
+  "ixl_palace__ixl_changspa__driving": {
+   "km": 0.634,
+   "minutes": 1.7
+  },
+  "ixl_palace__ixl_hall_of_fame__driving": {
+   "km": 4.661,
+   "minutes": 5.3
+  },
+  "ixl_palace__ixl_spituk__driving": {
+   "km": 9.206,
+   "minutes": 8.6
+  },
+  "ixl_palace__ixl_shey__driving": {
+   "km": 14.312,
+   "minutes": 21.6
+  },
+  "ixl_palace__ixl_thiksey__driving": {
+   "km": 20.515,
+   "minutes": 32.4
+  },
+  "ixl_palace__ixl_magnetic_hill__driving": {
+   "km": 29.973,
+   "minutes": 22.8
+  },
+  "ixl_palace__ixl_sangam__driving": {
+   "km": 35.485,
+   "minutes": 28.4
+  },
+  "ixl_shanti_stupa__ixl_airport__driving": {
+   "km": 6.357,
+   "minutes": 8.6
+  },
+  "ixl_shanti_stupa__ixl_bus_stand__driving": {
+   "km": 4.399,
+   "minutes": 6.8
+  },
+  "ixl_shanti_stupa__ixl_main_bazaar__driving": {
+   "km": 5.574,
+   "minutes": 8.7
+  },
+  "ixl_shanti_stupa__ixl_palace__driving": {
+   "km": 2.842,
+   "minutes": 4.6
+  },
+  "ixl_shanti_stupa__ixl_changspa__driving": {
+   "km": 2.465,
+   "minutes": 4.5
+  },
+  "ixl_shanti_stupa__ixl_hall_of_fame__driving": {
+   "km": 5.873,
+   "minutes": 8.5
+  },
+  "ixl_shanti_stupa__ixl_spituk__driving": {
+   "km": 9.305,
+   "minutes": 10.2
+  },
+  "ixl_shanti_stupa__ixl_shey__driving": {
+   "km": 16.945,
+   "minutes": 25.0
+  },
+  "ixl_shanti_stupa__ixl_thiksey__driving": {
+   "km": 23.148,
+   "minutes": 35.8
+  },
+  "ixl_shanti_stupa__ixl_magnetic_hill__driving": {
+   "km": 30.072,
+   "minutes": 24.5
+  },
+  "ixl_shanti_stupa__ixl_sangam__driving": {
+   "km": 35.584,
+   "minutes": 30.0
+  },
+  "ixl_changspa__ixl_airport__driving": {
+   "km": 5.388,
+   "minutes": 6.4
+  },
+  "ixl_changspa__ixl_bus_stand__driving": {
+   "km": 1.72,
+   "minutes": 3.1
+  },
+  "ixl_changspa__ixl_main_bazaar__driving": {
+   "km": 2.895,
+   "minutes": 5.1
+  },
+  "ixl_changspa__ixl_palace__driving": {
+   "km": 0.634,
+   "minutes": 1.6
+  },
+  "ixl_changspa__ixl_shanti_stupa__driving": {
+   "km": 2.465,
+   "minutes": 4.5
+  },
+  "ixl_changspa__ixl_hall_of_fame__driving": {
+   "km": 4.881,
+   "minutes": 5.5
+  },
+  "ixl_changspa__ixl_spituk__driving": {
+   "km": 9.425,
+   "minutes": 8.8
+  },
+  "ixl_changspa__ixl_shey__driving": {
+   "km": 14.532,
+   "minutes": 21.8
+  },
+  "ixl_changspa__ixl_thiksey__driving": {
+   "km": 20.734,
+   "minutes": 32.5
+  },
+  "ixl_changspa__ixl_magnetic_hill__driving": {
+   "km": 30.192,
+   "minutes": 23.0
+  },
+  "ixl_changspa__ixl_sangam__driving": {
+   "km": 35.705,
+   "minutes": 28.6
+  },
+  "ixl_hall_of_fame__ixl_airport__driving": {
+   "km": 0.897,
+   "minutes": 2.0
+  },
+  "ixl_hall_of_fame__ixl_bus_stand__driving": {
+   "km": 2.903,
+   "minutes": 3.5
+  },
+  "ixl_hall_of_fame__ixl_main_bazaar__driving": {
+   "km": 4.711,
+   "minutes": 5.9
+  },
+  "ixl_hall_of_fame__ixl_palace__driving": {
+   "km": 4.649,
+   "minutes": 5.2
+  },
+  "ixl_hall_of_fame__ixl_shanti_stupa__driving": {
+   "km": 5.873,
+   "minutes": 8.4
+  },
+  "ixl_hall_of_fame__ixl_changspa__driving": {
+   "km": 4.868,
+   "minutes": 5.5
+  },
+  "ixl_hall_of_fame__ixl_spituk__driving": {
+   "km": 4.935,
+   "minutes": 4.4
+  },
+  "ixl_hall_of_fame__ixl_shey__driving": {
+   "km": 14.67,
+   "minutes": 19.1
+  },
+  "ixl_hall_of_fame__ixl_thiksey__driving": {
+   "km": 20.873,
+   "minutes": 29.8
+  },
+  "ixl_hall_of_fame__ixl_magnetic_hill__driving": {
+   "km": 25.702,
+   "minutes": 18.7
+  },
+  "ixl_hall_of_fame__ixl_sangam__driving": {
+   "km": 31.215,
+   "minutes": 24.2
+  },
+  "ixl_spituk__ixl_airport__driving": {
+   "km": 4.468,
+   "minutes": 4.5
+  },
+  "ixl_spituk__ixl_bus_stand__driving": {
+   "km": 7.447,
+   "minutes": 6.7
+  },
+  "ixl_spituk__ixl_main_bazaar__driving": {
+   "km": 9.255,
+   "minutes": 9.1
+  },
+  "ixl_spituk__ixl_palace__driving": {
+   "km": 9.193,
+   "minutes": 8.4
+  },
+  "ixl_spituk__ixl_shanti_stupa__driving": {
+   "km": 9.305,
+   "minutes": 10.3
+  },
+  "ixl_spituk__ixl_changspa__driving": {
+   "km": 9.412,
+   "minutes": 8.7
+  },
+  "ixl_spituk__ixl_hall_of_fame__driving": {
+   "km": 4.935,
+   "minutes": 4.5
+  },
+  "ixl_spituk__ixl_shey__driving": {
+   "km": 19.215,
+   "minutes": 22.3
+  },
+  "ixl_spituk__ixl_thiksey__driving": {
+   "km": 25.417,
+   "minutes": 33.1
+  },
+  "ixl_spituk__ixl_magnetic_hill__driving": {
+   "km": 21.951,
+   "minutes": 16.1
+  },
+  "ixl_spituk__ixl_sangam__driving": {
+   "km": 27.463,
+   "minutes": 21.7
+  },
+  "ixl_shey__ixl_airport__driving": {
+   "km": 15.177,
+   "minutes": 20.0
+  },
+  "ixl_shey__ixl_bus_stand__driving": {
+   "km": 13.095,
+   "minutes": 19.9
+  },
+  "ixl_shey__ixl_main_bazaar__driving": {
+   "km": 14.903,
+   "minutes": 22.3
+  },
+  "ixl_shey__ixl_palace__driving": {
+   "km": 14.841,
+   "minutes": 21.6
+  },
+  "ixl_shey__ixl_shanti_stupa__driving": {
+   "km": 16.907,
+   "minutes": 24.9
+  },
+  "ixl_shey__ixl_changspa__driving": {
+   "km": 15.06,
+   "minutes": 21.9
+  },
+  "ixl_shey__ixl_hall_of_fame__driving": {
+   "km": 14.67,
+   "minutes": 19.1
+  },
+  "ixl_shey__ixl_spituk__driving": {
+   "km": 19.215,
+   "minutes": 22.4
+  },
+  "ixl_shey__ixl_thiksey__driving": {
+   "km": 6.416,
+   "minutes": 11.4
+  },
+  "ixl_shey__ixl_magnetic_hill__driving": {
+   "km": 39.982,
+   "minutes": 36.6
+  },
+  "ixl_shey__ixl_sangam__driving": {
+   "km": 45.494,
+   "minutes": 42.2
+  },
+  "ixl_thiksey__ixl_airport__driving": {
+   "km": 21.38,
+   "minutes": 30.7
+  },
+  "ixl_thiksey__ixl_bus_stand__driving": {
+   "km": 19.298,
+   "minutes": 30.7
+  },
+  "ixl_thiksey__ixl_main_bazaar__driving": {
+   "km": 21.106,
+   "minutes": 33.1
+  },
+  "ixl_thiksey__ixl_palace__driving": {
+   "km": 21.043,
+   "minutes": 32.4
+  },
+  "ixl_thiksey__ixl_shanti_stupa__driving": {
+   "km": 23.11,
+   "minutes": 35.6
+  },
+  "ixl_thiksey__ixl_changspa__driving": {
+   "km": 21.263,
+   "minutes": 32.7
+  },
+  "ixl_thiksey__ixl_hall_of_fame__driving": {
+   "km": 20.873,
+   "minutes": 29.8
+  },
+  "ixl_thiksey__ixl_spituk__driving": {
+   "km": 25.417,
+   "minutes": 33.1
+  },
+  "ixl_thiksey__ixl_shey__driving": {
+   "km": 6.416,
+   "minutes": 11.3
+  },
+  "ixl_thiksey__ixl_magnetic_hill__driving": {
+   "km": 46.184,
+   "minutes": 47.3
+  },
+  "ixl_thiksey__ixl_sangam__driving": {
+   "km": 51.697,
+   "minutes": 52.9
+  },
+  "ixl_magnetic_hill__ixl_airport__driving": {
+   "km": 25.235,
+   "minutes": 18.7
+  },
+  "ixl_magnetic_hill__ixl_bus_stand__driving": {
+   "km": 28.215,
+   "minutes": 20.9
+  },
+  "ixl_magnetic_hill__ixl_main_bazaar__driving": {
+   "km": 30.023,
+   "minutes": 23.3
+  },
+  "ixl_magnetic_hill__ixl_palace__driving": {
+   "km": 29.96,
+   "minutes": 22.6
+  },
+  "ixl_magnetic_hill__ixl_shanti_stupa__driving": {
+   "km": 30.072,
+   "minutes": 24.5
+  },
+  "ixl_magnetic_hill__ixl_changspa__driving": {
+   "km": 30.18,
+   "minutes": 22.9
+  },
+  "ixl_magnetic_hill__ixl_hall_of_fame__driving": {
+   "km": 25.702,
+   "minutes": 18.7
+  },
+  "ixl_magnetic_hill__ixl_spituk__driving": {
+   "km": 21.951,
+   "minutes": 16.1
+  },
+  "ixl_magnetic_hill__ixl_shey__driving": {
+   "km": 39.982,
+   "minutes": 36.6
+  },
+  "ixl_magnetic_hill__ixl_thiksey__driving": {
+   "km": 46.184,
+   "minutes": 47.3
+  },
+  "ixl_magnetic_hill__ixl_sangam__driving": {
+   "km": 5.512,
+   "minutes": 5.6
+  },
+  "ixl_sangam__ixl_airport__driving": {
+   "km": 30.747,
+   "minutes": 24.3
+  },
+  "ixl_sangam__ixl_bus_stand__driving": {
+   "km": 33.727,
+   "minutes": 26.5
+  },
+  "ixl_sangam__ixl_main_bazaar__driving": {
+   "km": 35.535,
+   "minutes": 28.9
+  },
+  "ixl_sangam__ixl_palace__driving": {
+   "km": 35.473,
+   "minutes": 28.2
+  },
+  "ixl_sangam__ixl_shanti_stupa__driving": {
+   "km": 35.584,
+   "minutes": 30.1
+  },
+  "ixl_sangam__ixl_changspa__driving": {
+   "km": 35.692,
+   "minutes": 28.5
+  },
+  "ixl_sangam__ixl_hall_of_fame__driving": {
+   "km": 31.215,
+   "minutes": 24.3
+  },
+  "ixl_sangam__ixl_spituk__driving": {
+   "km": 27.463,
+   "minutes": 21.7
+  },
+  "ixl_sangam__ixl_shey__driving": {
+   "km": 45.494,
+   "minutes": 42.2
+  },
+  "ixl_sangam__ixl_thiksey__driving": {
+   "km": 51.697,
+   "minutes": 52.9
+  },
+  "ixl_sangam__ixl_magnetic_hill__driving": {
+   "km": 5.512,
+   "minutes": 5.6
+  }
+ }
+}

@@ -123,6 +123,22 @@ import guwahatiLandmarks from "../../../data/seed/guwahati/landmarks.json";
 import guwahatiPlaces from "../../../data/seed/guwahati/places.json";
 import guwahatiTariffs from "../../../data/seed/guwahati/tariffs.json";
 import guwahatiRoutes from "../../../data/cache/osrm/guwahati.json";
+import indoreLandmarks from "../../../data/seed/indore/landmarks.json";
+import indorePlaces from "../../../data/seed/indore/places.json";
+import indoreTariffs from "../../../data/seed/indore/tariffs.json";
+import indoreRoutes from "../../../data/cache/osrm/indore.json";
+import visakhapatnamLandmarks from "../../../data/seed/visakhapatnam/landmarks.json";
+import visakhapatnamPlaces from "../../../data/seed/visakhapatnam/places.json";
+import visakhapatnamTariffs from "../../../data/seed/visakhapatnam/tariffs.json";
+import visakhapatnamRoutes from "../../../data/cache/osrm/visakhapatnam.json";
+import srinagarLandmarks from "../../../data/seed/srinagar/landmarks.json";
+import srinagarPlaces from "../../../data/seed/srinagar/places.json";
+import srinagarTariffs from "../../../data/seed/srinagar/tariffs.json";
+import srinagarRoutes from "../../../data/cache/osrm/srinagar.json";
+import lehLandmarks from "../../../data/seed/leh/landmarks.json";
+import lehPlaces from "../../../data/seed/leh/places.json";
+import lehTariffs from "../../../data/seed/leh/tariffs.json";
+import lehRoutes from "../../../data/cache/osrm/leh.json";
 import { CITY_INFO } from "./cities";
 import { Landmark, Place, RouteCache, Tariffs } from "./schemas";
 
@@ -175,6 +191,10 @@ const RAW: Partial<Record<City, { landmarks: unknown; places: unknown; tariffs: 
   thiruvananthapuram: { landmarks: thiruvananthapuramLandmarks, places: thiruvananthapuramPlaces, tariffs: thiruvananthapuramTariffs, routeCache: thiruvananthapuramRoutes },
   bhubaneswar: { landmarks: bhubaneswarLandmarks, places: bhubaneswarPlaces, tariffs: bhubaneswarTariffs, routeCache: bhubaneswarRoutes },
   guwahati: { landmarks: guwahatiLandmarks, places: guwahatiPlaces, tariffs: guwahatiTariffs, routeCache: guwahatiRoutes },
+  indore: { landmarks: indoreLandmarks, places: indorePlaces, tariffs: indoreTariffs, routeCache: indoreRoutes },
+  visakhapatnam: { landmarks: visakhapatnamLandmarks, places: visakhapatnamPlaces, tariffs: visakhapatnamTariffs, routeCache: visakhapatnamRoutes },
+  srinagar: { landmarks: srinagarLandmarks, places: srinagarPlaces, tariffs: srinagarTariffs, routeCache: srinagarRoutes },
+  leh: { landmarks: lehLandmarks, places: lehPlaces, tariffs: lehTariffs, routeCache: lehRoutes },
 };
 
 const loaded = new Map<City, CitySeed>();
@@ -279,23 +299,34 @@ function containsPhrase(haystack: string, phrase: string): boolean {
  * fuzzy (Levenshtein) match on aliases and names. Returns null when unsure.
  */
 export function resolveLandmark(city: City, text: string): Landmark | null {
+  return matchLandmark(city, text)?.landmark ?? null;
+}
+
+/** How free text matched a landmark: 3 = its id, name or alias; 2 = a name or alias inside the text; 1 = a near spelling. */
+export interface LandmarkMatch {
+  landmark: Landmark;
+  strength: 1 | 2 | 3;
+}
+
+/** `resolveLandmark`, plus how strong the match was (so callers can rank cities). */
+export function matchLandmark(city: City, text: string): LandmarkMatch | null {
   const landmarks = getLandmarks(city);
   const norm = normalizeText(text);
   if (!norm || landmarks.length === 0) return null;
 
   const byId = getLandmark(city, norm.replace(/ /g, "_"));
-  if (byId) return byId;
+  if (byId) return { landmark: byId, strength: 3 };
 
   const candidates = landmarks.map((l) => ({ l, phrases: [...new Set([normalizeText(l.name), ...l.aliases.map(normalizeText)])] }));
 
   // 1. exact phrase
-  for (const { l, phrases } of candidates) if (phrases.includes(norm)) return l;
+  for (const { l, phrases } of candidates) if (phrases.includes(norm)) return { landmark: l, strength: 3 };
 
   // Generic aliases work on their own, but "Yelahanka railway station" is not KSR.
   // Only this city's own name is filler: "Mysuru airport" must not become "airport" in Bengaluru.
   const ownName = new Set(CITY_INFO[city].words.filter((w) => !w.includes(" ")));
   const cleaned = norm.split(" ").filter((w) => !STOPWORDS.has(w) && !ownName.has(w)).join(" ");
-  for (const { l, phrases } of candidates) if (phrases.includes(cleaned)) return l;
+  for (const { l, phrases } of candidates) if (phrases.includes(cleaned)) return { landmark: l, strength: 3 };
 
   // 2. longest specific alias appearing as whole words inside the text
   let best: { l: Landmark; len: number } | null = null;
@@ -304,7 +335,7 @@ export function resolveLandmark(city: City, text: string): Landmark | null {
       if (p.length >= 3 && !GENERIC_LANDMARKS.has(p) && containsPhrase(norm, p) && (!best || p.length > best.len)) best = { l, len: p.length };
     }
   }
-  if (best) return best.l;
+  if (best) return { landmark: best.l, strength: 2 };
 
   // 3. Only compare full phrases. A fragment can be a different neighbourhood.
   if (cleaned.length < 4) return null;
@@ -323,5 +354,5 @@ export function resolveLandmark(city: City, text: string): Landmark | null {
       }
     }
   }
-  return tied ? null : fuzzy?.l ?? null;
+  return tied || !fuzzy ? null : { landmark: fuzzy.l, strength: 1 };
 }

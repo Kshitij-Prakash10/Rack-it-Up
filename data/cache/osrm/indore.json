@@ -1,0 +1,629 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "idr_airport__idr_junction__driving": {
+   "km": 8.903,
+   "minutes": 12.4
+  },
+  "idr_airport__idr_sarwate__driving": {
+   "km": 9.171,
+   "minutes": 12.6
+  },
+  "idr_airport__idr_rajwada__driving": {
+   "km": 6.544,
+   "minutes": 10.5
+  },
+  "idr_airport__idr_kanch_mandir__driving": {
+   "km": 6.349,
+   "minutes": 9.8
+  },
+  "idr_airport__idr_sarafa__driving": {
+   "km": 6.273,
+   "minutes": 9.6
+  },
+  "idr_airport__idr_lal_bagh__driving": {
+   "km": 7.263,
+   "minutes": 12.2
+  },
+  "idr_airport__idr_chappan__driving": {
+   "km": 10.324,
+   "minutes": 14.3
+  },
+  "idr_airport__idr_khajrana__driving": {
+   "km": 12.731,
+   "minutes": 16.7
+  },
+  "idr_airport__idr_annapurna__driving": {
+   "km": 8.426,
+   "minutes": 12.7
+  },
+  "idr_airport__idr_meghdoot__driving": {
+   "km": 11.958,
+   "minutes": 16.0
+  },
+  "idr_airport__idr_vijay_nagar__driving": {
+   "km": 11.984,
+   "minutes": 15.5
+  },
+  "idr_airport__idr_palasia__driving": {
+   "km": 10.4,
+   "minutes": 14.3
+  },
+  "idr_junction__idr_airport__driving": {
+   "km": 8.143,
+   "minutes": 11.5
+  },
+  "idr_junction__idr_sarwate__driving": {
+   "km": 0.424,
+   "minutes": 0.9
+  },
+  "idr_junction__idr_rajwada__driving": {
+   "km": 2.004,
+   "minutes": 3.2
+  },
+  "idr_junction__idr_kanch_mandir__driving": {
+   "km": 2.895,
+   "minutes": 5.2
+  },
+  "idr_junction__idr_sarafa__driving": {
+   "km": 2.303,
+   "minutes": 4.4
+  },
+  "idr_junction__idr_lal_bagh__driving": {
+   "km": 3.809,
+   "minutes": 6.8
+  },
+  "idr_junction__idr_chappan__driving": {
+   "km": 2.638,
+   "minutes": 4.2
+  },
+  "idr_junction__idr_khajrana__driving": {
+   "km": 5.045,
+   "minutes": 6.6
+  },
+  "idr_junction__idr_annapurna__driving": {
+   "km": 5.595,
+   "minutes": 8.2
+  },
+  "idr_junction__idr_meghdoot__driving": {
+   "km": 5.221,
+   "minutes": 7.3
+  },
+  "idr_junction__idr_vijay_nagar__driving": {
+   "km": 5.247,
+   "minutes": 6.8
+  },
+  "idr_junction__idr_palasia__driving": {
+   "km": 2.713,
+   "minutes": 4.2
+  },
+  "idr_sarwate__idr_airport__driving": {
+   "km": 8.414,
+   "minutes": 11.7
+  },
+  "idr_sarwate__idr_junction__driving": {
+   "km": 0.407,
+   "minutes": 0.9
+  },
+  "idr_sarwate__idr_rajwada__driving": {
+   "km": 2.275,
+   "minutes": 3.4
+  },
+  "idr_sarwate__idr_kanch_mandir__driving": {
+   "km": 2.843,
+   "minutes": 4.7
+  },
+  "idr_sarwate__idr_sarafa__driving": {
+   "km": 2.588,
+   "minutes": 4.4
+  },
+  "idr_sarwate__idr_lal_bagh__driving": {
+   "km": 3.404,
+   "minutes": 6.1
+  },
+  "idr_sarwate__idr_chappan__driving": {
+   "km": 2.909,
+   "minutes": 4.4
+  },
+  "idr_sarwate__idr_khajrana__driving": {
+   "km": 5.316,
+   "minutes": 6.8
+  },
+  "idr_sarwate__idr_annapurna__driving": {
+   "km": 5.189,
+   "minutes": 7.5
+  },
+  "idr_sarwate__idr_meghdoot__driving": {
+   "km": 5.492,
+   "minutes": 7.5
+  },
+  "idr_sarwate__idr_vijay_nagar__driving": {
+   "km": 5.518,
+   "minutes": 7.0
+  },
+  "idr_sarwate__idr_palasia__driving": {
+   "km": 2.984,
+   "minutes": 4.4
+  },
+  "idr_rajwada__idr_airport__driving": {
+   "km": 6.181,
+   "minutes": 9.9
+  },
+  "idr_rajwada__idr_junction__driving": {
+   "km": 2.39,
+   "minutes": 4.1
+  },
+  "idr_rajwada__idr_sarwate__driving": {
+   "km": 2.17,
+   "minutes": 4.1
+  },
+  "idr_rajwada__idr_kanch_mandir__driving": {
+   "km": 0.781,
+   "minutes": 2.6
+  },
+  "idr_rajwada__idr_sarafa__driving": {
+   "km": 0.299,
+   "minutes": 1.1
+  },
+  "idr_rajwada__idr_lal_bagh__driving": {
+   "km": 2.684,
+   "minutes": 6.3
+  },
+  "idr_rajwada__idr_chappan__driving": {
+   "km": 3.811,
+   "minutes": 6.0
+  },
+  "idr_rajwada__idr_khajrana__driving": {
+   "km": 6.218,
+   "minutes": 8.3
+  },
+  "idr_rajwada__idr_annapurna__driving": {
+   "km": 3.963,
+   "minutes": 6.7
+  },
+  "idr_rajwada__idr_meghdoot__driving": {
+   "km": 6.31,
+   "minutes": 8.9
+  },
+  "idr_rajwada__idr_vijay_nagar__driving": {
+   "km": 6.336,
+   "minutes": 8.3
+  },
+  "idr_rajwada__idr_palasia__driving": {
+   "km": 3.887,
+   "minutes": 6.0
+  },
+  "idr_kanch_mandir__idr_airport__driving": {
+   "km": 5.953,
+   "minutes": 9.2
+  },
+  "idr_kanch_mandir__idr_junction__driving": {
+   "km": 3.202,
+   "minutes": 5.9
+  },
+  "idr_kanch_mandir__idr_sarwate__driving": {
+   "km": 2.586,
+   "minutes": 5.0
+  },
+  "idr_kanch_mandir__idr_rajwada__driving": {
+   "km": 0.781,
+   "minutes": 2.6
+  },
+  "idr_kanch_mandir__idr_sarafa__driving": {
+   "km": 0.482,
+   "minutes": 1.5
+  },
+  "idr_kanch_mandir__idr_lal_bagh__driving": {
+   "km": 2.137,
+   "minutes": 4.7
+  },
+  "idr_kanch_mandir__idr_chappan__driving": {
+   "km": 4.825,
+   "minutes": 7.9
+  },
+  "idr_kanch_mandir__idr_khajrana__driving": {
+   "km": 7.232,
+   "minutes": 10.3
+  },
+  "idr_kanch_mandir__idr_annapurna__driving": {
+   "km": 3.417,
+   "minutes": 5.2
+  },
+  "idr_kanch_mandir__idr_meghdoot__driving": {
+   "km": 7.125,
+   "minutes": 9.7
+  },
+  "idr_kanch_mandir__idr_vijay_nagar__driving": {
+   "km": 7.151,
+   "minutes": 9.2
+  },
+  "idr_kanch_mandir__idr_palasia__driving": {
+   "km": 4.901,
+   "minutes": 7.9
+  },
+  "idr_sarafa__idr_airport__driving": {
+   "km": 5.91,
+   "minutes": 9.2
+  },
+  "idr_sarafa__idr_junction__driving": {
+   "km": 2.689,
+   "minutes": 5.2
+  },
+  "idr_sarafa__idr_sarwate__driving": {
+   "km": 2.331,
+   "minutes": 4.6
+  },
+  "idr_sarafa__idr_rajwada__driving": {
+   "km": 0.299,
+   "minutes": 1.1
+  },
+  "idr_sarafa__idr_kanch_mandir__driving": {
+   "km": 0.482,
+   "minutes": 1.4
+  },
+  "idr_sarafa__idr_lal_bagh__driving": {
+   "km": 2.482,
+   "minutes": 5.5
+  },
+  "idr_sarafa__idr_chappan__driving": {
+   "km": 4.11,
+   "minutes": 7.1
+  },
+  "idr_sarafa__idr_khajrana__driving": {
+   "km": 6.517,
+   "minutes": 9.5
+  },
+  "idr_sarafa__idr_annapurna__driving": {
+   "km": 3.762,
+   "minutes": 6.0
+  },
+  "idr_sarafa__idr_meghdoot__driving": {
+   "km": 6.734,
+   "minutes": 9.2
+  },
+  "idr_sarafa__idr_vijay_nagar__driving": {
+   "km": 6.76,
+   "minutes": 8.7
+  },
+  "idr_sarafa__idr_palasia__driving": {
+   "km": 4.186,
+   "minutes": 7.1
+  },
+  "idr_lal_bagh__idr_airport__driving": {
+   "km": 6.973,
+   "minutes": 11.2
+  },
+  "idr_lal_bagh__idr_junction__driving": {
+   "km": 3.816,
+   "minutes": 6.7
+  },
+  "idr_lal_bagh__idr_sarwate__driving": {
+   "km": 3.426,
+   "minutes": 5.9
+  },
+  "idr_lal_bagh__idr_rajwada__driving": {
+   "km": 2.594,
+   "minutes": 5.7
+  },
+  "idr_lal_bagh__idr_kanch_mandir__driving": {
+   "km": 2.125,
+   "minutes": 4.6
+  },
+  "idr_lal_bagh__idr_sarafa__driving": {
+   "km": 2.47,
+   "minutes": 5.4
+  },
+  "idr_lal_bagh__idr_chappan__driving": {
+   "km": 6.317,
+   "minutes": 10.2
+  },
+  "idr_lal_bagh__idr_khajrana__driving": {
+   "km": 8.649,
+   "minutes": 12.4
+  },
+  "idr_lal_bagh__idr_annapurna__driving": {
+   "km": 2.616,
+   "minutes": 5.0
+  },
+  "idr_lal_bagh__idr_meghdoot__driving": {
+   "km": 8.648,
+   "minutes": 13.3
+  },
+  "idr_lal_bagh__idr_vijay_nagar__driving": {
+   "km": 8.674,
+   "minutes": 12.8
+  },
+  "idr_lal_bagh__idr_palasia__driving": {
+   "km": 6.318,
+   "minutes": 10.1
+  },
+  "idr_chappan__idr_airport__driving": {
+   "km": 9.631,
+   "minutes": 13.4
+  },
+  "idr_chappan__idr_junction__driving": {
+   "km": 2.118,
+   "minutes": 3.5
+  },
+  "idr_chappan__idr_sarwate__driving": {
+   "km": 2.386,
+   "minutes": 3.7
+  },
+  "idr_chappan__idr_rajwada__driving": {
+   "km": 3.492,
+   "minutes": 5.1
+  },
+  "idr_chappan__idr_kanch_mandir__driving": {
+   "km": 4.383,
+   "minutes": 7.1
+  },
+  "idr_chappan__idr_sarafa__driving": {
+   "km": 3.791,
+   "minutes": 6.2
+  },
+  "idr_chappan__idr_lal_bagh__driving": {
+   "km": 5.772,
+   "minutes": 9.6
+  },
+  "idr_chappan__idr_khajrana__driving": {
+   "km": 3.576,
+   "minutes": 4.9
+  },
+  "idr_chappan__idr_annapurna__driving": {
+   "km": 7.557,
+   "minutes": 11.0
+  },
+  "idr_chappan__idr_meghdoot__driving": {
+   "km": 3.85,
+   "minutes": 5.6
+  },
+  "idr_chappan__idr_vijay_nagar__driving": {
+   "km": 3.639,
+   "minutes": 5.0
+  },
+  "idr_chappan__idr_palasia__driving": {
+   "km": 1.245,
+   "minutes": 2.6
+  },
+  "idr_khajrana__idr_airport__driving": {
+   "km": 12.557,
+   "minutes": 16.4
+  },
+  "idr_khajrana__idr_junction__driving": {
+   "km": 5.044,
+   "minutes": 6.5
+  },
+  "idr_khajrana__idr_sarwate__driving": {
+   "km": 5.34,
+   "minutes": 6.6
+  },
+  "idr_khajrana__idr_rajwada__driving": {
+   "km": 6.418,
+   "minutes": 8.2
+  },
+  "idr_khajrana__idr_kanch_mandir__driving": {
+   "km": 7.309,
+   "minutes": 10.2
+  },
+  "idr_khajrana__idr_sarafa__driving": {
+   "km": 6.716,
+   "minutes": 9.3
+  },
+  "idr_khajrana__idr_lal_bagh__driving": {
+   "km": 8.589,
+   "minutes": 12.4
+  },
+  "idr_khajrana__idr_chappan__driving": {
+   "km": 3.692,
+   "minutes": 5.3
+  },
+  "idr_khajrana__idr_annapurna__driving": {
+   "km": 13.859,
+   "minutes": 13.8
+  },
+  "idr_khajrana__idr_meghdoot__driving": {
+   "km": 3.967,
+   "minutes": 4.5
+  },
+  "idr_khajrana__idr_vijay_nagar__driving": {
+   "km": 3.558,
+   "minutes": 3.9
+  },
+  "idr_khajrana__idr_palasia__driving": {
+   "km": 2.669,
+   "minutes": 3.3
+  },
+  "idr_annapurna__idr_airport__driving": {
+   "km": 8.179,
+   "minutes": 11.6
+  },
+  "idr_annapurna__idr_junction__driving": {
+   "km": 5.745,
+   "minutes": 8.4
+  },
+  "idr_annapurna__idr_sarwate__driving": {
+   "km": 5.356,
+   "minutes": 7.6
+  },
+  "idr_annapurna__idr_rajwada__driving": {
+   "km": 4.524,
+   "minutes": 7.4
+  },
+  "idr_annapurna__idr_kanch_mandir__driving": {
+   "km": 4.055,
+   "minutes": 6.2
+  },
+  "idr_annapurna__idr_sarafa__driving": {
+   "km": 4.4,
+   "minutes": 7.0
+  },
+  "idr_annapurna__idr_lal_bagh__driving": {
+   "km": 2.785,
+   "minutes": 5.2
+  },
+  "idr_annapurna__idr_chappan__driving": {
+   "km": 8.246,
+   "minutes": 11.9
+  },
+  "idr_annapurna__idr_khajrana__driving": {
+   "km": 13.679,
+   "minutes": 13.6
+  },
+  "idr_annapurna__idr_meghdoot__driving": {
+   "km": 11.313,
+   "minutes": 14.4
+  },
+  "idr_annapurna__idr_vijay_nagar__driving": {
+   "km": 11.339,
+   "minutes": 13.9
+  },
+  "idr_annapurna__idr_palasia__driving": {
+   "km": 9.699,
+   "minutes": 11.5
+  },
+  "idr_meghdoot__idr_airport__driving": {
+   "km": 11.45,
+   "minutes": 15.0
+  },
+  "idr_meghdoot__idr_junction__driving": {
+   "km": 5.096,
+   "minutes": 6.9
+  },
+  "idr_meghdoot__idr_sarwate__driving": {
+   "km": 5.364,
+   "minutes": 7.1
+  },
+  "idr_meghdoot__idr_rajwada__driving": {
+   "km": 6.167,
+   "minutes": 7.8
+  },
+  "idr_meghdoot__idr_kanch_mandir__driving": {
+   "km": 6.963,
+   "minutes": 9.0
+  },
+  "idr_meghdoot__idr_sarafa__driving": {
+   "km": 6.589,
+   "minutes": 8.6
+  },
+  "idr_meghdoot__idr_lal_bagh__driving": {
+   "km": 8.749,
+   "minutes": 13.0
+  },
+  "idr_meghdoot__idr_chappan__driving": {
+   "km": 4.037,
+   "minutes": 6.2
+  },
+  "idr_meghdoot__idr_khajrana__driving": {
+   "km": 3.862,
+   "minutes": 4.6
+  },
+  "idr_meghdoot__idr_annapurna__driving": {
+   "km": 10.243,
+   "minutes": 13.6
+  },
+  "idr_meghdoot__idr_vijay_nagar__driving": {
+   "km": 0.403,
+   "minutes": 1.0
+  },
+  "idr_meghdoot__idr_palasia__driving": {
+   "km": 4.042,
+   "minutes": 5.9
+  },
+  "idr_vijay_nagar__idr_airport__driving": {
+   "km": 11.614,
+   "minutes": 15.0
+  },
+  "idr_vijay_nagar__idr_junction__driving": {
+   "km": 5.26,
+   "minutes": 6.9
+  },
+  "idr_vijay_nagar__idr_sarwate__driving": {
+   "km": 5.754,
+   "minutes": 7.0
+  },
+  "idr_vijay_nagar__idr_rajwada__driving": {
+   "km": 6.331,
+   "minutes": 7.8
+  },
+  "idr_vijay_nagar__idr_kanch_mandir__driving": {
+   "km": 7.128,
+   "minutes": 9.0
+  },
+  "idr_vijay_nagar__idr_sarafa__driving": {
+   "km": 6.753,
+   "minutes": 8.6
+  },
+  "idr_vijay_nagar__idr_lal_bagh__driving": {
+   "km": 9.004,
+   "minutes": 12.8
+  },
+  "idr_vijay_nagar__idr_chappan__driving": {
+   "km": 3.634,
+   "minutes": 5.1
+  },
+  "idr_vijay_nagar__idr_khajrana__driving": {
+   "km": 3.46,
+   "minutes": 3.6
+  },
+  "idr_vijay_nagar__idr_annapurna__driving": {
+   "km": 10.407,
+   "minutes": 13.5
+  },
+  "idr_vijay_nagar__idr_meghdoot__driving": {
+   "km": 0.634,
+   "minutes": 1.0
+  },
+  "idr_vijay_nagar__idr_palasia__driving": {
+   "km": 3.639,
+   "minutes": 4.9
+  },
+  "idr_palasia__idr_airport__driving": {
+   "km": 10.147,
+   "minutes": 13.6
+  },
+  "idr_palasia__idr_junction__driving": {
+   "km": 2.635,
+   "minutes": 3.7
+  },
+  "idr_palasia__idr_sarwate__driving": {
+   "km": 2.922,
+   "minutes": 3.8
+  },
+  "idr_palasia__idr_rajwada__driving": {
+   "km": 4.008,
+   "minutes": 5.4
+  },
+  "idr_palasia__idr_kanch_mandir__driving": {
+   "km": 4.899,
+   "minutes": 7.4
+  },
+  "idr_palasia__idr_sarafa__driving": {
+   "km": 4.307,
+   "minutes": 6.5
+  },
+  "idr_palasia__idr_lal_bagh__driving": {
+   "km": 6.172,
+   "minutes": 9.6
+  },
+  "idr_palasia__idr_chappan__driving": {
+   "km": 1.734,
+   "minutes": 2.9
+  },
+  "idr_palasia__idr_khajrana__driving": {
+   "km": 3.128,
+   "minutes": 4.0
+  },
+  "idr_palasia__idr_annapurna__driving": {
+   "km": 7.957,
+   "minutes": 11.1
+  },
+  "idr_palasia__idr_meghdoot__driving": {
+   "km": 3.885,
+   "minutes": 5.2
+  },
+  "idr_palasia__idr_vijay_nagar__driving": {
+   "km": 3.674,
+   "minutes": 4.6
+  }
+ }
+}

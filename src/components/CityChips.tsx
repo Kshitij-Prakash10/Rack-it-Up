@@ -37,6 +37,10 @@ export const CITY_EMOJI: Record<City, string> = {
   thiruvananthapuram: "🌴",
   bhubaneswar: "⛩️",
   guwahati: "🦏",
+  indore: "🍛",
+  visakhapatnam: "⚓",
+  srinagar: "🛶",
+  leh: "☸️",
 };
 
 export const LIVE_CITIES = Object.keys(CITY_INFO) as City[];

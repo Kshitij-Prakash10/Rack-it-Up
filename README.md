@@ -12,7 +12,7 @@
   <img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-6b2fa0?style=flat-square&logo=typescript&logoColor=white">
   <img alt="852 Vitest tests" src="https://img.shields.io/badge/tests-852%20passing-176b3b?style=flat-square&logo=vitest&logoColor=white">
   <img alt="Works with no AI key" src="https://img.shields.io/badge/works%20with-no%20AI%20key-c2410c?style=flat-square">
-  <img alt="31 cities with priced rides" src="https://img.shields.io/badge/priced%20rides-31%20cities-1e8a4c?style=flat-square">
+  <img alt="35 cities with priced rides" src="https://img.shields.io/badge/priced%20rides-35%20cities-1e8a4c?style=flat-square">
   <img alt="6 languages" src="https://img.shields.io/badge/languages-6-e0569b?style=flat-square">
   <img alt="36 states and UTs" src="https://img.shields.io/badge/India-36%20states%20%26%20UTs-b98500?style=flat-square">
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-5a5170?style=flat-square"></a>
@@ -23,7 +23,7 @@
 </div>
 
 > **Metro, bus, auto or cab: which is cheapest, fast enough and sensible at 10 pm, and why?**
-> SmartJourney ranks every way to make a trip by rupees, minutes, estimated traffic and CO₂, explains its pick in plain words, and finds someone on the same leg to split the fare with. Ask in English or Hinglish, and read the whole site in English, Hindi, Kannada, Tamil, Telugu or Marathi. **Plan and Move work in 31 Indian cities.**
+> SmartJourney ranks every way to make a trip by rupees, minutes, estimated traffic and CO₂, explains its pick in plain words, and finds someone on the same leg to split the fare with. Ask in English or Hinglish, and read the whole site in English, Hindi, Kannada, Tamil, Telugu or Marathi. **Plan and Move work in 35 Indian cities.**
 
 > *"They sell you the flight and hotel. Maps shows you routes. We referee the ₹40-vs-₹180 decisions you make six times a day once you land, we tell you why, and we find someone on your leg to split it with."*
 
@@ -69,7 +69,7 @@ Describe the trip in one line. You get a day-by-day plan with **every ride and a
 <td width="50%" valign="top">
 
 ### 🛺 Move <sup>hero</sup>
-A tested TypeScript scorer ranks walk, metro, bus, auto, cab and combos on **fare, minutes, est. traffic, walking and CO₂**. After 21:00 long walks drop out and late buses rank lower. The reason is written only from the scorer's numbers. Check a driver's quote, see the **cheapest fare for every vehicle**, find a **better time to leave**, and send a late ride to someone you trust. **Works in 31 cities.**
+A tested TypeScript scorer ranks walk, metro, bus, auto, cab and combos on **fare, minutes, est. traffic, walking and CO₂**. After 21:00 long walks drop out and late buses rank lower. The reason is written only from the scorer's numbers. Check a driver's quote, see the **cheapest fare for every vehicle**, find a **better time to leave**, and send a late ride to someone you trust. **Works in 35 cities.**
 
 </td>
 </tr>
@@ -108,7 +108,7 @@ A tested TypeScript scorer ranks walk, metro, bus, auto, cab and combos on **far
 - 🧠 **Quiz:** guess the state from dish, festival, landmark
 - 🧳 **Bucket list:** drag to rank
 
-The 31 cities we price open straight into Plan and Move.
+The 35 cities we price open straight into Plan and Move.
 
 </td>
 </tr>
@@ -173,7 +173,7 @@ The 31 cities we price open straight into Plan and Move.
 | **Move: Transport Companion** (hero) | A deterministic TypeScript scorer ranks walk, metro, bus, auto and cab, plus combinations such as bus + last-mile auto. It uses official tariffs where available, OSRM durations scaled by time-of-day traffic, and CO2 per mode. After 21:00, long walks are excluded and late buses rank lower; rain adds a penalty. The LLM only parses the request and writes a one- or two-sentence reason from the scorer's numbers. | **Solid** |
 | **Plan: Trip Planner** | The LLM writes a thin, structured JSON itinerary. Code recomputes every cost and total and checks business rules. A **budget slider** re-optimises the legs and shows a diff, e.g. "Upgraded Airport bus + auto → Cab (app) on day 1: 33 min faster for ₹1,135 more". | **Solid** |
 | **Match: Companion Matcher** | "Split the ride, not your safety." It finds people on the **same leg** within ±20 min, using seeded fictional profiles. Hard filters (18+, opt-in same-gender) run before similarity scoring. It shows the per-head fare and has safety-by-design UI: first name only, masked connect, public pickup points, share-trip and report/block. | **Thin** |
-| **Move and Plan in 31 cities** | City chips, city-aware landmarks and defaults, and race-bar charts of fare and door-to-door minutes. Compare links from a plan open the same city. Match stays a Bengaluru pilot. | **Solid** |
+| **Move and Plan in 35 cities** | City chips, city-aware landmarks and defaults, and race-bar charts of fare and door-to-door minutes. Compare links from a plan open the same city. Match stays a Bengaluru pilot. | **Solid** |
 | **Semi-final additions** | Trip Rescue on Plan, fare tools and budget filters on Move, the live transit-map background with day and night themes, a trip map on Plan, "Leave at a better time?", voice input, Share on WhatsApp and the late-ride card. | Added 16–17 Dec |
 | **Explore India** (`/explore`) | Every state and UT with capital, languages, best season, food, festivals, a fun fact, travel tips (permits/advisories) and its cities. Tile-map cartogram with keyboard navigation, instant search, **swipe deck**, **spin wheel**, **quiz** and a drag-to-rank **bucket list**. Cities we price link straight into Plan and Move, and 22 nearby places such as Mahabalipuram, Sarnath and Konark open with their exact stop and ride. | Added 16–17 Dec |
 | **Accounts** | Username and password sign-up, with "Continue with Google" where it is configured. **Save a trip** from Plan and open it from the dashboard; saved trips, bucket list, passport, packing list, quiz best and home city sync to the account. What you saved as a guest is added when you first sign in, and signing out clears the account's data from that browser. Passwords are hashed with scrypt. | **Solid** |
@@ -212,7 +212,7 @@ Design rule: **code owns every rupee, minute and gram of CO2. The LLM only trans
 
 - **Next.js** (App Router, TypeScript, Tailwind), a single app on **Vercel**. Route handlers run on the Node runtime.
 - **Vercel AI SDK + Zod** for structured LLM output. Provider chain: Gemini / Groq / OpenAI / OpenRouter → fallback provider → rule-based fallback (parse fixtures in `DEMO_MODE`).
-- **JSON seed data** in the repo for 31 cities: fares, speeds, CO2, landmarks and places, plus fictional profiles for Bengaluru. The only database is the optional one for accounts.
+- **JSON seed data** in the repo for 35 cities: fares, speeds, CO2, landmarks and places, plus fictional profiles for Bengaluru. The only database is the optional one for accounts.
 - **OSRM** (public FOSSGIS server) for routing on Move, with a committed cache and haversine × detour as fallbacks. Plan and re-budget always route offline (cache or haversine). **Open-Meteo** for rain.
 - **react-leaflet** with OpenStreetMap tiles (`tile.openstreetmap.org`), loaded client-only.
 - **Motion without libraries:** CSS keyframes, scroll-driven animations (`animation-timeline`, inside `@supports`), a canvas transit-map background, pointer events for every drag (swipe, wheel fling, bucket reorder), `useSyncExternalStore` over `localStorage`. All motion is disabled under `prefers-reduced-motion`.
@@ -239,7 +239,7 @@ src/lib/accounts/           optional accounts: sessions, Google sign-in, saved d
 src/lib/schemas/            Zod contracts (frozen)
 src/lib/ai/client.ts        the only way to call an LLM
 src/lib/geo/                OSRM, committed cache, haversine, weather, warm-cache CLI (warmCache.ts)
-data/seed/<city>/           tariffs, landmarks, places (31 cities); profiles for Bengaluru only
+data/seed/<city>/           tariffs, landmarks, places (35 cities); profiles for Bengaluru only
 data/india/atlas.json       states and union territories for Explore India
 data/cache/osrm/            committed road routes for all landmark pairs (OSRM)
 data/fixtures/              parse fixtures for DEMO_MODE
@@ -362,7 +362,7 @@ The app deploys as-is: no `vercel.json` and no build settings to change. It buil
 - [x] Parser, planner, rebudget, matcher, all UI pages (M2, M3)
 - [x] Audit fixes #10–#15 and T66
 - [x] Vercel production deploy with an LLM key: <https://rack-it-up-zeta.vercel.app>
-- [x] Planning and Move in 31 cities; ride matching pilot in Bengaluru
+- [x] Planning and Move in 35 cities; ride matching pilot in Bengaluru
 - [x] Semi-final fixes (16 Dec)
 - [x] Departure times, voice input, shareable plans and late-ride card (16 Dec)
 - [x] Trip map, Explore India, live background, new themes, fare tools (17 Dec)

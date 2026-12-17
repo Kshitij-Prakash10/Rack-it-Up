@@ -1,0 +1,845 @@
+{
+ "note": "OSRM driving routes keyed fromId__toId__profile (warm with pnpm dlx tsx src/lib/geo/warmCache.ts, \u22641 req/s). Values: { km, minutes }.",
+ "routes": {
+  "sxr_airport__sxr_station__driving": {
+   "km": 14.256,
+   "minutes": 20.6
+  },
+  "sxr_airport__sxr_trc__driving": {
+   "km": 15.185,
+   "minutes": 21.2
+  },
+  "sxr_airport__sxr_lal_chowk__driving": {
+   "km": 13.418,
+   "minutes": 19.6
+  },
+  "sxr_airport__sxr_dal_gate__driving": {
+   "km": 15.772,
+   "minutes": 21.8
+  },
+  "sxr_airport__sxr_houseboats__driving": {
+   "km": 17.527,
+   "minutes": 23.6
+  },
+  "sxr_airport__sxr_rajbagh__driving": {
+   "km": 14.767,
+   "minutes": 22.0
+  },
+  "sxr_airport__sxr_shankaracharya__driving": {
+   "km": 22.369,
+   "minutes": 35.5
+  },
+  "sxr_airport__sxr_chashme_shahi__driving": {
+   "km": 22.218,
+   "minutes": 30.8
+  },
+  "sxr_airport__sxr_tulip__driving": {
+   "km": 21.861,
+   "minutes": 29.6
+  },
+  "sxr_airport__sxr_pari_mahal__driving": {
+   "km": 22.976,
+   "minutes": 32.6
+  },
+  "sxr_airport__sxr_nishat__driving": {
+   "km": 24.957,
+   "minutes": 32.2
+  },
+  "sxr_airport__sxr_shalimar__driving": {
+   "km": 27.538,
+   "minutes": 34.5
+  },
+  "sxr_airport__sxr_hazratbal__driving": {
+   "km": 22.01,
+   "minutes": 30.0
+  },
+  "sxr_airport__sxr_jamia__driving": {
+   "km": 16.86,
+   "minutes": 24.0
+  },
+  "sxr_station__sxr_airport__driving": {
+   "km": 13.293,
+   "minutes": 19.6
+  },
+  "sxr_station__sxr_trc__driving": {
+   "km": 13.718,
+   "minutes": 12.1
+  },
+  "sxr_station__sxr_lal_chowk__driving": {
+   "km": 10.025,
+   "minutes": 11.2
+  },
+  "sxr_station__sxr_dal_gate__driving": {
+   "km": 14.159,
+   "minutes": 12.5
+  },
+  "sxr_station__sxr_houseboats__driving": {
+   "km": 15.914,
+   "minutes": 14.3
+  },
+  "sxr_station__sxr_rajbagh__driving": {
+   "km": 9.359,
+   "minutes": 12.9
+  },
+  "sxr_station__sxr_shankaracharya__driving": {
+   "km": 20.757,
+   "minutes": 26.2
+  },
+  "sxr_station__sxr_chashme_shahi__driving": {
+   "km": 19.277,
+   "minutes": 20.5
+  },
+  "sxr_station__sxr_tulip__driving": {
+   "km": 18.92,
+   "minutes": 19.3
+  },
+  "sxr_station__sxr_pari_mahal__driving": {
+   "km": 20.035,
+   "minutes": 22.3
+  },
+  "sxr_station__sxr_nishat__driving": {
+   "km": 22.017,
+   "minutes": 21.9
+  },
+  "sxr_station__sxr_shalimar__driving": {
+   "km": 24.597,
+   "minutes": 24.1
+  },
+  "sxr_station__sxr_hazratbal__driving": {
+   "km": 20.877,
+   "minutes": 21.4
+  },
+  "sxr_station__sxr_jamia__driving": {
+   "km": 13.466,
+   "minutes": 15.6
+  },
+  "sxr_trc__sxr_airport__driving": {
+   "km": 14.544,
+   "minutes": 20.3
+  },
+  "sxr_trc__sxr_station__driving": {
+   "km": 10.931,
+   "minutes": 10.1
+  },
+  "sxr_trc__sxr_lal_chowk__driving": {
+   "km": 1.51,
+   "minutes": 1.5
+  },
+  "sxr_trc__sxr_dal_gate__driving": {
+   "km": 1.591,
+   "minutes": 1.8
+  },
+  "sxr_trc__sxr_houseboats__driving": {
+   "km": 3.346,
+   "minutes": 3.6
+  },
+  "sxr_trc__sxr_rajbagh__driving": {
+   "km": 2.334,
+   "minutes": 3.3
+  },
+  "sxr_trc__sxr_shankaracharya__driving": {
+   "km": 8.188,
+   "minutes": 15.5
+  },
+  "sxr_trc__sxr_chashme_shahi__driving": {
+   "km": 8.037,
+   "minutes": 10.8
+  },
+  "sxr_trc__sxr_tulip__driving": {
+   "km": 7.679,
+   "minutes": 9.6
+  },
+  "sxr_trc__sxr_pari_mahal__driving": {
+   "km": 8.795,
+   "minutes": 12.6
+  },
+  "sxr_trc__sxr_nishat__driving": {
+   "km": 10.776,
+   "minutes": 12.2
+  },
+  "sxr_trc__sxr_shalimar__driving": {
+   "km": 13.356,
+   "minutes": 14.4
+  },
+  "sxr_trc__sxr_hazratbal__driving": {
+   "km": 8.133,
+   "minutes": 10.1
+  },
+  "sxr_trc__sxr_jamia__driving": {
+   "km": 3.465,
+   "minutes": 4.4
+  },
+  "sxr_lal_chowk__sxr_airport__driving": {
+   "km": 13.213,
+   "minutes": 19.2
+  },
+  "sxr_lal_chowk__sxr_station__driving": {
+   "km": 11.787,
+   "minutes": 11.3
+  },
+  "sxr_lal_chowk__sxr_trc__driving": {
+   "km": 2.083,
+   "minutes": 2.5
+  },
+  "sxr_lal_chowk__sxr_dal_gate__driving": {
+   "km": 2.67,
+   "minutes": 3.1
+  },
+  "sxr_lal_chowk__sxr_houseboats__driving": {
+   "km": 4.426,
+   "minutes": 4.9
+  },
+  "sxr_lal_chowk__sxr_rajbagh__driving": {
+   "km": 3.044,
+   "minutes": 4.1
+  },
+  "sxr_lal_chowk__sxr_shankaracharya__driving": {
+   "km": 9.268,
+   "minutes": 16.8
+  },
+  "sxr_lal_chowk__sxr_chashme_shahi__driving": {
+   "km": 8.893,
+   "minutes": 12.0
+  },
+  "sxr_lal_chowk__sxr_tulip__driving": {
+   "km": 8.536,
+   "minutes": 10.8
+  },
+  "sxr_lal_chowk__sxr_pari_mahal__driving": {
+   "km": 9.651,
+   "minutes": 13.8
+  },
+  "sxr_lal_chowk__sxr_nishat__driving": {
+   "km": 11.633,
+   "minutes": 13.4
+  },
+  "sxr_lal_chowk__sxr_shalimar__driving": {
+   "km": 14.213,
+   "minutes": 15.6
+  },
+  "sxr_lal_chowk__sxr_hazratbal__driving": {
+   "km": 8.909,
+   "minutes": 11.3
+  },
+  "sxr_lal_chowk__sxr_jamia__driving": {
+   "km": 4.24,
+   "minutes": 5.5
+  },
+  "sxr_dal_gate__sxr_airport__driving": {
+   "km": 15.408,
+   "minutes": 21.1
+  },
+  "sxr_dal_gate__sxr_station__driving": {
+   "km": 10.456,
+   "minutes": 9.4
+  },
+  "sxr_dal_gate__sxr_trc__driving": {
+   "km": 0.864,
+   "minutes": 0.8
+  },
+  "sxr_dal_gate__sxr_lal_chowk__driving": {
+   "km": 2.375,
+   "minutes": 2.3
+  },
+  "sxr_dal_gate__sxr_houseboats__driving": {
+   "km": 2.114,
+   "minutes": 2.4
+  },
+  "sxr_dal_gate__sxr_rajbagh__driving": {
+   "km": 2.195,
+   "minutes": 3.1
+  },
+  "sxr_dal_gate__sxr_shankaracharya__driving": {
+   "km": 6.956,
+   "minutes": 14.3
+  },
+  "sxr_dal_gate__sxr_chashme_shahi__driving": {
+   "km": 7.561,
+   "minutes": 10.1
+  },
+  "sxr_dal_gate__sxr_tulip__driving": {
+   "km": 7.204,
+   "minutes": 8.9
+  },
+  "sxr_dal_gate__sxr_pari_mahal__driving": {
+   "km": 8.32,
+   "minutes": 11.9
+  },
+  "sxr_dal_gate__sxr_nishat__driving": {
+   "km": 10.301,
+   "minutes": 11.5
+  },
+  "sxr_dal_gate__sxr_shalimar__driving": {
+   "km": 12.881,
+   "minutes": 13.8
+  },
+  "sxr_dal_gate__sxr_hazratbal__driving": {
+   "km": 7.111,
+   "minutes": 9.6
+  },
+  "sxr_dal_gate__sxr_jamia__driving": {
+   "km": 3.455,
+   "minutes": 4.5
+  },
+  "sxr_houseboats__sxr_airport__driving": {
+   "km": 17.498,
+   "minutes": 23.4
+  },
+  "sxr_houseboats__sxr_station__driving": {
+   "km": 12.546,
+   "minutes": 11.7
+  },
+  "sxr_houseboats__sxr_trc__driving": {
+   "km": 2.955,
+   "minutes": 3.1
+  },
+  "sxr_houseboats__sxr_lal_chowk__driving": {
+   "km": 4.465,
+   "minutes": 4.6
+  },
+  "sxr_houseboats__sxr_dal_gate__driving": {
+   "km": 2.483,
+   "minutes": 2.9
+  },
+  "sxr_houseboats__sxr_rajbagh__driving": {
+   "km": 4.285,
+   "minutes": 5.3
+  },
+  "sxr_houseboats__sxr_shankaracharya__driving": {
+   "km": 5.229,
+   "minutes": 12.4
+  },
+  "sxr_houseboats__sxr_chashme_shahi__driving": {
+   "km": 5.122,
+   "minutes": 7.7
+  },
+  "sxr_houseboats__sxr_tulip__driving": {
+   "km": 4.765,
+   "minutes": 6.6
+  },
+  "sxr_houseboats__sxr_pari_mahal__driving": {
+   "km": 5.881,
+   "minutes": 9.5
+  },
+  "sxr_houseboats__sxr_nishat__driving": {
+   "km": 7.862,
+   "minutes": 9.2
+  },
+  "sxr_houseboats__sxr_shalimar__driving": {
+   "km": 10.442,
+   "minutes": 11.4
+  },
+  "sxr_houseboats__sxr_hazratbal__driving": {
+   "km": 9.202,
+   "minutes": 11.8
+  },
+  "sxr_houseboats__sxr_jamia__driving": {
+   "km": 5.545,
+   "minutes": 6.8
+  },
+  "sxr_rajbagh__sxr_airport__driving": {
+   "km": 14.856,
+   "minutes": 22.2
+  },
+  "sxr_rajbagh__sxr_station__driving": {
+   "km": 11.355,
+   "minutes": 11.4
+  },
+  "sxr_rajbagh__sxr_trc__driving": {
+   "km": 1.911,
+   "minutes": 2.9
+  },
+  "sxr_rajbagh__sxr_lal_chowk__driving": {
+   "km": 2.997,
+   "minutes": 4.0
+  },
+  "sxr_rajbagh__sxr_dal_gate__driving": {
+   "km": 2.563,
+   "minutes": 3.7
+  },
+  "sxr_rajbagh__sxr_houseboats__driving": {
+   "km": 4.319,
+   "minutes": 5.5
+  },
+  "sxr_rajbagh__sxr_shankaracharya__driving": {
+   "km": 9.161,
+   "minutes": 17.3
+  },
+  "sxr_rajbagh__sxr_chashme_shahi__driving": {
+   "km": 8.461,
+   "minutes": 12.1
+  },
+  "sxr_rajbagh__sxr_tulip__driving": {
+   "km": 8.104,
+   "minutes": 11.0
+  },
+  "sxr_rajbagh__sxr_pari_mahal__driving": {
+   "km": 9.219,
+   "minutes": 13.9
+  },
+  "sxr_rajbagh__sxr_nishat__driving": {
+   "km": 11.2,
+   "minutes": 13.5
+  },
+  "sxr_rajbagh__sxr_shalimar__driving": {
+   "km": 13.781,
+   "minutes": 15.8
+  },
+  "sxr_rajbagh__sxr_hazratbal__driving": {
+   "km": 9.282,
+   "minutes": 12.6
+  },
+  "sxr_rajbagh__sxr_jamia__driving": {
+   "km": 5.376,
+   "minutes": 7.2
+  },
+  "sxr_shankaracharya__sxr_airport__driving": {
+   "km": 22.341,
+   "minutes": 35.3
+  },
+  "sxr_shankaracharya__sxr_station__driving": {
+   "km": 17.388,
+   "minutes": 23.6
+  },
+  "sxr_shankaracharya__sxr_trc__driving": {
+   "km": 7.797,
+   "minutes": 15.0
+  },
+  "sxr_shankaracharya__sxr_lal_chowk__driving": {
+   "km": 9.307,
+   "minutes": 16.5
+  },
+  "sxr_shankaracharya__sxr_dal_gate__driving": {
+   "km": 7.326,
+   "minutes": 14.9
+  },
+  "sxr_shankaracharya__sxr_houseboats__driving": {
+   "km": 5.229,
+   "minutes": 12.4
+  },
+  "sxr_shankaracharya__sxr_rajbagh__driving": {
+   "km": 9.127,
+   "minutes": 17.3
+  },
+  "sxr_shankaracharya__sxr_chashme_shahi__driving": {
+   "km": 10.351,
+   "minutes": 20.1
+  },
+  "sxr_shankaracharya__sxr_tulip__driving": {
+   "km": 9.994,
+   "minutes": 18.9
+  },
+  "sxr_shankaracharya__sxr_pari_mahal__driving": {
+   "km": 11.11,
+   "minutes": 21.9
+  },
+  "sxr_shankaracharya__sxr_nishat__driving": {
+   "km": 13.091,
+   "minutes": 21.5
+  },
+  "sxr_shankaracharya__sxr_shalimar__driving": {
+   "km": 15.671,
+   "minutes": 23.8
+  },
+  "sxr_shankaracharya__sxr_hazratbal__driving": {
+   "km": 14.044,
+   "minutes": 23.8
+  },
+  "sxr_shankaracharya__sxr_jamia__driving": {
+   "km": 10.388,
+   "minutes": 18.7
+  },
+  "sxr_chashme_shahi__sxr_airport__driving": {
+   "km": 22.114,
+   "minutes": 30.9
+  },
+  "sxr_chashme_shahi__sxr_station__driving": {
+   "km": 15.812,
+   "minutes": 18.0
+  },
+  "sxr_chashme_shahi__sxr_trc__driving": {
+   "km": 7.57,
+   "minutes": 10.6
+  },
+  "sxr_chashme_shahi__sxr_lal_chowk__driving": {
+   "km": 9.081,
+   "minutes": 12.1
+  },
+  "sxr_chashme_shahi__sxr_dal_gate__driving": {
+   "km": 7.582,
+   "minutes": 10.7
+  },
+  "sxr_chashme_shahi__sxr_houseboats__driving": {
+   "km": 5.098,
+   "minutes": 7.7
+  },
+  "sxr_chashme_shahi__sxr_rajbagh__driving": {
+   "km": 8.55,
+   "minutes": 12.2
+  },
+  "sxr_chashme_shahi__sxr_shankaracharya__driving": {
+   "km": 10.327,
+   "minutes": 20.1
+  },
+  "sxr_chashme_shahi__sxr_tulip__driving": {
+   "km": 2.442,
+   "minutes": 5.8
+  },
+  "sxr_chashme_shahi__sxr_pari_mahal__driving": {
+   "km": 0.758,
+   "minutes": 1.8
+  },
+  "sxr_chashme_shahi__sxr_nishat__driving": {
+   "km": 6.306,
+   "minutes": 9.6
+  },
+  "sxr_chashme_shahi__sxr_shalimar__driving": {
+   "km": 8.886,
+   "minutes": 11.8
+  },
+  "sxr_chashme_shahi__sxr_hazratbal__driving": {
+   "km": 12.82,
+   "minutes": 17.2
+  },
+  "sxr_chashme_shahi__sxr_jamia__driving": {
+   "km": 10.643,
+   "minutes": 14.5
+  },
+  "sxr_tulip__sxr_airport__driving": {
+   "km": 21.782,
+   "minutes": 29.8
+  },
+  "sxr_tulip__sxr_station__driving": {
+   "km": 15.48,
+   "minutes": 16.9
+  },
+  "sxr_tulip__sxr_trc__driving": {
+   "km": 7.238,
+   "minutes": 9.5
+  },
+  "sxr_tulip__sxr_lal_chowk__driving": {
+   "km": 8.749,
+   "minutes": 11.0
+  },
+  "sxr_tulip__sxr_dal_gate__driving": {
+   "km": 7.25,
+   "minutes": 9.6
+  },
+  "sxr_tulip__sxr_houseboats__driving": {
+   "km": 4.766,
+   "minutes": 6.6
+  },
+  "sxr_tulip__sxr_rajbagh__driving": {
+   "km": 8.218,
+   "minutes": 11.1
+  },
+  "sxr_tulip__sxr_shankaracharya__driving": {
+   "km": 9.995,
+   "minutes": 19.0
+  },
+  "sxr_tulip__sxr_chashme_shahi__driving": {
+   "km": 2.467,
+   "minutes": 5.9
+  },
+  "sxr_tulip__sxr_pari_mahal__driving": {
+   "km": 3.225,
+   "minutes": 7.8
+  },
+  "sxr_tulip__sxr_nishat__driving": {
+   "km": 4.086,
+   "minutes": 6.4
+  },
+  "sxr_tulip__sxr_shalimar__driving": {
+   "km": 6.666,
+   "minutes": 8.6
+  },
+  "sxr_tulip__sxr_hazratbal__driving": {
+   "km": 10.601,
+   "minutes": 14.0
+  },
+  "sxr_tulip__sxr_jamia__driving": {
+   "km": 10.312,
+   "minutes": 13.4
+  },
+  "sxr_pari_mahal__sxr_airport__driving": {
+   "km": 22.872,
+   "minutes": 32.7
+  },
+  "sxr_pari_mahal__sxr_station__driving": {
+   "km": 16.57,
+   "minutes": 19.8
+  },
+  "sxr_pari_mahal__sxr_trc__driving": {
+   "km": 8.329,
+   "minutes": 12.4
+  },
+  "sxr_pari_mahal__sxr_lal_chowk__driving": {
+   "km": 9.839,
+   "minutes": 14.0
+  },
+  "sxr_pari_mahal__sxr_dal_gate__driving": {
+   "km": 8.34,
+   "minutes": 12.5
+  },
+  "sxr_pari_mahal__sxr_houseboats__driving": {
+   "km": 5.856,
+   "minutes": 9.5
+  },
+  "sxr_pari_mahal__sxr_rajbagh__driving": {
+   "km": 9.308,
+   "minutes": 14.1
+  },
+  "sxr_pari_mahal__sxr_shankaracharya__driving": {
+   "km": 11.085,
+   "minutes": 22.0
+  },
+  "sxr_pari_mahal__sxr_chashme_shahi__driving": {
+   "km": 0.758,
+   "minutes": 1.8
+  },
+  "sxr_pari_mahal__sxr_tulip__driving": {
+   "km": 3.2,
+   "minutes": 7.7
+  },
+  "sxr_pari_mahal__sxr_nishat__driving": {
+   "km": 7.064,
+   "minutes": 11.4
+  },
+  "sxr_pari_mahal__sxr_shalimar__driving": {
+   "km": 9.644,
+   "minutes": 13.6
+  },
+  "sxr_pari_mahal__sxr_hazratbal__driving": {
+   "km": 13.579,
+   "minutes": 19.0
+  },
+  "sxr_pari_mahal__sxr_jamia__driving": {
+   "km": 11.402,
+   "minutes": 16.3
+  },
+  "sxr_nishat__sxr_airport__driving": {
+   "km": 24.879,
+   "minutes": 32.4
+  },
+  "sxr_nishat__sxr_station__driving": {
+   "km": 18.577,
+   "minutes": 19.5
+  },
+  "sxr_nishat__sxr_trc__driving": {
+   "km": 10.335,
+   "minutes": 12.1
+  },
+  "sxr_nishat__sxr_lal_chowk__driving": {
+   "km": 11.845,
+   "minutes": 13.6
+  },
+  "sxr_nishat__sxr_dal_gate__driving": {
+   "km": 10.346,
+   "minutes": 12.2
+  },
+  "sxr_nishat__sxr_houseboats__driving": {
+   "km": 7.863,
+   "minutes": 9.2
+  },
+  "sxr_nishat__sxr_rajbagh__driving": {
+   "km": 11.315,
+   "minutes": 13.7
+  },
+  "sxr_nishat__sxr_shankaracharya__driving": {
+   "km": 13.092,
+   "minutes": 21.6
+  },
+  "sxr_nishat__sxr_chashme_shahi__driving": {
+   "km": 6.331,
+   "minutes": 9.7
+  },
+  "sxr_nishat__sxr_tulip__driving": {
+   "km": 4.086,
+   "minutes": 6.5
+  },
+  "sxr_nishat__sxr_pari_mahal__driving": {
+   "km": 7.089,
+   "minutes": 11.6
+  },
+  "sxr_nishat__sxr_shalimar__driving": {
+   "km": 3.246,
+   "minutes": 4.2
+  },
+  "sxr_nishat__sxr_hazratbal__driving": {
+   "km": 7.621,
+   "minutes": 10.2
+  },
+  "sxr_nishat__sxr_jamia__driving": {
+   "km": 13.408,
+   "minutes": 16.0
+  },
+  "sxr_shalimar__sxr_airport__driving": {
+   "km": 27.459,
+   "minutes": 34.6
+  },
+  "sxr_shalimar__sxr_station__driving": {
+   "km": 21.157,
+   "minutes": 21.6
+  },
+  "sxr_shalimar__sxr_trc__driving": {
+   "km": 12.915,
+   "minutes": 14.3
+  },
+  "sxr_shalimar__sxr_lal_chowk__driving": {
+   "km": 14.426,
+   "minutes": 15.8
+  },
+  "sxr_shalimar__sxr_dal_gate__driving": {
+   "km": 12.927,
+   "minutes": 14.3
+  },
+  "sxr_shalimar__sxr_houseboats__driving": {
+   "km": 10.443,
+   "minutes": 11.4
+  },
+  "sxr_shalimar__sxr_rajbagh__driving": {
+   "km": 13.895,
+   "minutes": 15.9
+  },
+  "sxr_shalimar__sxr_shankaracharya__driving": {
+   "km": 15.672,
+   "minutes": 23.8
+  },
+  "sxr_shalimar__sxr_chashme_shahi__driving": {
+   "km": 8.911,
+   "minutes": 11.9
+  },
+  "sxr_shalimar__sxr_tulip__driving": {
+   "km": 6.666,
+   "minutes": 8.7
+  },
+  "sxr_shalimar__sxr_pari_mahal__driving": {
+   "km": 9.669,
+   "minutes": 13.7
+  },
+  "sxr_shalimar__sxr_nishat__driving": {
+   "km": 3.246,
+   "minutes": 4.2
+  },
+  "sxr_shalimar__sxr_hazratbal__driving": {
+   "km": 6.165,
+   "minutes": 8.3
+  },
+  "sxr_shalimar__sxr_jamia__driving": {
+   "km": 11.507,
+   "minutes": 15.2
+  },
+  "sxr_hazratbal__sxr_airport__driving": {
+   "km": 21.976,
+   "minutes": 29.8
+  },
+  "sxr_hazratbal__sxr_station__driving": {
+   "km": 17.517,
+   "minutes": 18.8
+  },
+  "sxr_hazratbal__sxr_trc__driving": {
+   "km": 7.926,
+   "minutes": 10.2
+  },
+  "sxr_hazratbal__sxr_lal_chowk__driving": {
+   "km": 8.942,
+   "minutes": 11.1
+  },
+  "sxr_hazratbal__sxr_dal_gate__driving": {
+   "km": 7.061,
+   "minutes": 9.4
+  },
+  "sxr_hazratbal__sxr_houseboats__driving": {
+   "km": 9.175,
+   "minutes": 11.8
+  },
+  "sxr_hazratbal__sxr_rajbagh__driving": {
+   "km": 9.256,
+   "minutes": 12.5
+  },
+  "sxr_hazratbal__sxr_shankaracharya__driving": {
+   "km": 14.017,
+   "minutes": 23.7
+  },
+  "sxr_hazratbal__sxr_chashme_shahi__driving": {
+   "km": 12.949,
+   "minutes": 17.3
+  },
+  "sxr_hazratbal__sxr_tulip__driving": {
+   "km": 10.704,
+   "minutes": 14.0
+  },
+  "sxr_hazratbal__sxr_pari_mahal__driving": {
+   "km": 13.707,
+   "minutes": 19.1
+  },
+  "sxr_hazratbal__sxr_nishat__driving": {
+   "km": 7.724,
+   "minutes": 10.1
+  },
+  "sxr_hazratbal__sxr_shalimar__driving": {
+   "km": 6.064,
+   "minutes": 8.1
+  },
+  "sxr_hazratbal__sxr_jamia__driving": {
+   "km": 6.072,
+   "minutes": 9.0
+  },
+  "sxr_jamia__sxr_airport__driving": {
+   "km": 17.424,
+   "minutes": 23.8
+  },
+  "sxr_jamia__sxr_station__driving": {
+   "km": 13.897,
+   "minutes": 13.7
+  },
+  "sxr_jamia__sxr_trc__driving": {
+   "km": 4.148,
+   "minutes": 4.8
+  },
+  "sxr_jamia__sxr_lal_chowk__driving": {
+   "km": 4.39,
+   "minutes": 5.0
+  },
+  "sxr_jamia__sxr_dal_gate__driving": {
+   "km": 3.441,
+   "minutes": 4.3
+  },
+  "sxr_jamia__sxr_houseboats__driving": {
+   "km": 5.554,
+   "minutes": 6.7
+  },
+  "sxr_jamia__sxr_rajbagh__driving": {
+   "km": 5.478,
+   "minutes": 7.0
+  },
+  "sxr_jamia__sxr_shankaracharya__driving": {
+   "km": 10.397,
+   "minutes": 18.6
+  },
+  "sxr_jamia__sxr_chashme_shahi__driving": {
+   "km": 11.002,
+   "minutes": 14.4
+  },
+  "sxr_jamia__sxr_tulip__driving": {
+   "km": 10.645,
+   "minutes": 13.2
+  },
+  "sxr_jamia__sxr_pari_mahal__driving": {
+   "km": 11.76,
+   "minutes": 16.2
+  },
+  "sxr_jamia__sxr_nishat__driving": {
+   "km": 13.742,
+   "minutes": 15.8
+  },
+  "sxr_jamia__sxr_shalimar__driving": {
+   "km": 11.859,
+   "minutes": 15.0
+  },
+  "sxr_jamia__sxr_hazratbal__driving": {
+   "km": 6.085,
+   "minutes": 9.1
+  }
+ }
+}

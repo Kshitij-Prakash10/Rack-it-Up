@@ -1,6 +1,6 @@
 import { generateStructured } from "@/lib/ai/client";
 import { cityIn, onlyNamesCity } from "@/lib/seed/cities";
-import { getPlaces, resolveLandmark } from "@/lib/seed/load";
+import { getPlaces, matchLandmark, resolveLandmark } from "@/lib/seed/load";
 import { City as CityEnum, Constraints, type City, type ParseRequest, type ParseResponse } from "@/lib/schemas";
 import { isNight } from "@/features/transport/time";
 import { otherCityIn } from "./coverage";
@@ -11,7 +11,7 @@ const SYSTEM = `You convert a traveller's message (English, Hindi or Hinglish) a
 Rules:
 - Only extract what the user said. Never compute prices, distances or durations.
 - originText / destinationText: copy the user's own words for the start and end place (e.g. "airport", "indiranagar hostel"); null if not mentioned. Place names written in another script (Devanagari, Kannada, Tamil, ...) go in English letters ("कोरमंगला" = "Koramangala"), because code matches them by their English names. Leave originLandmarkId and destinationLandmarkId null — landmark IDs are resolved in code.
-- city: the city the trip happens in — the DESTINATION's city when the user travels between cities ("Hyderabad to Varanasi" = "varanasi"). One of bengaluru (Bangalore/BLR), delhi, mumbai, hyderabad, chennai, kolkata, jaipur, agra, varanasi, goa, mysuru (Mysore), pune, kochi (Cochin), udaipur, amritsar, rishikesh, puducherry (Pondicherry), ahmedabad, lucknow, chandigarh, ooty, shimla, manali, darjeeling, jodhpur, jaisalmer, hampi (Hosapete), madurai, thiruvananthapuram (Trivandrum), bhubaneswar (incl. Puri and Konark), guwahati; default "bengaluru".
+- city: the city the trip happens in — the DESTINATION's city when the user travels between cities ("Hyderabad to Varanasi" = "varanasi"). One of bengaluru (Bangalore/BLR), delhi, mumbai, hyderabad, chennai, kolkata, jaipur, agra, varanasi, goa, mysuru (Mysore), pune, kochi (Cochin), udaipur, amritsar, rishikesh, puducherry (Pondicherry), ahmedabad, lucknow, chandigarh, ooty, shimla, manali, darjeeling, jodhpur, jaisalmer, hampi (Hosapete), madurai, thiruvananthapuram (Trivandrum), bhubaneswar (incl. Puri and Konark), guwahati, indore, visakhapatnam (Vizag), srinagar, leh; default "bengaluru".
 - days: trip length 1..7. "kal"/"aaj" say WHEN, not how long; "weekend" = 2; if no length is given use 2 for a sightseeing trip and 1 for a single A-to-B ride.
 - budgetInr: total budget as an integer in rupees ("3k" = 3000); null if none.
 - partySize: number of travellers including the user (1..6); default 1.
@@ -35,12 +35,21 @@ export function resolvePlaceText(city: City, text: string | null): string | null
   return text ? resolveLandmark(city, text)?.id ?? null : null;
 }
 
-/** Text that resolves to a landmark in `city` itself, else in exactly one other seeded city. */
+/**
+ * Text that resolves to a landmark in `city` itself, else in exactly one other seeded city,
+ * or in one city more strongly than in any other: "Dhauli Shanti Stupa" is Bhubaneswar's own
+ * name, while Leh only has "Shanti Stupa" inside it, and "Rock Beach" only looks like "RK Beach".
+ */
 function cityOfPlace(city: City, text: string | null): City | null {
   if (!text?.trim()) return null;
   if (resolveLandmark(city, text)) return city;
-  const hits = CityEnum.options.filter((other) => other !== city && getPlaces(other).length > 0 && resolveLandmark(other, text));
-  return hits.length === 1 ? hits[0] : null;
+  const hits = CityEnum.options.flatMap((other) => {
+    const match = other !== city && getPlaces(other).length > 0 ? matchLandmark(other, text) : null;
+    return match ? [{ city: other, strength: match.strength }] : [];
+  });
+  const best = Math.max(0, ...hits.map((h) => h.strength));
+  const top = hits.filter((h) => h.strength === best);
+  return top.length === 1 ? top[0].city : null;
 }
 
 /**

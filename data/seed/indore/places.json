@@ -1,0 +1,13 @@
+[
+  {"id": "idr_rajwada_pl", "landmarkId": "idr_rajwada", "name": "Rajwada Palace", "kind": "visit", "interests": ["history", "culture"], "costInr": 10, "costEstimated": true, "durationMin": 60, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "idr_kanch_mandir_pl", "landmarkId": "idr_kanch_mandir", "name": "Kanch Mandir (Glass Temple)", "kind": "visit", "interests": ["spiritual", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 30, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "idr_sarafa_pl", "landmarkId": "idr_sarafa", "name": "Sarafa night food street", "kind": "food", "interests": ["food", "street_food"], "costInr": 200, "costEstimated": true, "durationMin": 75, "bestSlots": ["night", "late_night"]},
+  {"id": "idr_chappan_pl", "landmarkId": "idr_chappan", "name": "Snacks at Chappan Dukan", "kind": "food", "interests": ["food", "street_food"], "costInr": 200, "costEstimated": true, "durationMin": 60, "bestSlots": ["evening_peak", "night"]},
+  {"id": "idr_lal_bagh_pl", "landmarkId": "idr_lal_bagh", "name": "Lal Bagh Palace", "kind": "visit", "interests": ["history"], "costInr": 10, "costEstimated": true, "durationMin": 75, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "idr_khajrana_pl", "landmarkId": "idr_khajrana", "name": "Khajrana Ganesh Temple", "kind": "visit", "interests": ["spiritual"], "costInr": 0, "costEstimated": false, "durationMin": 45, "bestSlots": ["early_morning", "morning_peak", "evening_peak"]},
+  {"id": "idr_annapurna_pl", "landmarkId": "idr_annapurna", "name": "Annapurna Temple", "kind": "visit", "interests": ["spiritual", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 40, "bestSlots": ["early_morning", "evening_peak"]},
+  {"id": "idr_meghdoot_pl", "landmarkId": "idr_meghdoot", "name": "Meghdoot Garden", "kind": "visit", "interests": ["nature"], "costInr": 10, "costEstimated": true, "durationMin": 60, "bestSlots": ["evening_peak"]},
+  {"id": "idr_vijay_nagar_pl1", "landmarkId": "idr_vijay_nagar", "name": "Cafés around Vijay Nagar", "kind": "food", "interests": ["cafes", "food", "nightlife"], "costInr": 300, "costEstimated": true, "durationMin": 60, "bestSlots": ["evening_peak", "night"]},
+  {"id": "idr_vijay_nagar_stay", "landmarkId": "idr_vijay_nagar", "name": "Hostel in Vijay Nagar", "kind": "stay", "interests": ["food"], "costInr": 600, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
+  {"id": "idr_palasia_stay", "landmarkId": "idr_palasia", "name": "Hotel near Palasia", "kind": "stay", "interests": ["food", "shopping"], "costInr": 1500, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]}
+]

@@ -25,7 +25,7 @@ it("lists all 36 states and union territories with stats", async () => {
   expect(res.status).toBe(200);
   const body = await res.json();
   expect(body.states).toHaveLength(36);
-  expect(body.stats).toMatchObject({ states: 28, uts: 8, liveCities: 31 });
+  expect(body.stats).toMatchObject({ states: 28, uts: 8, liveCities: 35 });
   expect(res.headers.get("cache-control")).toContain("max-age");
 });
 
@@ -69,5 +69,5 @@ it("still parses covered trips normally", async () => {
 
 it("reports every priced city on /api/health", async () => {
   const body = await health().json();
-  expect(body.cities).toBe(31);
+  expect(body.cities).toBe(35);
 });

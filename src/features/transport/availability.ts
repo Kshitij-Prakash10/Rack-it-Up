@@ -9,11 +9,11 @@ import type { Tariffs } from "@/lib/seed/load";
  * both endpoints to carry a seeded `metroStation`.
  *
  * Auto: the tariff schema has no availability flag, so the cities whose
- * tariff notes say there are no autos on the hill roads are listed here.
+ * tariff notes say there are no autos (hill roads, or union taxis only) are listed here.
  * Proposal for the data owner: add `auto.available` to tariffs.json and drop
  * this list.
  */
-const NO_AUTO_CITIES: ReadonlySet<City> = new Set<City>(["darjeeling", "shimla"]);
+const NO_AUTO_CITIES: ReadonlySet<City> = new Set<City>(["darjeeling", "shimla", "leh"]);
 
 export function metroAvailable(t: Pick<Tariffs, "metro">): boolean {
   return t.metro.activeTable !== "none" && t.metro.slabs.length > 0;
