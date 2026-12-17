@@ -1,7 +1,13 @@
+import Link from "next/link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { AuthTabs } from "@/components/account/AuthTabs";
+import { AtlasTeaser } from "@/components/home/AtlasTeaser";
+import { CoverageSection } from "@/components/home/CoverageSection";
 import { seedCoverage } from "@/components/home/coverage";
+import { Faq } from "@/components/home/Faq";
+import { HowItWorks, Modules, Referee } from "@/components/home/LandingSections";
+import { Stats } from "@/components/home/Stats";
 import { RouteRibbon } from "@/components/travel/RouteRibbon";
 import { TypedPrompt } from "@/components/travel/TypedPrompt";
 import { cityName } from "@/i18n/names";
@@ -10,6 +16,8 @@ import { DEMO_COPY } from "@/components/home/demoCopy";
 import { planHref } from "@/components/home/examples";
 import { ButtonLink } from "@/components/ui";
 import { firstParam } from "@/components/format";
+import { atlasStats, getAtlas } from "@/features/explore";
+import { localizeStates } from "@/i18n/atlas/localize";
 import { getMessages } from "@/i18n/server";
 import { googleEnabled } from "@/lib/accounts/google";
 import { accountDatabase, accountsEnabled, findAccountForSession, sessionCookie } from "@/lib/accounts/store";
@@ -28,7 +36,7 @@ async function signedIn(): Promise<boolean> {
   }
 }
 
-/** Front page: sign in, create an account, or continue as a guest. The app's home is /home. */
+/** Front page: sign in, sign up or continue as a guest, with the whole product introduced below. The app's home is /home. */
 export default async function FrontPage(props: PageProps<"/">) {
   // With accounts switched off there is nothing to sign in to.
   if (!accountsEnabled() || (await signedIn())) redirect("/home");
@@ -36,6 +44,10 @@ export default async function FrontPage(props: PageProps<"/">) {
   const demo = DEMO_COPY[locale];
   const L = t.landing;
   const notice = firstParam((await props.searchParams).error);
+  const coverage = seedCoverage();
+  const atlas = atlasStats();
+  // The map only needs to know whether a state has priced rides, so the rest of its cities stay on the server.
+  const states = localizeStates(getAtlas().states, locale).map((s) => ({ ...s, cities: s.cities.filter((c) => c.live).slice(0, 1) }));
   const stops = (["bengaluru", "mysuru", "goa", "mumbai"] as const).map((c) => cityName(t, c, cityLabel(c)));
   const modules = [
     { label: t.nav.plan, dot: "bg-auto" },
@@ -79,16 +91,38 @@ export default async function FrontPage(props: PageProps<"/">) {
             <ButtonLink href={planHref(PRIYA_PROMPT)} variant="secondary">{demo.open}</ButtonLink>
           </div>
           <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-semibold text-ink-soft">
-            {L.checks(seedCoverage().move.length).map((c) => (
+            {L.checks(coverage.move.length).map((c) => (
               <li key={c} className="inline-flex items-center gap-1.5"><span aria-hidden className="text-leaf">✓</span>{c}</li>
             ))}
           </ul>
         </div>
-        <AuthTabs enabled google={googleEnabled()} notice={notice} />
+        <div id="sign-in" className="scroll-mt-24">
+          <AuthTabs enabled google={googleEnabled()} notice={notice} />
+        </div>
       </div>
 
       <div className="mt-10">
         <RouteRibbon stops={stops} label={t.travel.routeLabel} />
+      </div>
+
+      <div className="mt-12 space-y-20">
+        <Stats title={L.inNumbers} labels={t.homePage.stats} values={[coverage.move.length, atlas.states + atlas.uts, atlas.cities, 0]} />
+        <HowItWorks t={t} />
+        <AtlasTeaser states={states} title={L.exploreTitle(atlas.states, atlas.uts)} titleEm={L.exploreTitleEm} />
+        <Modules t={t} />
+        <CoverageSection t={t} coverage={coverage} />
+        <Referee t={t} />
+        <Faq t={t} />
+        <section className="sj-reveal flex flex-col items-start justify-between gap-5 rounded-[28px] border-2 border-ink bg-auto px-6 py-8 text-on-auto shadow-[6px_6px_0_0_var(--color-ink)] sm:flex-row sm:items-center sm:px-10">
+          <div>
+            <h2 className="font-display text-3xl font-extrabold sm:text-4xl">{L.ready}</h2>
+            <p className="mt-1">{L.readySub}</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href="#sign-in" className="press rounded-full bg-on-auto px-5 py-2.5 font-bold text-white">{L.createAccount}</a>
+            <Link href="/home" className="press rounded-full border-2 border-on-auto px-5 py-2 font-bold">{L.guestPlain}</Link>
+          </div>
+        </section>
       </div>
     </div>
   );
