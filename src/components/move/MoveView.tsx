@@ -12,14 +12,18 @@ import { useLandmarks } from "../landmarks";
 import { fieldLabel, inputCls, LegPicker, Segmented, Toggle } from "../LegPicker";
 import { LegMap } from "../map/LegMap";
 import { SafetyCard } from "../SafetyCard";
+import { lessMotion } from "../motion/lessMotion";
 import { isLateRide } from "../share";
 import { Badge, Button, Card, ErrorState, SkeletonStack, Spinner, buttonClass } from "../ui";
 import { formatCo2, formatInrRange, formatMinutes } from "../format";
 import { MOVE_COPY } from "./copy";
 import type { SourceNames } from "./labels";
+import { BudgetReach } from "./BudgetReach";
 import { DepartureStrip } from "./DepartureStrip";
+import { FareCheck } from "./FareCheck";
 import { OptionCard } from "./OptionCard";
 import type { MoveInitial } from "./params";
+import { VehicleBoard } from "./VehicleBoard";
 import { createRequestGate, matchHrefFor, resolveLeg, sameSnapshot, type MoveSnapshot } from "./resolve";
 
 const PREFS: ReadonlyArray<Preference> = ["balanced", "cheapest", "fastest", "greenest", "safest"];
@@ -62,7 +66,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
     apply();
   }
 
-  async function compare(overrides: Partial<Pick<MoveSnapshot, "preference" | "at">> = {}) {
+  async function compare(overrides: Partial<Pick<MoveSnapshot, "preference" | "at" | "from" | "to">> = {}) {
     if (!current) {
       // Correction or unavailable state is already on screen; nothing valid to send.
       gate.invalidate();
@@ -285,15 +289,6 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
               </section>
             ) : null}
 
-            <DepartureStrip
-              request={shown.request}
-              disabled={loading}
-              onPick={(next) => {
-                edit(() => setAt(next));
-                void compare({ at: next });
-              }}
-            />
-
             <div className="flex flex-wrap gap-1.5">
               <Badge tone="metro">{m.routing[res.routingSource]}</Badge>
               {res.weather.source === "open-meteo" && res.weather.precipProbability !== null ? (
@@ -311,10 +306,22 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
                 <OptionCard key={o.id} option={o} recommended={o.id === res.recommendedId} routingSource={res.routingSource} sourceNames={sourceNames} />
               ))}
             </ol>
+
+            <VehicleBoard request={shown.request} />
+
+            <DepartureStrip
+              request={shown.request}
+              disabled={loading}
+              onPick={(next) => {
+                edit(() => setAt(next));
+                void compare({ at: next });
+              }}
+            />
           </div>
 
           <aside className="space-y-3 md:sticky md:top-20">
             <LegMap from={pt(fromL)} to={pt(toL)} />
+            <FareCheck key={[snap.city, snap.from, snap.to, snap.at, snap.partySize].join()} request={shown.request} options={res.options} />
             {rec && isLateRide(snap.at) ? (
               <SafetyCard
                 rideText={m.rideMessage(
@@ -343,6 +350,23 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
             </Card>
           </aside>
         </div>
+      ) : null}
+
+      {shown && snap ? (
+        <BudgetReach
+          key={`${snap.city}:${snap.from}`}
+          snap={snap}
+          fromName={nameOf(snap.from)}
+          nameOf={nameOf}
+          onPick={(id) => {
+            edit(() => {
+              setFrom(snap.from);
+              setTo(id);
+            });
+            void compare({ from: snap.from, to: id });
+            window.scrollTo({ top: 0, behavior: lessMotion() ? "auto" : "smooth" });
+          }}
+        />
       ) : null}
     </div>
   );

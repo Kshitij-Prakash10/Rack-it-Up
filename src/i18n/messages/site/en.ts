@@ -652,7 +652,7 @@ export const siteEn = {
       saveAria: (city: string) => `Save ${city} to bucket list`,
       help: (at: number, total: number) => `Drag the card → to save, ← to skip · or use the buttons · ${at} / ${total}`,
       title: "Swipe India, build a bucket list",
-      body: "Every card is a real place from all 28 states and 8 union territories. Drag right to save it, left to skip. Saved places land in your bucket list below (kept on this device only). Places marked",
+      body: "Every card is a real place from all 28 states and 8 union territories. Drag right to save it, left to skip. Saved places land in your bucket list below. Places marked",
       bodyPriced: "rides priced",
       bodyEnd: "open straight into Plan and Move.",
       shuffle: "🔀 Shuffle deck",
