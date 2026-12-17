@@ -1,14 +1,17 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import type { FareCheck as Result } from "@/features/transport/vehicles";
 import type { TransportRequestInput, TransportResponse } from "@/lib/schemas";
 import { useI18n } from "@/i18n/client";
 import { postJson } from "../api";
-import { formatInr, formatInrRange } from "../format";
+import { formatInr, formatInrRange, formatMinutes } from "../format";
 import { fieldLabel, inputCls, Segmented } from "../LegPicker";
 import { Button, Card, Spinner } from "../ui";
 import { FARE_COPY } from "./fareCopy";
+import { publisherNames, type SourceNames } from "./labels";
+import { reachCopy } from "./reachCopy";
+import { createRequestGate } from "./resolve";
 
 const TONE: Record<Result["verdict"], string> = {
   below: "border-metro/30 bg-metro-soft",
@@ -18,33 +21,45 @@ const TONE: Record<Result["verdict"], string> = {
 };
 
 /** Compare what a driver asked for with our estimate. Remount (key) it for a new trip. */
-export function FareCheck({ request, options }: { request: TransportRequestInput; options: TransportResponse["options"] }) {
+export function FareCheck({ request, options, sourceNames }: {
+  request: TransportRequestInput;
+  options: TransportResponse["options"];
+  sourceNames: SourceNames;
+}) {
   const { t, locale } = useI18n();
   const c = FARE_COPY[locale].check;
+  const copy = reachCopy(locale);
   const offered = (["auto", "cab"] as const).filter((v) => options.some((o) => o.id === v));
   const [vehicle, setVehicle] = useState(offered[0]);
   const [quoted, setQuoted] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result | "failed" | null>(null);
+  const [gate] = useState(createRequestGate);
+  useEffect(() => () => gate.invalidate(), [gate]);
   if (!vehicle) return null;
+
+  function reset() {
+    gate.invalidate();
+    setBusy(false);
+    setResult(null);
+  }
 
   async function check(e: FormEvent) {
     e.preventDefault();
+    const ticket = gate.begin();
     setBusy(true);
+    setResult(null);
     try {
-      setResult(await postJson<Result>("/api/transport/fare-check", { ...request, vehicle, quotedInr: Number(quoted) }));
+      const checked = await postJson<Result>("/api/transport/fare-check", { ...request, vehicle, quotedInr: Number(quoted) }, { signal: ticket.signal });
+      if (ticket.current()) setResult(checked);
     } catch {
-      setResult("failed");
+      if (ticket.current()) setResult("failed");
     } finally {
-      setBusy(false);
+      if (ticket.current()) setBusy(false);
     }
   }
 
-  const verdict = (r: Result) => {
-    const over = formatInr(Math.round(r.overInr / 10) * 10 || r.overInr);
-    // Only autos have a meter to ask for.
-    return { below: c.below, fair: c.fair, above: c.above(over), far_above: r.vehicle === "auto" ? c.farAbove(over) : c.above(over) }[r.verdict];
-  };
+  const verdict = (r: Result) => r.overInr > 0 ? `${copy.above}: ${formatInr(r.overInr)}` : r.verdict === "below" ? c.below : c.fair;
   const range = (r: Result) => formatInrRange(r.expectedMinInr, r.expectedMaxInr);
 
   return (
@@ -59,12 +74,12 @@ export function FareCheck({ request, options }: { request: TransportRequestInput
             options={offered.map((v) => ({ value: v, label: t.modes[v] }))}
             onChange={(v) => {
               setVehicle(v);
-              setResult(null);
+              reset();
             }}
           />
         ) : null}
         <label className="block">
-          <span className={fieldLabel}>{c.quoted}</span>
+          <span className={fieldLabel}>{c.quoted}{(request.partySize ?? 1) > 1 ? ` · ${copy.group} (${request.partySize})` : ""}</span>
           <input
             type="number"
             inputMode="numeric"
@@ -76,7 +91,7 @@ export function FareCheck({ request, options }: { request: TransportRequestInput
             value={quoted}
             onChange={(e) => {
               setQuoted(e.target.value);
-              setResult(null);
+              reset();
             }}
           />
         </label>
@@ -90,11 +105,44 @@ export function FareCheck({ request, options }: { request: TransportRequestInput
         {result && result !== "failed" ? (
           <div className={`diff-in mt-3 rounded-2xl border p-3 ${TONE[result.verdict]}`}>
             <p className="font-bold">{verdict(result)}</p>
-            <p className="mt-1 text-sm">{c.expected(`~${range(result)}`)}</p>
+            <p className="mt-1 text-sm">{copy.quote}: {formatInr(result.quotedInr)}</p>
+            <p className="text-sm">{c.expected(`~${range(result)}`)}</p>
+            <p className="mt-1 text-sm text-ink-soft">{result.vehicle === "auto" ? copy.meter : copy.cab}</p>
+            {result.model ? <FareModelDetails result={result} sourceNames={sourceNames} /> : null}
             {result.vehicle === "auto" && result.overInr > 0 ? <p className="mt-2 text-sm italic">{c.say(range(result))}</p> : null}
           </div>
         ) : null}
       </div>
     </Card>
+  );
+}
+
+function FareModelDetails({ result, sourceNames }: { result: Result; sourceNames: SourceNames }) {
+  const { t, locale } = useI18n();
+  const copy = reachCopy(locale);
+  const m = result.model;
+  if (!m) return null;
+  const rupees = (value: number | [number, number]) => Array.isArray(value) ? formatInrRange(...value) : formatInr(value);
+  const distance = (km: number) => new Intl.NumberFormat(locale, { style: "unit", unit: "kilometer", maximumFractionDigits: 1 }).format(km);
+  const auto = result.vehicle === "auto";
+  const rows = [
+    { label: copy.dist, value: distance(m.distanceKm) },
+    { label: auto ? copy.autoBase : copy.cabBase, value: m.meterDistanceKm ? `${rupees(m.base)} / ${distance(m.meterDistanceKm)}` : rupees(m.base) },
+    { label: auto ? copy.autoDistance : copy.cabDistance, value: rupees(m.perKm) },
+    ...(m.perMin ? [{ label: copy.cabTime, value: rupees(m.perMin) }] : []),
+    ...(m.rideMinutes !== undefined ? [{ label: copy.driving, value: formatMinutes(m.rideMinutes) }] : []),
+    ...(m.factor > 1 ? [{ label: auto ? copy.nightFactor : copy.surge, value: `×${m.factor}` }] : []),
+    ...(m.airportSurchargeInr ? [{ label: copy.airport, value: formatInr(m.airportSurchargeInr) }] : []),
+  ];
+  return (
+    <details className="mt-2 text-sm">
+      <summary className="cursor-pointer font-semibold">
+        {copy.source} · {m.estimated ? t.move.estSuffix.trim() : t.option.tariff} · {m.vehicles} × {t.modes[result.vehicle]}
+      </summary>
+      <dl className="mt-1">
+        {rows.map((row) => <div className="flex justify-between gap-2" key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}
+      </dl>
+      {m.sources.length > 0 ? <p className="mt-1 text-ink-soft">{publisherNames(m.sources, sourceNames).join(" · ")}</p> : null}
+    </details>
   );
 }

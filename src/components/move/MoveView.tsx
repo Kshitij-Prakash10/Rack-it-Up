@@ -18,7 +18,9 @@ import { Badge, Button, Card, ErrorState, SkeletonStack, Spinner, buttonClass } 
 import { formatCo2, formatInrRange, formatMinutes } from "../format";
 import { MOVE_COPY } from "./copy";
 import type { SourceNames } from "./labels";
-import { BudgetReach } from "./BudgetReach";
+import { BudgetReach, ReachMetrics } from "./BudgetReach";
+import type { ReachPlace } from "@/features/transport/reach";
+import { reachCopy } from "./reachCopy";
 import { DepartureStrip } from "./DepartureStrip";
 import { FareCheck } from "./FareCheck";
 import { OptionCard } from "./OptionCard";
@@ -51,6 +53,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
   // Results carry the exact inputs they were computed for; everything below the form reads only `data.snap`.
   const [data, setData] = useState<{ res: TransportResponse; snap: MoveSnapshot; request: TransportRequestInput } | null>(null);
   const [gate] = useState(createRequestGate);
+  const [budgetPick, setBudgetPick] = useState<{ place: ReachPlace; budget: number; snap: MoveSnapshot } | null>(null);
   const autoRan = useRef(false);
 
   const leg = resolveLeg({ city, from, to, all, loading: placesLoading, offline });
@@ -63,6 +66,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
     gate.invalidate();
     setLoading(false);
     setError(null);
+    setBudgetPick(null);
     apply();
   }
 
@@ -128,6 +132,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
   const res = shown?.res;
   const snap = shown?.snap;
   const stale = Boolean(shown && !loading && (!current || !sameSnapshot(shown.snap, current)));
+  const picked = budgetPick && snap && sameSnapshot(budgetPick.snap, snap) ? budgetPick : null;
   const options = res ? [...res.options].sort((a, b) => Number(a.excluded) - Number(b.excluded) || a.rank - b.rank) : [];
   const rec = res?.options.find((o) => o.id === res.recommendedId) ?? null;
   const fromL = snap ? byId(snap.from) : undefined;
@@ -251,7 +256,14 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
       {shown && res && snap ? (
         <div className={`grid items-start gap-5 md:grid-cols-[1fr_340px] ${loading ? "opacity-60 transition-opacity" : ""}`} aria-busy={loading}>
           <div className="min-w-0 space-y-4">
-            {rec ? (
+            {picked ? (
+              <Card className="border-metro p-4">
+                <Badge tone="metro">{reachCopy(locale).selected}</Badge>
+                <h2 className="my-1 text-xl font-bold">{nameOf(picked.place.landmarkId)}</h2>
+                <ReachMetrics place={picked.place} budget={picked.budget} />
+              </Card>
+            ) : null}
+            {rec && !picked ? (
               <section className="sj-rise relative overflow-hidden rounded-[22px] bg-night p-4 text-on-night sm:p-5" aria-labelledby="rec-heading">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-sm text-on-night/70">{t.common.at(nameOf(snap.from), nameOf(snap.to), snap.at)}</p>
@@ -299,11 +311,11 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
               <Badge>{m.traffic(res.estTrafficLabel)}</Badge>
             </div>
 
-            <RaceBars options={res.options} recommendedId={res.recommendedId} />
+            <RaceBars options={res.options} recommendedId={picked ? "" : res.recommendedId} />
 
             <ol className="stagger space-y-3" aria-label={m.allOptions}>
               {options.map((o) => (
-                <OptionCard key={o.id} option={o} recommended={o.id === res.recommendedId} routingSource={res.routingSource} sourceNames={sourceNames} />
+                <OptionCard key={o.id} option={o} recommended={!picked && o.id === res.recommendedId} routingSource={res.routingSource} sourceNames={sourceNames} />
               ))}
             </ol>
 
@@ -321,7 +333,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
 
           <aside className="space-y-3 md:sticky md:top-20">
             <LegMap from={pt(fromL)} to={pt(toL)} />
-            <FareCheck key={[snap.city, snap.from, snap.to, snap.at, snap.partySize].join()} request={shown.request} options={res.options} />
+            {current && sameSnapshot(snap, current) ? <FareCheck key={[snap.city, snap.from, snap.to, snap.at, snap.partySize, snap.safety].join()} request={shown.request} options={res.options} sourceNames={sourceNames} /> : null}
             {rec && isLateRide(snap.at) ? (
               <SafetyCard
                 rideText={m.rideMessage(
@@ -352,18 +364,20 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
         </div>
       ) : null}
 
-      {shown && snap ? (
+      {shown && current ? (
         <BudgetReach
-          key={`${snap.city}:${snap.from}`}
-          snap={snap}
-          fromName={nameOf(snap.from)}
+          key={`${current.city}:${current.from}`}
+          snap={current}
+          fromName={nameOf(current.from)}
           nameOf={nameOf}
-          onPick={(id) => {
+          onPick={(place, budget) => {
+            const active = { ...current, to: place.landmarkId };
             edit(() => {
-              setFrom(snap.from);
-              setTo(id);
+              setFrom(active.from);
+              setTo(active.to);
             });
-            void compare({ from: snap.from, to: id });
+            setBudgetPick({ snap: active, place, budget });
+            void compare({ from: active.from, to: active.to });
             window.scrollTo({ top: 0, behavior: lessMotion() ? "auto" : "smooth" });
           }}
         />
