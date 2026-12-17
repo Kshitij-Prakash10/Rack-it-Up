@@ -71,7 +71,7 @@ export function SidebarNav({ drawer = false, onNavigate }: { drawer?: boolean; o
                       aria-current={active ? "page" : undefined}
                       title={collapsed ? label : undefined}
                       className={`group press relative flex items-center gap-3 rounded-xl px-3 py-1.5 text-sm font-semibold transition-colors ${
-                        active ? "bg-ink text-paper shadow-[0_8px_20px_-10px_rgba(30,21,55,0.7)]" : "text-ink hover:bg-metro-soft hover:text-metro"
+                        active ? "sj-nav-active" : "text-ink hover:bg-metro-soft hover:text-metro"
                       } ${collapsed ? "justify-center px-0" : ""}`}
                     >
                       {active ? <span aria-hidden className="absolute -left-3 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-auto" /> : null}

@@ -30,12 +30,13 @@ export function formatMeters(m: number): string {
   return `${(m / 1000).toFixed(1)} km`;
 }
 
-export const MODE_META: Record<Mode, { label: string; emoji: string; color: string; text: string }> = {
-  walk: { label: "Walk", emoji: "🚶", color: "#8a849b", text: "#ffffff" },
-  metro: { label: "Metro", emoji: "🚇", color: "#6b2fa0", text: "#ffffff" },
-  bus: { label: "Bus", emoji: "🚌", color: "#c2410c", text: "#ffffff" },
-  auto: { label: "Auto", emoji: "🛺", color: "#ffc93c", text: "#1e1537" },
-  cab: { label: "Cab", emoji: "🚕", color: "#1e1537", text: "#ffc93c" },
+/** `color`/`text` may be CSS variables (theme-aware); `stroke` is always a literal hex for SVG attributes and map lines. */
+export const MODE_META: Record<Mode, { label: string; emoji: string; color: string; text: string; stroke: string }> = {
+  walk: { label: "Walk", emoji: "🚶", color: "#807a94", text: "#ffffff", stroke: "#807a94" },
+  metro: { label: "Metro", emoji: "🚇", color: "#5b2cc9", text: "#ffffff", stroke: "#5b2cc9" },
+  bus: { label: "Bus", emoji: "🚌", color: "#c84b18", text: "#ffffff", stroke: "#c84b18" },
+  auto: { label: "Auto", emoji: "🛺", color: "#ffc837", text: "#17122b", stroke: "#ffc837" },
+  cab: { label: "Cab", emoji: "🚕", color: "var(--sj-cab)", text: "var(--sj-on-cab)", stroke: "#17122b" },
 };
 
 export const SLOT_LABEL: Record<string, string> = {

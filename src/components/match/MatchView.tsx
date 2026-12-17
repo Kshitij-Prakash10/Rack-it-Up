@@ -9,6 +9,7 @@ import { errorMessage, isAbort, postJson } from "../api";
 import { useLandmarks } from "../landmarks";
 import { fieldLabel, inputCls, LegPicker, Segmented, Toggle } from "../LegPicker";
 import { Badge, Button, Card, ErrorState, SkeletonStack, Spinner } from "../ui";
+import { TravelScene } from "../travel/TravelScene";
 import { formatInr, formatInrRange } from "../format";
 import { CompanionCard } from "./CompanionCard";
 import { MATCH_COPY } from "./copy";
@@ -180,14 +181,19 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-4xl font-extrabold sm:text-5xl">{m.title}</h1>
-          <p className="mt-2 max-w-xl text-ink-soft">{m.lede}</p>
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="text-4xl font-extrabold sm:text-5xl">{m.title}</h1>
+            <p className="mt-2 max-w-xl text-ink-soft">{m.lede}</p>
+          </div>
+          <Badge tone="auto" className="text-sm">
+            {m.demo}
+          </Badge>
         </div>
-        <Badge tone="auto" className="text-sm">
-          {m.demo}
-        </Badge>
+        <div className="overflow-hidden rounded-2xl border border-line/70 bg-card/85 px-2">
+          <TravelScene variant="road" className="h-10 sm:h-11" />
+        </div>
       </div>
 
       <section aria-labelledby="match-scope" className="rounded-[18px] border border-auto-deep/30 bg-auto/15 px-4 py-3 text-sm leading-relaxed">

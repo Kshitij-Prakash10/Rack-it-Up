@@ -102,7 +102,7 @@ export default function TripMapInner({
             <Polyline
               positions={positions}
               pathOptions={{
-                color: MODE_META[mode].color,
+                color: MODE_META[mode].stroke,
                 weight: connected ? 7 : 5,
                 opacity: dimmed ? 0.35 : 1,
                 dashArray: mode === "walk" ? "2 9" : undefined,

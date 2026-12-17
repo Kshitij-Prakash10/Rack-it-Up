@@ -159,7 +159,7 @@ export function PromptBox({
         e.preventDefault();
         if (trimmed && !busy) onSubmit(trimmed.slice(0, 500));
       }}
-      className="rounded-[22px] border border-line bg-card p-2 shadow-[var(--sj-lift)]"
+      className="rounded-[22px] border border-line bg-card p-2 shadow-[var(--sj-lift)] transition-[border-color,box-shadow] duration-200 focus-within:border-metro focus-within:shadow-[0_14px_34px_-16px_color-mix(in_oklab,var(--color-metro)_45%,transparent)]"
     >
       {/* Multilingual language selector + English-keyboard transliteration bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-2 pb-2 pt-0.5">

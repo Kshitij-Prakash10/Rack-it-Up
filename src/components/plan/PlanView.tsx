@@ -7,6 +7,7 @@ import { ApiClientError, errorMessage, isAbort, postJson } from "../api";
 import { formatInr, prettifyId } from "../format";
 import { useLandmarks } from "../landmarks";
 import { TripMap } from "../map/TripMap";
+import { TravelScene } from "../travel/TravelScene";
 import { PromptBox } from "../PromptBox";
 import { planShareText, whatsappUrl } from "../share";
 import { TravelLoader } from "../travel/TravelLoader";
@@ -287,12 +288,17 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{t.ui.planKicker}</p>
-        <h1 className="mt-1 text-4xl font-extrabold sm:text-5xl">
-          {t.plan.title} <span className="text-gradient">{t.ui.planTitleEm}</span>
-        </h1>
-        <p className="mt-2 max-w-xl text-ink-soft">{t.plan.lede}</p>
+      <div className="space-y-3">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{t.ui.planKicker}</p>
+          <h1 className="mt-1 text-4xl font-extrabold sm:text-5xl">
+            {t.plan.title} <span className="text-gradient">{t.ui.planTitleEm}</span>
+          </h1>
+          <p className="mt-2 max-w-xl text-ink-soft">{t.plan.lede}</p>
+        </div>
+        <div className="overflow-hidden rounded-2xl border border-line/70 bg-card/85 px-2">
+          <TravelScene variant="sky" className="h-11 sm:h-12" />
+        </div>
       </div>
 
       <PromptBox initial={initialQuery} busy={phase === "parsing" || phase === "planning"} onSubmit={(text) => void run(text)} />
