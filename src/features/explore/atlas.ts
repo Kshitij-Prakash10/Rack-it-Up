@@ -40,7 +40,7 @@ export const AtlasState = z.object({
   funFact: z.string().min(10),
   tip: z.string().nullable(),
   grid: z.object({ row: z.number().int().min(0).max(6), col: z.number().int().min(0).max(8) }),
-  cities: z.array(AtlasCity).min(1).max(10),
+  cities: z.array(AtlasCity).min(1).max(16),
 });
 
 export const Atlas = z.object({
