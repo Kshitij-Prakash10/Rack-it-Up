@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { City, Preference, SafetyPref, TransportRequestInput, TransportResponse } from "@/lib/schemas";
 import { CITY_INFO } from "@/lib/seed/cities";
-import { CityChips } from "../CityChips";
+import { CityRoutePicker, IntercityResults, cityRouteCopy } from "./CityRoute";
 import { RaceBars } from "./RaceBars";
 import { useI18n } from "@/i18n/client";
 import { errorMessage, isAbort, postJson } from "../api";
@@ -40,6 +40,8 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
   const m = t.move;
   const mc = MOVE_COPY[locale];
   const [city, setCity] = useState<City>(initial.city);
+  const [toCity, setToCity] = useState<City>(initial.toCity);
+  const local = city === toCity;
   const [cityInvalid, setCityInvalid] = useState(initial.cityInvalid);
   const landmarks = all.filter((l) => (l.city ?? "bengaluru") === city);
   // `null` = not chosen: resolved from this city's own places, never another city's defaults.
@@ -60,7 +62,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
   const leg = resolveLeg({ city, from, to, all, loading: placesLoading, offline });
   const legFrom = leg.kind === "ok" || leg.kind === "invalid" ? leg.from : (from ?? "");
   const legTo = leg.kind === "ok" || leg.kind === "invalid" ? leg.to : (to ?? "");
-  const current: MoveSnapshot | null = leg.kind === "ok" ? { city, from: leg.from, to: leg.to, at, partySize, preference, safety } : null;
+  const current: MoveSnapshot | null = local && leg.kind === "ok" ? { city, from: leg.from, to: leg.to, at, partySize, preference, safety } : null;
 
   /** Any input change cancels the in-flight comparison so a late answer can't land under new inputs. */
   function edit(apply: () => void) {
@@ -129,7 +131,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
 
   useEffect(() => () => gate.invalidate(), [gate]);
 
-  const shown = data && data.snap.city === city ? data : null;
+  const shown = local && data && data.snap.city === city ? data : null;
   const res = shown?.res;
   const snap = shown?.snap;
   const stale = Boolean(shown && !loading && (!current || !sameSnapshot(shown.snap, current)));
@@ -148,15 +150,36 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{t.ui.moveKicker}</p>
           <h1 className="mt-1 text-4xl font-extrabold sm:text-5xl">
-            {m.title} <span className="text-gradient">{t.ui.moveTitleEm(t.names.cities[city] ?? cityLabel)}</span>
+            {m.title} <span className="text-gradient">{local ? t.ui.moveTitleEm(t.names.cities[city] ?? cityLabel) : `${t.names.cities[city] ?? cityLabel} → ${t.names.cities[toCity] ?? CITY_INFO[toCity].label}`}</span>
           </h1>
-          <p className="mt-2 max-w-xl text-ink-soft">{m.lede}</p>
+          <p className="mt-2 max-w-xl text-ink-soft">{local ? m.lede : cityRouteCopy[locale].intro}</p>
         </div>
         <div className="overflow-hidden rounded-2xl border border-line/70 bg-card/85 px-2">
           <TravelScene variant="rail" className="h-10 sm:h-11" />
         </div>
       </div>
 
+      <Card className="space-y-4 p-4">
+        <CityRoutePicker
+          from={city}
+          to={toCity}
+          onChange={(newFrom, newTo) => {
+            if (newFrom === city && newTo === toCity) return;
+            edit(() => {
+              if (newFrom !== city) setFrom(null);
+              if (newTo !== toCity) setTo(null);
+              setCity(newFrom);
+              setToCity(newTo);
+              setCityInvalid(false);
+              setData(null);
+            });
+          }}
+        />
+        {cityInvalid ? <p role="status" className="text-sm text-ink-soft">{cityRouteCopy[locale].invalid}</p> : null}
+      </Card>
+
+      {!local ? <IntercityResults from={city} to={toCity} /> : (
+      <>
       <Card className="p-4">
         <form
           className="space-y-4"
@@ -165,20 +188,6 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
             void compare();
           }}
         >
-          <CityChips
-            value={city}
-            onChange={(next) =>
-              edit(() => {
-                setCity(next);
-                setCityInvalid(false);
-                // Endpoints and results belong to the old city: drop them and resolve the new city's defaults.
-                setFrom(null);
-                setTo(null);
-                setData(null);
-              })
-            }
-          />
-          {cityInvalid ? <p className="text-xs text-ink-soft">{mc.badCity}</p> : null}
           <LegPicker
             from={legFrom}
             to={legTo}
@@ -388,6 +397,8 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
           }}
         />
       ) : null}
+      </>
+      )}
     </div>
   );
 }
