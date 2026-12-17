@@ -52,7 +52,7 @@ export function OptionCard({ option, recommended, routingSource, sourceNames }: 
   return (
     <li
       className={`rounded-[16px] border bg-card p-3.5 sm:p-4 ${
-        o.excluded ? "border-dashed border-line opacity-60" : recommended ? "border-2 border-ink shadow-[4px_4px_0_0_var(--color-auto)]" : "border-line"
+        o.excluded ? "border-dashed border-line opacity-60" : recommended ? "border-2 border-metro shadow-[var(--sj-lift)]" : "border-line"
       }`}
     >
       <div className="flex items-start justify-between gap-3">

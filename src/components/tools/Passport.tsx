@@ -72,7 +72,7 @@ export function Passport({ states }: { states: AtlasState[] }) {
             </div>
           ))}
           <div className="col-span-3 h-3 overflow-hidden rounded-full bg-white/15" aria-hidden>
-            <div className="h-full rounded-full bg-gradient-to-r from-auto via-[#e0569b] to-[#00b894] transition-[width] duration-700" style={{ width: `${pct}%` }} />
+            <div className="h-full rounded-full bg-gradient-to-r from-auto via-metro to-[#a77de0] transition-[width] duration-700" style={{ width: `${pct}%` }} />
           </div>
         </div>
       </header>
@@ -95,7 +95,7 @@ export function Passport({ states }: { states: AtlasState[] }) {
                       type="button"
                       aria-pressed={on}
                       onClick={() => toggle(s.id)}
-                      className={`press relative flex h-28 w-full flex-col justify-between overflow-hidden rounded-2xl border-2 p-3 text-left transition ${on ? "border-ink shadow-[4px_4px_0_0_var(--color-ink)]" : "border-dashed border-line bg-card hover:border-ink"}`}
+                      className={`press relative flex h-28 w-full flex-col justify-between overflow-hidden rounded-2xl border-2 p-3 text-left transition ${on ? "border-ink shadow-[var(--sj-lift)]" : "border-dashed border-line bg-card hover:border-ink"}`}
                       style={on ? { background: regionColor(s.region), color: regionInk(s.region) } : undefined}
                     >
                       <span className="font-display text-sm font-extrabold leading-tight">{stateName(t, s)}</span>
@@ -122,7 +122,7 @@ export function Passport({ states }: { states: AtlasState[] }) {
         <h2 className="font-display text-2xl font-extrabold">{P.badges}</h2>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {badges.map((b) => (
-            <li key={b.id} className={`flex items-center gap-3 rounded-2xl border p-3 transition ${b.earned ? "border-ink bg-card shadow-[3px_3px_0_0_var(--color-auto)]" : "border-line bg-card/60"}`}>
+            <li key={b.id} className={`flex items-center gap-3 rounded-2xl border p-3 transition ${b.earned ? "border-ink bg-card shadow-[var(--sj-lift)]" : "border-line bg-card/60"}`}>
               <span aria-hidden className={`grid h-12 w-12 shrink-0 place-items-center rounded-full text-2xl ${b.earned ? "bg-auto" : "bg-line grayscale"}`}>{b.emoji}</span>
               <span className="min-w-0 flex-1">
                 <span className="block font-bold">{P.badge[b.id]?.title || b.title} {b.earned ? <span className="text-leaf">✓</span> : null}</span>

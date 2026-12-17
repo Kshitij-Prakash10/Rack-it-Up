@@ -153,7 +153,7 @@ function ReceiptDialog({ itinerary, budget, partySize, onClose }: {
         ref={dialog}
         aria-labelledby={headingId}
         onClose={onClose}
-        className="m-auto max-h-[92dvh] w-[calc(100vw-1rem)] max-w-2xl overflow-hidden rounded-[26px] border-2 border-ink bg-card p-0 text-ink shadow-[8px_8px_0_0_var(--color-ink)] backdrop:bg-black/50"
+        className="m-auto max-h-[92dvh] w-[calc(100vw-1rem)] max-w-2xl overflow-hidden rounded-[26px] border border-line bg-card p-0 text-ink shadow-[var(--sj-lift)] backdrop:bg-black/50"
       >
         <div data-receipt-body className="relative max-h-[92dvh] overflow-y-auto p-4 sm:p-6">
           {/* Perforated ticket stub notches */}

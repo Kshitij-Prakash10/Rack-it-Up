@@ -25,7 +25,7 @@ export function Footer() {
   ];
   return (
     <footer className="relative mt-20 overflow-hidden border-t border-line bg-card/60">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-auto via-metro to-leaf" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-metro/60 to-transparent" />
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Link href="/" className="inline-flex items-center gap-2">
@@ -84,7 +84,7 @@ export function Footer() {
           <span>© 2026 SmartJourney AI</span>
           <span aria-hidden>·</span>
           <span>
-            {t.shell.madeWith} <span aria-hidden className="inline-block animate-pulse text-[#e0569b]">♥</span> {t.shell.by}{" "}
+            {t.shell.madeWith} <span aria-hidden className="inline-block text-metro">♥</span> {t.shell.by}{" "}
             <span className="text-gradient font-display text-base font-extrabold">Team SuperNova</span> <span aria-hidden>✦</span>
           </span>
         </p>

@@ -35,7 +35,7 @@ export function GoogleButton({ enabled, next = "/dashboard" }: { enabled: boolea
   return (
     <a
       href={`/api/auth/google?next=${encodeURIComponent(next)}`}
-      className="press flex w-full items-center justify-center gap-3 rounded-full border-2 border-ink bg-white px-5 py-3 font-bold text-[#1f1f1f] shadow-[3px_3px_0_0_var(--color-ink)] transition hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_0_var(--color-ink)]"
+      className="press flex w-full items-center justify-center gap-3 rounded-full border border-line bg-white px-5 py-3 font-bold text-[#1f1f1f] shadow-[var(--sj-lift)] transition hover:shadow-[var(--sj-lift-hover)] hover:-translate-y-px"
     >
       <GoogleG /> {t.auth.google}
     </a>

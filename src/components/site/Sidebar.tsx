@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useI18n } from "@/i18n/client";
 import { isBoolean, useStored } from "../explore/useStored";
+import { NavIcon } from "../icons";
 import { NAV_GROUPS } from "./nav";
 import { useSession } from "./SessionProvider";
 
@@ -22,7 +23,7 @@ function AccountChip({ compact, onNavigate }: { compact: boolean; onNavigate?: (
     const name = me.user.displayName ?? me.user.username;
     return (
       <Link href="/account" onClick={onNavigate} className="press flex items-center gap-2.5 rounded-2xl border border-line bg-card p-2 hover:border-ink" title={name}>
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-metro to-[#e0569b] font-display text-sm font-extrabold text-white">{initials(name)}</span>
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-metro font-display text-sm font-extrabold text-white">{initials(name)}</span>
         {compact ? null : (
           <span className="min-w-0">
             <span className="block truncate text-sm font-bold">{name}</span>
@@ -73,8 +74,8 @@ export function SidebarNav({ drawer = false, onNavigate }: { drawer?: boolean; o
                         active ? "bg-ink text-paper shadow-[0_8px_20px_-10px_rgba(30,21,55,0.7)]" : "text-ink hover:bg-metro-soft hover:text-metro"
                       } ${collapsed ? "justify-center px-0" : ""}`}
                     >
-                      {active ? <span aria-hidden className="absolute -left-3 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-gradient-to-b from-auto to-[#e0569b]" /> : null}
-                      <span aria-hidden className="text-lg transition-transform duration-200 group-hover:scale-125 group-hover:-rotate-6">{item.emoji}</span>
+                      {active ? <span aria-hidden className="absolute -left-3 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-auto" /> : null}
+                      <NavIcon id={item.id} size={19} className={`transition-transform duration-200 group-hover:scale-110 ${active ? "text-paper" : "text-ink-soft group-hover:text-metro"}`} />
                       {collapsed ? <span className="sr-only">{label}</span> : (
                         <span className="min-w-0 flex-1">
                           <span className="block truncate">{label}</span>
@@ -104,7 +105,7 @@ export function SidebarNav({ drawer = false, onNavigate }: { drawer?: boolean; o
             {collapsed ? null : t.shell.collapseShort}
           </button>
         )}
-        {collapsed ? null : <p className="px-2 text-center text-[11px] font-semibold text-ink-soft">{t.shell.madeWith} <span aria-hidden className="text-[#e0569b]">♥</span> {t.shell.by} <span className="text-gradient font-extrabold">Team SuperNova</span></p>}
+        {collapsed ? null : <p className="px-2 text-center text-[11px] font-semibold text-ink-soft">{t.shell.madeWith} <span aria-hidden className="text-metro">♥</span> {t.shell.by} <span className="text-gradient font-extrabold">Team SuperNova</span></p>}
       </div>
     </div>
   );

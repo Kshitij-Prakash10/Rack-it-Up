@@ -64,11 +64,11 @@ export function VoiceButton({
         aria-label={voice.listening ? V.stop : V.speak}
         title={voice.listening ? V.listeningTitle : V.speak}
         className={`relative grid ${dim} shrink-0 place-items-center rounded-full border-2 transition-colors ${
-          voice.listening ? "border-[#e0569b] bg-[#e0569b] text-white" : "border-metro/40 bg-metro-soft text-metro hover:border-metro"
+          voice.listening ? "border-metro bg-metro text-white" : "border-metro/40 bg-metro-soft text-metro hover:border-metro"
         }`}
       >
         {voice.listening ? (
-          <span aria-hidden className="pointer-events-none absolute inset-0 rounded-full bg-[#e0569b]/35 transition-transform duration-100" style={{ transform: `scale(${ring})` }} />
+          <span aria-hidden className="pointer-events-none absolute inset-0 rounded-full bg-metro/35 transition-transform duration-100" style={{ transform: `scale(${ring})` }} />
         ) : null}
         <span className="relative"><MicIcon /></span>
       </button>
@@ -81,7 +81,7 @@ export function VoiceButton({
             <span className="inline-flex items-center gap-1.5">
               <span aria-hidden className="flex h-3 items-end gap-[2px]">
                 {[0.5, 1, 0.7].map((k, i) => (
-                  <span key={i} className="w-[3px] rounded-full bg-[#e0569b] transition-[height] duration-100" style={{ height: `${Math.max(3, voice.level * 12 * k + (voice.speaking ? 3 : 0))}px` }} />
+                  <span key={i} className="w-[3px] rounded-full bg-metro transition-[height] duration-100" style={{ height: `${Math.max(3, voice.level * 12 * k + (voice.speaking ? 3 : 0))}px` }} />
                 ))}
               </span>
               {voice.speaking ? V.hearing : V.filter}

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { lessMotion } from "./lessMotion";
 
-const COLORS = ["var(--color-auto)", "var(--color-metro)", "var(--color-leaf)", "#e0569b"];
+const COLORS = ["var(--color-metro)", "var(--color-auto)"];
 const TARGETS = "button, a, summary, [role='button'], [role='tab'], label:has(input)";
 
 /** A small ring-and-dots burst wherever a control is clicked or tapped. Decorative, mounted once in the layout. */

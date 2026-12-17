@@ -27,7 +27,7 @@ export function CoverageNotice({ hit, message }: { hit: CoverageDetails; message
   const U = t.ui;
   const state = t.names.states[hit.stateId] ?? hit.stateName;
   return (
-    <section role="alert" className="sj-rise relative overflow-hidden rounded-[22px] border-2 border-ink bg-card p-5 shadow-[5px_5px_0_0_var(--color-auto)]">
+    <section role="alert" className="sj-rise relative overflow-hidden rounded-[22px] border border-line bg-card p-5 shadow-[var(--sj-lift)]">
       <div aria-hidden className="sj-blob -right-10 -top-10 h-40 w-40 bg-metro" />
       <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{U.coverageKicker}</p>
       <h2 className="mt-1 text-2xl font-extrabold leading-tight">

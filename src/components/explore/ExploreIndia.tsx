@@ -79,9 +79,9 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
     <div className="space-y-8">
       {/* Hero */}
       <section className="relative overflow-hidden rounded-[32px] bg-night p-6 text-on-night sm:p-10">
-        <div aria-hidden className="sj-blob pointer-events-none absolute -left-16 -top-24 h-72 w-72 rounded-full bg-[#f47230] opacity-40 blur-3xl" />
-        <div aria-hidden className="sj-blob pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-[#00b894] opacity-30 blur-3xl [animation-delay:-6s]" />
-        <div aria-hidden className="sj-blob pointer-events-none absolute right-1/3 top-10 h-48 w-48 rounded-full bg-[#6a4ce2] opacity-35 blur-3xl [animation-delay:-3s]" />
+        <div aria-hidden className="sj-blob pointer-events-none absolute -left-16 -top-24 h-72 w-72 rounded-full bg-auto opacity-40 blur-3xl" />
+        <div aria-hidden className="sj-blob pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-[#a77de0] opacity-30 blur-3xl [animation-delay:-6s]" />
+        <div aria-hidden className="sj-blob pointer-events-none absolute right-1/3 top-10 h-48 w-48 rounded-full bg-metro opacity-35 blur-3xl [animation-delay:-3s]" />
         <div className="relative grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <div className="space-y-4">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ffc861]">{E.kicker}</p>
@@ -128,7 +128,7 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
               aria-controls={`panel-${t}`}
               type="button"
               onClick={() => goTab(t)}
-              className={`press flex shrink-0 items-center gap-2 rounded-2xl border-2 px-4 py-2.5 text-left transition ${on ? "border-ink bg-ink text-paper shadow-[4px_4px_0_0_var(--color-auto)]" : "border-line bg-card hover:border-ink"}`}
+              className={`press flex shrink-0 items-center gap-2 rounded-2xl border-2 px-4 py-2.5 text-left transition ${on ? "border-ink bg-ink text-paper shadow-[var(--sj-lift)]" : "border-line bg-card hover:border-ink"}`}
             >
               <span aria-hidden className="text-xl">{TAB_EMOJI[t]}</span>
               <span>

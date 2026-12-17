@@ -147,7 +147,7 @@ export function PackingList({ states, defaultMonth }: { states: AtlasState[]; de
             <div className="min-w-[160px] flex-1">
               <p className="text-sm font-bold">{P.packed(done, items.length)} {done === items.length && items.length ? "🎉" : ""}</p>
               <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-line">
-                <div className="h-full rounded-full bg-gradient-to-r from-leaf to-[#00b894] transition-[width] duration-500" style={{ width: `${items.length ? (done / items.length) * 100 : 0}%` }} />
+                <div className="h-full rounded-full bg-gradient-to-r from-leaf to-[#a77de0] transition-[width] duration-500" style={{ width: `${items.length ? (done / items.length) * 100 : 0}%` }} />
               </div>
             </div>
             <div className="flex gap-2 print:hidden">

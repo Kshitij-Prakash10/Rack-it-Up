@@ -43,7 +43,7 @@ function Ring({ value, max, label, aria }: { value: number; max: number; label: 
       <defs>
         <linearGradient id="ring" x1="0" x2="1">
           <stop offset="0" stopColor="var(--color-metro)" />
-          <stop offset="1" stopColor="#e0569b" />
+          <stop offset="1" stopColor="#a77de0" />
         </linearGradient>
       </defs>
     </svg>
@@ -86,8 +86,8 @@ export function Dashboard({ states, month, dayOfYear, name }: { states: AtlasSta
     <div className="space-y-8">
       {/* Hero */}
       <section className="relative overflow-hidden rounded-[32px] bg-night p-6 text-on-night sm:p-9">
-        <div aria-hidden className="sj-blob -right-16 -top-24 h-72 w-72 bg-[#e0569b]" />
-        <div aria-hidden className="sj-blob -bottom-24 left-10 h-72 w-72 bg-[#338ced] [animation-delay:-6s]" />
+        <div aria-hidden className="sj-blob -right-16 -top-24 h-72 w-72 bg-metro" />
+        <div aria-hidden className="sj-blob -bottom-24 left-10 h-72 w-72 bg-[#a77de0] [animation-delay:-6s]" />
         <div className="relative flex flex-wrap items-end justify-between gap-6">
           <div className="space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ffc861]">{D.kicker(monthName)}</p>
@@ -98,7 +98,7 @@ export function Dashboard({ states, month, dayOfYear, name }: { states: AtlasSta
           </div>
           {signedIn ? (
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold ring-1 ring-white/20">
-              <span aria-hidden className="sj-live-dot h-2 w-2 rounded-full bg-[#00b894]" /> {syncing ? D.syncing : D.synced}
+              <span aria-hidden className="sj-live-dot h-2 w-2 rounded-full bg-[#a77de0]" /> {syncing ? D.syncing : D.synced}
             </span>
           ) : (
             <div className="flex gap-2">
@@ -163,7 +163,7 @@ export function Dashboard({ states, month, dayOfYear, name }: { states: AtlasSta
           <h2 className="font-display text-2xl font-extrabold">{D.idea}</h2>
           {idea ? (
             <TiltCard className="rounded-[24px]">
-              <div className="overflow-hidden rounded-[24px] border-2 border-ink bg-card shadow-[6px_6px_0_0_var(--color-auto)]">
+              <div className="overflow-hidden rounded-[24px] border border-line bg-card shadow-[var(--sj-lift)]">
                 <div className="p-5" style={{ background: regionColor(idea.region), color: regionInk(idea.region) }}>
                   <p className="text-xs font-bold uppercase tracking-[0.14em] opacity-85">{REGION_EMOJI[idea.region]} {t.names.states[idea.stateId] ?? idea.stateName}</p>
                   <p className="font-display text-3xl font-extrabold">{atlasCityLabel(idea)}</p>
@@ -218,7 +218,7 @@ export function Dashboard({ states, month, dayOfYear, name }: { states: AtlasSta
         <ul className="stagger grid grid-cols-2 gap-3 md:grid-cols-4">
           {TOOLS.map((tool, i) => (
             <li key={tool.href}>
-              <Link href={tool.href} className="press group flex h-full flex-col rounded-2xl border-2 border-ink bg-card p-4 transition hover:-translate-y-1" style={{ boxShadow: `4px 4px 0 0 ${tool.accent}` }}>
+              <Link href={tool.href} className="press group flex h-full flex-col rounded-2xl border border-line bg-card p-4 shadow-[var(--sj-lift)] transition hover:-translate-y-1" style={{ boxShadow: `4px 4px 0 0 ${tool.accent}` }}>
                 <span aria-hidden className="text-3xl transition-transform group-hover:-rotate-12 group-hover:scale-125">{tool.emoji}</span>
                 <span className="mt-2 font-display font-extrabold">{D.tools[i]?.title}</span>
                 <span className="text-xs text-ink-soft">{D.tools[i]?.body}</span>

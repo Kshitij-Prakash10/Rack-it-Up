@@ -34,9 +34,9 @@ export default async function AccountPage() {
     <Card className="sj-rise mx-auto max-w-lg space-y-6 overflow-hidden p-0">
       <SessionSync username={user.username} />
       <div className="relative bg-night p-6 text-on-night sm:p-8">
-        <div aria-hidden className="sj-blob -right-10 -top-16 h-56 w-56 bg-[#e0569b]" />
+        <div aria-hidden className="sj-blob -right-10 -top-16 h-56 w-56 bg-metro" />
         <div className="relative flex items-center gap-4">
-          <span className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-metro to-[#e0569b] font-display text-2xl font-extrabold text-white">
+          <span className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-metro to-metro font-display text-2xl font-extrabold text-white">
             {name.slice(0, 1).toUpperCase()}
           </span>
           <div className="min-w-0">

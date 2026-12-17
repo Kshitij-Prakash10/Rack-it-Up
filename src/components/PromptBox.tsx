@@ -159,7 +159,7 @@ export function PromptBox({
         e.preventDefault();
         if (trimmed && !busy) onSubmit(trimmed.slice(0, 500));
       }}
-      className="rounded-[22px] border-2 border-ink bg-card p-2 shadow-[5px_5px_0_0_var(--color-metro)]"
+      className="rounded-[22px] border border-line bg-card p-2 shadow-[var(--sj-lift)]"
     >
       {/* Multilingual language selector + English-keyboard transliteration bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-2 pb-2 pt-0.5">

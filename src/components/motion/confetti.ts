@@ -1,6 +1,6 @@
 import { lessMotion } from "./lessMotion";
 
-const COLORS = ["#ffc93c", "#6b2fa0", "#1e8a4c", "#e0569b", "#c2410c", "#3b82f6"];
+const COLORS = ["#6b2fa0", "#c6a3f8", "#ffc93c", "#2e1b5c"];
 
 /** Throw a short confetti burst from the centre of `host` (which must be position: relative). */
 export function confetti(host: HTMLElement | null, pieces = 26) {

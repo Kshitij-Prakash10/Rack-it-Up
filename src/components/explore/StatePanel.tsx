@@ -148,7 +148,7 @@ export function StatePanel({ state, home, homeLabel, saved, onToggleSave }: {
                       aria-pressed={isSaved}
                       aria-label={isSaved ? P.removeSave(cityLabel(c)) : P.save(cityLabel(c))}
                       className={`press grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 text-base transition-colors ${
-                        isSaved ? "border-[#e0569b] bg-[#e0569b] text-white" : "border-line bg-card text-ink-soft hover:border-[#e0569b] hover:text-[#e0569b]"
+                        isSaved ? "border-metro bg-metro text-white" : "border-line bg-card text-ink-soft hover:border-metro hover:text-metro"
                       }`}
                     >
                       {isSaved ? "♥" : "♡"}

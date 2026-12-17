@@ -28,7 +28,7 @@ export function SaveTrip({ query, itinerary, label }: { query: string; itinerary
               ].slice(0, 20),
         )
       }
-      className={`press rounded-full border-2 px-3 py-1 text-xs font-extrabold transition ${saved ? "border-leaf bg-leaf-soft text-leaf" : "border-ink bg-auto text-on-auto shadow-[2px_2px_0_0_var(--color-ink)]"}`}
+      className={`press rounded-full border-2 px-3 py-1 text-xs font-extrabold transition ${saved ? "border-leaf bg-leaf-soft text-leaf" : "border-ink bg-ink text-paper shadow-[var(--sj-lift)]"}`}
     >
       {saved ? t.ui.saved : label ?? t.ui.save}
     </button>

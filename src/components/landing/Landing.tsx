@@ -101,7 +101,7 @@ function AuthCard({ accounts, google, user, mode, setMode }: { accounts: boolean
         <p className="text-5xl" aria-hidden>👋</p>
         <h2 className="font-display text-2xl font-extrabold">{L.welcomeBack(user.name)}</h2>
         <p className="text-sm text-ink-soft">{L.signedIn}</p>
-        <Link href="/dashboard" className="press block rounded-full border-2 border-ink bg-auto px-5 py-3 font-extrabold text-on-auto shadow-[3px_3px_0_0_var(--color-ink)]">{L.openDashboard}</Link>
+        <Link href="/dashboard" className="press block rounded-full border border-line bg-ink px-5 py-3 font-extrabold text-paper shadow-[var(--sj-lift)]">{L.openDashboard}</Link>
         <Link href="/home" className="block text-sm font-bold text-metro hover:underline">{L.goHome}</Link>
       </div>
     );
@@ -126,7 +126,7 @@ function AuthCard({ accounts, google, user, mode, setMode }: { accounts: boolean
       </div>
       <Divider label={L.noAccount} />
       <form action={continueAsGuest.bind(null, "/")} className="grid gap-2 sm:grid-cols-2">
-        <button type="submit" className="press rounded-full border-2 border-ink bg-auto px-4 py-3 text-sm font-extrabold text-on-auto shadow-[3px_3px_0_0_var(--color-ink)]">{L.guest}</button>
+        <button type="submit" className="press rounded-full border border-line bg-ink px-4 py-3 text-sm font-extrabold text-paper shadow-[var(--sj-lift)]">{L.guest}</button>
         <button type="submit" formAction={continueAsGuest.bind(null, "/explore")} className="press rounded-full border border-line bg-card px-4 py-3 text-sm font-bold hover:border-ink">{L.exploreIndia}</button>
       </form>
     </div>
@@ -183,8 +183,8 @@ export function Landing({ theme, accounts, google, user, stats, headlines, tiles
 
       {/* Hero */}
       <section className="relative grid items-start gap-10 lg:grid-cols-[1.15fr_1fr]">
-        <div aria-hidden className="sj-blob -left-24 -top-10 h-80 w-80 bg-[#f47230]" />
-        <div aria-hidden className="sj-blob right-1/3 top-40 h-72 w-72 bg-[#6a4ce2] [animation-delay:-6s]" />
+        <div aria-hidden className="sj-blob -left-24 -top-10 h-80 w-80 bg-auto" />
+        <div aria-hidden className="sj-blob right-1/3 top-40 h-72 w-72 bg-metro [animation-delay:-6s]" />
         <div className="relative space-y-6 pt-4">
           <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-xs font-bold">
             <span aria-hidden className="sj-live-dot h-2 w-2 rounded-full bg-leaf" /> {L.pill}
@@ -204,12 +204,12 @@ export function Landing({ theme, accounts, google, user, stats, headlines, tiles
           <p className="max-w-xl text-lg leading-relaxed text-ink-soft">
             {L.lede}
           </p>
-          <div className="rounded-2xl border-2 border-ink bg-card p-4 shadow-[4px_4px_0_0_var(--color-metro)]">
+          <div className="rounded-2xl border border-line bg-card p-4 shadow-[var(--sj-lift)]">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">{L.typeIt}</p>
             <p className="mt-1 min-h-[1.75rem] font-display text-lg font-bold">“<Typewriter />”</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={() => join("signup")} className="press rounded-full border-2 border-ink bg-auto px-6 py-3.5 font-extrabold text-on-auto shadow-[4px_4px_0_0_var(--color-ink)]">{L.getStarted}</button>
+            <button type="button" onClick={() => join("signup")} className="press rounded-full border border-line bg-ink px-6 py-3.5 font-extrabold text-paper shadow-[var(--sj-lift)]">{L.getStarted}</button>
             <a href="#demo" className="press rounded-full border border-line bg-card px-6 py-3.5 font-bold hover:border-ink">{L.seeSample}</a>
           </div>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-ink-soft">
@@ -217,8 +217,8 @@ export function Landing({ theme, accounts, google, user, stats, headlines, tiles
           </ul>
         </div>
 
-        <div id="join" className="relative scroll-mt-24 rounded-[28px] border-2 border-ink bg-card p-6 shadow-[8px_8px_0_0_var(--color-ink)] sm:p-8">
-          <span aria-hidden className="absolute -right-3 -top-3 rotate-6 rounded-full bg-[#e0569b] px-3 py-1 text-xs font-extrabold text-white shadow">{L.freeForever}</span>
+        <div id="join" className="relative scroll-mt-24 rounded-[28px] border border-line bg-card p-6 shadow-[var(--sj-lift)] sm:p-8">
+          <span aria-hidden className="absolute -right-3 -top-3 rotate-6 rounded-full bg-metro px-3 py-1 text-xs font-extrabold text-white shadow">{L.freeForever}</span>
           <AuthCard accounts={accounts} google={google} user={user} mode={mode} setMode={setMode} />
         </div>
       </section>
@@ -276,7 +276,7 @@ export function Landing({ theme, accounts, google, user, stats, headlines, tiles
           <span aria-hidden className="absolute left-8 right-8 top-9 hidden h-1 rounded-full bg-gradient-to-r from-auto via-metro to-leaf md:block" />
           {STEPS.map((st, i) => (
             <li key={st.n} className="relative rounded-[22px] border border-line bg-card p-5">
-              <span className="relative z-10 grid h-14 w-14 place-items-center rounded-2xl border-2 border-ink bg-paper text-2xl shadow-[3px_3px_0_0_var(--color-ink)]" aria-hidden>{st.emoji}</span>
+              <span className="relative z-10 grid h-14 w-14 place-items-center rounded-2xl border border-line bg-paper text-2xl shadow-[var(--sj-lift)]" aria-hidden>{st.emoji}</span>
               <p className="mt-3 text-xs font-extrabold text-metro">{L.step(st.n)}</p>
               <h3 className="font-display text-lg font-extrabold">{L.steps[i]?.title}</h3>
               <p className="mt-1 text-sm text-ink-soft">{L.steps[i]?.body}</p>
@@ -323,7 +323,7 @@ export function Landing({ theme, accounts, google, user, stats, headlines, tiles
               ].map((m) => (
                 <div key={m.l}>
                   <div className="mx-auto flex h-20 w-8 items-end overflow-hidden rounded-lg bg-white/10">
-                    <div className="w-full rounded-lg bg-gradient-to-t from-auto to-[#e0569b] transition-[height] duration-500" style={{ height: `${(m.v / m.max) * 100}%` }} />
+                    <div className="w-full rounded-lg bg-gradient-to-t from-auto to-metro transition-[height] duration-500" style={{ height: `${(m.v / m.max) * 100}%` }} />
                   </div>
                   <p className="mt-1 font-bold">{m.unit}{m.v}</p>
                   <p className="opacity-70">{m.l}</p>
@@ -420,7 +420,7 @@ export function Landing({ theme, accounts, google, user, stats, headlines, tiles
         </div>
         <div className="grid gap-3 lg:grid-cols-2">
           {L.faq.map((f) => (
-            <details key={f.q} className="group rounded-2xl border border-line bg-card p-4 open:border-ink open:shadow-[3px_3px_0_0_var(--color-auto)]">
+            <details key={f.q} className="group rounded-2xl border border-line bg-card p-4 open:border-metro/40 open:shadow-[var(--sj-lift)]">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold">
                 {f.q}
                 <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-paper text-lg transition-transform group-open:rotate-45">+</span>
@@ -433,8 +433,8 @@ export function Landing({ theme, accounts, google, user, stats, headlines, tiles
 
       {/* Final call to action */}
       <section className="reveal relative overflow-hidden rounded-[32px] bg-night p-8 text-center text-on-night sm:p-14">
-        <div aria-hidden className="sj-blob -left-16 -top-16 h-64 w-64 bg-[#e0569b]" />
-        <div aria-hidden className="sj-blob -bottom-20 -right-10 h-72 w-72 bg-[#00b894] [animation-delay:-7s]" />
+        <div aria-hidden className="sj-blob -left-16 -top-16 h-64 w-64 bg-metro" />
+        <div aria-hidden className="sj-blob -bottom-20 -right-10 h-72 w-72 bg-[#a77de0] [animation-delay:-7s]" />
         <div className="relative mx-auto max-w-2xl space-y-5">
           <h2 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">{L.ready} <span className="text-gradient">{tr.home.title}</span></h2>
           <p className="opacity-85">{L.readySub}</p>

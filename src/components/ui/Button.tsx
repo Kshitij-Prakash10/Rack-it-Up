@@ -8,7 +8,7 @@ const base =
   "inline-flex items-center justify-center gap-2 font-semibold rounded-full transition-[transform,background-color,box-shadow] disabled:opacity-50 disabled:cursor-not-allowed select-none";
 const variants: Record<Variant, string> = {
   primary:
-    "bg-auto text-on-auto border-2 border-ink shadow-[3px_3px_0_0_var(--color-ink)] hover:shadow-[1px_1px_0_0_var(--color-ink)] hover:translate-x-[2px] hover:translate-y-[2px] active:shadow-none active:translate-x-[3px] active:translate-y-[3px] disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:shadow-[3px_3px_0_0_var(--color-ink)]",
+    "bg-ink text-paper shadow-[var(--sj-lift)] hover:bg-metro hover:shadow-[var(--sj-lift-hover)] hover:-translate-y-px active:translate-y-0 active:shadow-[var(--sj-lift)] disabled:hover:translate-y-0 disabled:hover:bg-ink disabled:hover:shadow-[var(--sj-lift)]",
   secondary: "bg-card text-ink border border-line hover:border-metro hover:text-metro",
   ghost: "text-ink-soft hover:text-ink hover:bg-metro-soft",
   danger: "text-signal border border-signal/30 hover:bg-signal-soft",

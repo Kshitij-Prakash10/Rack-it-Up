@@ -52,7 +52,7 @@ export function SeasonFinder({ states, initialMonth }: { states: AtlasState[]; i
               aria-checked={on}
               onClick={() => pick(i)}
               title={S.inSeason(counts[i])}
-              className={`press group flex h-28 flex-col items-center justify-end gap-1 rounded-2xl border-2 p-1.5 transition ${on ? "border-ink bg-ink text-paper shadow-[3px_3px_0_0_var(--color-auto)]" : "border-line bg-card hover:border-ink"}`}
+              className={`press group flex h-28 flex-col items-center justify-end gap-1 rounded-2xl border-2 p-1.5 transition ${on ? "border-ink bg-ink text-paper shadow-[var(--sj-lift)]" : "border-line bg-card hover:border-ink"}`}
             >
               <span className="text-[10px] font-bold tabular-nums opacity-80">{counts[i]}</span>
               <span className={`w-full rounded-md transition-all duration-500 ${on ? "bg-auto" : "bg-metro/40 group-hover:bg-metro"}`} style={{ height: `${(counts[i] / max) * 48}px` }} />

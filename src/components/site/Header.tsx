@@ -76,7 +76,7 @@ export function Header({ theme }: { theme: Theme | null }) {
         </div>
       </div>
       {/* Reading progress: CSS scroll timeline, hidden where unsupported or with reduced motion. */}
-      <div aria-hidden className="scroll-progress absolute inset-x-0 bottom-[-1px] h-[3px] bg-gradient-to-r from-metro via-[#e0569b] to-auto" />
+      <div aria-hidden className="scroll-progress absolute inset-x-0 bottom-[-1px] h-[3px] bg-metro" />
     </header>
 
       {/* Mobile drawer (outside the header: its backdrop-filter would trap a fixed child) */}

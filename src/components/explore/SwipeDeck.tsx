@@ -128,7 +128,7 @@ export function SwipeDeck({ states, saved, onSave, onOpenState }: {
               return (
                 <div
                   key={c.id}
-                  className={`absolute inset-0 select-none overflow-hidden rounded-[28px] border-2 border-ink bg-card shadow-[6px_6px_0_0_var(--color-ink)] ${top ? "drag-surface cursor-grab active:cursor-grabbing" : "pointer-events-none"}`}
+                  className={`absolute inset-0 select-none overflow-hidden rounded-[28px] border border-line bg-card shadow-[var(--sj-lift)] ${top ? "drag-surface cursor-grab active:cursor-grabbing" : "pointer-events-none"}`}
                   style={style}
                   onPointerDown={top ? onDown : undefined}
                   onPointerMove={top ? onMove : undefined}
@@ -167,7 +167,7 @@ export function SwipeDeck({ states, saved, onSave, onOpenState }: {
                       ) : (
                         <span className="rounded-full bg-paper px-2.5 py-1 text-xs font-semibold text-ink-soft">{W.inspiration}</span>
                       )}
-                      {saved(c.id) ? <span className="rounded-full bg-[#e0569b] px-2.5 py-1 text-xs font-bold text-white">{W.saved}</span> : null}
+                      {saved(c.id) ? <span className="rounded-full bg-metro px-2.5 py-1 text-xs font-bold text-white">{W.saved}</span> : null}
                     </div>
                   </div>
                 </div>
@@ -178,13 +178,13 @@ export function SwipeDeck({ states, saved, onSave, onOpenState }: {
 
         {!done ? (
           <div className="mt-5 flex items-center justify-center gap-4" role="group" aria-label={W.decide}>
-            <button type="button" onClick={() => decide("left")} aria-label={W.skipAria(card ? cityLabel(card) : "")} className="press grid h-14 w-14 place-items-center rounded-full border-2 border-ink bg-card text-2xl text-[#b81f33] shadow-[3px_3px_0_0_var(--color-ink)]">
+            <button type="button" onClick={() => decide("left")} aria-label={W.skipAria(card ? cityLabel(card) : "")} className="press grid h-14 w-14 place-items-center rounded-full border border-line bg-card text-2xl text-[#b81f33] shadow-[var(--sj-lift)]">
               ✕
             </button>
-            <button type="button" onClick={() => card && onOpenState(card.stateId)} aria-label={W.openAria(card ? sName(card) : "")} className="press grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-card text-lg shadow-[3px_3px_0_0_var(--color-ink)]">
+            <button type="button" onClick={() => card && onOpenState(card.stateId)} aria-label={W.openAria(card ? sName(card) : "")} className="press grid h-11 w-11 place-items-center rounded-full border border-line bg-card text-lg shadow-[var(--sj-lift)]">
               ℹ️
             </button>
-            <button type="button" onClick={() => decide("right")} aria-label={W.saveAria(card ? cityLabel(card) : "")} className="press grid h-14 w-14 place-items-center rounded-full border-2 border-ink bg-[#e0569b] text-2xl text-white shadow-[3px_3px_0_0_var(--color-ink)]">
+            <button type="button" onClick={() => decide("right")} aria-label={W.saveAria(card ? cityLabel(card) : "")} className="press grid h-14 w-14 place-items-center rounded-full border border-line bg-metro text-2xl text-white shadow-[var(--sj-lift)]">
               ♥
             </button>
           </div>
@@ -200,11 +200,11 @@ export function SwipeDeck({ states, saved, onSave, onOpenState }: {
           {W.body} <strong className="text-leaf">{W.bodyPriced}</strong> {W.bodyEnd}
         </p>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => { setDeck(shuffle(deck)); setIndex(0); }} className="press rounded-full border-2 border-ink bg-auto px-4 py-2 text-sm font-bold text-on-auto shadow-[3px_3px_0_0_var(--color-ink)]">
+          <button type="button" onClick={() => { setDeck(shuffle(deck)); setIndex(0); }} className="press rounded-full border border-line bg-ink px-4 py-2 text-sm font-bold text-paper shadow-[var(--sj-lift)]">
             {W.shuffle}
           </button>
           {card && planHref ? (
-            <Link href={planHref} className="press rounded-full border-2 border-ink bg-card px-4 py-2 text-sm font-bold shadow-[3px_3px_0_0_var(--color-ink)]">
+            <Link href={planHref} className="press rounded-full border border-line bg-card px-4 py-2 text-sm font-bold shadow-[var(--sj-lift)]">
               {W.planCity(cityLabel(card))}
             </Link>
           ) : null}

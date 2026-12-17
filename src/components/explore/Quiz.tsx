@@ -102,7 +102,7 @@ export function Quiz({ states, onOpenState }: { states: AtlasState[]; onOpenStat
 
   if (!qs) {
     return (
-      <div className="grid items-center gap-6 rounded-[28px] border-2 border-ink bg-card p-6 shadow-[6px_6px_0_0_var(--color-metro)] sm:p-10 md:grid-cols-[1fr_auto]">
+      <div className="grid items-center gap-6 rounded-[28px] border border-line bg-card p-6 shadow-[var(--sj-lift)] sm:p-10 md:grid-cols-[1fr_auto]">
         <div className="space-y-3">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{Q.kicker}</p>
           <h3 className="font-display text-3xl font-extrabold leading-tight">{Q.title}</h3>
@@ -111,7 +111,7 @@ export function Quiz({ states, onOpenState }: { states: AtlasState[]; onOpenStat
           </p>
           {best > 0 ? <p className="text-sm font-bold">{Q.best(best, ROUNDS * 3)}</p> : null}
         </div>
-        <button type="button" onClick={start} className="press rounded-full border-2 border-ink bg-metro px-8 py-4 font-display text-xl font-extrabold text-white shadow-[4px_4px_0_0_var(--color-ink)]">
+        <button type="button" onClick={start} className="press rounded-full border border-line bg-metro px-8 py-4 font-display text-xl font-extrabold text-white shadow-[var(--sj-lift)]">
           {Q.start}
         </button>
       </div>
@@ -122,7 +122,7 @@ export function Quiz({ states, onOpenState }: { states: AtlasState[]; onOpenStat
     const max = ROUNDS * 3;
     const verdict = score >= max * 0.75 ? Q.legend : score >= max * 0.45 ? Q.seasoned : Q.trip;
     return (
-      <div ref={host} className="sj-pop relative space-y-4 rounded-[28px] border-2 border-ink bg-card p-8 text-center shadow-[6px_6px_0_0_var(--color-auto)]">
+      <div ref={host} className="sj-pop relative space-y-4 rounded-[28px] border border-line bg-card p-8 text-center shadow-[var(--sj-lift)]">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft">{Q.final}</p>
         <p className="font-display text-6xl font-extrabold">
           {score}
@@ -211,8 +211,8 @@ export function Quiz({ states, onOpenState }: { states: AtlasState[]; onOpenStat
               disabled={done}
               onClick={() => pick(o.id)}
               className={`press flex w-full items-center justify-between rounded-2xl border-2 px-4 py-3 text-left font-bold transition ${
-                state === "right" ? "border-leaf bg-leaf-soft" : state === "wrong" ? "border-signal bg-signal-soft" : state === "dim" ? "border-line opacity-50" : "border-ink bg-card hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_var(--color-ink)]"
-              }`}
+                state === "right" ? "border-leaf bg-leaf-soft" : state === "wrong" ? "border-signal bg-signal-soft" : state === "dim" ? "border-line opacity-50" : "border-ink bg-card hover:-translate-y-0.5 hover:shadow-[var(--sj-lift-hover)]"
+              } hover:-translate-y-px`}
             >
               <span>{stateName(t, o)}</span>
               <span aria-hidden>{state === "right" ? "✅" : state === "wrong" ? "❌" : REGION_EMOJI[o.region]}</span>

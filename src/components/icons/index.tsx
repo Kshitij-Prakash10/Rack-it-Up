@@ -186,3 +186,116 @@ export function ModeIcon({ mode, ...props }: IconProps & { mode: Mode }) {
       return <WalkIcon {...props} />;
   }
 }
+
+/** Monochrome line icons for the sidebar and mobile menu, one per section (ids match NAV_GROUPS in site/nav.ts). */
+export function NavIcon({ id, ...props }: IconProps & { id: string }) {
+  switch (id) {
+    case "home":
+      return (
+        <Icon {...props}>
+          <path d="M4 11.5 12 5l8 6.5" />
+          <path d="M6.5 10v9h11v-9" />
+          <path d="M10.5 19v-4.5h3V19" />
+        </Icon>
+      );
+    case "dashboard":
+      return (
+        <Icon {...props}>
+          <rect x="4" y="4" width="16" height="16" rx="3" />
+          <path d="M8.5 16v-3.5M12 16V8.5M15.5 16v-5" />
+        </Icon>
+      );
+    case "about":
+      return (
+        <Icon {...props}>
+          <path d="M12 4.5 13.6 9l4.4 1.5-4.4 1.6L12 16.5l-1.6-4.4L6 10.5 10.4 9z" />
+          <path d="M18 16.5v3M16.5 18h3" />
+        </Icon>
+      );
+    case "plan":
+      return (
+        <Icon {...props}>
+          <path d="M8 4.5h8a2 2 0 0 1 2 2v13H6v-13a2 2 0 0 1 2-2Z" />
+          <path d="M9.5 9h5M9.5 12.5h5M9.5 16h3" />
+        </Icon>
+      );
+    case "move":
+      return <MetroIcon {...props} />;
+    case "match":
+      return (
+        <Icon {...props}>
+          <circle cx="9" cy="9" r="3" />
+          <circle cx="16.5" cy="10" r="2.5" />
+          <path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8" />
+          <path d="M15 14.6c2.4-.3 4.6 1.2 5.3 4.4" />
+        </Icon>
+      );
+    case "explore":
+      return (
+        <Icon {...props}>
+          <path d="M4 6.5 9 4.5l6 2 5-2v13l-5 2-6-2-5 2z" />
+          <path d="M9 4.5v13M15 6.5v13" />
+        </Icon>
+      );
+    case "seasons":
+      return (
+        <Icon {...props}>
+          <circle cx="9" cy="9" r="3" />
+          <path d="M9 3.5v1M3.5 9h1M5.1 5.1l.7.7M12.9 5.1l-.7.7" />
+          <path d="M10.5 18.5h7a3 3 0 0 0 .2-6 4.5 4.5 0 0 0-8.4 1.2 2.4 2.4 0 0 0 1.2 4.8Z" />
+        </Icon>
+      );
+    case "passport":
+      return (
+        <Icon {...props}>
+          <rect x="5.5" y="3.5" width="13" height="17" rx="2" />
+          <circle cx="12" cy="10.5" r="3" />
+          <path d="M9 16.5h6" />
+        </Icon>
+      );
+    case "packing":
+      return (
+        <Icon {...props}>
+          <rect x="4.5" y="7.5" width="15" height="12" rx="2.5" />
+          <path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2" />
+          <path d="M4.5 12.5h15" />
+        </Icon>
+      );
+    case "swipe":
+      return (
+        <Icon {...props}>
+          <rect x="7" y="4" width="11" height="15" rx="2" transform="rotate(8 12.5 11.5)" />
+          <path d="M6 7.5 4.5 8a1.5 1.5 0 0 0-1 1.9L6.5 19" />
+        </Icon>
+      );
+    case "spin":
+      return (
+        <Icon {...props}>
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7" opacity="0.55" />
+          <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+        </Icon>
+      );
+    case "quiz":
+      return (
+        <Icon {...props}>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6" />
+          <circle cx="12" cy="16.8" r="0.9" fill="currentColor" stroke="none" />
+        </Icon>
+      );
+    case "settings":
+      return (
+        <Icon {...props}>
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6" />
+        </Icon>
+      );
+    default:
+      return (
+        <Icon {...props}>
+          <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+        </Icon>
+      );
+  }
+}

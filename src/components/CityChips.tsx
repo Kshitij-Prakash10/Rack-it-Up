@@ -57,7 +57,7 @@ export function CityChips({ value, onChange, label }: { value: City; onChange: (
               key={c}
               style={{ "--i": i } as React.CSSProperties}
               className={`sj-pop press flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-sm font-bold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-metro ${
-                active ? "border-ink bg-auto text-on-auto shadow-[3px_3px_0_0_var(--color-ink)]" : "border-line bg-card text-ink-soft hover:border-metro hover:text-metro"
+                active ? "border-ink bg-ink text-paper shadow-[var(--sj-lift)]" : "border-line bg-card text-ink-soft hover:border-metro hover:text-metro"
               }`}
             >
               <input type="radio" className="sr-only" name="sj-city" value={c} checked={active} onChange={() => onChange(c)} />

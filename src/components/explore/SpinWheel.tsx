@@ -176,7 +176,7 @@ export function SpinWheel({ states, onOpenState }: { states: AtlasState[]; onOpe
             type="button"
             disabled={spinning}
             onClick={() => run(1 + Math.random() * 0.9)}
-            className="press rounded-full border-2 border-ink bg-auto px-6 py-3 font-display text-lg font-extrabold text-on-auto shadow-[4px_4px_0_0_var(--color-ink)] disabled:opacity-60"
+            className="press rounded-full border border-line bg-ink px-6 py-3 font-display text-lg font-extrabold text-paper shadow-[var(--sj-lift)] disabled:opacity-60"
           >
             {spinning ? W.spinning : W.spin}
           </button>
@@ -187,7 +187,7 @@ export function SpinWheel({ states, onOpenState }: { states: AtlasState[]; onOpe
               setWheel(randomPick(states));
               setResult(null);
             }}
-            className="press rounded-full border-2 border-ink bg-card px-4 py-3 text-sm font-bold shadow-[4px_4px_0_0_var(--color-ink)] disabled:opacity-60"
+            className="press rounded-full border border-line bg-card px-4 py-3 text-sm font-bold shadow-[var(--sj-lift)] disabled:opacity-60"
           >
             {W.newWheel}
           </button>
@@ -196,7 +196,7 @@ export function SpinWheel({ states, onOpenState }: { states: AtlasState[]; onOpe
 
       <div aria-live="polite" className="min-h-[240px]">
         {result ? (
-          <div key={result.id} className="sj-pop overflow-hidden rounded-[24px] border-2 border-ink bg-card shadow-[6px_6px_0_0_var(--color-auto)]">
+          <div key={result.id} className="sj-pop overflow-hidden rounded-[24px] border border-line bg-card shadow-[var(--sj-lift)]">
             <div className="p-5" style={{ background: regionColor(result.region), color: regionInk(result.region) }}>
               <p className="text-xs font-bold uppercase tracking-[0.14em] opacity-85">{W.says} {REGION_EMOJI[result.region]} {t.names.regions[result.region] ?? REGION_LABEL[result.region]}</p>
               <p className="font-display text-4xl font-extrabold leading-tight">{stateName(t, result)}</p>
