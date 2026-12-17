@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 
 export function Card({ className = "", ...rest }: ComponentProps<"section">) {
-  return <section className={`rounded-[20px] border border-[var(--line-soft)] bg-card shadow-[var(--lift-soft)] ${className}`} {...rest} />;
+  return <section className={`rounded-[20px] border border-line bg-card ${className}`} {...rest} />;
 }
 
 export function CardHeader({ title, aside, sub }: { title: string; aside?: ReactNode; sub?: ReactNode }) {

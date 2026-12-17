@@ -3,10 +3,9 @@
 import { useEffect, useRef } from "react";
 import type { Itinerary, RebudgetResponse } from "@/lib/schemas";
 import { useI18n } from "@/i18n/client";
-import { ShieldIcon } from "../icons";
-import { Badge, Card, FareMeter } from "../ui";
+import { Badge, Card } from "../ui";
 import { formatCo2, formatInr, formatMinutes } from "../format";
-import { budgetPresets, budgetSliderRange, budgetStatus, budgetUsedPct, type BudgetStatus } from "./budget";
+import { budgetSliderRange, budgetStatus, budgetUsedPct, type BudgetStatus } from "./budget";
 import { TripReceipt } from "./receipt/TripReceipt";
 
 export function TotalsCard({ itinerary, budget, partySize }: { itinerary: Itinerary; budget: number | null; partySize: number }) {
@@ -25,29 +24,22 @@ export function TotalsCard({ itinerary, budget, partySize }: { itinerary: Itiner
         <StatusBadge status={status} />
       </div>
       <p className="font-display mt-1 text-4xl font-extrabold">
-        <FareMeter text={formatInr(totals.totalInr)} />
+        {formatInr(totals.totalInr)}
         {budget !== null ? <span className="text-lg font-semibold text-ink-soft"> / {formatInr(budget)}</span> : null}
       </p>
       {pct !== null ? (
         <div className="mt-2 h-2 overflow-hidden rounded-full bg-paper" aria-hidden>
-          <div
-            className={`h-full rounded-full transition-[width,background-color] duration-500 ${over ? "bg-signal" : "bg-leaf"}`}
-            style={{ width: `${pct}%` }}
-          />
+          <div className={`h-full rounded-full ${over ? "bg-signal" : "bg-leaf"}`} style={{ width: `${pct}%` }} />
         </div>
       ) : null}
       <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
         <div className="rounded-xl bg-paper px-3 py-2">
           <dt className="text-ink-soft">{t.totals.activities}</dt>
-          <dd className="font-semibold">
-            <FareMeter text={formatInr(totals.activitiesInr)} />
-          </dd>
+          <dd className="font-semibold">{formatInr(totals.activitiesInr)}</dd>
         </div>
         <div className="rounded-xl bg-paper px-3 py-2">
           <dt className="text-ink-soft">{t.totals.transport}</dt>
-          <dd className="font-semibold">
-            <FareMeter text={formatInr(totals.transportInr)} />
-          </dd>
+          <dd className="font-semibold">{formatInr(totals.transportInr)}</dd>
         </div>
       </dl>
       <p className="mt-2 text-xs text-ink-soft">
@@ -56,9 +48,9 @@ export function TotalsCard({ itinerary, budget, partySize }: { itinerary: Itiner
       {warnings.length > 0 ? (
         <ul className="mt-3 space-y-1.5">
           {warnings.map((w) => (
-            <li key={w} className="flex items-start gap-2 rounded-xl bg-auto/18 px-3 py-2 text-sm">
-              <ShieldIcon size={16} className="mt-0.5 text-auto-deep" />
-              <span>{w}</span>
+            <li key={w} className="flex gap-2 rounded-xl bg-auto/20 px-3 py-2 text-sm">
+              <span aria-hidden>⚠️</span>
+              {w}
             </li>
           ))}
         </ul>
@@ -89,18 +81,11 @@ export function Co2Badge({ co2g, co2AllCabG }: { co2g: number; co2AllCabG: numbe
   const pct = Math.round((saved / co2AllCabG) * 100);
   return (
     <div className="flex items-center gap-3 rounded-[20px] border border-leaf/30 bg-leaf-soft px-4 py-3">
-      <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-leaf/15 text-leaf">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M5 19c2-6 7-11 14-14-1 8-5 13-11 14-1.2.2-2.2.1-3 0z" fill="currentColor" fillOpacity="0.16" />
-          <path d="M5 19l6-6" />
-        </svg>
-      </span>
+      <span aria-hidden className="text-2xl">🌿</span>
       <p className="text-sm leading-snug">
         {saved > 0 ? (
           <>
-            <span className="font-display text-lg font-extrabold text-leaf">
-              <FareMeter text={t.totals.co2Less(formatCo2(saved))} />
-            </span>
+            <span className="font-display text-lg font-extrabold text-leaf">{t.totals.co2Less(formatCo2(saved))}</span>
             {t.totals.co2Than(pct)}
           </>
         ) : (
@@ -113,7 +98,6 @@ export function Co2Badge({ co2g, co2AllCabG }: { co2g: number; co2AllCabG: numbe
     </div>
   );
 }
-
 
 export function BudgetSlider({
   base,
@@ -129,9 +113,7 @@ export function BudgetSlider({
   busy: boolean;
 }) {
   const { t } = useI18n();
-  const { min, max, step, initialValue } = budgetSliderRange(base);
-  const presets = budgetPresets(base);
-  const changed = value !== initialValue;
+  const { min, max, step } = budgetSliderRange(base);
   const keyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => clearTimeout(keyTimer.current ?? undefined), []);
   const commit = (e: { currentTarget: HTMLInputElement }) => {
@@ -141,11 +123,11 @@ export function BudgetSlider({
   return (
     <Card className="p-4">
       <div className="flex items-baseline justify-between gap-2">
-        <label htmlFor="budget-range" className="text-base font-bold">
+        <label htmlFor="budget-range" className="text-lg font-bold">
           {t.slider.label}
         </label>
         <output htmlFor="budget-range" className="font-display text-2xl font-extrabold">
-          <FareMeter text={formatInr(value)} />
+          {formatInr(value)}
         </output>
       </div>
       <input
@@ -173,58 +155,11 @@ export function BudgetSlider({
         <span>{busy ? t.slider.busy : t.slider.idle}</span>
         <span>{formatInr(max)}</span>
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        {presets.map((p) => {
-          const active = value === p.value;
-          return (
-            <button
-              key={p.id}
-              type="button"
-              disabled={busy}
-              aria-pressed={active}
-              onClick={() => {
-                onInput(p.value);
-                onCommit(p.value);
-              }}
-              className={`press rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors disabled:opacity-50 ${
-                active
-                  ? "border-ink bg-ink text-paper"
-                  : "border-line bg-paper text-ink-soft hover:border-metro hover:text-metro"
-              }`}
-            >
-              {t.redesign.presets[p.id]} {formatInr(p.value)}
-            </button>
-          );
-        })}
-        {changed ? (
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => {
-              onInput(initialValue);
-              onCommit(initialValue);
-            }}
-            className="ml-auto text-xs font-bold text-metro underline underline-offset-4 hover:text-ink disabled:opacity-50"
-          >
-            {t.redesign.reset}
-          </button>
-        ) : null}
-      </div>
     </Card>
   );
 }
 
-export function DiffBanner({
-  result,
-  budget,
-  onDismiss,
-  onJumpToChanges,
-}: {
-  result: RebudgetResponse;
-  budget: number;
-  onDismiss: () => void;
-  onJumpToChanges?: () => void;
-}) {
+export function DiffBanner({ result, budget, onDismiss }: { result: RebudgetResponse; budget: number; onDismiss: () => void }) {
   const { t } = useI18n();
   const { diff, savedInr, feasible, itinerary } = result;
   const total = itinerary.totals.totalInr;
@@ -248,21 +183,21 @@ export function DiffBanner({
           : d.fitNone(formatInr(total));
 
   return (
-    <div role="status" className={`diff-in rounded-[20px] border-2 p-3.5 ${over ? "border-signal bg-signal-soft" : "border-leaf bg-leaf-soft"}`}>
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <p className="font-display text-base font-extrabold leading-tight">{headline}</p>
-          <p className="mt-1 text-xs leading-relaxed text-ink">{fit}</p>
-          {over && !feasible ? <p className="mt-1 text-xs">{d.floor}</p> : null}
+    <div role="status" className={`diff-in rounded-[20px] border-2 p-4 ${over ? "border-signal bg-signal-soft" : "border-leaf bg-leaf-soft"}`}>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="font-display text-lg font-extrabold leading-tight">{headline}</p>
+          <p className="mt-1 text-sm">{fit}</p>
+          {over && !feasible ? <p className="mt-1 text-sm">{d.floor}</p> : null}
         </div>
-        <button type="button" onClick={onDismiss} className="rounded-full px-2 text-lg leading-none text-ink-soft hover:text-ink" aria-label={d.hide}>
+        <button type="button" onClick={onDismiss} className="rounded-full px-2 text-lg text-ink-soft hover:text-ink" aria-label={d.hide}>
           ×
         </button>
       </div>
       {diff.length > 0 ? (
-        <ul className="mt-2 space-y-1 border-t border-ink/10 pt-2 text-xs">
-          {diff.slice(0, 4).map((e) => (
-            <li key={e.legId} className="flex flex-wrap gap-x-1.5">
+        <ul className="mt-2 space-y-1 text-sm">
+          {diff.map((e) => (
+            <li key={e.legId} className="flex flex-wrap gap-x-2">
               <span className="font-semibold">{d.day(e.day)}</span>
               <span>
                 {e.fromLabel} → {e.toLabel}
@@ -276,19 +211,10 @@ export function DiffBanner({
                   {formatMinutes(Math.abs(e.deltaMinutes))})
                 </span>
               ) : null}
+              {e.reason ? <span className="w-full text-ink-soft">{e.reason}</span> : null}
             </li>
           ))}
-          {diff.length > 4 ? <li className="text-ink-soft">+{diff.length - 4} more</li> : null}
         </ul>
-      ) : null}
-      {diff.length > 0 && onJumpToChanges ? (
-        <button
-          type="button"
-          onClick={onJumpToChanges}
-          className="mt-2 text-xs font-bold text-metro underline underline-offset-4 hover:text-ink"
-        >
-          Show changed rides in itinerary →
-        </button>
       ) : null}
     </div>
   );

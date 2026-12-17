@@ -17,7 +17,7 @@ export const REGION_LABEL: Record<Region, string> = {
   islands: "Islands",
 };
 
-/** A city with the state it belongs to, for flat lists (search, suggestions). */
+/** A city with the state it belongs to, for flat lists (search, swipe deck, quiz). */
 export interface CityRef extends AtlasCity {
   id: string;
   stateId: string;

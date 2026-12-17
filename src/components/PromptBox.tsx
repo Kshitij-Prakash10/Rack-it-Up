@@ -14,9 +14,9 @@ import {
   transliterateTextWords,
   transliterateWord,
 } from "./transliterate";
-import { MicIcon } from "./icons";
-import { useVoiceInput } from "./useVoiceInput";
 import { Button, Spinner } from "./ui";
+import { speechLang } from "./voice/speech";
+import { VoiceButton } from "./voice/VoiceButton";
 
 export const HERO_PROMPTS = [
   "Airport se Indiranagar hostel raat 10 baje, 2 din Bangalore ghoomna hai, budget 3000, safe travel chahiye",
@@ -83,23 +83,17 @@ export function PromptBox({
   const activeLang = getPromptLanguage(langCode);
   const canTransliterate = supportsTransliteration(activeLang.code);
   const trimmed = text.trim();
-  const voice = useVoiceInput(activeLang.code, setText);
-  const { cancel: cancelVoice } = voice;
 
   const handleLangChange = useCallback((e: React.ChangeEvent<HTMLSelectElement>) => {
-    cancelVoice();
     setSavedLang(e.target.value as PromptLanguageCode);
-  }, [cancelVoice]);
+  }, []);
 
   /** Convert the English word just before the caret when the user hits Space. */
   const handleKeyDown = useCallback(
     async (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
-        if (trimmed && !busy) {
-          cancelVoice();
-          onSubmit(trimmed.slice(0, 500));
-        }
+        if (trimmed && !busy) onSubmit(trimmed.slice(0, 500));
         return;
       }
 
@@ -141,7 +135,7 @@ export function PromptBox({
         });
       }
     },
-    [activeLang.code, autoConvert, busy, canTransliterate, cancelVoice, onSubmit, text, trimmed],
+    [activeLang.code, autoConvert, busy, canTransliterate, onSubmit, text, trimmed],
   );
 
   const handleConvertAll = useCallback(async () => {
@@ -163,12 +157,9 @@ export function PromptBox({
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        if (trimmed && !busy) {
-          cancelVoice();
-          onSubmit(trimmed.slice(0, 500));
-        }
+        if (trimmed && !busy) onSubmit(trimmed.slice(0, 500));
       }}
-      className="rounded-[22px] border border-[var(--line-soft)] bg-card p-2 shadow-[var(--lift-soft)] transition-[border-color,box-shadow] duration-200 focus-within:border-2 focus-within:border-ink focus-within:shadow-[var(--lift-press)]"
+      className="rounded-[22px] border-2 border-ink bg-card p-2 shadow-[5px_5px_0_0_var(--color-metro)]"
     >
       {/* Multilingual language selector + English-keyboard transliteration bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-2 pb-2 pt-0.5">
@@ -196,7 +187,7 @@ export function PromptBox({
               type="button"
               onClick={() => setAutoConvert((v) => !v)}
               aria-pressed={autoConvert}
-              title="Type using your English keyboard and press Space to convert words automatically"
+              title={t.ui.prompt.autoTitle}
               className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold transition-colors ${
                 autoConvert
                   ? "border-leaf/35 bg-leaf-soft text-leaf"
@@ -204,7 +195,7 @@ export function PromptBox({
               }`}
             >
               <span>EN → {activeLang.shortLabel}</span>
-              <span>{autoConvert ? "ON" : "OFF"}</span>
+              <span>{autoConvert ? t.ui.prompt.on : t.ui.prompt.off}</span>
             </button>
           )}
         </div>
@@ -217,12 +208,12 @@ export function PromptBox({
               disabled={converting}
               className="rounded-full border border-auto-deep/40 bg-auto/25 px-2.5 py-1 text-[11px] font-bold text-ink transition-colors hover:bg-auto/45 disabled:opacity-60"
             >
-              {converting ? "Converting…" : `Convert to ${activeLang.shortLabel}`}
+              {converting ? t.ui.prompt.converting : t.ui.prompt.convert(activeLang.shortLabel)}
             </button>
           )}
 
           <label htmlFor="prompt-language-select" className="sr-only">
-            Select chatbot language
+            {t.ui.prompt.selectLang}
           </label>
           <select
             id="prompt-language-select"
@@ -241,11 +232,11 @@ export function PromptBox({
 
       {canTransliterate && autoConvert && (
         <p className="px-3 pt-1.5 text-[11px] font-medium text-ink-soft">
-          Tip: Type in <strong className="text-ink">English</strong> on your keyboard and press{" "}
+          {t.ui.prompt.tip} <strong className="text-ink">{t.ui.prompt.tipEnglish}</strong> {t.ui.prompt.tipPress}{" "}
           <kbd className="rounded border border-line bg-paper px-1 py-0.5 font-sans text-[10px] font-bold text-ink">
-            Space
+            {t.ui.prompt.tipSpace}
           </kbd>{" "}
-          — words automatically convert to <strong className="text-metro">{activeLang.label}</strong>.
+          {t.ui.prompt.tipEnd} <strong className="text-metro">{activeLang.label}</strong>.
         </p>
       )}
 
@@ -262,7 +253,7 @@ export function PromptBox({
         maxLength={500}
         autoFocus={autoFocus}
         placeholder={placeholderText}
-        className="block min-h-[7.5rem] sm:min-h-0 w-full resize-none rounded-2xl bg-transparent px-3 py-2.5 text-[17px] leading-snug text-ink placeholder:text-ink-soft/70 focus:outline-none"
+        className="block w-full resize-none rounded-2xl bg-transparent px-3 py-2.5 text-[17px] leading-snug text-ink placeholder:text-ink-soft/70 focus:outline-none"
       />
       <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1">
         <div className="flex min-w-0 max-w-full flex-wrap gap-1.5">
@@ -278,24 +269,17 @@ export function PromptBox({
             </button>
           ))}
         </div>
-        <div className="ml-auto flex items-center gap-2">
-          {voice.supported ? (
-            <Button variant="secondary" aria-pressed={voice.listening} disabled={busy} onClick={() => (voice.listening ? voice.stop() : voice.start(text))}>
-              {voice.listening ? <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-xs bg-signal" /> : <MicIcon size={15} className="text-metro" />}
-              {voice.listening ? t.prompt.stop : t.prompt.speak}
-            </Button>
-          ) : null}
-          <Button type="submit" disabled={!trimmed || busy}>
-            {busy ? <Spinner /> : null}
-            {buttonText}
-          </Button>
-        </div>
+        <VoiceButton
+          lang={speechLang(activeLang.code)}
+          getText={() => textareaRef.current?.value ?? text}
+          setText={setText}
+          className="ml-auto"
+        />
+        <Button type="submit" disabled={!trimmed || busy}>
+          {busy ? <Spinner /> : null}
+          {buttonText}
+        </Button>
       </div>
-      {voice.listening || voice.error ? (
-        <p role="status" className="px-3 pb-1 text-xs text-ink-soft">
-          {voice.listening ? t.prompt.listening : voice.error === "blocked" ? t.prompt.micBlocked : t.prompt.voiceFailed}
-        </p>
-      ) : null}
     </form>
   );
 }

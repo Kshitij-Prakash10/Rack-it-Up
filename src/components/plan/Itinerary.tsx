@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ViewTransition } from "react";
 import type { Constraints, Itinerary, ItineraryItem, Leg } from "@/lib/schemas";
 import { useI18n } from "@/i18n/client";
-import { ModeIcon, PinIcon } from "../icons";
 import { stopOrder } from "../map/tripStops";
 import { EstBadge } from "../ui";
 import { formatCo2, formatInr, formatMinutes, MODE_META } from "../format";
+
+const KIND_ICON: Record<ItineraryItem["kind"], string> = { visit: "🏛️", food: "🍛", stay: "🛏️", transit: "🚉" };
 
 type Row = { type: "item"; item: ItineraryItem } | { type: "leg"; leg: Leg };
 type CompareConstraints = Pick<Constraints, "partySize" | "preference" | "safety">;
@@ -41,95 +41,64 @@ function rowsForDay(items: ItineraryItem[], legs: Leg[]): Row[] {
   return rows;
 }
 
-function LegRow({ leg, constraints, nameOf, highlighted, onHoverLandmark }: {
+function LegRow({ leg, constraints, nameOf, highlighted }: {
   leg: Leg;
   constraints: LegConstraints;
   nameOf: (id: string) => string;
   highlighted: boolean;
-  onHoverLandmark?: (id: string | null) => void;
 }) {
   const { t } = useI18n();
   const meta = MODE_META[leg.chosenMode];
   return (
-    <li
-      data-leg-changed={highlighted ? "true" : undefined}
-      className="relative pl-11"
-      onMouseEnter={() => onHoverLandmark?.(leg.fromLandmarkId)}
-      onMouseLeave={() => onHoverLandmark?.(null)}
-    >
+    <li className="relative pl-11">
       <span aria-hidden className="absolute bottom-0 left-[17px] top-0 w-[5px] rounded" style={{ background: meta.color }} />
-      <ViewTransition name={`leg-${leg.fromLandmarkId}-${leg.toLandmarkId}`} share="morph" default="none">
-        <div className={`my-1 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl px-3 py-2 text-sm transition-colors ${highlighted ? "diff-in bg-leaf-soft ring-1 ring-leaf/40" : "bg-paper"}`}>
-          <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-bold" style={{ background: meta.color, color: meta.text }}>
-            <ModeIcon mode={leg.chosenMode} size={13} />
-            {leg.chosenLabel}
-          </span>
-          <span className="font-semibold">{formatInr(leg.costInr)}</span>
-          {leg.chosenMode !== "walk" ? <EstBadge /> : null}
-          <span className="text-ink-soft">{formatMinutes(leg.minutes)}</span>
-          <span className="text-ink-soft">{formatCo2(leg.co2g)} CO2</span>
-          <span className="text-ink-soft">{leg.departAt}</span>
-          <Link
-            href={{
-              pathname: "/move",
-              query: {
-                city: constraints.city,
-                from: leg.fromLandmarkId,
-                to: leg.toLandmarkId,
-                at: leg.departAt,
-                party: constraints.partySize,
-                pref: constraints.preference,
-                safety: constraints.safety,
-              },
-            }}
-            className="ml-auto text-sm font-semibold text-metro underline-offset-4 hover:underline"
-            aria-label={t.plan.compareAria(nameOf(leg.fromLandmarkId), nameOf(leg.toLandmarkId))}
-          >
-            {t.plan.compare}
-          </Link>
-        </div>
-      </ViewTransition>
+      <div className={`my-1 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl px-3 py-2 text-sm ${highlighted ? "diff-in bg-leaf-soft ring-1 ring-leaf/40" : "bg-paper"}`}>
+        <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-bold" style={{ background: meta.color, color: meta.text }}>
+          <span aria-hidden>{meta.emoji}</span>
+          {leg.chosenLabel}
+        </span>
+        <span className="font-semibold">{formatInr(leg.costInr)}</span>
+        {leg.chosenMode !== "walk" ? <EstBadge /> : null}
+        <span className="text-ink-soft">{formatMinutes(leg.minutes)}</span>
+        <span className="text-ink-soft">{formatCo2(leg.co2g)} CO2</span>
+        <span className="text-ink-soft">{leg.departAt}</span>
+        <Link
+          href={{
+            pathname: "/move",
+            query: {
+              city: constraints.city,
+              from: leg.fromLandmarkId,
+              to: leg.toLandmarkId,
+              at: leg.departAt,
+              party: constraints.partySize,
+              pref: constraints.preference,
+              safety: constraints.safety,
+            },
+          }}
+          className="ml-auto text-sm font-semibold text-metro underline-offset-4 hover:underline"
+          aria-label={t.plan.compareAria(nameOf(leg.fromLandmarkId), nameOf(leg.toLandmarkId))}
+        >
+          {t.plan.compare}
+        </Link>
+      </div>
     </li>
   );
 }
 
 /** `stop` is the place's number on the trip map. */
-function ItemRow({
-  item,
-  stop,
-  active,
-  onHoverLandmark,
-}: {
-  item: ItineraryItem;
-  stop: number | null;
-  active: boolean;
-  onHoverLandmark?: (id: string | null) => void;
-}) {
+function ItemRow({ item, stop }: { item: ItineraryItem; stop: number | null }) {
   const { t } = useI18n();
-  const landmarkId = item.placeLandmarkId;
   return (
-    <li
-      id={landmarkId ? `stop-${landmarkId}` : undefined}
-      tabIndex={landmarkId ? 0 : undefined}
-      onMouseEnter={() => landmarkId && onHoverLandmark?.(landmarkId)}
-      onMouseLeave={() => landmarkId && onHoverLandmark?.(null)}
-      onFocus={() => landmarkId && onHoverLandmark?.(landmarkId)}
-      onBlur={() => landmarkId && onHoverLandmark?.(null)}
-      className={`relative scroll-mt-24 rounded-xl pl-11 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-metro ${active ? "bg-metro-soft/55" : ""}`}
-    >
+    <li className="relative pl-11">
       <span aria-hidden className="absolute bottom-0 left-[18px] top-0 w-[3px] bg-metro/20" />
-      <span
-        aria-hidden
-        className={`absolute left-[7px] top-4 z-10 grid h-[25px] w-[25px] place-items-center rounded-full border-[3px] text-[11px] font-extrabold leading-none transition-colors ${
-          active ? "border-auto bg-metro text-white" : "border-ink bg-card text-ink"
-        }`}
-      >
-        {stop ?? <PinIcon size={12} />}
-      </span>
-      <div className="py-2.5 pr-2">
+      <span aria-hidden className="absolute left-[7px] top-4 z-10 grid h-[25px] w-[25px] place-items-center rounded-full border-[3px] border-ink bg-card text-[11px] font-extrabold leading-none">{stop}</span>
+      <div className="py-2.5">
         <p className="text-xs font-medium text-ink-soft">{t.slots[item.timeSlot] ?? item.timeSlot}</p>
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <h4 className="text-[16px] font-semibold leading-snug">{item.title}</h4>
+          <h4 className="text-[16px] font-semibold leading-snug">
+            <span aria-hidden className="mr-1">{KIND_ICON[item.kind]}</span>
+            {item.title}
+          </h4>
           {item.estCostInr !== null ? (
             <span className="inline-flex items-center gap-1.5 text-sm">
               <span className="font-semibold">{item.estCostInr === 0 ? t.plan.free : formatInr(item.estCostInr)}</span>
@@ -143,20 +112,11 @@ function ItemRow({
   );
 }
 
-export function ItineraryView({
-  itinerary,
-  constraints,
-  nameOf,
-  changedLegIds,
-  activeLandmarkId = null,
-  onHoverLandmark,
-}: {
+export function ItineraryView({ itinerary, constraints, nameOf, changedLegIds }: {
   itinerary: Itinerary;
   constraints: CompareConstraints;
   nameOf: (id: string) => string;
   changedLegIds: Set<string>;
-  activeLandmarkId?: string | null;
-  onHoverLandmark?: (id: string | null) => void;
 }) {
   const { t } = useI18n();
   const days = Array.from(new Set([...itinerary.items.map((i) => i.day), ...itinerary.legs.map((l) => l.day)])).sort((a, b) => a - b);
@@ -182,23 +142,8 @@ export function ItineraryView({
             </div>
             <ol>
               {rowsForDay(items, legs).map((r) =>
-                r.type === "item" ? (
-                  <ItemRow
-                    key={r.item.id}
-                    item={r.item}
-                    stop={stopOf(r.item.placeLandmarkId)}
-                    active={Boolean(activeLandmarkId && r.item.placeLandmarkId === activeLandmarkId)}
-                    onHoverLandmark={onHoverLandmark}
-                  />
-                ) : (
-                  <LegRow
-                    key={r.leg.id}
-                    leg={r.leg}
-                    constraints={{ ...constraints, city: itinerary.city }}
-                    nameOf={nameOf}
-                    highlighted={changedLegIds.has(r.leg.id)}
-                    onHoverLandmark={onHoverLandmark}
-                  />
+                r.type === "item" ? <ItemRow key={r.item.id} item={r.item} stop={stopOf(r.item.placeLandmarkId)} /> : (
+                  <LegRow key={r.leg.id} leg={r.leg} constraints={{ ...constraints, city: itinerary.city }} nameOf={nameOf} highlighted={changedLegIds.has(r.leg.id)} />
                 ),
               )}
             </ol>

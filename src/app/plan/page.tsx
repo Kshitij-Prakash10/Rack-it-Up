@@ -1,12 +1,13 @@
+import { getMessages } from "@/i18n/server";
 import type { Metadata } from "next";
 import { PlanHandoff } from "@/components/plan/handoff/PlanHandoff";
 import { isHandoffToken, normalizeQuery } from "@/components/plan/handoff/store";
 import { firstParam } from "@/components/format";
 
-export const metadata: Metadata = {
-  title: "Plan",
-  description: "Turn one sentence into a day-by-day plan with every ride priced and a budget you can drag.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getMessages();
+  return { title: t.titles.plan, description: t.titles.planDesc };
+}
 
 export default async function PlanPage(props: PageProps<"/plan">) {
   const sp = await props.searchParams;

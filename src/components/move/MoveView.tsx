@@ -1,20 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { addTransitionType, startTransition, useEffect, useRef, useState } from "react";
-import { City, type Preference, type SafetyPref, type TransportRequestInput, type TransportResponse } from "@/lib/schemas";
+import { useEffect, useRef, useState } from "react";
+import type { City, Preference, SafetyPref, TransportRequestInput, TransportResponse } from "@/lib/schemas";
 import { CITY_INFO } from "@/lib/seed/cities";
+import { CityChips } from "../CityChips";
+import { RaceBars } from "./RaceBars";
 import { useI18n } from "@/i18n/client";
 import { errorMessage, isAbort, postJson } from "../api";
 import { useLandmarks } from "../landmarks";
 import { fieldLabel, inputCls, LegPicker, Segmented, Toggle } from "../LegPicker";
-import { MoonIcon, PinIcon } from "../icons";
 import { LegMap } from "../map/LegMap";
-import { lessMotion } from "../motion/lessMotion";
 import { SafetyCard } from "../SafetyCard";
+import { lessMotion } from "../motion/lessMotion";
 import { isLateRide } from "../share";
-import { TravelLoader } from "../travel/TravelLoader";
-import { Badge, Button, Card, ErrorState, FareMeter, RequestBar, SkeletonStack, Spinner, buttonClass } from "../ui";
+import { Badge, Button, Card, ErrorState, SkeletonStack, Spinner, buttonClass } from "../ui";
 import { formatCo2, formatInrRange, formatMinutes } from "../format";
 import { MOVE_COPY } from "./copy";
 import type { SourceNames } from "./labels";
@@ -36,7 +36,6 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
   const { t, locale } = useI18n();
   const m = t.move;
   const mc = MOVE_COPY[locale];
-  const deepLinked = Boolean(initial.from && initial.to);
   const [city, setCity] = useState<City>(initial.city);
   const [cityInvalid, setCityInvalid] = useState(initial.cityInvalid);
   const landmarks = all.filter((l) => (l.city ?? "bengaluru") === city);
@@ -49,14 +48,10 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
   const [partySize, setPartySize] = useState(initial.partySize);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  // Collapse when arriving with a complete deep link; bare visits stay open until Compare.
-  const [formOpen, setFormOpen] = useState(!deepLinked);
-  const [rankAnnouncement, setRankAnnouncement] = useState("");
   // Results carry the exact inputs they were computed for; everything below the form reads only `data.snap`.
   const [data, setData] = useState<{ res: TransportResponse; snap: MoveSnapshot; request: TransportRequestInput } | null>(null);
   const [gate] = useState(createRequestGate);
   const autoRan = useRef(false);
-  const verdictRef = useRef<HTMLHeadingElement | null>(null);
 
   const leg = resolveLeg({ city, from, to, all, loading: placesLoading, offline });
   const legFrom = leg.kind === "ok" || leg.kind === "invalid" ? leg.from : (from ?? "");
@@ -71,10 +66,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
     apply();
   }
 
-  async function compare(
-    overrides: Partial<Pick<MoveSnapshot, "preference" | "at" | "from" | "to">> = {},
-    opts: { collapseAndFocus?: boolean; rerank?: boolean } = {},
-  ) {
+  async function compare(overrides: Partial<Pick<MoveSnapshot, "preference" | "at" | "from" | "to">> = {}) {
     if (!current) {
       // Correction or unavailable state is already on screen; nothing valid to send.
       gate.invalidate();
@@ -106,28 +98,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
     try {
       const res = await postJson<TransportResponse>("/api/transport", body, { signal: ticket.signal });
       if (!ticket.current()) return;
-      const top = res.options.find((o) => o.id === res.recommendedId);
-      const applyResult = () => {
-        setData({ res, snap, request: body });
-        if (opts.collapseAndFocus) setFormOpen(false);
-        if (opts.rerank && top) {
-          setRankAnnouncement(t.redesign.nowFirst(top.label, res.reason));
-        }
-      };
-      if (opts.rerank) {
-        startTransition(() => {
-          addTransitionType("rerank");
-          applyResult();
-        });
-      } else {
-        applyResult();
-      }
-      if (opts.collapseAndFocus) {
-        window.requestAnimationFrame(() => {
-          verdictRef.current?.scrollIntoView({ behavior: lessMotion() ? "auto" : "smooth", block: "start" });
-          verdictRef.current?.focus();
-        });
-      }
+      setData({ res, snap, request: body });
     } catch (e) {
       if (!ticket.current() || isAbort(e)) return;
       // Don't leave an earlier trip's fares next to this failure.
@@ -164,84 +135,38 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
   const pt = (l: typeof fromL) => (l && l.lat !== null && l.lon !== null ? { lat: l.lat, lon: l.lon, label: l.name } : null);
   const matchHref = snap ? matchHrefFor(snap) : null;
   const cityLabel = CITY_INFO[city].label;
-  const priorityControl = (
-    <Segmented
-      label={m.matters}
-      compact={!formOpen}
-      value={preference}
-      options={PREFS.map((value) => ({ value, label: t.prefsLabel[value] }))}
-      onChange={(p) => {
-        edit(() => setPreference(p));
-        if (shown) void compare({ preference: p }, { rerank: true });
-      }}
-    />
-  );
 
   return (
-    <div className="space-y-5">
-      <div className="sr-only" role="status" aria-live="polite">
-        {rankAnnouncement}
-      </div>
+    <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-extrabold sm:text-4xl">{m.title}</h1>
-        <p className="mt-1 max-w-xl text-sm text-ink-soft sm:text-base">{m.lede}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{t.ui.moveKicker}</p>
+        <h1 className="mt-1 text-4xl font-extrabold sm:text-5xl">
+          {m.title} <span className="text-gradient">{t.ui.moveTitleEm(t.names.cities[city] ?? cityLabel)}</span>
+        </h1>
+        <p className="mt-2 max-w-xl text-ink-soft">{m.lede}</p>
       </div>
 
-      <RequestBar
-        expanded={formOpen || !shown}
-        onToggle={() => setFormOpen((o) => !o)}
-        editLabel={t.redesign.editTrip}
-        doneLabel={t.redesign.hide}
-        viewTransitionName={legFrom && legTo ? `leg-${legFrom}-${legTo}` : undefined}
-        summary={
-          <>
-            <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 font-bold text-ink">
-              <PinIcon size={15} className="text-metro" />
-              <span className="truncate">
-                {legFrom ? nameOf(legFrom) : cityLabel} → {legTo ? nameOf(legTo) : "…"}
-              </span>
-            </span>
-            <span className="inline-flex items-center gap-1 text-ink-soft">
-              {safety === "high" ? <MoonIcon size={14} className="text-metro" /> : null}
-              {at}
-            </span>
-            <span className="text-ink-soft">{t.redesign.riders(partySize)}</span>
-            {safety === "high" ? <Badge tone="metro">{m.nightRules}</Badge> : null}
-          </>
-        }
-        footer={priorityControl}
-      >
+      <Card className="p-4">
         <form
           className="space-y-4"
           onSubmit={(e) => {
             e.preventDefault();
-            void compare({}, { collapseAndFocus: true });
+            void compare();
           }}
         >
-          <label className="block max-w-xs">
-            <span className={fieldLabel}>{m.city}</span>
-            <select
-              className={inputCls}
-              value={city}
-              onChange={(e) => {
-                const next = e.target.value as City;
-                edit(() => {
-                  setCity(next);
-                  setCityInvalid(false);
-                  // Endpoints and results belong to the old city: drop them and resolve the new city's defaults.
-                  setFrom(null);
-                  setTo(null);
-                  setData(null);
-                });
-              }}
-            >
-              {City.options.map((c) => (
-                <option key={c} value={c}>
-                  {CITY_INFO[c].label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <CityChips
+            value={city}
+            onChange={(next) =>
+              edit(() => {
+                setCity(next);
+                setCityInvalid(false);
+                // Endpoints and results belong to the old city: drop them and resolve the new city's defaults.
+                setFrom(null);
+                setTo(null);
+                setData(null);
+              })
+            }
+          />
           {cityInvalid ? <p className="text-xs text-ink-soft">{mc.badCity}</p> : null}
           <LegPicker
             from={legFrom}
@@ -301,21 +226,25 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
               <Toggle label={m.nightRules} hint={m.nightHint} checked={safety === "high"} onChange={(v) => edit(() => setSafety(v ? "high" : "standard"))} />
             </div>
           </div>
+          <Segmented
+            label={m.matters}
+            value={preference}
+            options={PREFS.map((value) => ({ value, label: t.prefsLabel[value] }))}
+            onChange={(p) => {
+              edit(() => setPreference(p));
+              if (shown) void compare({ preference: p });
+            }}
+          />
           <Button type="submit" disabled={loading || leg.kind !== "ok"} size="lg" className="w-full sm:w-auto">
             {loading ? <Spinner /> : null}
             {m.compare}
           </Button>
         </form>
-      </RequestBar>
+      </Card>
 
       {error ? <ErrorState title={m.error} message={error} onRetry={() => compare()} /> : null}
 
-      {loading && !res ? (
-        <div className="space-y-3">
-          <TravelLoader vehicle="metro" />
-          <SkeletonStack rows={4} label={placesLoading ? mc.loadingPlaces : m.comparing} />
-        </div>
-      ) : null}
+      {loading && !res ? <SkeletonStack rows={4} label={placesLoading ? mc.loadingPlaces : m.comparing} /> : null}
 
       {stale ? <p className="text-sm text-ink-soft" role="status">{mc.stale(m.compare)}</p> : null}
 
@@ -323,7 +252,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
         <div className={`grid items-start gap-5 md:grid-cols-[1fr_340px] ${loading ? "opacity-60 transition-opacity" : ""}`} aria-busy={loading}>
           <div className="min-w-0 space-y-4">
             {rec ? (
-              <section className="rounded-[24px] bg-night p-4 text-on-night shadow-[var(--lift-soft)] sm:p-5" aria-labelledby="rec-heading">
+              <section className="sj-rise relative overflow-hidden rounded-[22px] bg-night p-4 text-on-night sm:p-5" aria-labelledby="rec-heading">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-sm text-on-night/70">{t.common.at(nameOf(snap.from), nameOf(snap.to), snap.at)}</p>
                   <span className="ml-auto">
@@ -334,20 +263,13 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
                     )}
                   </span>
                 </div>
-                <h2 id="rec-heading" ref={verdictRef} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-extrabold leading-tight outline-none sm:text-3xl">
+                <h2 id="rec-heading" className="mt-2 text-2xl font-extrabold leading-tight sm:text-3xl">
                   {rec.label}
                 </h2>
-                <div className="mt-1.5 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-auto">
-                  <span className="font-display text-2xl font-extrabold sm:text-3xl">
-                    <FareMeter text={formatInrRange(rec.costMinInr, rec.costMaxInr)} estimated={rec.costEstimated} estLabel={m.estSuffix.trim() || "est."} />
-                  </span>
-                  <span className="text-base font-semibold text-on-night/90">
-                    <FareMeter text={formatMinutes(rec.minutes)} />
-                  </span>
-                  <span className="text-sm font-medium text-on-night/75">
-                    {formatCo2(rec.co2g)} CO2
-                  </span>
-                </div>
+                <p className="mt-1 text-lg font-semibold text-auto">
+                  {formatInrRange(rec.costMinInr, rec.costMaxInr)}
+                  {rec.costEstimated ? m.estSuffix : ""} · {formatMinutes(rec.minutes)} · {formatCo2(rec.co2g)} CO2
+                </p>
                 <p className="mt-3 max-w-prose leading-relaxed text-on-night/90">{res.reason}</p>
                 {res.facts.length > 0 ? (
                   <details className="group mt-3">
@@ -367,17 +289,6 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
               </section>
             ) : null}
 
-            <VehicleBoard request={shown.request} />
-
-            <DepartureStrip
-              request={shown.request}
-              disabled={loading}
-              onPick={(next) => {
-                edit(() => setAt(next));
-                void compare({ at: next }, { rerank: true });
-              }}
-            />
-
             <div className="flex flex-wrap gap-1.5">
               <Badge tone="metro">{m.routing[res.routingSource]}</Badge>
               {res.weather.source === "open-meteo" && res.weather.precipProbability !== null ? (
@@ -388,11 +299,24 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
               <Badge>{m.traffic(res.estTrafficLabel)}</Badge>
             </div>
 
-            <ol className="space-y-3" aria-label={m.allOptions}>
+            <RaceBars options={res.options} recommendedId={res.recommendedId} />
+
+            <ol className="stagger space-y-3" aria-label={m.allOptions}>
               {options.map((o) => (
                 <OptionCard key={o.id} option={o} recommended={o.id === res.recommendedId} routingSource={res.routingSource} sourceNames={sourceNames} />
               ))}
             </ol>
+
+            <VehicleBoard request={shown.request} />
+
+            <DepartureStrip
+              request={shown.request}
+              disabled={loading}
+              onPick={(next) => {
+                edit(() => setAt(next));
+                void compare({ at: next });
+              }}
+            />
           </div>
 
           <aside className="space-y-3 md:sticky md:top-20">
@@ -409,15 +333,21 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
                 )}
               />
             ) : null}
-            {matchHref ? (
-              <Card className="p-4">
-                <h2 className="text-lg font-bold">{m.alone}</h2>
-                <p className="mt-1 text-sm text-ink-soft">{m.aloneBody(snap.at)}</p>
-                <Link href={matchHref} className={buttonClass("primary", "md", "mt-3 w-full")}>
-                  {m.findSplit}
-                </Link>
-              </Card>
-            ) : null}
+            <Card className="p-4">
+              <h2 className="text-lg font-bold">{m.alone}</h2>
+              {matchHref ? (
+                <>
+                  <p className="mt-1 text-sm text-ink-soft">{m.aloneBody(snap.at)}</p>
+                  <Link href={matchHref} className={buttonClass("primary", "md", "mt-3 w-full")}>
+                    {m.findSplit}
+                  </Link>
+                </>
+              ) : (
+                <p className="mt-1 text-sm text-ink-soft">
+                  Ride-split demo profiles are Bengaluru-only for now, so Match isn&apos;t shown for {CITY_INFO[snap.city].label}. Fares and rankings above are live for this city.
+                </p>
+              )}
+            </Card>
           </aside>
         </div>
       ) : null}

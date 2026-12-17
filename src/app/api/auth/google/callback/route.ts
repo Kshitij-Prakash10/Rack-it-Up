@@ -13,7 +13,7 @@ export async function GET(req: Request) {
   const back = (error: string, why: string) => {
     // Reason only (no codes, tokens or emails), so failures are diagnosable in the Vercel logs.
     console.warn(`[google-signin] ${error}: ${why} (host ${url.host})`);
-    return NextResponse.redirect(new URL(`/?error=${error}`, req.url), 303);
+    return NextResponse.redirect(new URL(`/login?error=${error}`, req.url), 303);
   };
   const jar = await cookies();
   const pending = readPending(jar.get(OAUTH_COOKIE)?.value);
@@ -34,7 +34,7 @@ export async function GET(req: Request) {
     const token = jar.get(sessionCookie.name)?.value;
     if (token) {
       const user = await accountDatabase().then((db) => findSessionUser(db, token)).catch(() => null);
-      if (user) return NextResponse.redirect(new URL("/account", req.url), 303);
+      if (user) return NextResponse.redirect(new URL("/dashboard", req.url), 303);
     }
     return back("google_expired", !code ? "no code" : pending.length ? `state not among ${pending.length} pending` : "no sign-in cookie on this host");
   }

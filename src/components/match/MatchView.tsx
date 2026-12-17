@@ -8,10 +8,7 @@ import type { Messages } from "@/i18n/messages";
 import { errorMessage, isAbort, postJson } from "../api";
 import { useLandmarks } from "../landmarks";
 import { fieldLabel, inputCls, LegPicker, Segmented, Toggle } from "../LegPicker";
-import { PinIcon, ShieldIcon, SplitIcon } from "../icons";
-import { lessMotion } from "../motion/lessMotion";
-import { TravelLoader } from "../travel/TravelLoader";
-import { Badge, Button, Card, ErrorState, FareMeter, RequestBar, SkeletonStack, Spinner } from "../ui";
+import { Badge, Button, Card, ErrorState, SkeletonStack, Spinner } from "../ui";
 import { formatInr, formatInrRange } from "../format";
 import { CompanionCard } from "./CompanionCard";
 import { MATCH_COPY } from "./copy";
@@ -57,9 +54,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
   const [data, setData] = useState<{ res: MatchResponse; from: string; to: string; at: string } | null>(null);
   const [blocked, setBlocked] = useState<Set<string>>(new Set());
   const [shareNote, setShareNote] = useState<string | null>(null);
-  const [formOpen, setFormOpen] = useState(false);
   const ctrl = useRef<AbortController | null>(null);
-  const resultsRef = useRef<HTMLHeadingElement | null>(null);
 
   const shareVersion = useRef(0);
 
@@ -81,7 +76,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
     setError(null);
   }
 
-  async function find(collapseAndFocus = false) {
+  async function find() {
     clearResults();
     if (from === to) {
       setError(t.common.samePlace);
@@ -110,16 +105,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
     };
     try {
       const res = await postJson<MatchResponse>("/api/match", body, { signal: c.signal });
-      if (!c.signal.aborted) {
-        setData({ res, from, to, at });
-        if (collapseAndFocus) {
-          setFormOpen(false);
-          window.requestAnimationFrame(() => {
-            resultsRef.current?.scrollIntoView({ behavior: lessMotion() ? "auto" : "smooth", block: "start" });
-            resultsRef.current?.focus();
-          });
-        }
-      }
+      if (!c.signal.aborted) setData({ res, from, to, at });
     } catch (e) {
       if (c.signal.aborted || isAbort(e)) return;
       setError(errorMessage(e));
@@ -131,7 +117,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
   // Run once on arrival (StrictMode mounts twice in dev; the cleanup cancels the first run).
   useEffect(() => {
     // Deferred so state updates happen in a callback, not the effect body.
-    const t = setTimeout(() => void find(false), 0);
+    const t = setTimeout(() => void find(), 0);
     return () => {
       clearTimeout(t);
       ctrl.current?.abort();
@@ -192,68 +178,32 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
       : [...current, interest]);
   }
 
-  const seatedCompanions = res ? res.companions.slice(0, seatsForOthers).filter((c) => !blocked.has(c.profileId)) : [];
-  const totalSeats = split ? CAPACITY[split.vehicle] : CAPACITY[vehicle];
-
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-extrabold sm:text-4xl">{m.title}</h1>
-          <p className="mt-1 max-w-xl text-sm text-ink-soft sm:text-base">{m.lede}</p>
+          <h1 className="text-4xl font-extrabold sm:text-5xl">{m.title}</h1>
+          <p className="mt-2 max-w-xl text-ink-soft">{m.lede}</p>
         </div>
-        <Badge tone="auto" className="text-xs">
+        <Badge tone="auto" className="text-sm">
           {m.demo}
         </Badge>
       </div>
 
-      {/* Condensed honest-scope disclaimer: full detail behind a disclosure */}
-      <details className="rounded-[16px] border border-auto-deep/25 bg-auto/12 px-4 py-2.5 text-sm">
-        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 font-semibold text-ink">
-          <span className="inline-flex items-center gap-1.5">
-            <ShieldIcon size={15} className="text-auto-deep" />
-            {k.scopeTitle}
-          </span>
-          <span className="text-xs font-semibold text-metro underline underline-offset-4">What’s fictional here?</span>
-        </summary>
-        <p className="mt-2 text-ink-soft">{k.scopeBody}</p>
-        <p className="mt-1 font-semibold text-ink">{k.noContact}</p>
-      </details>
+      <section aria-labelledby="match-scope" className="rounded-[18px] border border-auto-deep/30 bg-auto/15 px-4 py-3 text-sm leading-relaxed">
+        <h2 id="match-scope" className="font-bold text-ink">{k.scopeTitle}</h2>
+        <p className="mt-0.5 text-ink-soft">{k.scopeBody}</p>
+        <p className="mt-0.5 font-semibold text-ink">{k.noContact}</p>
+      </section>
 
-      <RequestBar
-        expanded={formOpen || (!res && !loading)}
-        onToggle={() => setFormOpen((o) => !o)}
-        editLabel={t.redesign.editRide}
-        doneLabel={t.redesign.hide}
-        summary={
-          <>
-            <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 font-bold text-ink">
-              <PinIcon size={15} className="text-metro" />
-              <span className="truncate">
-                {nameOf(from)} → {nameOf(to)}
-              </span>
-            </span>
-            <span className="text-ink-soft">
-              {at} · ±{windowMinutes}m
-            </span>
-            <span className="inline-flex items-center gap-1 text-ink-soft">
-              <SplitIcon size={14} className="text-metro" />
-              {t.modes[vehicle]}
-            </span>
-            {sameGenderOnly ? (
-              <Badge tone="leaf">{gender === "woman" ? m.womenOnly : m.sameGender}</Badge>
-            ) : null}
-          </>
-        }
+      <form
+        className="grid gap-4 md:grid-cols-2"
+        onChange={clearResults}
+        onSubmit={(e) => {
+          e.preventDefault();
+          void find();
+        }}
       >
-        <form
-          className="grid gap-4 md:grid-cols-2"
-          onChange={clearResults}
-          onSubmit={(e) => {
-            e.preventDefault();
-            void find(true);
-          }}
-        >
         <Card className="space-y-4 p-4">
           <h2 className="text-lg font-bold">{m.yourRide}</h2>
           <LegPicker
@@ -341,59 +291,20 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
             {m.find}
           </Button>
         </div>
-        </form>
-      </RequestBar>
+      </form>
 
-      {error ? <ErrorState title={m.error} message={error} onRetry={() => find(false)} /> : null}
-      {loading && !res ? (
-        <div className="space-y-3">
-          <TravelLoader vehicle="auto" />
-          <SkeletonStack rows={3} label={m.finding} />
-        </div>
-      ) : null}
+      {error ? <ErrorState title={m.error} message={error} onRetry={find} /> : null}
+      {loading && !res ? <SkeletonStack rows={3} label={m.finding} /> : null}
 
       {res && data ? (
         <div className="space-y-4">
           {split ? (
             <>
-              <section
-                className={`rounded-[22px] border-2 p-4 shadow-[var(--lift-soft)] sm:p-5 ${cheaper && !stale ? "border-leaf bg-leaf-soft" : "border-[var(--line-soft)] bg-card"}`}
-                aria-labelledby="split-heading"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <p className="text-sm text-ink-soft">{t.common.at(nameOf(data.from), nameOf(data.to), data.at)}</p>
-                    <h2 id="split-heading" ref={resultsRef} tabIndex={-1} className="mt-1 scroll-mt-24 text-lg font-bold outline-none">
-                      {k.splitHeading(split.riders)} · {t.modes[split.vehicle]}
-                    </h2>
-                  </div>
-                  {/* Visual seat-fill diagram: cab 4 seats, auto 3 seats */}
-                  <div className="flex items-center gap-1.5" aria-label={t.redesign.seatsFilled(1 + seatedCompanions.length, totalSeats)}>
-                    <span className="grid h-8 w-8 place-items-center rounded-full border-2 border-ink bg-auto font-display text-[11px] font-extrabold text-on-auto" title={t.redesign.you}>
-                      {t.redesign.you}
-                    </span>
-                    {Array.from({ length: Math.max(0, totalSeats - 1) }).map((_, i) => {
-                      const rider = seatedCompanions[i];
-                      return rider ? (
-                        <span
-                          key={rider.profileId}
-                          className="sj-pop grid h-8 w-8 place-items-center rounded-full border-2 border-metro bg-metro-soft font-display text-xs font-extrabold text-metro"
-                          title={rider.firstName}
-                        >
-                          {rider.firstName.charAt(0)}
-                        </span>
-                      ) : (
-                        <span
-                          key={`open-${i}`}
-                          className="grid h-8 w-8 place-items-center rounded-full border-2 border-dashed border-line bg-paper text-[10px] font-semibold text-ink-soft"
-                          title={t.redesign.openSeat}
-                        >
-                          +
-                        </span>
-                      );
-                    })}
-                  </div>
-                </div>
+              <section className={`rounded-[22px] border-2 p-4 sm:p-5 ${cheaper && !stale ? "border-leaf bg-leaf-soft" : "border-line bg-card"}`} aria-labelledby="split-heading">
+                <p className="text-sm text-ink-soft">{t.common.at(nameOf(data.from), nameOf(data.to), data.at)}</p>
+                <h2 id="split-heading" className="mt-1 text-lg font-bold">
+                  {k.splitHeading(split.riders)} · {t.modes[split.vehicle]}
+                </h2>
                 <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
                   <div className="rounded-2xl bg-card/80 px-3 py-2">
                     <dt className="text-xs text-ink-soft">{k.soloFare}</dt>
@@ -405,11 +316,11 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
                     <dd className="font-display text-xl font-extrabold">{formatInrRange(split.totalFareMinInr, split.totalFareMaxInr)}</dd>
                     <dd className="text-xs text-ink-soft">{m.fare(t.modes[split.vehicle], split.riders)}</dd>
                   </div>
-                  <div className="rounded-2xl border-2 border-ink bg-card px-3 py-2 shadow-[var(--lift-press)]">
+                  <div className="rounded-2xl border-2 border-ink bg-card px-3 py-2">
                     <dt className="text-xs text-ink-soft">{k.yourShare}</dt>
                     <dd className="font-display text-xl font-extrabold sm:text-2xl">
-                      <FareMeter text={yourShare} />
-                      <span className="ml-1 text-sm font-semibold text-ink-soft">{m.each}</span>
+                      {yourShare}
+                      <span className="text-sm font-semibold text-ink-soft">{m.each}</span>
                     </dd>
                   </div>
                   <div className="rounded-2xl bg-card/80 px-3 py-2">
@@ -432,7 +343,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
                 </h2>
                 {fitNote ? <p className="text-sm text-ink-soft">{fitNote}</p> : null}
               </div>
-              <ul className="grid auto-rows-fr gap-3 md:grid-cols-3">
+              <ul className="grid gap-3 md:grid-cols-3">
                 {companions.map((c) => (
                   <CompanionCard
                     key={c.profileId}

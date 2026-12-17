@@ -8,11 +8,12 @@ import type { City } from "@/lib/schemas";
 import { CITY_INFO } from "@/lib/seed/cities";
 import { useI18n } from "@/i18n/client";
 import { cityName } from "@/i18n/names";
-import { isString, useStored } from "../explore/useStored";
+import { isBoolean, isString, useStored } from "../explore/useStored";
 import { MOTION_COOKIE, MOTION_EVENT } from "../motion/lessMotion";
 import { switchTheme, THEME_EVENT } from "../motion/switchTheme";
 import { LanguagePicker } from "../site/Preferences";
 
+const FALSE = false;
 const CITIES = Object.keys(CITY_INFO) as City[];
 const YEAR = 60 * 60 * 24 * 365;
 
@@ -75,6 +76,7 @@ export function Settings({ theme, user, features }: {
   const mode = useSyncExternalStore(subscribeTheme, readMode, () => theme ?? "device");
   const reduced = useSyncExternalStore(subscribeMotion, readMotion, () => false);
   const [home, setHome] = useStored<string>("sj_home_city", "", isString);
+  const [collapsed, setCollapsed] = useStored("sj_nav_collapsed", FALSE, isBoolean);
   const [cleared, setCleared] = useState(false);
   const { t } = useI18n();
   const S = t.settings;
@@ -82,6 +84,7 @@ export function Settings({ theme, user, features }: {
   function setTheme(v: "light" | "dark" | "device") {
     if (v === "device") setCookie(THEME_COOKIE, "", 0);
     else setCookie(THEME_COOKIE, v);
+    // Also recolours the live background and the phone's browser bar.
     switchTheme(v === "device" ? null : v, document.activeElement);
   }
 
@@ -145,6 +148,12 @@ export function Settings({ theme, user, features }: {
             <span className="sr-only">{S.reduce}</span>
           </button>
         </Row>
+        <Row title={S.compact} hint={S.compactHint}>
+          <button type="button" role="switch" aria-checked={collapsed} onClick={() => setCollapsed(!collapsed)} className={`relative h-7 w-12 rounded-full transition ${collapsed ? "bg-metro" : "bg-line"}`}>
+            <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${collapsed ? "left-6" : "left-1"}`} />
+            <span className="sr-only">{S.compact}</span>
+          </button>
+        </Row>
       </Card>
 
       <Card title={S.travel} emoji="🧭">
@@ -186,6 +195,7 @@ export function Settings({ theme, user, features }: {
         {features.demo ? <Row title={S.demo} hint={S.demoHint}>{status(true, S.on, S.off)}</Row> : null}
       </Card>
 
+      <p className="text-center text-sm text-ink-soft">{S.madeBy} <strong className="text-gradient">Team SuperNova</strong></p>
     </div>
   );
 }

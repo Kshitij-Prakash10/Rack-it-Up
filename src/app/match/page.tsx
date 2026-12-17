@@ -1,3 +1,4 @@
+import { getMessages } from "@/i18n/server";
 import type { Metadata } from "next";
 import { MatchView } from "@/components/match/MatchView";
 import { MatchUnavailable } from "@/components/match/MatchUnavailable";
@@ -6,10 +7,10 @@ import { firstParam } from "@/components/format";
 import { City } from "@/lib/schemas";
 import { getLandmark } from "@/lib/seed/load";
 
-export const metadata: Metadata = {
-  title: "Match",
-  description: "Bengaluru-only demo: find students on the same route and time to split an auto or cab fare. Demo data — fictional profiles; no real person is contacted.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getMessages();
+  return { title: t.titles.match, description: t.titles.matchDesc };
+}
 
 const isCity = (v: string): v is City => City.safeParse(v).success;
 const cityOf = (id: string) => City.options.find((c) => getLandmark(c, id) !== undefined);

@@ -9,8 +9,11 @@ import { CITY_INFO } from "@/lib/seed/cities";
 import { CountUp } from "../motion/CountUp";
 import { AtlasSearch } from "./AtlasSearch";
 import { BucketList } from "./BucketList";
+import { Quiz } from "./Quiz";
 import { REGION_EMOJI, regionColor, regionInk } from "./regionStyle";
+import { SpinWheel } from "./SpinWheel";
 import { StatePanel } from "./StatePanel";
+import { SwipeDeck } from "./SwipeDeck";
 import { TABS, type Tab } from "./tabs";
 import { TileMap } from "./TileMap";
 import { isString, useBucket, useStored } from "./useStored";
@@ -18,7 +21,7 @@ import { useI18n } from "@/i18n/client";
 import { cityName } from "@/i18n/names";
 
 
-const TAB_EMOJI: Record<Tab, string> = { atlas: "🗺️", bucket: "🧳" };
+const TAB_EMOJI: Record<Tab, string> = { atlas: "🗺️", swipe: "💘", spin: "🎡", quiz: "🧠", bucket: "🧳" };
 
 const LIVE = Object.keys(CITY_INFO) as City[];
 
@@ -185,6 +188,12 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
               </div>
             </div>
           </div>
+        ) : tab === "swipe" ? (
+          <SwipeDeck states={states} saved={bucket.has} onSave={bucket.add} onOpenState={openState} />
+        ) : tab === "spin" ? (
+          <SpinWheel states={states} onOpenState={openState} />
+        ) : tab === "quiz" ? (
+          <Quiz states={states} onOpenState={openState} />
         ) : (
           <BucketList
             items={savedCities}
