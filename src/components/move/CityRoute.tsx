@@ -70,14 +70,14 @@ export function CityRoutePicker({ from, to, onChange }: {
   const { t, locale, name } = useCityNames();
   const c = cityRouteCopy[locale];
   const cities = [...City.options].sort((a, b) => name(a).localeCompare(name(b), locale));
-  function citySelect(label: string, value: City, change: (value: City) => void) {
+  function citySelect(id: string, label: string, value: City, change: (value: City) => void) {
     return (
-      <label className="block min-w-0">
-        <span className={fieldLabel}>{label}</span>
-        <select className={inputCls} value={value} onChange={(event) => change(City.parse(event.target.value))}>
+      <div className="min-w-0">
+        <label htmlFor={id} className={fieldLabel}>{label}</label>
+        <select id={id} className={inputCls} value={value} onChange={(event) => change(City.parse(event.target.value))}>
           {cities.map((city) => <option key={city} value={city}>{name(city)}</option>)}
         </select>
-      </label>
+      </div>
     );
   }
 
@@ -86,9 +86,9 @@ export function CityRoutePicker({ from, to, onChange }: {
   return (
     <>
     <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2 sm:gap-4">
-      {citySelect(c.from, from, (city) => onChange(city, to))}
+      {citySelect("move-from-city", c.from, from, (city) => onChange(city, to))}
       <button type="button" className="mb-1 grid size-10 place-items-center rounded-full border border-line bg-card text-ink hover:border-metro disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-metro" disabled={from === to} aria-label={`${t.common.swap} (${c.from} / ${c.to})`} onClick={() => onChange(to, from)}>⇄</button>
-      {citySelect(c.to, to, (city) => onChange(from, city))}
+      {citySelect("move-to-city", c.to, to, (city) => onChange(from, city))}
     </div>
     {suggested.length ? (
       <div className="flex flex-wrap items-center gap-2">
