@@ -138,6 +138,18 @@ export const siteMr: SiteMessages = {
     signup: "साइन अप",
   },
 
+  travel: {
+    boardTitle: (n: number) => `आता ${n} शहरांत ट्रिप आखल्या जात आहेत`,
+    boardNote: "ॲपसोबत आलेल्या शहर डेटावरून मोजले: ज्या ठिकाणांदरम्यान आम्ही भाडे सांगतो ते लँडमार्क आणि प्लॅनर जोडू शकतो ती ठिकाणे.",
+    boardCta: "प्रवासाची तुलना करा",
+    dest: "गंतव्य",
+    landmarks: "लँडमार्क",
+    places: "ठिकाणे",
+    tools: "साधने",
+    allCities: (n: number) => `सर्व ${n} शहरे पाहा`,
+    landmarksShort: (n: number) => `${n} लँडमार्क`,
+    routeLabel: "चित्र: आमच्या शहरांदरम्यान धावणारी मेट्रो आणि रिक्षा",
+  },
   landing: {
     sections: { benefits: "फायदे", how: "कसे चालते", demo: "थेट नमुना", explore: "भारत शोधा", faq: "प्रश्नोत्तरे", label: "विभाग" },
     dashboard: "डॅशबोर्ड",
@@ -164,7 +176,7 @@ export const siteMr: SiteMessages = {
     account: "खाते",
     createFree: "तुमचे मोफत खाते तयार करा",
     welcome: "पुन्हा स्वागत आहे",
-    signupSub: "10 सेकंद. तुमच्या ट्रिप सर्व डिव्हाइसवर सिंक.",
+    signupSub: "10 सेकंद, मोफत. किंवा पाहुणे म्हणून पुढे चला.",
     loginSub: "जिथे थांबलात तिथून पुढे सुरू करा.",
     orSignup: "किंवा युजरनेमने साइन अप करा",
     orLogin: "किंवा युजरनेमने लॉग इन करा",

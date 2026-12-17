@@ -33,7 +33,13 @@ function GoogleButton({ label }: { label: string }) {
   );
 }
 
-export function AccountForm({ mode, enabled, google = false, notice }: { mode: "login" | "signup"; enabled: boolean; google?: boolean; notice?: string }) {
+function Shell({ embedded, children }: { embedded: boolean; children: React.ReactNode }) {
+  if (embedded) return <div className="w-full space-y-5">{children}</div>;
+  return <Card className="mx-auto w-full max-w-md space-y-5 p-5 sm:p-7">{children}</Card>;
+}
+
+/** `embedded`: shown inside the front page's Sign up / Log in tabs, so the tabs replace the title and the switch link. */
+export function AccountForm({ mode, enabled, google = false, notice, embedded = false }: { mode: "login" | "signup"; enabled: boolean; google?: boolean; notice?: string; embedded?: boolean }) {
   const [error, action, pending] = useActionState(submitAccount.bind(null, mode), null);
   const { locale, t } = useI18n();
   const message = notice ? t.auth.errors[notice] : undefined;
@@ -43,8 +49,15 @@ export function AccountForm({ mode, enabled, google = false, notice }: { mode: "
   const title = signup ? p.signUp : p.signIn;
 
   return (
-    <Card className="mx-auto w-full max-w-md space-y-5 p-5 sm:p-7">
-      <h1 className="font-display text-3xl font-extrabold">{title}</h1>
+    <Shell embedded={embedded}>
+      {embedded ? (
+        <div>
+          <h2 className="font-display text-2xl font-extrabold">{signup ? t.landing.createFree : t.landing.welcome}</h2>
+          <p className="mt-1 text-sm text-ink-soft">{signup ? t.landing.signupSub : t.landing.loginSub}</p>
+        </div>
+      ) : (
+        <h1 className="font-display text-3xl font-extrabold">{title}</h1>
+      )}
       {message ? <p role="alert" className="rounded-xl border border-signal/30 bg-signal-soft p-3 text-sm font-semibold">{message}</p> : null}
       {enabled && google ? (
         <>
@@ -72,9 +85,11 @@ export function AccountForm({ mode, enabled, google = false, notice }: { mode: "
             {error ? <p role="alert" className="text-sm font-semibold text-signal">{error === "disabled" ? p.accountsOff : c.errors[error]}</p> : null}
             <Button type="submit" className="w-full" disabled={pending}>{pending ? c.wait : title}</Button>
           </form>
-          <Link className="block text-sm font-semibold text-metro underline-offset-4 hover:underline" href={signup ? "/" : "/signup"}>
-            {signup ? c.haveAccount : p.signUp}
-          </Link>
+          {embedded ? null : (
+            <Link className="block text-sm font-semibold text-metro underline-offset-4 hover:underline" href={signup ? "/" : "/signup"}>
+              {signup ? c.haveAccount : p.signUp}
+            </Link>
+          )}
           <div className="flex items-center gap-3 text-sm text-ink-soft" aria-hidden>
             <span className="h-px flex-1 bg-line" />
             {c.or}
@@ -86,6 +101,6 @@ export function AccountForm({ mode, enabled, google = false, notice }: { mode: "
         <ButtonLink href="/home" className="w-full">{c.guest}</ButtonLink>
         <p className="mt-2 text-center text-sm text-ink-soft">{c.guestNote}</p>
       </div>
-    </Card>
+    </Shell>
   );
 }

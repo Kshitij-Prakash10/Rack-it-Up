@@ -355,3 +355,38 @@ input[type="range"].budget-range::-moz-range-thumb {
     --rg-islands: #9887ef;
   }
 }
+
+/* Travel motion: the hero route draws itself once, vehicles loop, the departures board flips. */
+@keyframes sj-draw { to { stroke-dashoffset: 0; } }
+.sj-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sj-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+}
+@keyframes sj-fade-in { to { opacity: 1; } }
+.sj-fade-late { opacity: 0; animation: sj-fade-in 0.6s ease 1.3s forwards; }
+.sj-still-only { display: none; }
+@keyframes sj-flap {
+  0% { transform: rotateX(-90deg); opacity: 0.2; }
+  60% { transform: rotateX(12deg); opacity: 1; }
+  100% { transform: none; }
+}
+.sj-flap { animation: sj-flap 0.45s cubic-bezier(0.3, 0.7, 0.4, 1) backwards; transform-origin: 50% 50%; }
+@keyframes sj-caret { 50% { opacity: 0; } }
+.sj-caret { animation: sj-caret 1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .sj-draw { animation: none; stroke-dashoffset: 0; }
+  .sj-fade-late { animation: none; opacity: 1; }
+  .sj-flap, .sj-caret { animation: none; }
+  .sj-motion-only { display: none; }
+  .sj-still-only { display: inline; }
+}
+:root[data-motion="reduce"] .sj-draw { animation: none; stroke-dashoffset: 0; }
+:root[data-motion="reduce"] .sj-fade-late { animation: none; opacity: 1; }
+:root[data-motion="reduce"] :is(.sj-flap, .sj-caret) { animation: none; }
+:root[data-motion="reduce"] .sj-motion-only { display: none; }
+:root[data-motion="reduce"] .sj-still-only { display: inline; }
+@keyframes sj-drive { from { left: -3rem; } to { left: 100%; } }
+.sj-drive { animation: sj-drive 2.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+@media (prefers-reduced-motion: reduce) { .sj-drive { animation: none; left: calc(50% - 1.5rem); } }
+:root[data-motion="reduce"] .sj-drive { animation: none; left: calc(50% - 1.5rem); }

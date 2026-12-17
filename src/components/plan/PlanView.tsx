@@ -9,6 +9,7 @@ import { useLandmarks } from "../landmarks";
 import { TripMap } from "../map/TripMap";
 import { PromptBox } from "../PromptBox";
 import { planShareText, whatsappUrl } from "../share";
+import { TravelLoader } from "../travel/TravelLoader";
 import { Badge, Button, Card, ErrorState, OfflineBadge, Skeleton, SkeletonStack, Spinner } from "../ui";
 import { ConstraintChips } from "./ConstraintChips";
 import { CoverageNotice, readCoverage, type CoverageDetails } from "./CoverageNotice";
@@ -258,6 +259,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
         <ErrorState title={t.plan.planError} message={error.message} onRetry={() => constraints && buildPlan(constraints, begin())} />
       ) : null}
 
+      {phase === "planning" ? <TravelLoader /> : null}
       {phase === "planning" ? (
         <div className="grid gap-4 md:grid-cols-[1fr_320px]" aria-hidden>
           <SkeletonStack rows={5} label={t.plan.building} />
