@@ -35,7 +35,7 @@ function isOutsideCity(city: City, from: LatLon, to: LatLon): boolean {
   return [from, to].some(({ lat, lon }) => lat < south || lat > north || lon < west || lon > east);
 }
 
-function resolveEndpoint(req: TransportRequest, which: "from" | "to"): Endpoint {
+export function resolveEndpoint(req: TransportRequest, which: "from" | "to"): Endpoint {
   const id = which === "from" ? req.fromLandmarkId : req.toLandmarkId;
   const coords: LatLon | null = which === "from" ? req.from : req.to;
   if (id) {

@@ -62,7 +62,7 @@ const AUTO_MAX_KM = 20;
 const HIGH_SAFETY_CITY_BUS_MULTIPLIER = 2;
 // Assumption: ordinary city buses; airport buses are modelled separately and run all night.
 const CITY_BUS_HOURS = { from: "05:00", to: "23:30" };
-const AIRPORT_CAB_SURCHARGE_INR = 200; // Estimated toll and pickup fee, needs check.
+export const AIRPORT_CAB_SURCHARGE_INR = 200; // Estimated toll and pickup fee, needs check.
 
 /** Weights for this leg: safety ×2 at night, then renormalized to sum 1. */
 export function effectiveWeights(ctx: Pick<LegContext, "city" | "departAt" | "preference" | "safety">): Weights {
@@ -97,7 +97,7 @@ interface Draft {
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
-function vehiclesFor(t: Tariffs, mode: Mode, party: number): number {
+export function vehiclesFor(t: Tariffs, mode: Mode, party: number): number {
   if (mode === "auto") return Math.ceil(party / t.auto.maxPassengers);
   if (mode === "cab") return Math.ceil(party / t.cab.maxPassengers);
   return party;

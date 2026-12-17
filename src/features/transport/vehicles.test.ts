@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { TransportRequest, type TransportOption } from "@/lib/schemas";
 import { getLandmarks } from "@/lib/seed/load";
-import { quickestWithin, reachWithin } from "./reach";
+import { chooseReachJourney, quickestWithin, reachWithin, ReachRequest } from "./reach";
 import { cheapestByVehicle, checkFare, fareCheck, FareCheckRequest, vehicleFares } from "./vehicles";
 
 const option = (id: string, cost: number, minutes: number, extra: Partial<TransportOption> = {}): TransportOption => ({
@@ -81,5 +81,53 @@ describe("places within a budget", () => {
     const minutes = large.places.map((p) => p.minutes);
     expect(minutes).toEqual([...minutes].sort((a, b) => a - b));
     await expect(reachWithin({ city: "bengaluru", fromLandmarkId: "nowhere", departAt: "10:00", maxInr: 50, partySize: 1, safety: "standard" })).rejects.toThrow("Unknown");
+  });
+});
+
+describe("budget explorer constraints", () => {
+  it("pairs directional options at the exact limits, rather than doubling the outbound", () => {
+    const outbound = [option("auto", 90, 15), option("bus", 25, 20)];
+    const inbound = [option("cab", 100, 10), option("metro", 55, 25)];
+    const result = chooseReachJourney(outbound, inbound, { maxInr: 80, maxMinutes: 45 }, 30);
+    expect(result.journey).toMatchObject({ outbound: { id: "bus" }, inbound: { id: "metro" } });
+    expect(chooseReachJourney(outbound, inbound, { maxInr: 79 }, 30).failure).toBe("budget");
+    expect(chooseReachJourney(outbound, inbound, { maxInr: 80, maxMinutes: 44 }, 30).failure).toBe("duration");
+  });
+
+  it("filters excluded rides, return departure conflicts and walking constraints", () => {
+    const outbound = [option("metro", 20, 20, { walkMeters: 600 })];
+    const inbound = [option("metro", 20, 20, { walkMeters: 500 })];
+    expect(chooseReachJourney(outbound, inbound, { maxInr: 50 }, 20).failure).toBe("return-time");
+    expect(chooseReachJourney(outbound, inbound, { maxInr: 50, walking: "limited" }, 30).failure).toBe("walking");
+    expect(chooseReachJourney(outbound, inbound.map((ride) => ({ ...ride, excluded: true })), { maxInr: 50 }, 30).failure).toBe("unavailable");
+    expect(chooseReachJourney([option("walk", 0, 10)], null, { maxInr: 0, walking: "no-walk-only" }, Infinity).failure).toBe("walking");
+    expect(chooseReachJourney([option("walk", 0, 10)], null, { maxInr: 0 }, Infinity).journey?.outbound.id).toBe("walk");
+  });
+
+  it.each([1, 2, 6])("fits both directions for a party of %i and reruns night constraints", async (partySize) => {
+    const r = await reachWithin(ReachRequest.parse({
+      city: "bengaluru", fromLandmarkId: "mg_road", departAt: "19:00", returnAt: "22:00",
+      maxInr: 150, maxMinutes: 60, safety: "high", partySize,
+    }));
+    expect(r.places.length).toBeGreaterThan(0);
+    for (const place of r.places) {
+      expect(place.inbound?.nightRules).toBe(true);
+      expect(place.costMaxInr).toBe(place.outbound.costMaxInr + place.inbound!.costMaxInr);
+      expect(place.costMaxInr).toBeLessThanOrEqual(150);
+      expect(place.minutes).toBeLessThanOrEqual(60);
+    }
+  });
+
+  it("validates same-day return departure and legacy request shape", async () => {
+    const request = ReachRequest.parse({ city: "bengaluru", fromLandmarkId: "mg_road", departAt: "22:00", maxInr: 20 });
+    expect(request).toMatchObject({ partySize: 1, safety: "standard" });
+    await expect(reachWithin({ ...request, returnAt: "00:30" })).rejects.toThrow("same day");
+  });
+
+  it("reports model evidence and night adjustment for an auto quote", async () => {
+    const r = await fareCheck(FareCheckRequest.parse({ ...leg, departAt: "22:00", vehicle: "auto", quotedInr: 200 }));
+    expect(r).toMatchObject({ vehicle: "auto", quotedInr: 200, model: { factor: 1.5, base: 36 } });
+    expect(r?.model?.sources.length).toBeGreaterThan(0);
+    expect(r?.overInr).toBe(Math.max(0, 200 - r!.expectedMaxInr));
   });
 });

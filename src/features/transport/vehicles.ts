@@ -1,9 +1,11 @@
 import { z } from "zod";
 import { TransportRequest, type Mode, type TransportOption } from "@/lib/schemas";
 import { shiftTime } from "./departures";
-import { compareLeg } from "./index";
-import { costMid } from "./scorer";
-import { isNight, toMinutes } from "./time";
+import { compareLeg, resolveEndpoint } from "./index";
+import { AIRPORT_CAB_SURCHARGE_INR, costMid, vehiclesFor } from "./scorer";
+import { getTariffs, hasTariffs } from "@/lib/seed/load";
+import { cabSurge } from "./fares";
+import { inWindow, isNight, toMinutes } from "./time";
 
 /** Cheapest way to make a trip with each kind of vehicle, and a check on a quoted fare. Never calls the LLM. */
 
@@ -132,6 +134,22 @@ export interface FareCheck {
   verdict: "below" | "fair" | "above" | "far_above";
   /** rupees over the top of the expected range; 0 when not above it */
   overInr: number;
+  model?: FareModel;
+}
+
+type FareRate = number | [number, number];
+interface FareModel {
+  sources: string[];
+  distanceKm: number;
+  vehicles: number;
+  base: FareRate;
+  perKm: FareRate;
+  factor: number;
+  estimated: boolean;
+  meterDistanceKm?: number;
+  perMin?: FareRate;
+  rideMinutes?: number;
+  airportSurchargeInr?: number;
 }
 
 /** A meter fare is one number, but distance and waiting vary, so allow some room around it. Design choice. */
@@ -152,7 +170,31 @@ export function checkFare(option: Pick<TransportOption, "costMinInr" | "costMaxI
 /** null when this vehicle isn't offered on this trip. */
 export async function fareCheck(req: FareCheckRequest, opts: { network?: boolean } = {}): Promise<FareCheck | null> {
   const { vehicle, quotedInr, ...leg } = req;
-  const { options } = await compareLeg({ ...leg, rainCheck: false }, { network: opts.network });
+  const { options, routingSource } = await compareLeg({ ...leg, rainCheck: false }, { network: opts.network });
   const option = cheapestOf(options, vehicle);
-  return option ? checkFare(option, vehicle, quotedInr) : null;
+  const segment = option?.segments.find((s) => s.mode === vehicle);
+  if (!option || !segment) return null;
+
+  const tariffs = getTariffs(req.city);
+  const airport = resolveEndpoint(leg, "from").landmark?.kind === "airport" || resolveEndpoint(leg, "to").landmark?.kind === "airport";
+  const model: FareModel = {
+    sources: option.sources,
+    distanceKm: segment.km,
+    vehicles: vehiclesFor(tariffs, vehicle, leg.partySize),
+    estimated: option.costEstimated || routingSource === "haversine" || !hasTariffs(req.city),
+    ...(vehicle === "auto" ? {
+      base: tariffs.auto.baseFareInr,
+      meterDistanceKm: tariffs.auto.baseKm,
+      perKm: tariffs.auto.perKmInr,
+      factor: inWindow(req.departAt, tariffs.auto.night) ? tariffs.auto.night.multiplier : 1,
+    } : {
+      base: tariffs.cab.baseInr,
+      perKm: tariffs.cab.perKmInr,
+      factor: cabSurge(tariffs, req.departAt, option.trafficMultiplier),
+      perMin: tariffs.cab.perMinInr,
+      rideMinutes: Math.max(0, Math.round(segment.minutes - tariffs.cab.pickupWaitMin)),
+      airportSurchargeInr: airport ? AIRPORT_CAB_SURCHARGE_INR : undefined,
+    }),
+  };
+  return { ...checkFare(option, vehicle, quotedInr), model };
 }
