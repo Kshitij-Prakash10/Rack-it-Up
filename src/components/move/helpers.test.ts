@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MOVE_DEFAULTS, parseMoveParams } from "./params";
+import { MOVE_DEFAULTS, nextCityPair, parseMoveParams } from "./params";
 import { publisherNames, routingAwareFareBadge } from "./labels";
 
 describe("parseMoveParams", () => {
@@ -23,6 +23,12 @@ describe("parseMoveParams", () => {
       .toMatchObject({ city: "mysuru", toCity: "bengaluru", cityInvalid: false });
     expect(parseMoveParams({ fromCity: "mysuru", toCity: "unknown" }))
       .toMatchObject({ city: "mysuru", toCity: "mysuru", cityInvalid: true });
+  });
+
+  it("moves both cities when the origin changes on a same-city trip", () => {
+    expect(nextCityPair("bengaluru", "bengaluru", { from: "pune" })).toEqual(["pune", "pune"]);
+    expect(nextCityPair("bengaluru", "mysuru", { from: "chennai" })).toEqual(["chennai", "mysuru"]);
+    expect(nextCityPair("bengaluru", "bengaluru", { to: "mysuru" })).toEqual(["bengaluru", "mysuru"]);
   });
 
   it("falls back to defaults for missing or bad values", () => {

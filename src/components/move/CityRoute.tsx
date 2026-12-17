@@ -8,6 +8,7 @@ import { CITY_INFO } from "@/lib/seed/cities";
 import { intercityDestinations, intercityOptions } from "@/features/transport/intercity";
 import { fieldLabel, inputCls } from "../LegPicker";
 import { Card, buttonClass } from "../ui";
+import { nextCityPair } from "./params";
 
 type Copy = {
   from: string; to: string; intro: string; invalid: string; heading: string; verify: string;
@@ -86,9 +87,9 @@ export function CityRoutePicker({ from, to, onChange }: {
   return (
     <>
     <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2 sm:gap-4">
-      {citySelect("move-from-city", c.from, from, (city) => onChange(city, to))}
+      {citySelect("move-from-city", c.from, from, (city) => onChange(...nextCityPair(from, to, { from: city })))}
       <button type="button" className="mb-1 grid size-10 place-items-center rounded-full border border-line bg-card text-ink hover:border-metro disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-metro" disabled={from === to} aria-label={`${t.common.swap} (${c.from} / ${c.to})`} onClick={() => onChange(to, from)}>⇄</button>
-      {citySelect("move-to-city", c.to, to, (city) => onChange(from, city))}
+      {citySelect("move-to-city", c.to, to, (city) => onChange(...nextCityPair(from, to, { to: city })))}
     </div>
     {suggested.length ? (
       <div className="flex flex-wrap items-center gap-2">

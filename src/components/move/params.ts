@@ -51,3 +51,13 @@ export function parseMoveParams(p: Partial<Record<"city" | "fromCity" | "toCity"
     safety: safety.success ? safety.data : MOVE_DEFAULTS.safety,
   };
 }
+
+/**
+ * The city pair after one picker changes. On a same-city trip, changing the origin moves the
+ * destination with it, so switching city keeps local ride comparisons; changing the destination
+ * starts an intercity trip.
+ */
+export function nextCityPair(from: City, to: City, change: { from: City } | { to: City }): [City, City] {
+  if ("to" in change) return [from, change.to];
+  return [change.from, from === to ? change.from : to];
+}
