@@ -26,7 +26,7 @@ Meet **Priya**: 20, a student from Indore, landing at Bengaluru airport at 10 pm
 | **Plan: Trip Planner** | The LLM writes a thin, structured JSON itinerary. Code recomputes every cost and total and checks business rules. A **budget slider** re-optimises the legs and shows a diff, e.g. "Upgraded Airport bus + auto → Cab (app) on day 1: 33 min faster for ₹1,135 more". | **Solid** |
 | **Match: Companion Matcher** | "Split the ride, not your safety." It finds people on the **same leg** within ±20 min, using seeded fictional profiles. Hard filters (18+, opt-in same-gender) run before similarity scoring. It shows the per-head fare and has safety-by-design UI: first name only, masked connect, public pickup points, share-trip and report/block. | **Thin** |
 | Hinglish input, CO2 badge, map | Polish | Polish / last |
-| **Semi-final additions** | A **live transit-map background** that lights up around the mouse or finger (still when animations are reduced), with new day and night themes. A **trip map** on Plan with numbered stops and rides coloured by mode. **"Leave at a better time?"** scores our pick at seven times around yours and only suggests one that is no slower and no dearer (never after dark when night rules are on). **Voice input** in browsers that support speech recognition. **Share on WhatsApp** with a link that rebuilds the trip. A **late-ride card** to send your ride to someone you trust or call 112. | Added 16–17 Dec |
+| **Semi-final additions** | On Move: the **cheapest fare for every vehicle** (one way, return or a month of commuting), an **"Is this fare fair?"** check on a driver's quote, and **"Where can ₹50 take me?"**, which lists the places a fare budget covers. A **live transit-map background** that lights up around the mouse or finger (still when animations are reduced), with new day and night themes. A **trip map** on Plan with numbered stops and rides coloured by mode. **"Leave at a better time?"** scores our pick at seven times around yours and only suggests one that is no slower and no dearer (never after dark when night rules are on). **Voice input** in browsers that support speech recognition. **Share on WhatsApp** with a link that rebuilds the trip. A **late-ride card** to send your ride to someone you trust or call 112. | Added 16–17 Dec |
 | **Explore India** | A tile map of all 28 states and 8 union territories with food, festivals, best season and places to see, plus a bucket list, a **season finder** and a **packing list**. | Added 17 Dec |
 | Offline mode, emergency assistant, live replanning, KYC | Not built in the hackathon | **Roadmap** |
 
@@ -98,7 +98,7 @@ pnpm typecheck && pnpm lint && pnpm test
 ```
 
 Pages: `/` (landing page with sign-in, or continue as a guest), `/home` (prompt), `/plan` (itinerary + budget slider + CO2), `/move` (ride comparison), `/match` (split the ride), `/explore` (India atlas), `/seasons`, `/packing`, `/settings`.
-API: `GET /api/health`, `GET /api/landmarks`, `POST /api/parse`, `/api/plan`, `/api/plan/rebudget`, `/api/transport`, `/api/transport/times`, `/api/match`, `GET /api/explore` — contracts in `src/lib/schemas/` (the `times` response type is in `src/features/transport/departures.ts`).
+API: `GET /api/health`, `GET /api/landmarks`, `POST /api/parse`, `/api/plan`, `/api/plan/rebudget`, `/api/transport`, `/api/transport/times`, `/api/transport/vehicles`, `/api/transport/fare-check`, `/api/transport/reach`, `/api/match`, `GET /api/explore` — contracts in `src/lib/schemas/` (the types for `times`, `vehicles`, `fare-check` and `reach` are in `src/features/transport/`).
 
 ### Optional accounts
 
@@ -170,7 +170,7 @@ Sources: [docs/DATA.md](docs/DATA.md).
 - [x] Planning and Move in 31 cities; ride matching pilot in Bengaluru
 - [x] Semi-final fixes (16 Dec)
 - [x] Departure times, voice input, shareable plans and late-ride card (16 Dec)
-- [x] Trip map, Explore India, travel-themed front page, live background and new themes (17 Dec) — **837 unit tests** in 52 files (`pnpm test`)
+- [x] Trip map, Explore India, travel-themed front page, live background, new themes and fare tools (17 Dec) — **846 unit tests** in 53 files (`pnpm test`)
 
 
 **AI contributor** · OpenAI Codex assisted with the Wave 1 audit fixes and verification.
