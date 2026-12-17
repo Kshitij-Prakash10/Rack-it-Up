@@ -19,8 +19,8 @@ function FitBounds({ a, b, c, d }: { a: number; b: number; c: number; d: number 
         [a, b],
         [c, d],
       ],
-      // Extra top room so the "straight line" badge does not cover a marker label.
-      { paddingTopLeft: [36, 64], paddingBottomRight: [36, 36] },
+      // Extra padding so labels and the "straight line" badge never clip at edges.
+      { paddingTopLeft: [52, 68], paddingBottomRight: [52, 48] },
     );
   }, [map, a, b, c, d]);
   return null;
@@ -68,6 +68,8 @@ export default function LegMapInner({ from, to, onTilesFailed }: { from: MapPoin
     [from.lat, from.lon],
     [to.lat, to.lon],
   ];
+  const fromDir = from.lon > to.lon ? "left" : "right";
+  const toDir = to.lon >= from.lon ? "left" : "right";
   return (
     <MapContainer bounds={bounds} scrollWheelZoom={false} className="h-full w-full" attributionControl>
       <TileLayer
@@ -79,12 +81,12 @@ export default function LegMapInner({ from, to, onTilesFailed }: { from: MapPoin
       <FitBounds a={from.lat} b={from.lon} c={to.lat} d={to.lon} />
       <Polyline positions={bounds} pathOptions={{ color: "#6b2fa0", weight: 4, dashArray: "6 8", opacity: 0.9 }} />
       <CircleMarker center={[from.lat, from.lon]} radius={9} pathOptions={{ color: "#1e1537", weight: 3, fillColor: "#ffc93c", fillOpacity: 1 }}>
-        <Tooltip permanent direction="top" offset={[0, -8]}>
+        <Tooltip permanent direction={fromDir} offset={fromDir === "left" ? [-10, 0] : [10, 0]}>
           {from.label}
         </Tooltip>
       </CircleMarker>
       <CircleMarker center={[to.lat, to.lon]} radius={9} pathOptions={{ color: "#1e1537", weight: 3, fillColor: "#1e8a4c", fillOpacity: 1 }}>
-        <Tooltip permanent direction="top" offset={[0, -8]}>
+        <Tooltip permanent direction={toDir} offset={toDir === "left" ? [-10, 0] : [10, 0]}>
           {to.label}
         </Tooltip>
       </CircleMarker>

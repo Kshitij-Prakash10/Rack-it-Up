@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { budgetSliderRange, budgetStatus, budgetUsedPct, groupLabel } from "./budget";
+import { budgetPresets, budgetSliderRange, budgetStatus, budgetUsedPct, groupLabel } from "./budget";
 
 describe("budgetStatus", () => {
   it("reports exact overage even inside the API's 10% tolerance", () => {
@@ -44,5 +44,24 @@ describe("groupLabel", () => {
     expect(groupLabel(1)).toBe("1 person");
     expect(groupLabel(3)).toBe("3 people");
     expect(groupLabel(0)).toBe("1 person");
+  });
+});
+
+describe("budgetPresets", () => {
+  it("computes Tight (-25%), Yours, and Comfort (+50%) snapped to slider grid", () => {
+    expect(budgetPresets(3000)).toEqual([
+      { id: "tight", value: 2300 },
+      { id: "yours", value: 3000 },
+      { id: "comfort", value: 4500 },
+    ]);
+  });
+
+  it("clamps presets within slider bounds for small budgets", () => {
+    const presets = budgetPresets(1000);
+    expect(presets).toEqual([
+      { id: "tight", value: 750 },
+      { id: "yours", value: 1000 },
+      { id: "comfort", value: 1500 },
+    ]);
   });
 });

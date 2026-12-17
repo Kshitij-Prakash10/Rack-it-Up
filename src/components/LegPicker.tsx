@@ -44,21 +44,24 @@ export function LegPicker({
 }) {
   const { t } = useI18n();
   return (
-    <div className="grid grid-cols-[1fr_auto] items-end gap-2 sm:grid-cols-[1fr_auto_1fr]">
-      <LandmarkSelect id="leg-from" label={t.common.from} value={from} onChange={onFrom} landmarks={landmarks} className="col-span-2 sm:col-span-1" />
-      <button
-        type="button"
-        onClick={() => {
-          onFrom(to);
-          onTo(from);
-        }}
-        className="col-start-2 row-start-2 mb-1 grid h-9 w-9 sm:col-start-auto sm:row-start-auto place-items-center rounded-full border border-line bg-card text-ink-soft hover:border-metro hover:text-metro"
-        aria-label={t.common.swap}
-        title={t.common.swapShort}
-      >
-        ⇄
-      </button>
-      <LandmarkSelect id="leg-to" label={t.common.to} value={to} onChange={onTo} landmarks={landmarks} className="col-start-1 row-start-2 sm:col-start-auto sm:row-start-auto" />
+    <div className="grid grid-cols-1 items-end gap-2 sm:grid-cols-[1fr_auto_1fr]">
+      <LandmarkSelect id="leg-from" label={t.common.from} value={from} onChange={onFrom} landmarks={landmarks} />
+      <div className="flex justify-center sm:mb-1">
+        <button
+          type="button"
+          onClick={() => {
+            onFrom(to);
+            onTo(from);
+          }}
+          className="press inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-line bg-card px-3 text-xs font-bold text-ink-soft hover:border-metro hover:text-metro sm:w-9 sm:px-0 sm:text-base"
+          aria-label={t.common.swap}
+          title={t.common.swapShort}
+        >
+          <span aria-hidden>⇄</span>
+          <span className="sm:hidden">{t.common.swapShort}</span>
+        </button>
+      </div>
+      <LandmarkSelect id="leg-to" label={t.common.to} value={to} onChange={onTo} landmarks={landmarks} />
     </div>
   );
 }
@@ -72,23 +75,25 @@ export function Segmented<T extends string>({
   value,
   options,
   onChange,
+  compact = false,
 }: {
   label: string;
   value: T;
   options: ReadonlyArray<{ value: T; label: string }>;
   onChange: (v: T) => void;
+  compact?: boolean;
 }) {
   return (
     <fieldset>
-      <legend className={fieldLabel}>{label}</legend>
-      <div className="flex flex-wrap gap-1 rounded-2xl border border-line bg-card p-1">
+      <legend className={compact ? "sr-only" : fieldLabel}>{label}</legend>
+      <div className="flex flex-wrap gap-1 rounded-2xl border border-line bg-paper p-1">
         {options.map((o) => {
           const active = o.value === value;
           return (
             <label
               key={o.value}
-              className={`cursor-pointer rounded-xl px-3 py-1.5 text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-metro ${
-                active ? "bg-ink text-paper" : "text-ink-soft hover:bg-metro-soft hover:text-metro"
+              className={`relative cursor-pointer rounded-xl px-3 py-1.5 text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-metro ${
+                active ? "bg-ink text-paper shadow-sm" : "text-ink-soft hover:bg-metro-soft hover:text-metro"
               }`}
             >
               <input type="radio" className="sr-only" name={label} value={o.value} checked={active} onChange={() => onChange(o.value)} />

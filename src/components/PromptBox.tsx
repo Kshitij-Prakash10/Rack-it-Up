@@ -14,6 +14,7 @@ import {
   transliterateTextWords,
   transliterateWord,
 } from "./transliterate";
+import { MicIcon } from "./icons";
 import { useVoiceInput } from "./useVoiceInput";
 import { Button, Spinner } from "./ui";
 
@@ -167,7 +168,7 @@ export function PromptBox({
           onSubmit(trimmed.slice(0, 500));
         }
       }}
-      className="rounded-[22px] border-2 border-ink bg-card p-2 shadow-[5px_5px_0_0_var(--color-metro)]"
+      className="rounded-[22px] border border-[var(--line-soft)] bg-card p-2 shadow-[var(--lift-soft)] transition-[border-color,box-shadow] duration-200 focus-within:border-2 focus-within:border-ink focus-within:shadow-[var(--lift-press)]"
     >
       {/* Multilingual language selector + English-keyboard transliteration bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-2 pb-2 pt-0.5">
@@ -280,7 +281,7 @@ export function PromptBox({
         <div className="ml-auto flex items-center gap-2">
           {voice.supported ? (
             <Button variant="secondary" aria-pressed={voice.listening} disabled={busy} onClick={() => (voice.listening ? voice.stop() : voice.start(text))}>
-              <span aria-hidden>{voice.listening ? "⏹" : "🎤"}</span>
+              {voice.listening ? <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-xs bg-signal" /> : <MicIcon size={15} className="text-metro" />}
               {voice.listening ? t.prompt.stop : t.prompt.speak}
             </Button>
           ) : null}

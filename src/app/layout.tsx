@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata, Viewport } from "next";
 import { Baloo_Tamma_2, Baloo_Tammudu_2, Bricolage_Grotesque, Instrument_Sans, Mukta, Mukta_Malar } from "next/font/google";
 import { LiveBackground } from "@/components/background/LiveBackground";
@@ -96,7 +97,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <I18nProvider locale={locale}>
           <LiveBackground />
           <Header theme={theme} />
-          <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-6 pt-6 sm:pt-10">{children}</main>
+          <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-6 pt-6 sm:pt-10">
+            <ViewTransition
+              enter={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }}
+              exit={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }}
+              default="none"
+            >
+              {children}
+            </ViewTransition>
+          </main>
           <Footer />
         </I18nProvider>
       </body>
