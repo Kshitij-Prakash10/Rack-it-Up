@@ -23,4 +23,4 @@ export function isTheme(v: unknown): v is Theme {
 export const PREF_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 /** The page colour of each theme (--sj-paper in globals.css), for the browser bar on phones. */
-export const THEME_COLOR: Record<Theme, string> = { light: "#eff4fd", dark: "#080c1d" };
+export const THEME_COLOR: Record<Theme, string> = { light: "#f8f6f2", dark: "#0b0917" };

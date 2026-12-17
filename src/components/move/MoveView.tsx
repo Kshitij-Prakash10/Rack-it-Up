@@ -11,6 +11,7 @@ import { errorMessage, isAbort, postJson } from "../api";
 import { useLandmarks } from "../landmarks";
 import { fieldLabel, inputCls, LegPicker, Segmented, Toggle } from "../LegPicker";
 import { LegMap } from "../map/LegMap";
+import { TravelScene } from "../travel/TravelScene";
 import { SafetyCard } from "../SafetyCard";
 import { lessMotion } from "../motion/lessMotion";
 import { isLateRide } from "../share";
@@ -143,12 +144,17 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{t.ui.moveKicker}</p>
-        <h1 className="mt-1 text-4xl font-extrabold sm:text-5xl">
-          {m.title} <span className="text-gradient">{t.ui.moveTitleEm(t.names.cities[city] ?? cityLabel)}</span>
-        </h1>
-        <p className="mt-2 max-w-xl text-ink-soft">{m.lede}</p>
+      <div className="space-y-3">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{t.ui.moveKicker}</p>
+          <h1 className="mt-1 text-4xl font-extrabold sm:text-5xl">
+            {m.title} <span className="text-gradient">{t.ui.moveTitleEm(t.names.cities[city] ?? cityLabel)}</span>
+          </h1>
+          <p className="mt-2 max-w-xl text-ink-soft">{m.lede}</p>
+        </div>
+        <div className="overflow-hidden rounded-2xl border border-line/70 bg-card/85 px-2">
+          <TravelScene variant="rail" className="h-10 sm:h-11" />
+        </div>
       </div>
 
       <Card className="p-4">

@@ -12,6 +12,7 @@ import { lessMotion } from "../motion/lessMotion";
 import { TiltCard } from "../motion/TiltCard";
 import { LogoMark } from "../site/Logo";
 import { LanguagePicker, ThemeToggle } from "../site/Preferences";
+import { TravelScene } from "../travel/TravelScene";
 import { useI18n } from "@/i18n/client";
 import { stateName } from "@/i18n/names";
 
@@ -182,44 +183,60 @@ export function Landing({ theme, accounts, google, user, stats, headlines, tiles
       </header>
 
       {/* Hero */}
-      <section className="relative grid items-start gap-10 lg:grid-cols-[1.15fr_1fr]">
+      <section className="relative space-y-6">
         <div aria-hidden className="sj-blob -left-24 -top-10 h-80 w-80 bg-[#f47230]" />
-        <div aria-hidden className="sj-blob right-1/3 top-40 h-72 w-72 bg-[#6a4ce2] [animation-delay:-6s]" />
-        <div className="relative space-y-6 pt-4">
-          <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-xs font-bold">
-            <span aria-hidden className="sj-live-dot h-2 w-2 rounded-full bg-leaf" /> {L.pill}
-          </p>
-          <h1 className="font-display font-extrabold leading-[0.9] tracking-tight">
-            <span className="block text-[clamp(3rem,9vw,6.5rem)]">Smart</span>
-            <span className="block text-[clamp(3rem,9vw,6.5rem)] text-gradient">Journey</span>
-            <span className="mt-1 inline-flex items-center gap-3 text-[clamp(2rem,5vw,3.5rem)]">
-              AI
-              <span className="rounded-2xl bg-ink px-3 py-1 text-[0.45em] font-bold text-paper">{tr.nav.plan} · {tr.nav.move} · {tr.nav.match}</span>
-            </span>
-          </h1>
-          <p className="text-2xl font-bold sm:text-3xl" aria-live="off">
-            <span key={lang} lang={headlines[lang].locale} className="sj-rise inline-block text-metro">{headlines[lang].text}</span>
-            <span className="ml-2 align-middle text-xs font-semibold text-ink-soft">({headlines[lang].name})</span>
-          </p>
-          <p className="max-w-xl text-lg leading-relaxed text-ink-soft">
-            {L.lede}
-          </p>
-          <div className="rounded-2xl border-2 border-ink bg-card p-4 shadow-[4px_4px_0_0_var(--color-metro)]">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">{L.typeIt}</p>
-            <p className="mt-1 min-h-[1.75rem] font-display text-lg font-bold">“<Typewriter />”</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={() => join("signup")} className="press rounded-full border-2 border-ink bg-auto px-6 py-3.5 font-extrabold text-on-auto shadow-[4px_4px_0_0_var(--color-ink)]">{L.getStarted}</button>
-            <a href="#demo" className="press rounded-full border border-line bg-card px-6 py-3.5 font-bold hover:border-ink">{L.seeSample}</a>
-          </div>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-ink-soft">
-            {L.checks(stats.live).map((c) => <li key={c}>✓ {c}</li>)}
-          </ul>
+        <div aria-hidden className="sj-blob right-1/3 top-40 h-72 w-72 bg-[#5b2cc9] [animation-delay:-6s]" />
+
+        {/* Visible sky-lane airplane gliding across the login hero */}
+        <div className="-mb-3 -mt-2 overflow-hidden">
+          <TravelScene variant="sky" className="h-12 sm:h-14" />
         </div>
 
-        <div id="join" className="relative scroll-mt-24 rounded-[28px] border-2 border-ink bg-card p-6 shadow-[8px_8px_0_0_var(--color-ink)] sm:p-8">
-          <span aria-hidden className="absolute -right-3 -top-3 rotate-6 rounded-full bg-[#e0569b] px-3 py-1 text-xs font-extrabold text-white shadow">{L.freeForever}</span>
-          <AuthCard accounts={accounts} google={google} user={user} mode={mode} setMode={setMode} />
+        <div className="relative grid items-start gap-8 lg:grid-cols-[1.18fr_0.96fr] lg:gap-10">
+          <div className="relative space-y-4">
+            <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-line bg-card/95 px-3 py-1 text-xs font-bold shadow-xs">
+              <span aria-hidden className="sj-live-dot h-2 w-2 rounded-full bg-leaf" /> {L.pill}
+            </p>
+            <h1 className="font-display font-extrabold leading-[0.94] tracking-tight">
+              <span className="block text-[clamp(2.6rem,6.5vw,4.5rem)]">
+                Smart<span className="text-gradient">Journey</span>
+              </span>
+              <span className="mt-1 inline-flex flex-wrap items-center gap-2.5 text-[clamp(1.75rem,4vw,2.75rem)]">
+                AI
+                <span className="rounded-full bg-night px-3.5 py-1 text-[0.46em] font-bold text-on-night ring-1 ring-white/10">
+                  {tr.nav.plan} · {tr.nav.move} · {tr.nav.match}
+                </span>
+              </span>
+            </h1>
+            <p className="text-xl font-bold sm:text-2xl" aria-live="off">
+              <span key={lang} lang={headlines[lang].locale} className="sj-rise inline-block text-metro">{headlines[lang].text}</span>
+              <span className="ml-2 align-middle text-xs font-semibold text-ink-soft">({headlines[lang].name})</span>
+            </p>
+            <p className="max-w-xl text-base leading-relaxed text-ink-soft sm:text-[17px]">
+              {L.lede}
+            </p>
+            <div className="rounded-2xl border border-line bg-card/95 p-3.5 shadow-[0_14px_34px_-20px_rgba(23,18,43,0.22)]">
+              <p className="text-xs font-semibold text-metro">{L.typeIt}</p>
+              <p className="mt-1 min-h-[1.6rem] font-display text-base font-bold sm:text-lg">“<Typewriter />”</p>
+            </div>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <button type="button" onClick={() => join("signup")} className="press rounded-full border-2 border-ink bg-auto px-6 py-3 font-extrabold text-on-auto shadow-[4px_4px_0_0_var(--color-ink)]">{L.getStarted}</button>
+              <a href="#demo" className="press rounded-full border border-line bg-card px-6 py-3 font-bold hover:border-metro hover:text-metro">{L.seeSample}</a>
+            </div>
+            <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-semibold text-ink-soft">
+              {L.checks(stats.live).map((c) => <li key={c}><span className="text-leaf" aria-hidden>✓</span> {c}</li>)}
+            </ul>
+          </div>
+
+          <div id="join" className="relative scroll-mt-24 rounded-[26px] border-2 border-ink bg-card p-5 shadow-[6px_6px_0_0_var(--color-ink)] sm:p-7">
+            <span aria-hidden className="absolute -right-3 -top-3 rotate-6 rounded-full bg-metro px-3 py-1 text-xs font-extrabold text-white shadow">{L.freeForever}</span>
+            <AuthCard accounts={accounts} google={google} user={user} mode={mode} setMode={setMode} />
+          </div>
+        </div>
+
+        {/* Visible metro train, airplane, auto-rickshaw & bus panorama below the login hero */}
+        <div className="overflow-hidden rounded-[22px] border border-line/80 bg-card/75 px-2 py-1 shadow-[0_10px_28px_-18px_rgba(23,18,43,0.18)]">
+          <TravelScene variant="full" className="h-[96px] sm:h-[116px]" />
         </div>
       </section>
 
