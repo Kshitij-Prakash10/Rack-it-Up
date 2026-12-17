@@ -21,6 +21,7 @@ export type ReachRequest = z.infer<typeof ReachRequest>;
 
 interface ReachLeg {
   optionId: string;
+  departAt: string;
   vehicle: Mode;
   modes: Mode[];
   label: string;
@@ -91,10 +92,10 @@ export function chooseReachJourney(outbound: TransportOption[], inbound: Transpo
   return best ? { journey: best, failure: null } : { journey: null, failure };
 }
 
-function summarize(option: TransportOption, routingSource: string, nightRules: boolean): ReachLeg {
+function summarize(option: TransportOption, departAt: string, routingSource: string, nightRules: boolean): ReachLeg {
   const { label, costMinInr, costMaxInr, minutes, modes, walkMeters } = option;
   const costEstimated = option.costEstimated || (costMaxInr > 0 && routingSource === "haversine");
-  return { optionId: option.id, vehicle: mainVehicle(option), modes, label, costMinInr, costMaxInr, costEstimated, minutes, walkMeters, nightRules };
+  return { optionId: option.id, departAt, vehicle: mainVehicle(option), modes, label, costMinInr, costMaxInr, costEstimated, minutes, walkMeters, nightRules };
 }
 
 export async function reachWithin(req: ReachRequest): Promise<Reach> {
@@ -122,8 +123,8 @@ export async function reachWithin(req: ReachRequest): Promise<Reach> {
         rejected.add(failure);
         continue;
       }
-      const outbound = summarize(journey.outbound, out.routingSource, nightRules(req.departAt));
-      const inbound = back && journey.inbound && req.returnAt ? summarize(journey.inbound, back.routingSource, nightRules(req.returnAt)) : null;
+      const outbound = summarize(journey.outbound, req.departAt, out.routingSource, nightRules(req.departAt));
+      const inbound = back && journey.inbound && req.returnAt ? summarize(journey.inbound, req.returnAt, back.routingSource, nightRules(req.returnAt)) : null;
       places.push({
         ...outbound, landmarkId: l.id, name: l.name, outbound, inbound,
         costMinInr: outbound.costMinInr + (inbound?.costMinInr ?? 0),

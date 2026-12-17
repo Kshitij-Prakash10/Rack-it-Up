@@ -191,8 +191,8 @@ export function ReachMetrics({ place, budget }: { place: ReachPlace; budget: num
     ? FARE_COPY[locale].board.free : `${leg.costEstimated ? "~" : ""}${formatInrRange(leg.costMinInr, leg.costMaxInr)}`;
   return (
     <span className="block text-sm text-ink-soft">
-      <span className="block">{place.inbound ? `${copy.outbound}: ` : ""}{modes(place.outbound)}{place.inbound ? ` · ${fare(place.outbound)} · ${formatMinutes(place.outbound.minutes)}` : ""}</span>
-      {place.inbound ? <span className="block">{copy.inbound}: {modes(place.inbound)} · {fare(place.inbound)} · {formatMinutes(place.inbound.minutes)}</span> : null}
+      <span className="block">{place.inbound ? `${copy.outbound} ${place.outbound.departAt} · ` : ""}{modes(place.outbound)}{place.inbound ? ` · ${fare(place.outbound)} · ${formatMinutes(place.outbound.minutes)}` : ""}</span>
+      {place.inbound ? <span className="block">{copy.inbound} {place.inbound.departAt} · {modes(place.inbound)} · {fare(place.inbound)} · {formatMinutes(place.inbound.minutes)}</span> : null}
       <span className="block font-semibold">{fare(place)} · {formatMinutes(place.minutes)}</span>
       <span className="block">{copy.left}: {formatInr(budget - place.costMaxInr)}</span>
       {place.walkMeters ? <span className="block">{copy.walking}: {new Intl.NumberFormat(locale, { style: "unit", unit: "meter" }).format(place.walkMeters)}</span> : null}
