@@ -2,87 +2,99 @@
 
 /*
   SmartJourney palette — borrowed from the street:
-  aubergine ink + Namma Metro purple for structure,
-  auto-rickshaw yellow as the one loud accent,
+  Namma Metro purple for structure, auto-rickshaw yellow as the one loud accent,
   auto-body green for savings / CO2, signal red for warnings.
 
-  Night theme: Bengaluru after 10 pm — an aubergine sky rather than black,
-  the metro purple lit from inside, and auto yellow staying the one sodium-lamp glow.
+  Day theme: clear morning sky with indigo ink.
+  Night theme: a midnight-blue city, lit by auto yellow like a street lamp.
   Tokens are plain CSS variables so `data-theme` (or the device setting) can swap them.
+  The two night blocks must stay the same: one is the user's pick, the other follows the device.
 */
 :root {
   color-scheme: light;
-  --sj-paper: #f6f4fa;
+  --sj-paper: #eff4fd;
   --sj-card: #ffffff;
-  --sj-ink: #1e1537;
-  --sj-ink-soft: #5a5170;
-  --sj-line: #e2dcec;
+  --sj-ink: #14173a;
+  --sj-ink-soft: #4c5274;
+  --sj-line: #d5ddef;
   --sj-metro: #6b2fa0;
-  --sj-metro-soft: #efe6f8;
+  --sj-metro-soft: #ebe4fa;
   --sj-auto: #ffc93c;
   --sj-auto-deep: #b98500;
-  --sj-leaf: #176b3b; /* 5.74:1 on leaf-soft, 6.56:1 on white (WCAG AA) */
-  --sj-leaf-soft: #e3f4ea;
-  --sj-signal: #b81f33; /* 5.46:1 on signal-soft, 6.40:1 on white (WCAG AA) */
+  --sj-leaf: #176b3b;
+  --sj-leaf-soft: #dff4e8;
+  --sj-signal: #b81f33;
   --sj-signal-soft: #fde8eb;
   --sj-bus: #c2410c;
+  /* Solid purple and green behind white text */
+  --sj-metro-fill: #6b2fa0;
+  --sj-leaf-fill: #176b3b;
   /* Text that sits on solid auto yellow, and the dark "referee" panels */
-  --sj-on-auto: #1e1537;
-  --sj-night: #1e1537;
+  --sj-on-auto: #14173a;
+  --sj-night: #14173a;
   --sj-on-night: #ffffff;
-  --sj-skeleton-a: #ece7f3;
-  --sj-skeleton-b: #f8f6fb;
-  --sj-map: #e9e5f0;
+  --sj-skeleton-a: #e1e8f6;
+  --sj-skeleton-b: #f5f8fe;
+  --sj-map: #e3e9f5;
+  --sj-sky-a: rgba(255, 201, 60, 0.2);
+  --sj-sky-b: rgba(107, 47, 160, 0.1);
 }
 
-/* All night pairs are >= 7:1 except auto text on night panels (9.9:1). */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --sj-paper: #0f0b1a;
-  --sj-card: #1a132c;
-  --sj-ink: #f1ecfb;
-  --sj-ink-soft: #b5abcf;
-  --sj-line: #352b52;
-  --sj-metro: #c6a3f8;
-  --sj-metro-soft: #2a1f48;
+  --sj-paper: #080c1d;
+  --sj-card: #111733;
+  --sj-ink: #eef1ff;
+  --sj-ink-soft: #adb5d8;
+  --sj-line: #2a3359;
+  --sj-metro: #c2a8ff;
+  --sj-metro-soft: #232353;
   --sj-auto: #ffc93c;
   --sj-auto-deep: #f0b429;
-  --sj-leaf: #6fd8a0;
-  --sj-leaf-soft: #11301f;
-  --sj-signal: #ff919c;
-  --sj-signal-soft: #3c1623;
-  --sj-bus: #ff9f66;
-  --sj-on-auto: #1e1537;
-  --sj-night: #241a3f;
+  --sj-leaf: #66dca3;
+  --sj-leaf-soft: #0d3028;
+  --sj-signal: #ff939f;
+  --sj-signal-soft: #3b1528;
+  --sj-bus: #ffa26b;
+  --sj-metro-fill: #7038b0;
+  --sj-leaf-fill: #1b7a45;
+  --sj-on-auto: #14173a;
+  --sj-night: #1a2249;
   --sj-on-night: #ffffff;
-  --sj-skeleton-a: #241b3f;
-  --sj-skeleton-b: #2f2550;
-  --sj-map: #1d1634;
+  --sj-skeleton-a: #18203f;
+  --sj-skeleton-b: #232d55;
+  --sj-map: #141b38;
+  --sj-sky-a: rgba(255, 201, 60, 0.07);
+  --sj-sky-b: rgba(96, 92, 255, 0.2);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --sj-paper: #0f0b1a;
-    --sj-card: #1a132c;
-    --sj-ink: #f1ecfb;
-    --sj-ink-soft: #b5abcf;
-    --sj-line: #352b52;
-    --sj-metro: #c6a3f8;
-    --sj-metro-soft: #2a1f48;
+    --sj-paper: #080c1d;
+    --sj-card: #111733;
+    --sj-ink: #eef1ff;
+    --sj-ink-soft: #adb5d8;
+    --sj-line: #2a3359;
+    --sj-metro: #c2a8ff;
+    --sj-metro-soft: #232353;
     --sj-auto: #ffc93c;
     --sj-auto-deep: #f0b429;
-    --sj-leaf: #6fd8a0;
-    --sj-leaf-soft: #11301f;
-    --sj-signal: #ff919c;
-    --sj-signal-soft: #3c1623;
-    --sj-bus: #ff9f66;
-    --sj-on-auto: #1e1537;
-    --sj-night: #241a3f;
+    --sj-leaf: #66dca3;
+    --sj-leaf-soft: #0d3028;
+    --sj-signal: #ff939f;
+    --sj-signal-soft: #3b1528;
+    --sj-bus: #ffa26b;
+    --sj-metro-fill: #7038b0;
+    --sj-leaf-fill: #1b7a45;
+    --sj-on-auto: #14173a;
+    --sj-night: #1a2249;
     --sj-on-night: #ffffff;
-    --sj-skeleton-a: #241b3f;
-    --sj-skeleton-b: #2f2550;
-    --sj-map: #1d1634;
+    --sj-skeleton-a: #18203f;
+    --sj-skeleton-b: #232d55;
+    --sj-map: #141b38;
+    --sj-sky-a: rgba(255, 201, 60, 0.07);
+    --sj-sky-b: rgba(96, 92, 255, 0.2);
   }
 }
 
@@ -108,36 +120,59 @@
   --font-display: var(--font-bricolage);
 }
 
+/* The page colour lives on <html>, so the live background can sit between it and the content. */
 html {
-  background: var(--color-paper);
+  background:
+    radial-gradient(ellipse 70% 55% at 10% -5%, var(--sj-sky-a), transparent 65%) fixed,
+    radial-gradient(ellipse 65% 50% at 95% 5%, var(--sj-sky-b), transparent 60%) fixed,
+    var(--color-paper);
 }
 
 body {
-  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-instrument), var(--font-mukta), var(--font-baloo-tamma), var(--font-mukta-malar), var(--font-baloo-tammudu), system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
-:root[data-theme="dark"] body {
-  background-image:
-    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(124, 58, 237, 0.16), transparent 60%),
-    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(255, 201, 60, 0.06), transparent 55%);
-  background-attachment: fixed;
+/* Solid accents keep readable text in both themes. */
+.bg-auto.text-ink,
+.bg-auto .text-ink {
+  color: var(--color-on-auto);
+}
+.bg-metro.text-white:not([class*="hover:bg-"]:hover) {
+  background-color: var(--sj-metro-fill);
+}
+.bg-leaf.text-white {
+  background-color: var(--sj-leaf-fill);
 }
 
-/* Keep filled dark/accent surfaces high-contrast in dark mode */
-:root[data-theme="dark"] .bg-ink.text-white,
-:root[data-theme="dark"] .bg-ink.text-auto {
-  background-color: #241a3f;
-  border-color: #3f2f66;
+/* Cards light up under the mouse; LiveBackground sets --mx and --my. */
+@media (hover: hover) {
+  .bg-card.border:hover {
+    background-image: radial-gradient(300px circle at var(--mx, -300px) var(--my, -300px), color-mix(in oklab, var(--color-metro) 11%, transparent), transparent);
+  }
 }
-:root[data-theme="dark"] .bg-auto.text-ink,
-:root[data-theme="dark"] .bg-auto .text-ink {
-  color: #1e1537;
+
+/* Theme switch: the new theme opens as a circle from the lamp (switchTheme.ts). */
+:root[data-switching]::view-transition-old(root),
+:root[data-switching]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
-:root[data-theme="dark"] .bg-metro.text-white {
-  background-color: #6b2fa0;
+
+/* Reading progress under the header. Browsers without scroll timelines just don't show it. */
+.sj-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  @keyframes sj-reveal { from { opacity: 0.2; transform: translateY(36px); } }
+  @keyframes sj-progress-road { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes sj-progress-auto { from { left: 0; transform: translateX(-100%); } to { left: 100%; transform: translateX(-100%); } }
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion="reduce"]) .sj-progress { display: block; }
+    .sj-progress-road { animation: sj-progress-road linear both; animation-timeline: scroll(root); }
+    .sj-progress-auto { animation: sj-progress-auto linear both; animation-timeline: scroll(root); }
+    /* Sections ease in as they are scrolled to. Elsewhere they are simply there. */
+    :root:not([data-motion="reduce"]) .sj-reveal { animation: sj-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
 }
 
 h1,

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Theme } from "@/i18n/config";
 import { useI18n } from "@/i18n/client";
+import { AutoRickshaw } from "../travel/RouteRibbon";
 import { LogoMark } from "./Logo";
 import { LanguagePicker, ThemeToggle } from "./Preferences";
 
@@ -53,6 +54,13 @@ export function Header({ theme }: { theme: Theme | null }) {
           <LanguagePicker />
           <ThemeToggle initial={theme} />
         </div>
+      </div>
+      {/* Reading progress: an auto drives along the header's edge as the page scrolls (CSS only). */}
+      <div aria-hidden className="sj-progress pointer-events-none absolute inset-x-0 -bottom-px">
+        <span className="sj-progress-road absolute inset-x-0 bottom-0 h-[3px] origin-left bg-auto" />
+        <span className="sj-progress-auto absolute bottom-[1px] left-0">
+          <svg viewBox="-20 -24 40 32" className="block h-[18px] w-[23px]"><AutoRickshaw /></svg>
+        </span>
       </div>
     </header>
   );

@@ -4,8 +4,7 @@ import { useRouter } from "next/navigation";
 import { useSyncExternalStore, useTransition } from "react";
 import { isLocale, isTheme, LOCALE_COOKIE, LOCALE_NAMES, LOCALES, PREF_COOKIE_MAX_AGE, THEME_COOKIE, type Theme } from "@/i18n/config";
 import { useI18n } from "@/i18n/client";
-
-export const THEME_EVENT = "sj-theme-change";
+import { switchTheme, THEME_EVENT } from "../motion/switchTheme";
 
 function setCookie(name: string, value: string) {
   document.cookie = `${name}=${value}; path=/; max-age=${PREF_COOKIE_MAX_AGE}; samesite=lax`;
@@ -35,10 +34,9 @@ export function ThemeToggle({ initial }: { initial: Theme | null }) {
   return (
     <button
       type="button"
-      onClick={() => {
-        document.documentElement.dataset.theme = next;
+      onClick={(e) => {
         setCookie(THEME_COOKIE, next);
-        window.dispatchEvent(new Event(THEME_EVENT));
+        switchTheme(next, e.currentTarget);
       }}
       aria-label={next === "dark" ? t.prefs.toDark : t.prefs.toLight}
       title={next === "dark" ? t.prefs.toDark : t.prefs.toLight}
