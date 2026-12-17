@@ -69,12 +69,15 @@ export async function rescueTrip(
     const previousItems = ordered.filter((i) => i.day === day);
     const previousLegs = original.legs.filter((l) => l.day === day);
     if (!previousItems.length) continue;
-    if (day !== affected && pending.length === 0) {
+    const keepDay = async () => {
       items.push(...previousItems);
       for (const leg of previousLegs) {
         const estimate = await price(leg.fromLandmarkId, leg.toLandmarkId, minutesOfDay(leg.departAt), day, leg.id);
         rides.push({ leg, cabG: estimate?.cabG ?? leg.co2g });
       }
+    };
+    if (day !== affected && pending.length === 0) {
+      await keepDay();
       continue;
     }
 
@@ -85,7 +88,8 @@ export async function rescueTrip(
       : previousItems.slice(0, firstActivity);
     const tails = firstActivity < 0 ? previousItems.slice(leads.length) : previousItems.slice(lastActivity + 1);
     const dayLimit = day === affected ? limit : DAY_MINUTES;
-    const dayStart = day === 1 ? start : 0;
+    // Later days keep their original start (e.g. leaving the hotel in the morning), not midnight.
+    const dayStart = day === 1 ? start : minutesOfDay(SLOT_TIMES[previousItems[0].timeSlot]);
     const placed = new Map<ItineraryItem["timeSlot"], ItineraryItem>();
     const previousActivities = previousItems.filter(activity);
     const occupiedTwice: ItineraryItem[] = [];
@@ -102,6 +106,12 @@ export async function rescueTrip(
       const open = slots.find((slot) => !placed.has(slot));
       const slot = open ?? (protectedIds.has(stop.id) ? slots.find((s) => !protectedIds.has(placed.get(s)!.id)) : undefined);
       if (slot) placed.set(slot, { ...stop, timeSlot: slot });
+    }
+
+    // A later day is only rebuilt when a carried stop actually fits into it; otherwise it stays as planned.
+    if (day !== affected && !pending.some((stop) => [...placed.values()].some((p) => p.id === stop.id))) {
+      await keepDay();
+      continue;
     }
 
     const requiredTail = tails.length ? tails : leads.at(-1)?.kind === "stay" && placed.size

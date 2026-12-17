@@ -3,6 +3,7 @@ import type { Itinerary, ItineraryItem } from "@/lib/schemas";
 import { fallbackParse } from "./fallback";
 import { seedFor } from "./plan";
 import { rescueTrip } from "./rescue";
+import { permittedSlots, SLOT_TIMES } from "./daySchedule";
 import { computeTotals } from "./totals";
 
 vi.mock("@/lib/ai/client", () => ({ generateStructured: vi.fn() }));
@@ -73,6 +74,23 @@ describe("Trip Rescue", () => {
     if (result.status !== "ready") return;
     expect(result.itinerary.legs[0]).toMatchObject({ day: 1, departAt: "01:30", fromLandmarkId: "blr_airport" });
     expect(result.itinerary.items[1].note).toContain("01:50 IST on day 1");
+  });
+
+  it("leaves a later day untouched when a carried stop cannot fit into it", async () => {
+    // Day 2 already fills every window the day-1 stop could use, and holds a stop outside its own window,
+    // as plans built before rescue sometimes do. A day-1 delay must not rebuild (and trim) day 2.
+    const busy = permittedSlots(palace).map((s, i) => slot(`busy-${i}`, 2, i + 1, { timeSlot: s, title: palace.name, placeLandmarkId: palace.landmarkId, kind: "visit" }));
+    const outside = (Object.keys(SLOT_TIMES) as ItineraryItem["timeSlot"][]).find((s) => !permittedSlots(evening).includes(s) && !permittedSlots(palace).includes(s))!;
+    const odd = slot("odd-2", 2, busy.length + 1, { timeSlot: outside, title: evening.name, placeLandmarkId: evening.landmarkId, kind: "visit" });
+    const items = [
+      slot("base-1", 1, 0, {}), visit(1, palace, "morning_peak"), slot("return-1", 1, 2, { timeSlot: "night" }),
+      slot("base-2", 2, 0, {}), ...busy, odd, slot("return-2", 2, busy.length + 2, { timeSlot: "late_night" }),
+    ];
+    const result = await rescueTrip(itinerary(items), constraints, { kind: "delay", minutes: 600 }, [], seed, price);
+    expect(result.status).toBe("ready");
+    if (result.status !== "ready") return;
+    expect(result.itinerary.items.filter((i) => i.day === 2)).toEqual(items.filter((i) => i.day === 2));
+    expect(result.changes).toContainEqual(expect.objectContaining({ id: "visit-1", toDay: null }));
   });
 
   it("reports unavailable mandatory transfers", async () => {
