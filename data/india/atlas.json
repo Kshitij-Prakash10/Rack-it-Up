@@ -20,7 +20,11 @@
         { "name": "Tirupati", "aliases": ["tirumala"], "lat": 13.63, "lon": 79.42, "blurb": "Gateway to the Tirumala hill temple", "live": null },
         { "name": "Amaravati", "aliases": [], "lat": 16.51, "lon": 80.52, "blurb": "Capital region on the Krishna, near an ancient Buddhist stupa site", "live": null },
         { "name": "Araku Valley", "aliases": ["araku"], "lat": 18.33, "lon": 82.87, "blurb": "Coffee-growing valley in the Eastern Ghats", "live": null },
-        { "name": "Guntur", "aliases": [], "lat": 16.31, "lon": 80.44, "blurb": "Home of the famously fiery Guntur chilli", "live": null }
+        { "name": "Guntur", "aliases": [], "lat": 16.31, "lon": 80.44, "blurb": "Home of the famously fiery Guntur chilli", "live": null },
+        { "name": "Srisailam", "aliases": [], "lat": 16.07, "lon": 78.87, "blurb": "Mallikarjuna Jyotirlinga above the Krishna gorge", "live": null },
+        { "name": "Gandikota", "aliases": [], "lat": 14.81, "lon": 78.29, "blurb": "Fort above a red granite gorge of the Penna", "live": null },
+        { "name": "Lepakshi", "aliases": [], "lat": 13.8, "lon": 77.61, "blurb": "Veerabhadra temple and its hanging pillar", "live": null },
+        { "name": "Horsley Hills", "aliases": [], "lat": 13.65, "lon": 78.4, "blurb": "Breezy hill station with eucalyptus groves", "live": null }
       ]
     },
     {
@@ -39,7 +43,10 @@
         { "name": "Tawang", "aliases": [], "lat": 27.59, "lon": 91.86, "blurb": "Home of India's largest monastery", "live": null },
         { "name": "Ziro", "aliases": [], "lat": 27.54, "lon": 93.83, "blurb": "Rice-field valley of the Apatani people and a music festival", "live": null },
         { "name": "Pasighat", "aliases": [], "lat": 28.07, "lon": 95.33, "blurb": "Arunachal's oldest town, on the Siang river", "live": null },
-        { "name": "Bomdila", "aliases": [], "lat": 27.26, "lon": 92.42, "blurb": "Apple orchards and monasteries on the road to Tawang", "live": null }
+        { "name": "Bomdila", "aliases": [], "lat": 27.26, "lon": 92.42, "blurb": "Apple orchards and monasteries on the road to Tawang", "live": null },
+        { "name": "Dirang", "aliases": [], "lat": 27.36, "lon": 92.24, "blurb": "Valley of orchards, hot springs and monasteries", "live": null },
+        { "name": "Bhalukpong", "aliases": [], "lat": 27.01, "lon": 92.64, "blurb": "Riverside gateway town on the Kameng", "live": null },
+        { "name": "Roing", "aliases": [], "lat": 28.14, "lon": 95.84, "blurb": "Base for the Mishmi Hills and Mayudia Pass", "live": null }
       ]
     },
     {
@@ -59,7 +66,11 @@
         { "name": "Majuli", "aliases": [], "lat": 26.95, "lon": 94.17, "blurb": "One of the world's largest river islands, dotted with Vaishnav satras", "live": null },
         { "name": "Jorhat", "aliases": [], "lat": 26.75, "lon": 94.2, "blurb": "Tea town and ferry point for Majuli", "live": null },
         { "name": "Tezpur", "aliases": [], "lat": 26.63, "lon": 92.8, "blurb": "Riverside town of legends on the Brahmaputra", "live": null },
-        { "name": "Dibrugarh", "aliases": [], "lat": 27.47, "lon": 94.91, "blurb": "The 'Tea City of India'", "live": null }
+        { "name": "Dibrugarh", "aliases": [], "lat": 27.47, "lon": 94.91, "blurb": "The 'Tea City of India'", "live": null },
+        { "name": "Sivasagar", "aliases": [], "lat": 26.98, "lon": 94.64, "blurb": "Ahom capital with Rang Ghar and Shiva Dol", "live": null },
+        { "name": "Manas National Park", "aliases": [], "lat": 26.73, "lon": 90.95, "blurb": "Tiger reserve on the Bhutan border", "live": null },
+        { "name": "Haflong", "aliases": [], "lat": 25.17, "lon": 93.02, "blurb": "Assam's only hill station, in Dima Hasao", "live": null },
+        { "name": "Hajo", "aliases": [], "lat": 26.25, "lon": 91.52, "blurb": "Pilgrim town sacred to Hindus, Buddhists and Muslims", "live": null }
       ]
     },
     {
@@ -79,7 +90,10 @@
         { "name": "Rajgir", "aliases": [], "lat": 25.03, "lon": 85.42, "blurb": "Hills, hot springs and the Vishwa Shanti Stupa", "live": null },
         { "name": "Nalanda", "aliases": [], "lat": 25.14, "lon": 85.44, "blurb": "Red-brick ruins of the ancient university", "live": null },
         { "name": "Gaya", "aliases": [], "lat": 24.79, "lon": 85.0, "blurb": "Pilgrim city on the Falgu river", "live": null },
-        { "name": "Vaishali", "aliases": [], "lat": 25.99, "lon": 85.13, "blurb": "Ancient republic with an Ashokan pillar", "live": null }
+        { "name": "Vaishali", "aliases": [], "lat": 25.99, "lon": 85.13, "blurb": "Ancient republic with an Ashokan pillar", "live": null },
+        { "name": "Bhagalpur", "aliases": [], "lat": 25.25, "lon": 86.98, "blurb": "Silk city on the Ganga, near ancient Vikramshila", "live": null },
+        { "name": "Pawapuri", "aliases": [], "lat": 25.09, "lon": 85.54, "blurb": "Jal Mandir where Mahavira attained nirvana", "live": null },
+        { "name": "Valmikinagar", "aliases": ["valmiki tiger reserve"], "lat": 27.43, "lon": 84.15, "blurb": "Tiger reserve on the Nepal border", "live": null }
       ]
     },
     {
@@ -98,7 +112,10 @@
         { "name": "Jagdalpur", "aliases": [], "lat": 19.07, "lon": 82.03, "blurb": "Heart of Bastar, close to Chitrakote Falls", "live": null },
         { "name": "Bilaspur", "aliases": [], "lat": 22.08, "lon": 82.15, "blurb": "Base for the Achanakmar tiger reserve", "live": null },
         { "name": "Bhilai", "aliases": [], "lat": 21.21, "lon": 81.38, "blurb": "India's best-known steel town", "live": null },
-        { "name": "Ambikapur", "aliases": [], "lat": 23.12, "lon": 83.2, "blurb": "Near the cool Mainpat plateau", "live": null }
+        { "name": "Ambikapur", "aliases": [], "lat": 23.12, "lon": 83.2, "blurb": "Near the cool Mainpat plateau", "live": null },
+        { "name": "Chitrakote", "aliases": ["chitrakote falls"], "lat": 19.21, "lon": 81.7, "blurb": "India's widest waterfall, on the Indravati", "live": null },
+        { "name": "Sirpur", "aliases": [], "lat": 21.34, "lon": 82.18, "blurb": "Brick Laxman temple and Buddhist monasteries", "live": null },
+        { "name": "Mainpat", "aliases": [], "lat": 22.81, "lon": 83.3, "blurb": "Plateau with Tibetan settlements, called mini Tibet", "live": null }
       ]
     },
     {
@@ -118,7 +135,11 @@
         { "name": "Margao", "aliases": ["madgaon"], "lat": 15.28, "lon": 73.96, "blurb": "Market town and rail hub of South Goa", "live": "goa" },
         { "name": "Colva", "aliases": ["colva beach"], "lat": 15.28579, "lon": 73.91054, "blurb": "South Goa beach west of Margao", "live": "goa" },
         { "name": "Mapusa", "aliases": [], "lat": 15.59, "lon": 73.81, "blurb": "Friday market town in North Goa", "live": "goa" },
-        { "name": "Vasco da Gama", "aliases": ["vasco"], "lat": 15.4, "lon": 73.81, "blurb": "Port town beside Dabolim airport", "live": "goa" }
+        { "name": "Vasco da Gama", "aliases": ["vasco"], "lat": 15.4, "lon": 73.81, "blurb": "Port town beside Dabolim airport", "live": "goa" },
+        { "name": "Calangute", "aliases": [], "lat": 15.54, "lon": 73.76, "blurb": "Busy beach town of North Goa", "live": "goa" },
+        { "name": "Anjuna", "aliases": [], "lat": 15.58, "lon": 73.74, "blurb": "Cliffs, flea market and sunset cafés", "live": "goa" },
+        { "name": "Palolem", "aliases": [], "lat": 15.01, "lon": 74.02, "blurb": "Crescent-shaped bay in South Goa", "live": "goa" },
+        { "name": "Arambol", "aliases": [], "lat": 15.69, "lon": 73.7, "blurb": "Laid-back northern beach with a sweet-water lake", "live": "goa" }
       ]
     },
     {
@@ -139,7 +160,12 @@
         { "name": "Surat", "aliases": [], "lat": 21.17, "lon": 72.83, "blurb": "Diamond and textile city with legendary street food", "live": null },
         { "name": "Bhuj", "aliases": [], "lat": 23.24, "lon": 69.67, "blurb": "Gateway to the Rann of Kutch and its craft villages", "live": null },
         { "name": "Dwarka", "aliases": [], "lat": 22.24, "lon": 68.97, "blurb": "Ancient Krishna pilgrimage town on the Arabian Sea", "live": null },
-        { "name": "Somnath", "aliases": [], "lat": 20.89, "lon": 70.4, "blurb": "Seaside Jyotirlinga temple", "live": null }
+        { "name": "Somnath", "aliases": [], "lat": 20.89, "lon": 70.4, "blurb": "Seaside Jyotirlinga temple", "live": null },
+        { "name": "Dhordo", "aliases": ["rann of kutch", "white rann", "rann utsav"], "lat": 23.83, "lon": 69.65, "blurb": "Gateway to the White Rann and Rann Utsav", "live": null },
+        { "name": "Sasan Gir", "aliases": ["gir national park", "gir forest"], "lat": 21.17, "lon": 70.6, "blurb": "Last home of the Asiatic lion", "live": null },
+        { "name": "Saputara", "aliases": [], "lat": 20.58, "lon": 73.75, "blurb": "Gujarat's hill station in the Sahyadris", "live": null },
+        { "name": "Ekta Nagar", "aliases": ["kevadia", "statue of unity"], "lat": 21.84, "lon": 73.72, "blurb": "Statue of Unity, the world's tallest statue", "live": null },
+        { "name": "Porbandar", "aliases": [], "lat": 21.64, "lon": 69.61, "blurb": "Coastal town where Gandhi was born", "live": null }
       ]
     },
     {
@@ -158,7 +184,10 @@
         { "name": "Faridabad", "aliases": [], "lat": 28.41, "lon": 77.32, "blurb": "Industrial city next to the Surajkund crafts fair", "live": null },
         { "name": "Kurukshetra", "aliases": [], "lat": 29.97, "lon": 76.88, "blurb": "Brahma Sarovar and Mahabharata sites", "live": null },
         { "name": "Panchkula", "aliases": [], "lat": 30.69, "lon": 76.86, "blurb": "Pinjore Gardens and the Morni Hills nearby", "live": null },
-        { "name": "Panipat", "aliases": [], "lat": 29.39, "lon": 76.97, "blurb": "Site of three historic battles; a textile hub", "live": null }
+        { "name": "Panipat", "aliases": [], "lat": 29.39, "lon": 76.97, "blurb": "Site of three historic battles; a textile hub", "live": null },
+        { "name": "Hisar", "aliases": [], "lat": 29.15, "lon": 75.72, "blurb": "Old fort city founded by Firoz Shah Tughlaq", "live": null },
+        { "name": "Morni Hills", "aliases": [], "lat": 30.7, "lon": 77.08, "blurb": "Haryana's only hill station, near Panchkula", "live": null },
+        { "name": "Pinjore", "aliases": ["pinjore gardens", "yadavindra gardens"], "lat": 30.8, "lon": 76.92, "blurb": "Mughal terraced Yadavindra Gardens", "live": null }
       ]
     },
     {
@@ -178,7 +207,12 @@
         { "name": "Dharamshala", "aliases": ["mcleod ganj", "mcleodganj"], "lat": 32.22, "lon": 76.32, "blurb": "McLeod Ganj, home of the Dalai Lama", "live": null },
         { "name": "Kullu", "aliases": [], "lat": 31.96, "lon": 77.11, "blurb": "Valley of the gods and its famous Dussehra", "live": null },
         { "name": "Kasol", "aliases": [], "lat": 32.01, "lon": 77.31, "blurb": "Backpacker village in the Parvati Valley", "live": null },
-        { "name": "Kaza", "aliases": ["spiti"], "lat": 32.23, "lon": 78.07, "blurb": "Cold-desert capital of Spiti", "live": null }
+        { "name": "Kaza", "aliases": ["spiti"], "lat": 32.23, "lon": 78.07, "blurb": "Cold-desert capital of Spiti", "live": null },
+        { "name": "Dalhousie", "aliases": [], "lat": 32.54, "lon": 75.98, "blurb": "Colonial hill town on pine-clad ridges", "live": null },
+        { "name": "Kasauli", "aliases": [], "lat": 30.9, "lon": 76.96, "blurb": "Quiet cantonment town above the plains", "live": null },
+        { "name": "Chamba", "aliases": [], "lat": 32.56, "lon": 76.13, "blurb": "Ancient temple town on the Ravi", "live": null },
+        { "name": "Kalpa", "aliases": ["kinnaur"], "lat": 31.54, "lon": 78.26, "blurb": "Kinnaur village facing the Kinner Kailash range", "live": null },
+        { "name": "Palampur", "aliases": [], "lat": 32.11, "lon": 76.54, "blurb": "Tea gardens below the Dhauladhar range", "live": null }
       ]
     },
     {
@@ -197,7 +231,10 @@
         { "name": "Jamshedpur", "aliases": [], "lat": 22.8, "lon": 86.2, "blurb": "Planned steel city built around Tata Steel", "live": null },
         { "name": "Deoghar", "aliases": [], "lat": 24.48, "lon": 86.7, "blurb": "Baidyanath Jyotirlinga temple", "live": null },
         { "name": "Netarhat", "aliases": [], "lat": 23.48, "lon": 84.27, "blurb": "'Queen of Chota Nagpur' with sunrise and sunset points", "live": null },
-        { "name": "Dhanbad", "aliases": [], "lat": 23.8, "lon": 86.43, "blurb": "The coal capital of India", "live": null }
+        { "name": "Dhanbad", "aliases": [], "lat": 23.8, "lon": 86.43, "blurb": "The coal capital of India", "live": null },
+        { "name": "Hazaribagh", "aliases": [], "lat": 23.99, "lon": 85.36, "blurb": "Plateau town with a wildlife sanctuary", "live": null },
+        { "name": "Betla", "aliases": ["betla national park", "palamau"], "lat": 23.89, "lon": 84.19, "blurb": "Palamau tiger reserve and old forts", "live": null },
+        { "name": "Parasnath", "aliases": ["shikharji", "sammed shikharji"], "lat": 23.96, "lon": 86.13, "blurb": "Jharkhand's highest hill, a Jain pilgrimage", "live": null }
       ]
     },
     {
@@ -221,7 +258,12 @@
         { "name": "Gokarna", "aliases": [], "lat": 14.55, "lon": 74.32, "blurb": "Temple town with quiet beaches", "live": null },
         { "name": "Mangaluru", "aliases": ["mangalore"], "lat": 12.91, "lon": 74.86, "blurb": "Coastal city of ghee roast and Kambala", "live": null },
         { "name": "Udupi", "aliases": [], "lat": 13.34, "lon": 74.74, "blurb": "Krishna Temple and the home of Udupi cooking", "live": null },
-        { "name": "Chikkamagaluru", "aliases": ["chikmagalur"], "lat": 13.32, "lon": 75.77, "blurb": "Coffee estates below Mullayanagiri peak", "live": null }
+        { "name": "Chikkamagaluru", "aliases": ["chikmagalur"], "lat": 13.32, "lon": 75.77, "blurb": "Coffee estates below Mullayanagiri peak", "live": null },
+        { "name": "Badami", "aliases": [], "lat": 15.92, "lon": 75.68, "blurb": "Sandstone cave temples above Agastya Lake", "live": null },
+        { "name": "Pattadakal", "aliases": [], "lat": 15.95, "lon": 75.82, "blurb": "UNESCO group of Chalukyan temples", "live": null },
+        { "name": "Halebidu", "aliases": ["halebid"], "lat": 13.21, "lon": 75.99, "blurb": "Hoysaleswara temple's intricate friezes", "live": null },
+        { "name": "Vijayapura", "aliases": ["bijapur", "gol gumbaz"], "lat": 16.83, "lon": 75.71, "blurb": "Gol Gumbaz and its whispering gallery", "live": null },
+        { "name": "Jog Falls", "aliases": ["jog"], "lat": 14.23, "lon": 74.81, "blurb": "The Sharavati plunging 253 metres", "live": null }
       ]
     },
     {
@@ -243,7 +285,12 @@
         { "name": "Munnar", "aliases": [], "lat": 10.09, "lon": 77.06, "blurb": "Rolling tea estates in the Western Ghats", "live": null },
         { "name": "Varkala", "aliases": [], "lat": 8.73, "lon": 76.71, "blurb": "Cliff-top beach town", "live": "thiruvananthapuram" },
         { "name": "Kozhikode", "aliases": ["calicut"], "lat": 11.26, "lon": 75.78, "blurb": "Malabar biryani and halwa street", "live": null },
-        { "name": "Thekkady", "aliases": [], "lat": 9.6, "lon": 77.16, "blurb": "Periyar Tiger Reserve and spice gardens", "live": null }
+        { "name": "Thekkady", "aliases": [], "lat": 9.6, "lon": 77.16, "blurb": "Periyar Tiger Reserve and spice gardens", "live": null },
+        { "name": "Kumarakom", "aliases": [], "lat": 9.62, "lon": 76.43, "blurb": "Backwater resorts and a bird sanctuary on Vembanad", "live": null },
+        { "name": "Kovalam", "aliases": [], "lat": 8.4, "lon": 76.98, "blurb": "Lighthouse beach south of Thiruvananthapuram", "live": "thiruvananthapuram" },
+        { "name": "Thrissur", "aliases": ["trichur"], "lat": 10.53, "lon": 76.21, "blurb": "Cultural capital and home of Thrissur Pooram", "live": null },
+        { "name": "Kalpetta", "aliases": ["wayanad"], "lat": 11.61, "lon": 76.08, "blurb": "Base for Wayanad's hills and caves", "live": null },
+        { "name": "Kannur", "aliases": ["cannanore"], "lat": 11.87, "lon": 75.37, "blurb": "Theyyam rituals, beaches and St Angelo Fort", "live": null }
       ]
     },
     {
@@ -265,7 +312,12 @@
         { "name": "Khajuraho", "aliases": [], "lat": 24.85, "lon": 79.93, "blurb": "UNESCO temples with intricate carvings", "live": null },
         { "name": "Orchha", "aliases": [], "lat": 25.35, "lon": 78.64, "blurb": "Riverside Bundela palaces and cenotaphs", "live": null },
         { "name": "Jabalpur", "aliases": [], "lat": 23.18, "lon": 79.95, "blurb": "Marble Rocks at Bhedaghat", "live": null },
-        { "name": "Pachmarhi", "aliases": [], "lat": 22.47, "lon": 78.43, "blurb": "'Queen of Satpura' hill station", "live": null }
+        { "name": "Pachmarhi", "aliases": [], "lat": 22.47, "lon": 78.43, "blurb": "'Queen of Satpura' hill station", "live": null },
+        { "name": "Sanchi", "aliases": [], "lat": 23.48, "lon": 77.74, "blurb": "Great Stupa begun by Emperor Ashoka", "live": null },
+        { "name": "Mandu", "aliases": ["mandav", "jahaz mahal"], "lat": 22.34, "lon": 75.4, "blurb": "Afghan palaces on a ridge, including Jahaz Mahal", "live": null },
+        { "name": "Omkareshwar", "aliases": [], "lat": 22.24, "lon": 76.15, "blurb": "Jyotirlinga on an Om-shaped island in the Narmada", "live": null },
+        { "name": "Maheshwar", "aliases": [], "lat": 22.18, "lon": 75.59, "blurb": "Ahilya Fort ghats and Maheshwari weaves", "live": null },
+        { "name": "Kanha National Park", "aliases": [], "lat": 22.28, "lon": 80.61, "blurb": "Sal forests and barasingha in a tiger reserve", "live": null }
       ]
     },
     {
@@ -287,7 +339,13 @@
         { "name": "Nashik", "aliases": [], "lat": 19.99, "lon": 73.79, "blurb": "Vineyards and the Kumbh on the Godavari", "live": null },
         { "name": "Lonavala", "aliases": [], "lat": 18.75, "lon": 73.41, "blurb": "Monsoon hill escape famous for chikki", "live": null },
         { "name": "Mahabaleshwar", "aliases": [], "lat": 17.92, "lon": 73.66, "blurb": "Strawberry hills of the Sahyadris", "live": null },
-        { "name": "Kolhapur", "aliases": [], "lat": 16.7, "lon": 74.24, "blurb": "Mahalaxmi temple, fiery misal and Kolhapuri chappals", "live": null }
+        { "name": "Kolhapur", "aliases": [], "lat": 16.7, "lon": 74.24, "blurb": "Mahalaxmi temple, fiery misal and Kolhapuri chappals", "live": null },
+        { "name": "Ajanta", "aliases": ["ajanta caves"], "lat": 20.55, "lon": 75.7, "blurb": "Painted Buddhist caves in a horseshoe gorge", "live": null },
+        { "name": "Ellora", "aliases": ["ellora caves", "kailasa temple"], "lat": 20.03, "lon": 75.18, "blurb": "Rock-cut Kailasa temple and 34 caves", "live": null },
+        { "name": "Matheran", "aliases": [], "lat": 18.99, "lon": 73.27, "blurb": "Car-free hill station with a toy train", "live": null },
+        { "name": "Alibag", "aliases": ["alibaug"], "lat": 18.64, "lon": 72.87, "blurb": "Beaches and sea forts across the bay from Mumbai", "live": null },
+        { "name": "Shirdi", "aliases": [], "lat": 19.77, "lon": 74.48, "blurb": "Pilgrim town of Sai Baba", "live": null },
+        { "name": "Ratnagiri", "aliases": [], "lat": 16.99, "lon": 73.3, "blurb": "Konkan town famous for Alphonso mangoes", "live": null }
       ]
     },
     {
@@ -304,7 +362,10 @@
       "cities": [
         { "name": "Imphal", "aliases": [], "lat": 24.82, "lon": 93.94, "blurb": "Ima Keithel, one of Asia's largest women-run markets", "live": null },
         { "name": "Moirang", "aliases": [], "lat": 24.5, "lon": 93.77, "blurb": "Lakeside town on Loktak", "live": null },
-        { "name": "Ukhrul", "aliases": [], "lat": 25.05, "lon": 94.36, "blurb": "Hill town of the Shirui lily", "live": null }
+        { "name": "Ukhrul", "aliases": [], "lat": 25.05, "lon": 94.36, "blurb": "Hill town of the Shirui lily", "live": null },
+        { "name": "Churachandpur", "aliases": [], "lat": 24.33, "lon": 93.68, "blurb": "Hill town of the Kuki-Zo communities", "live": null },
+        { "name": "Thoubal", "aliases": [], "lat": 24.64, "lon": 93.99, "blurb": "Valley town near Waithou Lake", "live": null },
+        { "name": "Tamenglong", "aliases": [], "lat": 24.99, "lon": 93.5, "blurb": "Forested hills with orchids and waterfalls", "live": null }
       ]
     },
     {
@@ -323,7 +384,10 @@
         { "name": "Sohra", "aliases": ["cherrapunji", "cherrapunjee"], "lat": 25.27, "lon": 91.73, "blurb": "Waterfalls and record-breaking rain", "live": null },
         { "name": "Mawlynnong", "aliases": [], "lat": 25.2, "lon": 91.92, "blurb": "Often called Asia's cleanest village", "live": null },
         { "name": "Dawki", "aliases": [], "lat": 25.18, "lon": 92.02, "blurb": "Boats on the glass-clear Umngot river", "live": null },
-        { "name": "Tura", "aliases": [], "lat": 25.51, "lon": 90.22, "blurb": "Hub of the Garo Hills", "live": null }
+        { "name": "Tura", "aliases": [], "lat": 25.51, "lon": 90.22, "blurb": "Hub of the Garo Hills", "live": null },
+        { "name": "Nongriat", "aliases": ["double decker root bridge"], "lat": 25.24, "lon": 91.68, "blurb": "Double-decker living root bridge", "live": null },
+        { "name": "Mawsynram", "aliases": [], "lat": 25.3, "lon": 91.58, "blurb": "Village vying for the wettest place on Earth", "live": null },
+        { "name": "Jowai", "aliases": [], "lat": 25.45, "lon": 92.2, "blurb": "Jaintia Hills town near Krang Suri falls", "live": null }
       ]
     },
     {
@@ -341,7 +405,10 @@
         { "name": "Aizawl", "aliases": [], "lat": 23.73, "lon": 92.72, "blurb": "Ridge-top capital known for quiet, no-honk traffic", "live": null },
         { "name": "Lunglei", "aliases": [], "lat": 22.89, "lon": 92.73, "blurb": "Its name means 'bridge of rock'", "live": null },
         { "name": "Champhai", "aliases": [], "lat": 23.47, "lon": 93.33, "blurb": "Rice bowl of Mizoram near the Myanmar border", "live": null },
-        { "name": "Reiek", "aliases": [], "lat": 23.69, "lon": 92.62, "blurb": "Hill with a heritage village and valley views", "live": null }
+        { "name": "Reiek", "aliases": [], "lat": 23.69, "lon": 92.62, "blurb": "Hill with a heritage village and valley views", "live": null },
+        { "name": "Serchhip", "aliases": [], "lat": 23.3, "lon": 92.85, "blurb": "Hill town famed for high literacy", "live": null },
+        { "name": "Kolasib", "aliases": [], "lat": 24.23, "lon": 92.68, "blurb": "Gateway town near the Assam border", "live": null },
+        { "name": "Siaha", "aliases": ["saiha", "palak dil"], "lat": 22.49, "lon": 92.98, "blurb": "Southern hills near Palak Dil lake", "live": null }
       ]
     },
     {
@@ -360,7 +427,10 @@
         { "name": "Dimapur", "aliases": [], "lat": 25.91, "lon": 93.73, "blurb": "Commercial hub and rail gateway", "live": null },
         { "name": "Mokokchung", "aliases": [], "lat": 26.33, "lon": 94.52, "blurb": "Cultural heart of the Ao Nagas", "live": null },
         { "name": "Khonoma", "aliases": [], "lat": 25.65, "lon": 94.02, "blurb": "Green village of terraced fields", "live": null },
-        { "name": "Mon", "aliases": [], "lat": 26.72, "lon": 95.0, "blurb": "Land of the Konyak Nagas", "live": null }
+        { "name": "Mon", "aliases": [], "lat": 26.72, "lon": 95.0, "blurb": "Land of the Konyak Nagas", "live": null },
+        { "name": "Dzukou Valley", "aliases": ["dzukou"], "lat": 25.56, "lon": 94.07, "blurb": "High valley of meadows and the Dzukou lily", "live": null },
+        { "name": "Wokha", "aliases": ["doyang"], "lat": 26.1, "lon": 94.26, "blurb": "Lotha hills and Doyang's Amur falcons", "live": null },
+        { "name": "Tuensang", "aliases": [], "lat": 26.28, "lon": 94.83, "blurb": "Town of the eastern Naga hills and their tribes", "live": null }
       ]
     },
     {
@@ -379,7 +449,12 @@
         { "name": "Puri", "aliases": [], "lat": 19.81, "lon": 85.83, "blurb": "Jagannath Temple and the Rath Yatra", "live": "bhubaneswar" },
         { "name": "Konark", "aliases": [], "lat": 19.89, "lon": 86.09, "blurb": "UNESCO Sun Temple shaped like a chariot", "live": "bhubaneswar" },
         { "name": "Cuttack", "aliases": [], "lat": 20.46, "lon": 85.88, "blurb": "Silver filigree (tarakasi) city", "live": null },
-        { "name": "Gopalpur", "aliases": [], "lat": 19.26, "lon": 84.91, "blurb": "Quiet old port and beach town", "live": null }
+        { "name": "Gopalpur", "aliases": [], "lat": 19.26, "lon": 84.91, "blurb": "Quiet old port and beach town", "live": null },
+        { "name": "Chilika", "aliases": ["chilika lake", "satapada"], "lat": 19.72, "lon": 85.32, "blurb": "Asia's largest brackish lagoon, with dolphins", "live": null },
+        { "name": "Bhitarkanika", "aliases": ["bhitarkanika national park"], "lat": 20.72, "lon": 86.87, "blurb": "Mangroves and saltwater crocodiles", "live": null },
+        { "name": "Sambalpur", "aliases": [], "lat": 21.47, "lon": 83.97, "blurb": "Sambalpuri ikat weaves and the Hirakud dam", "live": null },
+        { "name": "Koraput", "aliases": ["jeypore"], "lat": 18.81, "lon": 82.71, "blurb": "Tribal hills of the Jeypore plateau", "live": null },
+        { "name": "Chandipur", "aliases": [], "lat": 21.45, "lon": 87.02, "blurb": "Beach where the sea retreats kilometres at low tide", "live": null }
       ]
     },
     {
@@ -398,7 +473,11 @@
         { "name": "Ludhiana", "aliases": [], "lat": 30.9, "lon": 75.85, "blurb": "Industrial hub and hosiery capital", "live": null },
         { "name": "Patiala", "aliases": [], "lat": 30.34, "lon": 76.39, "blurb": "Royal city of Qila Mubarak and the Patiala salwar", "live": null },
         { "name": "Jalandhar", "aliases": [], "lat": 31.33, "lon": 75.58, "blurb": "India's sports-goods capital", "live": null },
-        { "name": "Anandpur Sahib", "aliases": [], "lat": 31.24, "lon": 76.5, "blurb": "Birthplace of the Khalsa and Hola Mohalla", "live": null }
+        { "name": "Anandpur Sahib", "aliases": [], "lat": 31.24, "lon": 76.5, "blurb": "Birthplace of the Khalsa and Hola Mohalla", "live": null },
+        { "name": "Bathinda", "aliases": ["bhatinda", "qila mubarak"], "lat": 30.21, "lon": 74.95, "blurb": "Qila Mubarak, one of India's oldest forts", "live": null },
+        { "name": "Kapurthala", "aliases": [], "lat": 31.38, "lon": 75.38, "blurb": "Jagatjit Palace, modelled on Versailles", "live": null },
+        { "name": "Pathankot", "aliases": [], "lat": 32.27, "lon": 75.65, "blurb": "Gateway to Himachal and Jammu", "live": null },
+        { "name": "Fatehgarh Sahib", "aliases": [], "lat": 30.65, "lon": 76.39, "blurb": "Gurdwaras honouring the younger Sahibzadas", "live": null }
       ]
     },
     {
@@ -421,7 +500,13 @@
         { "name": "Pushkar", "aliases": [], "lat": 26.49, "lon": 74.55, "blurb": "Sacred lake and the camel fair", "live": null },
         { "name": "Bikaner", "aliases": [], "lat": 28.02, "lon": 73.31, "blurb": "Junagarh Fort and the original bhujia", "live": null },
         { "name": "Mount Abu", "aliases": [], "lat": 24.59, "lon": 72.71, "blurb": "Rajasthan's only hill station and the Dilwara temples", "live": null },
-        { "name": "Sawai Madhopur", "aliases": ["ranthambore"], "lat": 26.02, "lon": 76.35, "blurb": "Tiger safaris in Ranthambore", "live": null }
+        { "name": "Sawai Madhopur", "aliases": ["ranthambore"], "lat": 26.02, "lon": 76.35, "blurb": "Tiger safaris in Ranthambore", "live": null },
+        { "name": "Chittorgarh", "aliases": ["chittor"], "lat": 24.89, "lon": 74.62, "blurb": "India's largest fort, rich in Rajput legend", "live": null },
+        { "name": "Bundi", "aliases": [], "lat": 25.44, "lon": 75.64, "blurb": "Stepwells and murals below Taragarh fort", "live": null },
+        { "name": "Kumbhalgarh", "aliases": [], "lat": 25.15, "lon": 73.59, "blurb": "Fort walls running 36 km over the Aravallis", "live": null },
+        { "name": "Ranakpur", "aliases": [], "lat": 25.12, "lon": 73.47, "blurb": "Marble Jain temple with 1,444 carved pillars", "live": null },
+        { "name": "Ajmer", "aliases": ["ajmer sharif"], "lat": 26.45, "lon": 74.64, "blurb": "Dargah of Khwaja Moinuddin Chishti", "live": null },
+        { "name": "Mandawa", "aliases": ["shekhawati"], "lat": 28.06, "lon": 75.15, "blurb": "Painted havelis of Shekhawati", "live": null }
       ]
     },
     {
@@ -440,7 +525,10 @@
         { "name": "Pelling", "aliases": [], "lat": 27.3, "lon": 88.24, "blurb": "Close-up Kanchenjunga views and Pemayangtse", "live": null },
         { "name": "Lachung", "aliases": [], "lat": 27.69, "lon": 88.74, "blurb": "Base for the Yumthang valley of flowers", "live": null },
         { "name": "Namchi", "aliases": [], "lat": 27.17, "lon": 88.36, "blurb": "Char Dham and a giant Guru Padmasambhava statue", "live": null },
-        { "name": "Ravangla", "aliases": [], "lat": 27.31, "lon": 88.36, "blurb": "Buddha Park and tea gardens", "live": null }
+        { "name": "Ravangla", "aliases": [], "lat": 27.31, "lon": 88.36, "blurb": "Buddha Park and tea gardens", "live": null },
+        { "name": "Yuksom", "aliases": [], "lat": 27.37, "lon": 88.22, "blurb": "Sikkim's first capital and a Kanchenjunga trek base", "live": null },
+        { "name": "Lachen", "aliases": ["gurudongmar"], "lat": 27.72, "lon": 88.56, "blurb": "Village on the way to Gurudongmar Lake", "live": null },
+        { "name": "Zuluk", "aliases": [], "lat": 27.25, "lon": 88.78, "blurb": "Zigzag road on the old Silk Route", "live": null }
       ]
     },
     {
@@ -463,7 +551,13 @@
         { "name": "Thanjavur", "aliases": ["tanjore"], "lat": 10.79, "lon": 79.14, "blurb": "The Chola-era Big Temple", "live": null },
         { "name": "Kanyakumari", "aliases": [], "lat": 8.08, "lon": 77.54, "blurb": "Sunrise at India's southern tip", "live": null },
         { "name": "Rameswaram", "aliases": [], "lat": 9.29, "lon": 79.31, "blurb": "Temple corridors and the Pamban bridge", "live": null },
-        { "name": "Coimbatore", "aliases": [], "lat": 11.02, "lon": 76.96, "blurb": "Textile hub at the foot of the Nilgiris", "live": null }
+        { "name": "Coimbatore", "aliases": [], "lat": 11.02, "lon": 76.96, "blurb": "Textile hub at the foot of the Nilgiris", "live": null },
+        { "name": "Tiruchirappalli", "aliases": ["trichy", "srirangam"], "lat": 10.79, "lon": 78.7, "blurb": "Rock Fort and the vast Srirangam temple", "live": null },
+        { "name": "Kanchipuram", "aliases": ["kanchi"], "lat": 12.83, "lon": 79.7, "blurb": "City of a thousand temples and silk saris", "live": null },
+        { "name": "Chidambaram", "aliases": [], "lat": 11.4, "lon": 79.69, "blurb": "Nataraja temple of the cosmic dance", "live": null },
+        { "name": "Kumbakonam", "aliases": [], "lat": 10.96, "lon": 79.38, "blurb": "Temple town and filter-coffee country", "live": null },
+        { "name": "Yercaud", "aliases": [], "lat": 11.78, "lon": 78.21, "blurb": "Coffee-estate hill station in the Shevaroys", "live": null },
+        { "name": "Tiruvannamalai", "aliases": [], "lat": 12.23, "lon": 79.07, "blurb": "Arunachaleswarar temple below a sacred hill", "live": null }
       ]
     },
     {
@@ -482,7 +576,10 @@
         { "name": "Warangal", "aliases": [], "lat": 17.97, "lon": 79.59, "blurb": "Kakatiya fort and the Thousand Pillar Temple", "live": null },
         { "name": "Palampet", "aliases": ["ramappa"], "lat": 18.26, "lon": 79.94, "blurb": "Home of the UNESCO-listed Ramappa Temple", "live": null },
         { "name": "Karimnagar", "aliases": [], "lat": 18.44, "lon": 79.13, "blurb": "Silver filigree craft town", "live": null },
-        { "name": "Nagarjuna Sagar", "aliases": [], "lat": 16.58, "lon": 79.31, "blurb": "Giant masonry dam on the Krishna", "live": null }
+        { "name": "Nagarjuna Sagar", "aliases": [], "lat": 16.58, "lon": 79.31, "blurb": "Giant masonry dam on the Krishna", "live": null },
+        { "name": "Bhadrachalam", "aliases": [], "lat": 17.67, "lon": 80.89, "blurb": "Rama temple on the Godavari", "live": null },
+        { "name": "Medak", "aliases": [], "lat": 18.03, "lon": 78.26, "blurb": "One of Asia's largest cathedrals", "live": null },
+        { "name": "Yadagirigutta", "aliases": ["yadadri"], "lat": 17.59, "lon": 78.94, "blurb": "Hilltop Lakshmi Narasimha temple", "live": null }
       ]
     },
     {
@@ -500,7 +597,10 @@
         { "name": "Agartala", "aliases": [], "lat": 23.83, "lon": 91.29, "blurb": "White Ujjayanta Palace and its gardens", "live": null },
         { "name": "Udaipur (Tripura)", "aliases": [], "lat": 23.53, "lon": 91.48, "blurb": "Lake town of the Tripura Sundari temple", "live": null },
         { "name": "Melaghar", "aliases": ["neermahal"], "lat": 23.49, "lon": 91.32, "blurb": "Boats to the Neermahal water palace", "live": null },
-        { "name": "Kailashahar", "aliases": ["unakoti"], "lat": 24.33, "lon": 92.01, "blurb": "Gateway to the giant Unakoti rock carvings", "live": null }
+        { "name": "Kailashahar", "aliases": ["unakoti"], "lat": 24.33, "lon": 92.01, "blurb": "Gateway to the giant Unakoti rock carvings", "live": null },
+        { "name": "Jampui Hills", "aliases": ["jampui"], "lat": 23.93, "lon": 92.27, "blurb": "Orange orchards with views into Mizoram", "live": null },
+        { "name": "Dharmanagar", "aliases": [], "lat": 24.37, "lon": 92.17, "blurb": "Northern town and rail gateway", "live": null },
+        { "name": "Sepahijala", "aliases": ["sepahijala wildlife sanctuary"], "lat": 23.65, "lon": 91.31, "blurb": "Sanctuary known for spectacled monkeys", "live": null }
       ]
     },
     {
@@ -523,7 +623,12 @@
         { "name": "Lucknow", "aliases": [], "lat": 26.85, "lon": 80.95, "blurb": "City of nawabs, Bara Imambara and chikankari", "live": "lucknow" },
         { "name": "Prayagraj", "aliases": ["allahabad"], "lat": 25.44, "lon": 81.85, "blurb": "Triveni Sangam and the Kumbh Mela", "live": null },
         { "name": "Mathura", "aliases": ["vrindavan"], "lat": 27.49, "lon": 77.67, "blurb": "Krishna's birthplace and Braj Holi", "live": null },
-        { "name": "Ayodhya", "aliases": [], "lat": 26.8, "lon": 82.2, "blurb": "Ancient temple town on the Saryu", "live": null }
+        { "name": "Ayodhya", "aliases": [], "lat": 26.8, "lon": 82.2, "blurb": "Ancient temple town on the Saryu", "live": null },
+        { "name": "Vrindavan", "aliases": ["vrindaban"], "lat": 27.58, "lon": 77.7, "blurb": "Krishna's childhood town of temples", "live": null },
+        { "name": "Jhansi", "aliases": [], "lat": 25.45, "lon": 78.57, "blurb": "Fort of Rani Lakshmibai", "live": null },
+        { "name": "Kushinagar", "aliases": [], "lat": 26.74, "lon": 83.89, "blurb": "Where the Buddha attained parinirvana", "live": null },
+        { "name": "Chitrakoot", "aliases": ["chitrakut"], "lat": 25.2, "lon": 80.9, "blurb": "Ghats on the Mandakini linked to the Ramayana", "live": null },
+        { "name": "Gorakhpur", "aliases": [], "lat": 26.76, "lon": 83.37, "blurb": "Gorakhnath temple and a gateway to Nepal", "live": null }
       ]
     },
     {
@@ -544,7 +649,13 @@
         { "name": "Nainital", "aliases": [], "lat": 29.38, "lon": 79.46, "blurb": "Lake town of the Kumaon hills", "live": null },
         { "name": "Mussoorie", "aliases": [], "lat": 30.46, "lon": 78.07, "blurb": "'Queen of the hills'", "live": null },
         { "name": "Auli", "aliases": [], "lat": 30.53, "lon": 79.57, "blurb": "Ski slopes facing Nanda Devi", "live": null },
-        { "name": "Ramnagar", "aliases": ["corbett", "jim corbett"], "lat": 29.39, "lon": 79.13, "blurb": "Gateway to Jim Corbett", "live": null }
+        { "name": "Ramnagar", "aliases": ["corbett", "jim corbett"], "lat": 29.39, "lon": 79.13, "blurb": "Gateway to Jim Corbett", "live": null },
+        { "name": "Kedarnath", "aliases": [], "lat": 30.73, "lon": 79.07, "blurb": "Himalayan Jyotirlinga reached on foot", "live": null },
+        { "name": "Badrinath", "aliases": [], "lat": 30.74, "lon": 79.49, "blurb": "Vishnu shrine below Neelkanth peak", "live": null },
+        { "name": "Almora", "aliases": [], "lat": 29.6, "lon": 79.66, "blurb": "Kumaoni ridge town with Himalayan views", "live": null },
+        { "name": "Kausani", "aliases": [], "lat": 29.84, "lon": 79.6, "blurb": "Wide views of Trishul and Nanda Devi", "live": null },
+        { "name": "Lansdowne", "aliases": [], "lat": 29.84, "lon": 78.68, "blurb": "Quiet cantonment among oak and pine", "live": null },
+        { "name": "Chopta", "aliases": ["tungnath"], "lat": 30.49, "lon": 79.21, "blurb": "Meadows below Tungnath, the highest Shiva temple", "live": null }
       ]
     },
     {
@@ -565,7 +676,12 @@
         { "name": "Shantiniketan", "aliases": ["santiniketan"], "lat": 23.68, "lon": 87.68, "blurb": "Tagore's university town", "live": null },
         { "name": "Kalimpong", "aliases": [], "lat": 27.06, "lon": 88.47, "blurb": "Orchid nurseries and monasteries", "live": null },
         { "name": "Digha", "aliases": [], "lat": 21.63, "lon": 87.51, "blurb": "Popular seaside escape", "live": null },
-        { "name": "Bishnupur", "aliases": [], "lat": 23.07, "lon": 87.32, "blurb": "Terracotta temples", "live": null }
+        { "name": "Bishnupur", "aliases": [], "lat": 23.07, "lon": 87.32, "blurb": "Terracotta temples", "live": null },
+        { "name": "Sundarbans", "aliases": ["sundarban", "gosaba"], "lat": 22.12, "lon": 88.83, "blurb": "Mangrove delta of the Royal Bengal tiger", "live": null },
+        { "name": "Murshidabad", "aliases": ["hazarduari"], "lat": 24.18, "lon": 88.27, "blurb": "Last Nawabi capital, with Hazarduari Palace", "live": null },
+        { "name": "Mirik", "aliases": [], "lat": 26.89, "lon": 88.18, "blurb": "Lake town among tea gardens", "live": null },
+        { "name": "Mandarmani", "aliases": [], "lat": 21.66, "lon": 87.7, "blurb": "Long drivable beach on the Bay of Bengal", "live": null },
+        { "name": "Cooch Behar", "aliases": ["koch bihar"], "lat": 26.32, "lon": 89.45, "blurb": "Palace city of the Koch kings", "live": null }
       ]
     },
     {
@@ -583,7 +699,10 @@
         { "name": "Sri Vijaya Puram", "aliases": ["port blair"], "lat": 11.62, "lon": 92.73, "blurb": "Capital (formerly Port Blair) and the Cellular Jail show", "live": null },
         { "name": "Swaraj Dweep", "aliases": ["havelock"], "lat": 11.97, "lon": 92.99, "blurb": "Radhanagar Beach and dive schools", "live": null },
         { "name": "Shaheed Dweep", "aliases": ["neil island"], "lat": 11.83, "lon": 93.05, "blurb": "Natural rock bridge and quiet beaches", "live": null },
-        { "name": "Diglipur", "aliases": [], "lat": 13.27, "lon": 92.97, "blurb": "Saddle Peak, the islands' highest point", "live": null }
+        { "name": "Diglipur", "aliases": [], "lat": 13.27, "lon": 92.97, "blurb": "Saddle Peak, the islands' highest point", "live": null },
+        { "name": "Baratang", "aliases": [], "lat": 12.12, "lon": 92.78, "blurb": "Limestone caves and mud volcanoes", "live": null },
+        { "name": "Rangat", "aliases": [], "lat": 12.5, "lon": 92.92, "blurb": "Turtle-nesting beaches of Middle Andaman", "live": null },
+        { "name": "Hut Bay", "aliases": ["little andaman"], "lat": 10.59, "lon": 92.55, "blurb": "Surf beaches and waterfalls of Little Andaman", "live": null }
       ]
     },
     {
@@ -615,7 +734,8 @@
       "cities": [
         { "name": "Daman", "aliases": [], "lat": 20.41, "lon": 72.83, "blurb": "Twin forts and Devka beach", "live": null },
         { "name": "Diu", "aliases": [], "lat": 20.71, "lon": 70.98, "blurb": "Sea fort and the Naida Caves", "live": null },
-        { "name": "Silvassa", "aliases": [], "lat": 20.27, "lon": 73.01, "blurb": "Forested hub of Dadra and Nagar Haveli", "live": null }
+        { "name": "Silvassa", "aliases": [], "lat": 20.27, "lon": 73.01, "blurb": "Forested hub of Dadra and Nagar Haveli", "live": null },
+        { "name": "Khanvel", "aliases": [], "lat": 20.21, "lon": 73.08, "blurb": "Riverside resorts in green Dadra and Nagar Haveli", "live": null }
       ]
     },
     {
@@ -652,7 +772,10 @@
         { "name": "Gulmarg", "aliases": [], "lat": 34.05, "lon": 74.38, "blurb": "Gondola rides and skiing", "live": null },
         { "name": "Pahalgam", "aliases": [], "lat": 34.02, "lon": 75.32, "blurb": "Valley of shepherds on the Lidder river", "live": null },
         { "name": "Katra", "aliases": [], "lat": 32.99, "lon": 74.93, "blurb": "Base for the Vaishno Devi trek", "live": null },
-        { "name": "Sonamarg", "aliases": [], "lat": 34.3, "lon": 75.29, "blurb": "'Meadow of gold' below the glaciers", "live": null }
+        { "name": "Sonamarg", "aliases": [], "lat": 34.3, "lon": 75.29, "blurb": "'Meadow of gold' below the glaciers", "live": null },
+        { "name": "Patnitop", "aliases": [], "lat": 33.08, "lon": 75.33, "blurb": "Pine plateau on the Jammu–Srinagar road", "live": null },
+        { "name": "Doodhpathri", "aliases": [], "lat": 33.87, "lon": 74.57, "blurb": "Meadows of milky streams", "live": null },
+        { "name": "Yusmarg", "aliases": ["yousmarg"], "lat": 33.83, "lon": 74.66, "blurb": "Meadow valley in the Pir Panjal", "live": null }
       ]
     },
     {
@@ -671,7 +794,12 @@
         { "name": "Kargil", "aliases": [], "lat": 34.56, "lon": 76.13, "blurb": "Gateway to Zanskar and the Suru Valley", "live": null },
         { "name": "Diskit", "aliases": ["nubra"], "lat": 34.55, "lon": 77.56, "blurb": "Nubra's dunes and double-humped camels", "live": null },
         { "name": "Spangmik", "aliases": ["pangong"], "lat": 33.93, "lon": 78.43, "blurb": "Shore of colour-changing Pangong Tso", "live": null },
-        { "name": "Hanle", "aliases": [], "lat": 32.78, "lon": 78.97, "blurb": "Dark-sky reserve and observatory", "live": null }
+        { "name": "Hanle", "aliases": [], "lat": 32.78, "lon": 78.97, "blurb": "Dark-sky reserve and observatory", "live": null },
+        { "name": "Turtuk", "aliases": [], "lat": 34.85, "lon": 76.83, "blurb": "Balti village by the Shyok, opened in 2010", "live": null },
+        { "name": "Korzok", "aliases": ["tso moriri"], "lat": 32.97, "lon": 78.26, "blurb": "Village on the shore of Tso Moriri", "live": null },
+        { "name": "Lamayuru", "aliases": ["moonland"], "lat": 34.28, "lon": 76.77, "blurb": "Monastery above 'moonland' badlands", "live": null },
+        { "name": "Alchi", "aliases": [], "lat": 34.22, "lon": 77.17, "blurb": "11th-century monastery with rare murals", "live": null },
+        { "name": "Padum", "aliases": ["zanskar"], "lat": 33.47, "lon": 76.88, "blurb": "Capital of remote Zanskar", "live": null }
       ]
     },
     {
@@ -689,7 +817,9 @@
         { "name": "Kavaratti", "aliases": [], "lat": 10.57, "lon": 72.64, "blurb": "Capital island with a calm lagoon", "live": null },
         { "name": "Agatti", "aliases": [], "lat": 10.86, "lon": 72.19, "blurb": "Airstrip island and coral lagoon", "live": null },
         { "name": "Minicoy", "aliases": [], "lat": 8.28, "lon": 73.05, "blurb": "Southernmost island with a 19th-century lighthouse", "live": null },
-        { "name": "Bangaram", "aliases": [], "lat": 10.94, "lon": 72.29, "blurb": "Teardrop atoll with a lagoon", "live": null }
+        { "name": "Bangaram", "aliases": [], "lat": 10.94, "lon": 72.29, "blurb": "Teardrop atoll with a lagoon", "live": null },
+        { "name": "Kadmat", "aliases": [], "lat": 11.22, "lon": 72.78, "blurb": "Long lagoon for diving and snorkelling", "live": null },
+        { "name": "Kalpeni", "aliases": [], "lat": 10.07, "lon": 73.64, "blurb": "Coral island with a storm-built reef bank", "live": null }
       ]
     },
     {
