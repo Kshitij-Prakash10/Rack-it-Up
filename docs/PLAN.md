@@ -2,7 +2,7 @@
 
 > **Plan → Move → Match.** A neutral, budget-first travel referee for India: it ranks metro / bus / auto / cab / walk by rupees, minutes, traffic and CO2, says *why*, and finds someone on the same leg to split the fare with.
 
-Sources: the synthesized report [`reports/SmartJourney AI hackathon plan.md`](../reports/SmartJourney%20AI%20hackathon%20plan.md) and the raw notes in [`research_notes/`](../research_notes/README.md). Research date: 11 Dec 2026. Items marked **UNVERIFIED** are tracked in [VERIFY.md](VERIFY.md).
+> **Kept as a record.** This is the plan written on 11 Dec 2026, before the build. The app has since grown beyond it: 31 cities, Explore India, six interface languages, voice input, optional accounts, fare tools and Trip Rescue. Development was later set up for OxCode too. For what exists today, read the [README](../README.md); for the design, [ARCHITECTURE.md](ARCHITECTURE.md). The research notes, task list and open-question list it was built with are no longer in the repo, so task numbers such as T15 are only labels.
 
 ---
 
@@ -75,12 +75,12 @@ With fewer than 4 people: merge C into A first, then D into B. Each person can d
 ## 4. 48-hour timeline (IST)
 
 Build window: **Fri 11 Dec 2026 18:00 → Sun 13 Dec 2026 18:00**. Our submit target: **Sun 17:00** (cutoff grace is unconfirmed).
-Task IDs refer to [TASKS.md](TASKS.md).
+Task IDs (T01, T02, …) come from the original task list, which is no longer in the repo.
 
 | Window (IST) | A — AI/backend | B — Frontend | C — Data/maps | D — Pitch/demo | Exit criterion |
 |---|---|---|---|---|---|
 | **Fri 18:00–19:00** | Create app code *after 18:00*; scaffold Next.js + TS + Tailwind + Vitest (T01) | Wireframe the 4 screens on paper; agree UI kit | Start seed JSON for Bengaluru tariffs (T08) | Adaption referral sign-up + find workshop time; download official deck template; pick theme (T06, T07) | Repo builds locally |
-| **Fri 19:00–21:00** | Vercel prod deploy + `/api/health` (T02, T03); draft schemas (T04) | App shell, routes, footer attribution, "est." badge (T05) | Speeds, traffic multipliers, CO2 (T09); landmarks (T10) | Run [VERIFY.md](VERIFY.md) "tonight" items; start profiles (T11) | **M0: production URL live** |
+| **Fri 19:00–21:00** | Vercel prod deploy + `/api/health` (T02, T03); draft schemas (T04) | App shell, routes, footer attribution, "est." badge (T05) | Speeds, traffic multipliers, CO2 (T09); landmarks (T10) | Run the open-question list "tonight" items; start profiles (T11) | **M0: production URL live** |
 | **Fri 21:00–00:00** | **Freeze schemas** with C review (T04); AI client provider chain (T16) | Comparison card against fixture data (T21 part 1) | Geo lib: OSRM client, throttle, cache, ORS + haversine fallback (T12); fare functions + tests (T14) | Profiles done (T11); Adaption "invent" job design (T41) | Schemas merged to `main` |
 | **Sat 00:00–03:00** | Parser route `/api/parse` (T18) | Planner view skeleton (T23 part 1) | **Scorer + unit tests** (T15); cache demo OD routes (T13) | Sleep | **M1: scorer ranks 5 modes for Airport → Indiranagar** |
 | **Sat 03:00–09:00** | Sleep | Sleep | Sleep (until 06:00), then rebudget algorithm (T25) | Adaption invent/expand run; parser eval set (T41, T42) | Adaption run ID + dataset saved (or NO-GO logged) |

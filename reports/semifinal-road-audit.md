@@ -2,6 +2,8 @@
 
 Base: `semifinal` @ 4d5f9f9. Branch: `c/SF04-semifinal`. Date: 16 Dec 2026.
 
+> **Re-run on 17 Dec 2026 (`main` 22ee6e9):** 31 cities, 607 landmarks, 12,630 of 12,632 pairs cached, 0 errors and 0 pairs on the straight-line fallback. The two uncached pairs are the same Mumbai points 15 m apart. Mysuru and Varanasi each gained one landmark since the table below.
+
 ## Reproduce
 
 ```sh

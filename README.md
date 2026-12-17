@@ -45,7 +45,7 @@ Meet **Priya**: 20, a student from Indore, landing at Bengaluru airport at 10 pm
 <td width="50%" valign="top">
 
 ### 📝 Plan
-Describe the trip in one line. You get a day-by-day plan with **every ride and activity priced by code**, a running total against your budget, a **trip map** with numbered stops, and a **budget slider** that swaps rides and shows exactly what changed. Save the trip, or **share it on WhatsApp** with a link that rebuilds it.
+Describe the trip in one line. You get a day-by-day plan with **every ride and activity priced by code**, a running total against your budget, a **trip map** with numbered stops, and a **budget slider** that swaps rides and shows exactly what changed. **Trip Rescue** rebuilds the plan when you arrive late or have to leave early. Save the trip, or **share it on WhatsApp** with a link that rebuilds it.
 
 </td>
 <td width="50%">
@@ -146,15 +146,18 @@ The 31 cities we price open straight into Plan and Move.
 | | |
 |---|---|
 | 🌆 **Live transit-map background** | A city of streets and metro lines behind every page. It lights up around the mouse or finger, a tap sends out a ripple, and coaches run along the lines. Day and night palettes; a still picture when animations are reduced. |
-| 💸 **Fare tools on Move** | **Cheapest fare for every vehicle** (one way, return or a month of commuting), **"Is this fare fair?"** for a driver's quote, and **"Where can ₹50 take me?"**, which lists the places a fare budget covers. |
+| 🛟 **Trip Rescue on Plan** | Arriving late, or finishing early on the last day? Pick the stops you want to keep, preview what moves or drops out, then apply it. Every ride is priced again, and you can restore the original plan. |
+| 💸 **Fare tools on Move** | **Cheapest fare for every vehicle** (one way, return or a month of commuting) and **"Is this fare fair?"** for a driver's quote, with the fare working behind the answer. |
+| 🧮 **"Where can ₹50 take me?"** | Lists the places a fare budget covers. Filter by travel time and walking, price the return trip too, sort by quickest or cheapest, and compare up to three places. |
 | ⏰ **Leave at a better time?** | Scores our pick at times around yours and only suggests one that is no slower and no dearer, never after dark when night rules are on. |
 | 🆘 **Late-ride card** | After dark, send your ride to someone you trust or call 112 in one tap. |
 | 🔗 **Share on WhatsApp** | A plan link that rebuilds the trip, including a moved budget slider. |
-| 🎙️ **Voice input** | Speak in English, Hinglish or an Indian language on Plan, Home, Explore search and the packing list. Noise suppression, a speech-band filter and a voice-activity detector. Web Speech API, no keys. |
+| 🎙️ **Voice input** | Speak in English, Hinglish or an Indian language on Plan, Home, Explore search and the packing list. Noise suppression, a speech-band filter and a voice-activity detector. Uses the browser's own speech recognition, so it needs a supported browser but no keys. |
+| ⌨️ **Type in your script** | Pick Hindi, Kannada, Tamil, Telugu, Bengali or Marathi in the prompt box and type in English letters: "raat" becomes "रात". |
 | 🌐 **Six languages** | English, हिन्दी, ಕನ್ನಡ, தமிழ், తెలుగు and मराठी: the whole site and the Explore atlas are translated. Language picker and light/dark toggle in the top bar. |
 | 🚧 **Honest coverage guard** | “3 days in Gangtok” gets a friendly “not covered yet” card with the nearest covered cities, not a silent Bengaluru plan. |
 | 📊 **Dashboard, Seasons, Passport, Packing** | Saved trips and stats, where to go each month, stamp states and earn badges, an adaptive packing checklist. |
-| 🔐 **Optional accounts** | Username sign-up or Google sign-in (OAuth 2.0 + PKCE, no SDK), with per-user sync of saved trips, bucket list, passport, packing list, quiz best and home city. Guests can use everything. |
+| 🔐 **Optional accounts** | Username sign-up or Google sign-in (OAuth 2.0 + PKCE, no SDK), with per-user sync of saved trips, bucket list, passport, packing list, quiz best and home city. Signing out clears them from that browser. Guests can use everything. |
 | 🌱 **CO₂ badge** | Every plan shows how much CO₂ it saves against going everywhere by cab. |
 | 🎞️ **Motion with no libraries** | CSS keyframes, scroll-driven animations, a canvas background and pointer-event drags, all switched off under reduced motion. |
 
@@ -171,10 +174,10 @@ The 31 cities we price open straight into Plan and Move.
 | **Plan: Trip Planner** | The LLM writes a thin, structured JSON itinerary. Code recomputes every cost and total and checks business rules. A **budget slider** re-optimises the legs and shows a diff, e.g. "Upgraded Airport bus + auto → Cab (app) on day 1: 33 min faster for ₹1,135 more". | **Solid** |
 | **Match: Companion Matcher** | "Split the ride, not your safety." It finds people on the **same leg** within ±20 min, using seeded fictional profiles. Hard filters (18+, opt-in same-gender) run before similarity scoring. It shows the per-head fare and has safety-by-design UI: first name only, masked connect, public pickup points, share-trip and report/block. | **Thin** |
 | **Move and Plan in 31 cities** | City chips, city-aware landmarks and defaults, and race-bar charts of fare and door-to-door minutes. Compare links from a plan open the same city. Match stays a Bengaluru pilot. | **Solid** |
-| **Semi-final additions** | Fare tools on Move, the live transit-map background with day and night themes, a trip map on Plan, "Leave at a better time?", voice input, Share on WhatsApp and the late-ride card. | Added 16–17 Dec |
-| **Explore India** (`/explore`) | Every state and UT with capital, languages, best season, food, festivals, a fun fact, travel tips (permits/advisories) and its cities. Tile-map cartogram with keyboard navigation, instant search, **swipe deck**, **spin wheel**, **quiz** and a drag-to-rank **bucket list**. Cities we price link straight into Plan and Move. | Added 16–17 Dec |
-| **Accounts** | Username and password sign-up, with "Continue with Google" where it is configured. **Save a trip** from Plan and open it from the dashboard; saved trips, bucket list, passport, packing list, quiz best and home city sync to the account. What you saved as a guest is added when you first sign in. Passwords are hashed with scrypt. | **Solid** |
-| Offline mode, emergency assistant, live replanning, KYC | Not built yet | **Roadmap** |
+| **Semi-final additions** | Trip Rescue on Plan, fare tools and budget filters on Move, the live transit-map background with day and night themes, a trip map on Plan, "Leave at a better time?", voice input, Share on WhatsApp and the late-ride card. | Added 16–17 Dec |
+| **Explore India** (`/explore`) | Every state and UT with capital, languages, best season, food, festivals, a fun fact, travel tips (permits/advisories) and its cities. Tile-map cartogram with keyboard navigation, instant search, **swipe deck**, **spin wheel**, **quiz** and a drag-to-rank **bucket list**. Cities we price link straight into Plan and Move, and 22 nearby places such as Mahabalipuram, Sarnath and Konark open with their exact stop and ride. | Added 16–17 Dec |
+| **Accounts** | Username and password sign-up, with "Continue with Google" where it is configured. **Save a trip** from Plan and open it from the dashboard; saved trips, bucket list, passport, packing list, quiz best and home city sync to the account. What you saved as a guest is added when you first sign in, and signing out clears the account's data from that browser. Passwords are hashed with scrypt. | **Solid** |
+| Offline mode, emergency assistant, automatic live replanning, KYC | Not built yet (Trip Rescue replans when you ask it to) | **Roadmap** |
 
 Design rule: **code owns every rupee, minute and gram of CO2. The LLM only translates intent in and explanations out.**
 
@@ -197,7 +200,7 @@ Design rule: **code owns every rupee, minute and gram of CO2. The LLM only trans
 1. **Parse:** your sentence (English or Hinglish) becomes structured constraints (origin, destination, days, budget, start time, night rules). An LLM does this when a key is set; otherwise a rule-based parser.
 2. **Plan:** an LLM (or a template) picks places from our seeded list; code prices every leg and activity, adds the totals and fits the plan to your budget.
 3. **Move:** a tested TypeScript scorer ranks every way to make a leg on fare, minutes, estimated traffic, walking and CO2, with night rules after 21:00. The reason text is written only from the scorer's numbers.
-4. **Re-budget:** the slider swaps rides greedily (best ₹ per minute) and shows exactly what changed. No LLM.
+4. **Re-budget and rescue:** the slider swaps rides greedily (best ₹ per minute) and shows exactly what changed. Trip Rescue reschedules the stops around a delay or an early finish. No LLM in either.
 5. **Match:** fictional profiles on the same leg within ±20 min pass hard filters (18+, opt-in same-gender), get scored, and the fare is split per head (auto 3 seats, cab 4).
 
 </details>
@@ -228,10 +231,11 @@ src/app/                    pages + api/ route handlers
 src/components/background/  live transit-map background (canvas) + its network (+ tests)
 src/components/explore/     tile map, state panel, swipe deck, spin wheel, quiz, bucket list
 src/components/motion/      click sparks, tilt cards, count-up, confetti, theme switch
-src/features/planner/       itinerary prompt, validation, recompute, re-budget
+src/features/planner/       itinerary prompt, validation, recompute, re-budget, trip rescue
 src/features/transport/     fares, time, CO2, scorer (+ tests), grounded reason, vehicles, reach
 src/features/matcher/       filters, score, split, explanation (+ tests)
-src/features/explore/       India atlas, search, seasons, packing rules, passport (+ tests)
+src/features/explore/       India atlas, search, exact stops, seasons, packing rules, passport (+ tests)
+src/lib/accounts/           optional accounts: sessions, Google sign-in, saved data
 src/lib/schemas/            Zod contracts (frozen)
 src/lib/ai/client.ts        the only way to call an LLM
 src/lib/geo/                OSRM, committed cache, haversine, weather, warm-cache CLI (warmCache.ts)
@@ -249,7 +253,12 @@ docs/                       plan, architecture, data, demo, interfaces, problem 
 
 <br>
 
-Every price comes from the seed JSON in `data/seed/<city>/` (sources in [docs/DATA.md](docs/DATA.md)), and the app labels estimates **"~₹ est."**. The only external calls are free, keyless APIs: OSRM (routing on Move), Open-Meteo (rain) and OSM tiles (map), plus an optional LLM. Each has a timeout and an offline fallback.
+Every price comes from the seed JSON in `data/seed/<city>/` (sources in [docs/DATA.md](docs/DATA.md)), and the app labels estimates **"~₹ est."**. The app calls these outside services, each with a fallback when it doesn't answer:
+
+- **OSRM** (routing on Move), **Open-Meteo** (rain) and **OpenStreetMap** tiles (map). All free and keyless.
+- **An LLM**, if a key is set. It receives the trip request.
+- **Google Input Tools**, only when you type in an Indian language in the prompt box. Common words convert from a built-in list; other words are sent one at a time through our server.
+- **Your browser's speech recognition**, only when you use voice input. Some browsers process the audio on their own servers.
 
 | Data | Status |
 |---|---|
@@ -276,14 +285,14 @@ pnpm typecheck && pnpm lint && pnpm test
 ```
 
 Pages: `/` (landing page: sign up, log in, Google or continue as a guest), `/home` (prompt), `/dashboard` (saved trips and stats), `/plan` (itinerary + trip map + budget slider + CO2), `/move` (ride comparison + fare tools), `/match` (split the ride), `/explore` (India atlas + games; `?state=kerala`, `?tab=swipe|spin|quiz|bucket`), `/seasons`, `/passport`, `/packing`, `/settings`, `/account`.
-API: `GET /api/health`, `GET /api/landmarks`, `GET /api/explore` (`?q=`, `?region=`, `?state=`), `POST /api/parse`, `/api/plan`, `/api/plan/rebudget`, `/api/transport`, `/api/transport/times`, `/api/transport/vehicles`, `/api/transport/fare-check`, `/api/transport/reach`, `/api/match`, `GET`/`PUT /api/me` (signed-in data sync), `/api/auth/google` — contracts in `src/lib/schemas/` (the types for `times`, `vehicles`, `fare-check` and `reach` are in `src/features/transport/`).
+API: `GET /api/health`, `GET /api/landmarks`, `GET /api/explore` (`?q=`, `?region=`, `?state=`), `POST /api/parse`, `/api/plan`, `/api/plan/rebudget`, `/api/plan/rescue`, `/api/transport`, `/api/transport/times`, `/api/transport/vehicles`, `/api/transport/fare-check`, `/api/transport/reach`, `/api/match`, `GET`/`PUT /api/me` (signed-in data sync), `GET /api/transliterate`, `/api/auth/google` — contracts in `src/lib/schemas/` (the types for `times`, `vehicles`, `fare-check` and `reach` are in `src/features/transport/`, and for `rescue` in `src/features/planner/rescueContract.ts`).
 
 <details>
 <summary><b>Optional accounts</b></summary>
 
 <br>
 
-The front page (`/`) offers sign-up and log-in, or use `/signup` and `/login`. Plan, Move and Match are available to guests. Saved data is stored as small JSON items per account (`src/lib/accounts/data.ts` lists what is accepted) and synced through `/api/me`. For local testing, run `mkdir -p .data` and set `AUTH_DATABASE_URL=file:./.data/accounts.db` in `.env.local`. The app creates the tables on first use.
+The front page (`/`) offers sign-up and log-in, or use `/signup` and `/login`. Plan, Move and Match are available to guests. Saved data is stored as small JSON items per account (`src/lib/accounts/data.ts` lists what is accepted) and synced through `/api/me`. Signing out removes it from that browser, so the next person there doesn't see it. For local testing, run `mkdir -p .data` and set `AUTH_DATABASE_URL=file:./.data/accounts.db` in `.env.local`. The app creates the tables on first use.
 
 On Vercel, set `AUTH_DATABASE_URL` to a hosted libSQL/Turso database URL and `AUTH_DATABASE_TOKEN` to its server-side token. Use a separate database for previews. Accounts stay unavailable when the database settings are missing. Password reset and email recovery are outside this flow.
 
@@ -309,7 +318,7 @@ The app deploys as-is: no `vercel.json` and no build settings to change. It buil
    | `AUTH_URL` | Optional | Fixed public URL used for the Google redirect (e.g. the production domain); defaults to the request's own origin. |
    | `DEMO_MODE` | Optional | `true` serves saved fixture answers with no LLM calls, a safe mode for a live demo. |
    | `RATE_LIMIT_PER_10MIN` | Optional | Per-IP API limit, default `60`. Sign-in attempts are capped at 10. |
-   | `OSRM_BASE_URL`, `ORS_API_KEY`, `GEOCODER_USER_AGENT` | Optional | Routing overrides. The defaults use the public OSRM server. |
+   | `OSRM_BASE_URL`, `GEOCODER_USER_AGENT` | Optional | Routing overrides. The defaults use the public OSRM server. |
 
 3. **Accounts (optional):** create a database with the [Turso CLI](https://docs.turso.tech/cli/introduction): run `turso db create smartjourney`, then `turso db show smartjourney --url` for `AUTH_DATABASE_URL` and `turso db tokens create smartjourney` for `AUTH_DATABASE_TOKEN`. The tables are created on first use. Give Preview a separate database.
 4. Deploy. Every push to `main` redeploys production; every PR gets a preview URL.
@@ -331,9 +340,8 @@ The app deploys as-is: no `vercel.json` and no build settings to change. It buil
 | Doc | What's in it |
 |---|---|
 | [AGENTS.md](AGENTS.md) | Rules for humans and AI coding agents working in parallel (read first) |
-| [CLAUDE.md](CLAUDE.md) | Claude Code notes (imports AGENTS.md) |
 | [docs/OXCODE.md](docs/OXCODE.md) | Building with OxCode: install, project skill and memory, example tasks |
-| [docs/PLAN.md](docs/PLAN.md) | Positioning, scope and cut list, 48h timeline by role, milestones, risks, post-hack plan |
+| [docs/PLAN.md](docs/PLAN.md) | Positioning, scope and cut list, and the original 48-hour timeline (kept as a record) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System diagram, module boundaries, API contracts, scoring formulas, LLM policy, external APIs, env vars, reliability checklist |
 | [docs/INTERFACES.md](docs/INTERFACES.md) | Interfaces between modules |
 | [docs/DATA.md](docs/DATA.md) | India seed data (tariffs, fares, speeds, CO2) with sources and dates; seed file schemas |
@@ -358,7 +366,8 @@ The app deploys as-is: no `vercel.json` and no build settings to change. It buil
 - [x] Semi-final fixes (16 Dec)
 - [x] Departure times, voice input, shareable plans and late-ride card (16 Dec)
 - [x] Trip map, Explore India, live background, new themes, fare tools (17 Dec)
-- [x] New design with sidebar, landing page, dashboard, passport and Explore games; synced saved trips; development set up for OxCode (17 Dec) — **852 unit tests** in 54 files (`pnpm test`)
+- [x] New design with sidebar, landing page, dashboard, passport and Explore games; synced saved trips; development set up for OxCode (17 Dec)
+- [x] Trip Rescue, budget filters with return trips, exact stops in Explore, safer account sync (17 Dec) — **913 unit tests** in 57 files (`pnpm test`)
 
 **Roadmap:** Verified sign-in (college email OTP, DigiLocker), ride matching beyond Bengaluru, ONDC-ready ticketing (not integrated today), a one-college pilot, spoken answers.
 

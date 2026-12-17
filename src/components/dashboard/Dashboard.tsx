@@ -111,7 +111,7 @@ export function Dashboard({ states, month, dayOfYear, name }: { states: AtlasSta
 
       {/* Stats */}
       <section aria-label={D.yourStats} className="stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="flex items-center gap-3 rounded-[22px] border border-line bg-card p-4">
+        <div className="flex flex-col items-start gap-3 rounded-[22px] border border-line bg-card p-4 sm:flex-row sm:items-center">
           <div className="relative grid place-items-center">
             <Ring value={visitedSet.size} max={states.length} label={D.statesVisited} aria={D.ringLabel} />
             <span className="absolute font-display text-lg font-extrabold">{Math.round((visitedSet.size / states.length) * 100)}%</span>
@@ -134,14 +134,14 @@ export function Dashboard({ states, month, dayOfYear, name }: { states: AtlasSta
         ))}
       </section>
 
-      <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_1fr]">
         {/* In season */}
         <section className="space-y-3">
           <div className="flex items-end justify-between">
             <h2 className="font-display text-2xl font-extrabold">{D.greatIn(monthName)}</h2>
             <Link href="/seasons" className="text-sm font-bold text-metro hover:underline">{D.allMonths}</Link>
           </div>
-          <ul className="stagger grid gap-2 sm:grid-cols-2">
+          <ul className="stagger grid grid-cols-1 gap-2 sm:grid-cols-2">
             {picks.map((s) => (
               <li key={s.id}>
                 <Link href={`/explore?state=${s.id}`} className="press flex items-center gap-3 rounded-2xl border border-line bg-card p-3 hover:border-ink">
@@ -228,7 +228,7 @@ export function Dashboard({ states, month, dayOfYear, name }: { states: AtlasSta
         </ul>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Bucket preview */}
         <section className="space-y-3 rounded-[24px] border border-line bg-card p-5">
           <div className="flex items-end justify-between">

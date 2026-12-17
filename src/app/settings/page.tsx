@@ -17,7 +17,7 @@ export default async function SettingsPage() {
   const [user, theme] = await Promise.all([currentUser(), getTheme()]);
   return (
     <>
-      <SessionSync signedIn={Boolean(user)} />
+      <SessionSync username={user?.username ?? null} />
       <Settings
         theme={theme}
         user={user ? { name: user.displayName ?? user.username, provider: user.provider } : null}

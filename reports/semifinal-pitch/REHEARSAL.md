@@ -51,6 +51,8 @@ Before presenting, run the integrated revision locally in `DEMO_MODE=true` witho
 
 ## Evidence and recapture
 
-A historical API sample on Vercel commit `4d5f9f9` produced a ₹2,935 Bengaluru total against ₹3,000, then ₹4,375 when rebudgeted to ₹4,500. Its airport comparison returned ₹338 and 95 minutes from cache. The Pune plan totaled ₹3,174 and used local landmark IDs. The landmark response contained 31 cities and 605 landmarks. These are sampled historical values. Screenshots were unavailable for this evidence.
+On `main` 22ee6e9 (17 Dec, no AI key) the Bengaluru plan totals ₹2,925 against ₹3,000, then ₹4,365 at a ₹4,500 budget, and the airport comparison still gives ₹338 and 95 minutes. See [README.md](README.md) for every prompt.
+
+For comparison, a historical API sample on Vercel commit `4d5f9f9` produced a ₹2,935 Bengaluru total against ₹3,000, then ₹4,375 when rebudgeted to ₹4,500. Its airport comparison returned ₹338 and 95 minutes from cache. The Pune plan totaled ₹3,174 and used local landmark IDs. The landmark response contained 31 cities and 605 landmarks. These are sampled historical values. Screenshots were unavailable for this evidence.
 
 Before presenting, record the preview URL and commit, prompt, locale, source mode, routing source, budget, totals, first fare and time change, and warnings. Confirm the Bengaluru airport leg leaves at 22:00 and that Compare preserves cities, endpoints, party size and preferences. Confirm Pune membership, budget reset, and mobile readability. Show only verified optional features and use values from the current run.

@@ -1,16 +1,15 @@
 # AGENTS.md — Operating manual for AI coding agents and humans
 
-This repo is **SmartJourney AI (Plan → Move → Match)** for the Rack It Up 2026 48-hour hackathon (Fri 11 Dec 18:00 → Sun 13 Dec 18:00 IST). Several humans and coding agents work in parallel. These rules keep `main` deployable and stop people colliding. They apply to every tool (Claude Code, Codex, Cursor, Copilot, Gemini CLI, OxCode, …) and every human.
+This repo is **SmartJourney AI (Plan → Move → Match)** for the Rack It Up 2026 hackathon. The 48-hour build ended on Sun 13 Dec 2026; the app now has to stay live and stable through the semi-final (17 Dec) and Demo Day (20 Dec). Several humans and coding agents work in parallel. These rules keep `main` deployable and stop people colliding. They apply to every tool (any coding agent or editor assistant) and every human.
 
 ## Read order (before your first change)
 
-0. [docs/PROJECT_REVIEW.md](docs/PROJECT_REVIEW.md) — current state, known issues, next steps.
-1. [docs/TASKS.md](docs/TASKS.md) — what to do, who owns it, status.
+1. [README.md](README.md) — what the app does today, how to run it, status and roadmap.
 2. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — module boundaries, API contracts, scoring, LLM policy.
-3. [docs/PLAN.md](docs/PLAN.md) — scope, cut list, timeline, milestones.
+3. [docs/INTERFACES.md](docs/INTERFACES.md) — functions shared between features.
 4. [docs/DATA.md](docs/DATA.md) — if you touch fares, speeds, CO2 or seed JSON.
 5. [docs/DEMO_AND_PITCH.md](docs/DEMO_AND_PITCH.md) — the hero journey every feature must serve.
-6. [docs/VERIFY.md](docs/VERIFY.md) — open questions; don't build on an unverified assumption without flagging it.
+6. [docs/PLAN.md](docs/PLAN.md) — the original hackathon plan, kept as a record.
 
 ## Golden rules
 
@@ -21,13 +20,13 @@ This repo is **SmartJourney AI (Plan → Move → Match)** for the Rack It Up 20
 5. **`src/lib/schemas` is a frozen contract.** Change it only via a PR titled `schema: …`, announced in team chat *before* merging, reviewed by A (schema steward) and every affected owner. Regenerate fixtures in the same PR.
 6. **One feature folder per owner.** Edit only the folders your role owns (table below). Need a change elsewhere? Ask the owner or open a small PR they review.
 7. **All model calls go through `src/lib/ai/client.ts`.** All external HTTP goes through `src/lib/geo/*` or `src/lib/ai/*`.
-8. **Every external call has a timeout and a fallback** (LLM: 15–20 s → retry once → fallback provider → fixture/template; routing: cache → OSRM → ORS → haversine). Every LLM output is `safeParse`d.
+8. **Every external call has a timeout and a fallback** (LLM: 15–20 s → retry once → fallback provider → fixture/template; routing: cache → OSRM → haversine). Every LLM output is `safeParse`d.
 9. **Keep `main` deployable.** Never push directly to `main`; merge only green PRs. Broken prod is a stop-everything event.
 10. **Small PRs** (ideally < 300 changed lines, one task). Merge often.
-11. **Update [docs/TASKS.md](docs/TASKS.md)** when you start (`[~] (@you, HH:MM)`) and finish (`[x] #PR`) a task — in the PR itself.
+11. **Keep the docs true.** A PR that changes what the app does, an API or the numbers in the demo script updates the README and the matching file in `docs/`.
 12. **Label honesty:** estimated values render "~₹ est."; traffic is "est. traffic"; seeded profiles say "Demo data — fictional". Never claim "live traffic", "safe", "verified", "ONDC-integrated" or "first ever".
 13. **Attribution:** keep the footer credits (© OpenStreetMap contributors for routing/tiles, Open-Meteo CC BY 4.0, map tile provider). Nominatim requests carry a custom User-Agent and stay ≤ 1 req/s; OSRM ≤ 1 req/s.
-14. **AI-assisted commits** carry the tool's co-author trailer if it adds one (don't strip it).
+14. **No AI credit lines.** Don't add AI co-author trailers or "generated with" footers to commits, PRs or files.
 
 ## Ownership
 
@@ -43,29 +42,28 @@ Route handlers are thin, so `src/app/api/*` rarely conflicts: A owns the file, t
 
 ## Branches & commits
 
-- Branch: `<role>/<task-id>-<slug>` — e.g. `c/T15-scorer`, `b/T26-budget-slider`. Agents use separate git worktrees per branch.
-- Commit: `<type>(<scope>): <summary> [T15]` — types `feat`, `fix`, `test`, `data`, `docs`, `chore`, `schema`. Example: `feat(transport): night walk penalty [T15]`.
-- PR title: `T15: transport scorer`. Body: what, how tested, screenshots for UI, preview URL, fallback tested (yes/no).
+- Branch: `<type>/<slug>` — e.g. `feat/cheapest-rides`, `fix/account-sync`. Start from the latest `main`. Agents use separate git worktrees per branch.
+- Commit: `<type>(<scope>): <summary>` — types `feat`, `fix`, `test`, `data`, `docs`, `chore`, `schema`. Example: `feat(transport): night walk penalty`.
+- PR title: same form as the commit. Body: what, how tested, screenshots for UI, preview URL, fallback tested (yes/no).
 - Squash-merge to `main`. Delete the branch.
-- Freeze: after **Sun 14:00 IST** only announced blocker fixes merge. After submission, `main` stays on tag `submission-2026-12-13` until 16 Dec; post-hack work goes to `semifinal`.
+- Before a submission or Demo Day, only announced blocker fixes merge.
 
-## How to pick up a task
+## How to start a change
 
-1. `git pull` `main`. Open [docs/TASKS.md](docs/TASKS.md).
-2. Pick the first `[ ]` task for your role whose dependencies are `[x]`. If none, take an unblocked task for another role *only after asking* its owner.
-3. Mark it `[~] (@you, HH:MM)` in your first commit on the new branch; open a draft PR early so others see it.
-4. Read the acceptance criteria and the relevant contract in ARCHITECTURE.md. If the contract doesn't fit, **stop and raise it** — don't silently change schemas.
-5. Build, test, open PR, get it merged, mark `[x] #PR`.
+1. `git pull` `main`, and check the open PRs so two people don't build the same thing.
+2. Tell the owner of the folder you'll touch (table above), and open a draft PR early.
+3. Read the relevant contract in ARCHITECTURE.md. If it doesn't fit, **stop and raise it** — don't silently change schemas.
+4. Build, test, open the PR, get it merged.
 
 ## Definition of done
 
 - [ ] `pnpm typecheck` and `pnpm lint` pass; `pnpm test` passes (incl. new tests for pure logic).
-- [ ] Acceptance criteria in TASKS.md met.
+- [ ] The PR says what the change should do, and it does.
 - [ ] Manually checked on the **Vercel preview** (and on a phone-sized viewport for UI).
 - [ ] **Fallback path tested** (e.g. no LLM key / dead routing URL / DEMO_MODE) for anything that calls out.
 - [ ] No secrets, no `console.log` of user input or keys, no `NEXT_PUBLIC_` secrets.
 - [ ] Estimates labelled; attribution intact.
-- [ ] TASKS.md status updated; docs updated if behaviour/contract changed.
+- [ ] README and docs updated if behaviour, a contract or a demo number changed.
 
 ## Coding conventions
 
@@ -89,13 +87,15 @@ Route handlers are thin, so `src/app/api/*` rarely conflicts: A owns the file, t
 
 ## What NOT to build
 
-Voice input/output, offline mode/PWA, emergency assistant, live replanning, translation, expense tracker, booking/payments, real auth/KYC/DigiLocker, chat backend, live location sharing, GTFS routing, live train status, bike taxis in Bengaluru, a separate Python backend, a vector database, multiple cities before Bengaluru is done. If you think one of these is needed, ask a human.
+Voice output, offline mode/PWA, emergency assistant, automatic live replanning, expense tracker, booking/payments, KYC/DigiLocker, chat backend, live location sharing, GTFS routing, live train status, bike taxis in Bengaluru, a separate Python backend, a vector database. If you think one of these is needed, ask a human.
+
+(Built since the original list: voice input, six interface languages, optional accounts, 31 cities, and Trip Rescue, which replans when the traveller asks.)
 
 ## Handoff
 
 When you stop (end of shift, context limit, blocked):
 1. Push your branch; keep the draft PR open.
-2. In TASKS.md, leave the task `[~]` and add an indented `Handoff:` line — what's done, what's left, how to test, gotchas.
+2. In the PR description, write what's done, what's left, how to test it, and any gotchas.
 3. Post the PR link in team chat.
 
 ## Escalation — ask a human when

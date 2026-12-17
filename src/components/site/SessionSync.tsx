@@ -3,10 +3,10 @@
 import { useEffect } from "react";
 import { useSession } from "./SessionProvider";
 
-/** Rendered by pages that know (server-side) whether someone is signed in; refreshes the client session if it is stale. */
-export function SessionSync({ signedIn }: { signedIn: boolean }) {
+/** Rendered by pages that know (server-side) who is signed in; refreshes the client session if it is stale. */
+export function SessionSync({ username }: { username: string | null }) {
   const { me, refresh } = useSession();
-  const stale = me !== null && me.signedIn !== signedIn;
+  const stale = me !== null && (me.signedIn ? (me.user?.username ?? null) : null) !== username;
   useEffect(() => {
     if (stale) refresh();
   }, [stale, refresh]);

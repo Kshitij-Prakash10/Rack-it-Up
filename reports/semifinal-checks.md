@@ -27,9 +27,13 @@ node scripts/semifinal-smoke.mjs <url> --timeout 20000            # per-request 
 - It sends at most 2 requests per second, with a timeout on each (30 s; 65 s for `/api/plan`). A full run is 17 requests, well under the API limit of 60 per bucket per 10 minutes. Landmarks use one `?city=all` request grouped by city instead of 31 requests.
 - Journeys go through the UI's path: `POST /api/parse {text, city: null}`, then `POST /api/plan {constraints}`. The city list is read from `src/lib/schemas/enums.ts`, so run it from a checkout.
 
+## Latest run: 17 Dec 2026, `main` 22ee6e9
+
+**13 passed, 0 failed**, both on a local production build with no AI key and on <https://rack-it-up-zeta.vercel.app>. All four review cases below are fixed and `KNOWN_FAILING` is now empty. The results further down are the first runs from 16 Dec, kept for comparison.
+
 ## Cases
 
-Review cases, expected behaviour, in `KNOWN_FAILING` on base 4d5f9f9:
+Review cases and expected behaviour. They were in `KNOWN_FAILING` on base 4d5f9f9 and pass today:
 
 | id | Prompt / call | Expected | Fix |
 |---|---|---|---|
@@ -50,7 +54,7 @@ Guards (pass today):
 | `labels.plans.estimates` | every priced plan has the "~₹ est." warning |
 | `landmarks.every-city` | every city in the `City` enum (31) has ≥ 1 landmark with lat/lon |
 
-## Results
+## First results (16 Dec)
 
 ### Local production build of base 4d5f9f9 (no keys → rule-based fallback), 16 Dec 2026
 

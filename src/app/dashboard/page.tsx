@@ -18,7 +18,7 @@ export default async function DashboardPage() {
   const now = new Date();
   return (
     <>
-      <SessionSync signedIn={Boolean(user)} />
+      <SessionSync username={user?.username ?? null} />
       <Dashboard
         states={localizeStates(getAtlas().states, locale)}
         month={currentMonthIST(now)}

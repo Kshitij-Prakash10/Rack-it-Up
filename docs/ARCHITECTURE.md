@@ -1,6 +1,6 @@
 # SmartJourney AI — Architecture
 
-> **Status: design spec, written before the build window.** No application code exists yet. Every type below is a **contract spec** to be implemented as Zod schemas in `src/lib/schemas/` during the window; once merged (target Fri ~midnight IST) those schemas are the frozen source of truth and this doc follows them.
+> **Status: updated 17 Dec 2026 to match the app.** This began as the design written before the build. §2 (layout), §3.8 (newer endpoints) and the environment and caching tables describe what exists now. The other contracts show intent; where they differ from the code, the Zod schemas in `src/lib/schemas/` are right.
 
 Principle: **code owns every rupee, minute and gram of CO2; the LLM only translates intent in and explanation out.**
 
@@ -17,16 +17,18 @@ flowchart LR
     PL[features/planner<br/>prompt, validate, recompute, rebudget]
     TR[features/transport<br/>fares, scorer, reason facts]
     MA[features/matcher<br/>filters, score, split, explain]
+    EX[features/explore<br/>India atlas, search, packing, passport]
   end
 
-  API --> PL & TR & MA
+  API --> PL & TR & MA & EX & AC
   PL --> TR
   MA --> TR
 
   subgraph Lib
     SC[lib/schemas  Zod contracts]
     AI[lib/ai/client.ts<br/>provider chain + fixtures]
-    GEO[lib/geo<br/>OSRM/ORS/haversine, geocode, weather]
+    GEO[lib/geo<br/>OSRM, cache, haversine, weather]
+    AC[lib/accounts<br/>sessions, Google sign-in, saved data]
   end
 
   PL & TR & MA --> SC
@@ -36,12 +38,11 @@ flowchart LR
   AI -->|fallback| P2[(LLM provider 2)]
   AI -->|last resort| FX[(data/fixtures)]
   GEO --> OSRM[(OSRM FOSSGIS)]
-  GEO --> ORS[(openrouteservice)]
-  GEO --> NOM[(Photon / Nominatim)]
+  AC --> DB[(libSQL / Turso, optional)]
   GEO --> OM[(Open-Meteo)]
   GEO --> CACHE[(data/cache  committed JSON)]
   TR & PL & MA --> SEED[(data/seed/city/*.json)]
-  UI --> TILES[(OpenFreeMap / OSM tiles)]
+  UI --> TILES[(OSM tiles)]
 ```
 
 ASCII fallback:
@@ -52,52 +53,46 @@ Browser ──> Next.js pages (src/app) ──> /api/* route handlers (thin, Nod
               ┌───────────────────────────────┼───────────────────────────┐
         features/planner ───uses──> features/transport <──uses─── features/matcher
               │                             │                             │
-              └──> lib/ai/client.ts         └──> lib/geo ──> OSRM → ORS → haversine
-                   (LLM1 → LLM2 → fixture)        │           Photon/Nominatim, Open-Meteo
+              └──> lib/ai/client.ts         └──> lib/geo ──> cache → OSRM → haversine
+                   (LLM1 → LLM2 → rules)          │           Open-Meteo
                                                   └──> data/cache (committed)
         all features ──> lib/schemas (Zod, frozen)  ──> data/seed/<city>/*.json
 ```
 
-One Next.js (App Router, TypeScript, Tailwind) app, deployed on **Vercel Hobby**. No separate backend (Render free tier spins down after 15 min idle and takes ~1 min to wake). No database by default (JSON seed in repo). Supabase only if live sign-ups must persist — free projects pause after ~1 week of low activity.
+One Next.js (App Router, TypeScript, Tailwind) app, deployed on **Vercel Hobby**. No separate backend (Render free tier spins down after 15 min idle and takes ~1 min to wake). Trip data is JSON in the repo. The only database is an optional libSQL/Turso one for accounts; without it the app runs the same for guests.
 
 ---
 
-## 2. Planned repo layout & module boundaries
+## 2. Repo layout & module boundaries
 
 ```
 src/
   app/
-    page.tsx                  # landing + hero prompt box            (B)
-    plan/page.tsx             # itinerary view + budget slider       (B)
-    move/page.tsx             # leg comparison card                  (B)
-    match/page.tsx            # same-leg companions                  (B)
-    api/
-      health/route.ts         # GET  — no LLM call                   (A)
-      parse/route.ts          # POST — text → Constraints            (A)
-      plan/route.ts           # POST — Constraints → Itinerary       (A)
-      plan/rebudget/route.ts  # POST — deterministic, no LLM         (A, logic C)
-      transport/route.ts      # POST — leg → ranked options + reason (A, logic C)
-      match/route.ts          # POST — leg → companions + split      (A, logic D)
-      geocode/route.ts        # GET  — cached/debounced search proxy (C, optional)
+    page.tsx                  # landing page: sign up, log in, Google or guest
+    home/ plan/ move/ match/  # prompt, itinerary, ride comparison, ride partners
+    dashboard/ account/ settings/ login/ signup/
+    explore/ seasons/ passport/ packing/
+    api/                      # thin route handlers, listed in §3
   features/
-    planner/   prompt.ts validate.ts recompute.ts rebudget.ts         (A; rebudget algo C)
-    transport/ fares.ts time.ts co2.ts scorer.ts facts.ts reason.ts   (C; reason.ts A)
-               *.test.ts
-    matcher/   filters.ts score.ts split.ts explain.ts *.test.ts      (D)
+    planner/    parse, plan, template fallback, day schedule, rebudget, rescue
+    transport/  fares, time, co2, scorer, facts, reason, departures, vehicles, reach
+    matcher/    filters, score, split, explain
+    explore/    atlas, search, coverage guard, destinations, seasons, packing, passport
   lib/
-    schemas/   constraints.ts itinerary.ts transport.ts profile.ts match.ts seed.ts index.ts
-    ai/        client.ts providers.ts fixtures.ts ratelimit.ts
-    geo/       osrm.ts ors.ts haversine.ts geocode.ts weather.ts cache.ts
-    seed/      load.ts        # typed loaders, validated with seed schemas at startup
-  components/  ui/ EstBadge OfflineBadge SourcesTooltip ...           (B)
+    schemas/    Zod contracts (frozen)
+    ai/         client.ts providers.ts fixtures.ts
+    geo/        route.ts osrm.ts haversine.ts weather.ts warmCache.ts
+    accounts/   store.ts (users, sessions, saved data) google.ts session.ts data.ts
+    http/       body parsing, error shape, rate limit
+    seed/       typed loaders and seed schemas
+  i18n/         six languages: interface messages and the Explore atlas
+  components/   one folder per page, plus ui/, site/, motion/, background/, voice/
 data/
-  seed/bengaluru/*.json  seed/delhi/*.json (optional)  seed/common/*.json
-  cache/osrm/<city>/<from>__<to>__<profile>.json
-  fixtures/  parse/ plan/ transport/ match/
-scripts/
-  embed-seed.ts               # precompute profile embeddings (optional)
-  warm-cache.ts               # fetch + store OSRM routes for demo OD pairs (1 rps)
-  adaption/                   # Adaption SDK scripts (Python), optional track
+  seed/<city>/  landmarks, places, tariffs (31 cities); profiles for Bengaluru
+  cache/osrm/   road distance and time for every landmark pair, one file per city
+  india/        atlas.json
+  fixtures/     parse.json for DEMO_MODE
+scripts/        release smoke test, road audit, atlas audit
 ```
 
 Boundary rules:
@@ -117,7 +112,7 @@ Schema rules for every LLM-facing schema: **flat**, no unions, no recursion, no 
 
 ```ts
 // CONTRACT SPEC
-City         = z.enum(["bengaluru", "delhi"])
+City         = z.enum(["bengaluru", "delhi", …])       // 31 cities
 Mode         = z.enum(["walk", "metro", "bus", "auto", "cab"])   // no bike_taxi in Bengaluru
 TimeSlot     = z.enum(["early_morning", "morning_peak", "midday", "evening_peak", "night", "late_night"])
 Preference   = z.enum(["balanced", "cheapest", "fastest", "greenest", "safest"])
@@ -270,6 +265,33 @@ HealthResponse = { ok: boolean, provider: string | null, fallbackProvider: strin
                    demoMode: boolean, commit: string | null, envPresent: Record<string, boolean>, time: string }
 ```
 
+The route also returns `mode` (`ai` / `fallback` / `demo`), `accounts` and `cities`. `fallbackProvider` is always `null` and `envPresent` always `{}`, so they don't tell you whether a backup AI key is set. See [reports/semifinal-health.md](../reports/semifinal-health.md).
+
+### 3.8 Endpoints added after the first design
+
+| Endpoint | What it does | Contract |
+|---|---|---|
+| `POST /api/plan/rescue` | Reschedules a plan around a late arrival or an early finish, keeping the stops the traveller chose. Returns the new itinerary and what moved or dropped out, or a conflict. No LLM. | `features/planner/rescueContract.ts` |
+| `POST /api/transport/times` | Scores our pick at seven departure times around the chosen one | `features/transport/departures.ts` |
+| `POST /api/transport/vehicles` | Cheapest fare for each vehicle, with a better time to leave when there is one | `features/transport/vehicles.ts` |
+| `POST /api/transport/fare-check` | Compares a driver's quote with our estimate | `features/transport/vehicles.ts` |
+| `POST /api/transport/reach` | Places a fare budget covers, with optional limits on time and walking and an optional return trip | `features/transport/reach.ts` |
+| `GET /api/landmarks`, `GET /api/explore` | Landmarks of a city; search of the India atlas | `lib/seed`, `features/explore` |
+| `GET` / `PUT /api/me` | Who is signed in and their saved data; save one item. Same-origin only, 64 KB limit. | `lib/accounts/data.ts` |
+| `/api/auth/google` | Google sign-in (OAuth 2.0 + PKCE) | `lib/accounts/google.ts` |
+| `GET /api/transliterate` | Turns one typed word into an Indian script | the route itself |
+
+### 3.9 Accounts and saved data
+
+Saved trips, bucket list, passport, packing list, quiz best and home city live in `localStorage`. Guests keep them there only. For signed-in visitors `components/site/SessionProvider.tsx` keeps the account in step (rules in `reconcile.ts`):
+
+- **First sign-in on a browser:** what was saved as a guest is added to the account.
+- **After that:** the account's copy wins, so something deleted on one device stays deleted on the others.
+- **A change the account hasn't received yet** is kept and sent on the next visit.
+- **Signing out, or signing in as someone else,** clears the previous person's data from the browser.
+
+Passwords are hashed with scrypt. Travel preferences on the account page stay on the device and are never sent.
+
 Error shape for every route: `{ error: { code: string, message: string }, fallbackUsed: boolean }` with HTTP 4xx/5xx. UI routes should rarely see it — fallbacks first.
 
 ---
@@ -320,7 +342,7 @@ Default weights by user preference (design choice — tune with tests, document 
 - **Airport legs:** no Auto (meter) option (the BBMP meter doesn't apply to a ~35 km airport run); autos are also omitted above 20 km road distance. Cab (app) gets a flat **+₹200 airport surcharge** (`AIRPORT_CAB_SURCHARGE_INR`, an estimate of toll and pickup fee; needs a human check). Hero leg at 22:00: cab band ₹788–2,137 est.
 - **Input bounds:** same start and destination → 0 options with the reason "The start and destination are the same place."; trips over 80 km → 400 `invalid_leg`.
 - **Rain** (Open-Meteo `precipitation_probability` > 60%): +0.2 to walk and auto options.
-- **Exclusions**: walk-only if > 3 km (design choice); bike taxi never in Bengaluru (banned since 16 Jun 2025); options whose cost min > remaining budget are shown but flagged.
+- **Exclusions**: walk-only if > 3 km (design choice); bike taxi never in Bengaluru (banned since 16 Jun 2025); and the metro and autos are only offered in cities that have them.
 - **Tie-break**: lower `costMid`, then lower `minutes`.
 
 ### 4.4 Grounded reason
@@ -343,7 +365,7 @@ Default weights by user preference (design choice — tune with tests, document 
 ## 5. Matcher (`features/matcher/`)
 
 1. **Hard filters (code, before any scoring or LLM):** same city; candidate leg origin and destination each within **2 km** of the user's (or same landmark IDs); departure within **±windowMinutes (default 20)**; candidate `discoverable = true`; age band 18+; if user `sameGenderOnly` → candidate gender equals user's **and** candidate accepts; candidate's own `sameGenderOnly` honoured symmetrically; not blocked.
-2. **Score:** `0.5·cos(interests) + 0.25·timeOverlap + 0.15·(1 − |bA − bB| / max(bA, bB)) + 0.10·styleMatch`, where `timeOverlap = 1 − minutesApart / window`. `cos` uses precomputed embeddings stored in the profile JSON (`gemini-embedding-001`, optional); **fallback = Jaccard on interest tags**.
+2. **Score:** `0.5·cos(interests) + 0.25·timeOverlap + 0.15·(1 − |bA − bB| / max(bA, bB)) + 0.10·styleMatch`, where `timeOverlap = 1 − minutesApart / window`. As built, `cos` is **Jaccard overlap on interest tags**; embeddings were not added.
 3. **Split:** `riders = min(1 + companions shown, capacity[vehicle])` (capacity: auto 3, cab 4 — assumption, verify), returned as `split.riders`; `perHead = ceil(fareBand / riders)`; compare with the best solo option from the transport scorer (band midpoint). `cheaperThanSolo` is true only if the per-head **high** end < the solo fare, so a range that straddles the solo fare is never called cheaper (T66).
 4. **Explain (top 3 only):** LLM receives only non-identifying fields (interest tags, budget band, style, minutes apart) → one sentence; template fallback.
 5. **Safety-by-design UI:** first name + college only; masked "Request to connect" (no phone numbers); meet at seeded public pickup points; "Share trip" button (share link/text); report & block; "Demo data — fictional profiles" label. KYC / DigiLocker / college-email OTP = roadmap.
@@ -360,12 +382,12 @@ Default weights by user preference (design choice — tune with tests, document 
 | Timeout | `AbortSignal.timeout(AI_TIMEOUT_MS)`, default **15 000–20 000 ms** per attempt. Route `maxDuration` ≤ 60 s. Node runtime, never Edge. |
 | Validation | Always `schema.safeParse` + business checks, even with strict structured output (refusals / incomplete responses happen). |
 | Retry | **One** retry on 429/5xx honouring `Retry-After` (cap 3 s), or on validation failure with the error message appended to the prompt. |
-| Fallback chain | primary provider → fallback provider → **schema-valid fixture** (`data/fixtures/<feature>/<hash>.json`) → template. Response carries `source` so the UI shows an "offline mode" badge instead of an error. |
+| Fallback chain | primary provider → fallback provider → **rule-based parser and templates** (saved parse fixtures in `DEMO_MODE`). Response carries `source` so the UI shows an "offline mode" badge instead of an error. |
 | DEMO_MODE | If `DEMO_MODE=true` and the normalized prompt hash matches a hero fixture, return it immediately (no network). |
 | No arithmetic | The LLM never computes totals, fares, durations or CO2. It may only pick IDs from lists we send and write prose from facts we send. |
 | Data minimization | Matcher prompts get no names, colleges, photos or exact locations. |
 | Keys | Server-side env only; never `NEXT_PUBLIC_*`; never logged. |
-| Rate limit | Per-IP limit on `/api/parse`, `/api/plan`, `/api/transport` (reason), `/api/match` (e.g. 20 req / 10 min). In-memory is per-instance on serverless — acceptable best effort. |
+| Rate limit | Per-IP limit on `/api/parse`, `/api/plan`, `/api/transport` (reason), `/api/match` (60 requests per 10 minutes by default). In-memory is per-instance on serverless — acceptable best effort. |
 | Caching | In-memory LRU of successful live responses keyed by (feature, normalized input) for the instance lifetime. |
 | Models | Dev: Gemini Flash-Lite or a Groq strict-mode model. Demo: $5–10 paid credit on one provider. **Model IDs and quotas UNVERIFIED — check consoles on build day.** |
 
@@ -375,20 +397,18 @@ Default weights by user preference (design choice — tune with tests, document 
 
 | Service | Used for | Auth | Limits (as reported, Dec 2026) | Attribution / headers | Our fallback |
 |---|---|---|---|---|---|
-| **OSRM** FOSSGIS (`router.project-osrm.org`, `routing.openstreetmap.de`) | car / foot / bike routes | none | **≤ 1 req/s**, "reasonable, non-commercial", no uptime guarantee | OSM attribution; coords are **lon,lat**. Per-profile URL paths on routing.openstreetmap.de **UNVERIFIED** | committed cache → ORS → haversine × 1.3–1.4 |
-| **openrouteservice** | backup routing | free key | **2,000 directions/day, 40/min**, rolling 24 h (a third-party listing claims paid — conflict) | OSM/ORS attribution | haversine |
-| **Nominatim** (OSMF) | geocode (rare) | none | **≤ 1 req/s app-wide**; custom **User-Agent** required; no client-side autocomplete (UNVERIFIED wording); cache results; LLM-code clause applies | `User-Agent: SmartJourneyHackathon/0.1 (<contact>)` | seeded landmarks |
-| **Photon** (komoot) | search-as-you-type | none | fair use (UNVERIFIED); debounce ~300 ms | — | seeded landmarks |
+| **Google Input Tools** | typing an Indian language in the prompt box (`/api/transliterate`); common words use a built-in list | none | unofficial endpoint, no published terms or uptime | one Latin word at a time, sent by our server; 3.5 s timeout | the word stays as typed |
+| **OSRM** FOSSGIS (`router.project-osrm.org`, `routing.openstreetmap.de`) | car / foot / bike routes | none | **≤ 1 req/s**, "reasonable, non-commercial", no uptime guarantee | OSM attribution; coords are **lon,lat**. Per-profile URL paths on routing.openstreetmap.de **UNVERIFIED** | committed cache → haversine × 1.3–1.4 |
+| **openrouteservice** | backup routing | free key | **2,000 directions/day, 40/min**, rolling 24 h (a third-party listing claims paid — conflict) | OSM/ORS attribution | haversine (**not wired in**) |
+| **Nominatim** (OSMF) | landmark coordinates, once, offline | none | ≤ 1 req/s; custom User-Agent | ODbL / OSM attribution | committed seed |
 | **Overpass** | build seed POI/station lists (offline, scripts only) | none | slot-based; ~<10k/day guidance (UNVERIFIED); mirror `overpass.kumi.systems` | ODbL / OSM attribution | committed seed |
 | **Open-Meteo** | rain probability | none | **<10,000/day, 5,000/h, 600/min**; non-commercial only | **CC BY 4.0 attribution required** | skip rain penalty |
-| **OpenFreeMap** | vector map tiles (MapLibre) | none | "no limits" per site | © OpenStreetMap contributors / OpenFreeMap | list view |
-| **OSM raster tiles** | Leaflet alternative | none | light use; Referer required; no bulk/prefetch | © OpenStreetMap contributors | list view |
+| **OSM raster tiles** | map tiles (Leaflet) | none | light use; Referer required; no bulk/prefetch | © OpenStreetMap contributors | list view |
 | **Gemini API** | parse / plan / reason / embeddings | key | per **project**; free Flash ≈ 20 RPD, Flash-Lite ≈ 500 RPD (third-party, Sep–Nov 2026); `gemini-embedding-001` $0.15 / 1M paid tokens | — | fallback provider |
 | **Groq** | dev / fallback LLM | key | per org & model; console only (third-party ~30 RPM / ~1,000 RPD unconfirmed; an unverified blog claims a cut on 14 Dec 2026) | — | fixture |
 | **OpenRouter** `:free` | optional fallback | key | 20 req/min; **50/day**, or 1,000/day after buying ≥10 credits | — | fixture |
-| **Adaption** | optional dataset scripts only | `pt_live_…` bearer (from third-party spec) | credit-billed; `estimate=True` quotes cost | — | not on runtime path |
 
-Footer on every page: "Routing © OpenStreetMap contributors (OSRM/ORS) · Weather: Open-Meteo (CC BY 4.0) · Map: OpenFreeMap/OSM · Fares: official tariffs where available, otherwise ~est."
+Footer on every page: "Routing © OpenStreetMap contributors (OSRM) · Weather: Open-Meteo (CC BY 4.0) · Map tiles © OpenStreetMap contributors · Fares: official tariffs where available, otherwise ~est."
 
 ---
 
@@ -396,20 +416,20 @@ Footer on every page: "Routing © OpenStreetMap contributors (OSRM/ORS) · Weath
 
 | Name | Scope | Required | Notes |
 |---|---|---|---|
-| `AI_PROVIDER` | server | yes | e.g. `google` \| `groq` \| `openai` \| `openrouter` |
-| `AI_MODEL` | server | yes | **verify ID in console on build day** |
+| `AI_PROVIDER` | server | no | e.g. `google` \| `groq` \| `openai` \| `openrouter` |
+| `AI_MODEL` | server | no | provider default if empty |
 | `AI_FALLBACK_PROVIDER` / `AI_FALLBACK_MODEL` | server | recommended | second provider in chain |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | server | if Google | default env name for `@ai-sdk/google` (verify) |
 | `GROQ_API_KEY` / `OPENAI_API_KEY` / `OPENROUTER_API_KEY` | server | per provider | never `NEXT_PUBLIC_` |
 | `AI_TIMEOUT_MS` | server | no | default 18000 |
-| `ORS_API_KEY` | server | recommended | routing fallback |
 | `OSRM_BASE_URL` | server | no | default FOSSGIS host |
-| `GEOCODER_USER_AGENT` | server | yes if Nominatim used | custom UA with contact |
+| `GEOCODER_USER_AGENT` | server | no | sent with OSRM requests |
 | `DEMO_MODE` | server | no | `true` serves hero fixtures instantly |
-| `RATE_LIMIT_PER_10MIN` | server | no | default 20 |
+| `RATE_LIMIT_PER_10MIN` | server | no | default 60 |
 | `VERCEL_GIT_COMMIT_SHA` | provided by Vercel | — | surfaced in `/api/health` |
-| `ADAPTION_API_KEY` | local scripts only | optional | **never** set in Vercel unless needed |
-| `SUPABASE_URL` / `SUPABASE_ANON_KEY` | — | only if Supabase adopted | not planned |
+| `AUTH_DATABASE_URL` / `AUTH_DATABASE_TOKEN` | server | for accounts | hosted libSQL/Turso; `TURSO_*` names also work |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | server | for Google sign-in | needs the accounts database too |
+| `AUTH_URL` | server | no | fixed public URL for the Google redirect |
 
 Commit a `.env.example` with names only. Never commit `.env*` with values.
 
@@ -419,14 +439,14 @@ Commit a `.env.example` with names only. Never commit `.env*` with values.
 
 | Layer | What is cached | Where | Invalidation |
 |---|---|---|---|
-| Hero fixtures | `parse`, `plan`, `transport`, `match` responses for the 3 hero prompts | `data/fixtures/**` (committed, schema-validated in a test) | regenerate after schema change |
-| Routing | OSRM responses for 10–20 demo OD pairs per city | `data/cache/osrm/**` via `scripts/warm-cache.ts` at ≤ 1 rps | manual |
+| Demo fixtures | `parse` answers for the hero prompts; plans come from the template planner | `data/fixtures/parse.json` (schema-validated in a test) | regenerate after a schema change |
+| Routing | OSRM road distance and time for every landmark pair in all 31 cities | `data/cache/osrm/<city>.json`, built by `src/lib/geo/warmCache.ts` | manual |
 | Geocode | landmark list | `data/seed/<city>/landmarks.json` | manual |
 | Weather | per city per hour | in-memory | 1 h TTL |
 | LLM | successful live responses | in-memory LRU | instance lifetime |
 
-Hero prompts (proposed):
-1. `Kal Bangalore ghoomna hai, budget 3000, raat ko safe travel chahiye` (Plan)
+Hero prompts:
+1. `Airport se Indiranagar hostel raat 10 baje, 2 din Bangalore ghoomna hai, budget 3000, safe travel chahiye` (Plan)
 2. `Airport to Indiranagar hostel at 10 pm, cheapest safe option` (Move)
 3. Matcher request for the same leg at 22:00, women-only on (Match)
 
@@ -446,6 +466,6 @@ Seeded profile legs store **time-of-day only** (not dates) so matches still appe
 - [ ] Per-IP rate limit active on AI routes.
 - [ ] No secrets in client bundle (search build output for key prefixes).
 - [ ] Attribution footer visible; estimated values show "~₹ est."; traffic says "est. traffic".
-- [ ] Paid LLM credit loaded for Sun 06:00 onward and for 16–20 Dec.
-- [ ] `main` frozen Sun 14:00; tagged after submit; daily health check 14–20 Dec.
+- [ ] LLM credit topped up through 20 Dec.
+- [ ] Daily health check through Demo Day (20 Dec).
 - [ ] Backup: local `pnpm dev` on the demo laptop + recorded video.

@@ -32,7 +32,7 @@ export default async function AccountPage() {
 
   return (
     <Card className="sj-rise mx-auto max-w-lg space-y-6 overflow-hidden p-0">
-      <SessionSync signedIn />
+      <SessionSync username={user.username} />
       <div className="relative bg-night p-6 text-on-night sm:p-8">
         <div aria-hidden className="sj-blob -right-10 -top-16 h-56 w-56 bg-[#e0569b]" />
         <div className="relative flex items-center gap-4">
