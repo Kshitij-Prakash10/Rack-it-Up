@@ -1,7 +1,10 @@
 import type { Messages } from "./en";
 
 /** ಕನ್ನಡ — Bengaluru's language; transport words as people say them (ಆಟೋ, ಕ್ಯಾಬ್, ಮೆಟ್ರೋ). */
+import { siteKn } from "./site/kn";
+
 export const kn: Messages = {
+  ...siteKn,
   meta: {
     description:
       "ಭಾರತಕ್ಕಾಗಿ ತಟಸ್ಥ, ಬಜೆಟ್-ಮೊದಲ ಪ್ರಯಾಣ ಸಹಾಯಕ. ಒಂದೇ ವಾಕ್ಯದಲ್ಲಿ ಟ್ರಿಪ್ ಹೇಳಿ, ಮೆಟ್ರೋ, ಬಸ್, ಆಟೋ, ಕ್ಯಾಬ್ ಮತ್ತು ನಡಿಗೆಯನ್ನು ₹, ಸಮಯ, ಟ್ರಾಫಿಕ್ ಮತ್ತು CO2 ಮೇಲೆ ಹೋಲಿಸಿ — ಕಾರಣದ ಜೊತೆ — ಮತ್ತು ಅದೇ ದಾರಿಯ ವಿದ್ಯಾರ್ಥಿಗಳ ಜೊತೆ ದರ ಹಂಚಿಕೊಳ್ಳಿ.",
@@ -13,6 +16,7 @@ export const kn: Messages = {
     move: "ಪ್ರಯಾಣ",
     match: "ಜೊತೆಗಾರರು",
     account: "ಖಾತೆ",
+    explore: "ಅನ್ವೇಷಣೆ",
   },
   prefs: {
     language: "ಭಾಷೆ",

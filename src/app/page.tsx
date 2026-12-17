@@ -4,7 +4,9 @@ import { AccountForm } from "@/components/account/AccountForm";
 import { DEMO_COPY } from "@/components/home/demoCopy";
 import { planHref } from "@/components/home/examples";
 import { ButtonLink } from "@/components/ui";
+import { firstParam } from "@/components/format";
 import { getMessages } from "@/i18n/server";
+import { googleEnabled } from "@/lib/accounts/google";
 import { accountDatabase, accountsEnabled, findAccountForSession, sessionCookie } from "@/lib/accounts/store";
 
 /** The hero journey (docs/DEMO_AND_PITCH.md). Kept in English so the rule-based parser reads it too. */
@@ -22,7 +24,7 @@ async function signedIn(): Promise<boolean> {
 }
 
 /** Front page: sign in, create an account, or continue as a guest. The app's home is /home. */
-export default async function FrontPage() {
+export default async function FrontPage(props: PageProps<"/">) {
   // With accounts switched off there is nothing to sign in to.
   if (!accountsEnabled() || (await signedIn())) redirect("/home");
   const { t, locale } = await getMessages();
@@ -39,7 +41,7 @@ export default async function FrontPage() {
           <ButtonLink href={planHref(PRIYA_PROMPT)} className="mt-3">{demo.open} <span aria-hidden>→</span></ButtonLink>
         </div>
       </div>
-      <AccountForm mode="login" enabled />
+      <AccountForm mode="login" enabled google={googleEnabled()} notice={firstParam((await props.searchParams).error)} />
     </div>
   );
 }

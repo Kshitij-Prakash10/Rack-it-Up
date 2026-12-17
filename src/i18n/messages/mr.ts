@@ -1,7 +1,10 @@
 import type { Messages } from "./en";
 
 /** मराठी — everyday Marathi with the transport words people actually say (रिक्षा, कॅब, मेट्रो). */
+import { siteMr } from "./site/mr";
+
 export const mr: Messages = {
+  ...siteMr,
   meta: {
     description:
       "भारतासाठी एक निष्पक्ष, बजेट-आधी प्रवास सोबती. एका वाक्यात ट्रिप सांगा, मेट्रो, बस, ऑटो, कॅब आणि चालणे यांची तुलना ₹, वेळ, ट्रॅफिक आणि CO2 वर करा — कारणासह — आणि त्याच मार्गावरील विद्यार्थ्यांसोबत भाडे वाटून घ्या.",
@@ -13,6 +16,7 @@ export const mr: Messages = {
     move: "प्रवास",
     match: "सोबती",
     account: "खाते",
+    explore: "शोधा",
   },
   prefs: {
     language: "भाषा",

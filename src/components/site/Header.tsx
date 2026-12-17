@@ -7,7 +7,7 @@ import { useI18n } from "@/i18n/client";
 import { LogoMark } from "./Logo";
 import { LanguagePicker, ThemeToggle } from "./Preferences";
 
-const STOPS = ["account", "plan", "move", "match"] as const;
+const STOPS = ["account", "plan", "move", "match", "explore"] as const;
 
 export function Header({ theme }: { theme: Theme | null }) {
   const pathname = usePathname();
@@ -29,7 +29,7 @@ export function Header({ theme }: { theme: Theme | null }) {
             <ol className="relative flex flex-wrap items-center justify-center gap-1.5 sm:gap-3">
               {STOPS.map((s) => {
                 const href = `/${s}`;
-                const active = pathname === href || (s === "account" && (pathname === "/" || pathname === "/signup"));
+                const active = pathname === href || (s === "explore" && ["/seasons", "/packing"].includes(pathname)) || (s === "account" && (pathname === "/" || pathname === "/signup"));
                 return (
                   <li key={s}>
                     <Link
