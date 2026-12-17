@@ -6,6 +6,7 @@ describe("parseMoveParams", () => {
   it("reads the Plan Compare link params", () => {
     expect(parseMoveParams({ from: "majestic", to: "mg_road", at: "09:30", party: "6", pref: "cheapest", safety: "standard" })).toEqual({
       city: "bengaluru",
+      toCity: "bengaluru",
       cityInvalid: false,
       from: "majestic",
       to: "mg_road",
@@ -14,6 +15,14 @@ describe("parseMoveParams", () => {
       preference: "cheapest",
       safety: "standard",
     });
+  });
+
+  it("preserves local links and reads independent intercity city selections", () => {
+    expect(parseMoveParams({ city: "agra" })).toMatchObject({ city: "agra", toCity: "agra" });
+    expect(parseMoveParams({ fromCity: "mysuru", toCity: "bengaluru" }))
+      .toMatchObject({ city: "mysuru", toCity: "bengaluru", cityInvalid: false });
+    expect(parseMoveParams({ fromCity: "mysuru", toCity: "unknown" }))
+      .toMatchObject({ city: "mysuru", toCity: "mysuru", cityInvalid: true });
   });
 
   it("falls back to defaults for missing or bad values", () => {

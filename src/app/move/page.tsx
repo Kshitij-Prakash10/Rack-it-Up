@@ -21,6 +21,8 @@ export default async function MovePage(props: PageProps<"/move">) {
   const sp = await props.searchParams;
   const initial = parseMoveParams({
     city: firstParam(sp.city),
+    fromCity: firstParam(sp.fromCity),
+    toCity: firstParam(sp.toCity),
     from: firstParam(sp.from),
     to: firstParam(sp.to),
     at: firstParam(sp.at),
@@ -28,6 +30,6 @@ export default async function MovePage(props: PageProps<"/move">) {
     pref: firstParam(sp.pref),
     safety: firstParam(sp.safety),
   });
-  const key = [initial.city, initial.from, initial.to, initial.at, initial.partySize, initial.preference, initial.safety].join("|");
+  const key = [initial.city, initial.toCity, initial.cityInvalid, initial.from, initial.to, initial.at, initial.partySize, initial.preference, initial.safety].join("|");
   return <MoveView key={key} initial={initial} sourceNames={SOURCE_NAMES} />;
 }
