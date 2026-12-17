@@ -4,6 +4,8 @@ import { Button, ButtonLink, Card } from "@/components/ui";
 import { PREFS_COPY } from "@/components/account/preferences/copy";
 import { pickDefaultLeg, type Leg } from "@/components/account/preferences/storage";
 import { TravelPreferences } from "@/components/account/preferences/TravelPreferences";
+import { SAVED_COPY } from "@/components/account/saved/copy";
+import { SavedTrips } from "@/components/account/saved/SavedTrips";
 import { getMessages } from "@/i18n/server";
 import { accountDatabase, accountsEnabled, findAccountForSession, sessionCookie } from "@/lib/accounts/store";
 import { City } from "@/lib/schemas";
@@ -26,10 +28,11 @@ export default async function AccountPage() {
   const token = (await cookies()).get(sessionCookie.name)?.value;
   const enabled = accountsEnabled();
   const legs = defaultLegs();
+  const { locale } = await getMessages();
+  const saved = SAVED_COPY[locale];
 
   // Guests (or deployments without accounts) get an explanation and the on-device preferences, not a dead end.
   if (!token || !enabled) {
-    const { locale } = await getMessages();
     const c = PREFS_COPY[locale];
     return (
       <Card lang={locale} className="mx-auto max-w-md space-y-5 p-5 sm:p-7">
@@ -45,6 +48,7 @@ export default async function AccountPage() {
             </>
           ) : null}
         </div>
+        <SavedTrips guest />
         <TravelPreferences legs={legs} />
       </Card>
     );
@@ -54,19 +58,20 @@ export default async function AccountPage() {
   try {
     account = await findAccountForSession(await accountDatabase(), token);
   } catch {
-    return <p role="alert" className="mx-auto max-w-md p-5 text-signal">Accounts are temporarily unavailable. Please try again.</p>;
+    return <p role="alert" className="mx-auto max-w-md p-5 text-signal">{saved.unavailable}</p>;
   }
   if (!account) redirect("/");
 
   return (
-    <Card lang="en" className="mx-auto max-w-md space-y-5 p-5 sm:p-7">
-      <h1 className="font-display text-3xl font-extrabold">Your account</h1>
-      <p>Signed in as <strong>{account.username}</strong></p>
-      <p className="text-sm text-ink-soft">Saving trips is not available yet. Everything works as a guest too.</p>
+    <Card className="mx-auto max-w-md space-y-5 p-5 sm:p-7">
+      <h1 className="font-display text-3xl font-extrabold">{saved.account}</h1>
+      <p className="font-bold">{saved.signedInAs(account.username)}</p>
+      <p className="text-sm text-ink-soft">{saved.synced}</p>
       <div className="flex flex-wrap gap-3">
-        <ButtonLink href="/plan" variant="primary">Plan a trip</ButtonLink>
-        <form action={signOut}><Button type="submit" variant="secondary">Sign out</Button></form>
+        <ButtonLink href="/plan" variant="primary">{PREFS_COPY[locale].planTrip}</ButtonLink>
+        <form action={signOut}><Button type="submit" variant="secondary">{saved.signOut}</Button></form>
       </div>
+      <SavedTrips guest={false} />
       <TravelPreferences legs={legs} />
     </Card>
   );
