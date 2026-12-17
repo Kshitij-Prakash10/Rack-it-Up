@@ -100,7 +100,7 @@ A tested TypeScript scorer ranks walk, metro, bus, auto, cab and combos on **far
 </td>
 <td width="45%" valign="top">
 
-**Explore India** covers all **28 states and 8 union territories** and **197 cities and places**: capital, languages, best season, food, festivals and travel tips.
+**Explore India** covers all **28 states and 8 union territories** and **333 cities and places**: capital, languages, best season, food, festivals and travel tips.
 
 - 🗺️ **Atlas:** tile map with instant search (“biryani” → Telangana)
 - 💘 **Swipe:** drag right to save, left to skip

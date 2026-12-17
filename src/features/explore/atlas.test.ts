@@ -50,7 +50,7 @@ describe("searchAtlas", () => {
   it("finds cities by name and alias", () => {
     expect(searchAtlas(states, "Manali")[0]).toMatchObject({ kind: "city", name: "Manali", stateId: "himachal-pradesh" });
     expect(searchAtlas(states, "bombay")[0]).toMatchObject({ name: "Mumbai", live: "mumbai" });
-    expect(searchAtlas(states, "Dzukou")[0]).toMatchObject({ kind: "state", stateId: "nagaland" });
+    expect(searchAtlas(states, "Dzukou")[0]).toMatchObject({ kind: "city", name: "Dzukou Valley", stateId: "nagaland" });
   });
 
   it("finds states by code, capital and what they're famous for", () => {
