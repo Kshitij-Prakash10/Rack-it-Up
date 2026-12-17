@@ -1,13 +1,16 @@
-import { Preference, SafetyPref, type Constraints } from "@/lib/schemas";
+import { HHMM, Preference, SafetyPref, type Constraints } from "@/lib/schemas";
+import { RescueSettings } from "@/features/planner/rescueContract";
+import type { RescueReplay } from "./TripRescue";
 import { normalizeQuery } from "./handoff/store";
 
 /** The details a user can change on the Plan page. A shared link carries them, so edits survive the trip. */
-export type SharedEdits = Partial<Pick<Constraints, "days" | "budgetInr" | "partySize" | "preference" | "safety">>;
+export type SharedEdits = Partial<Pick<Constraints, "days" | "budgetInr" | "partySize" | "preference" | "safety" | "departAt">>;
 
 export interface SharedTrip {
   edits: SharedEdits;
   /** Budget slider position, when it was moved away from the original budget. */
   newBudget: number | null;
+  rescue?: RescueReplay;
 }
 
 /** WhatsApp encodes the link a second time, so a long prompt in an Indian script could outgrow the URL limit. */
@@ -21,8 +24,9 @@ const MAX_LINK_CHARS = 2000;
 export function planLink(
   origin: string,
   query: string,
-  c: Pick<Constraints, "days" | "budgetInr" | "partySize" | "preference" | "safety">,
+  c: Pick<Constraints, "days" | "budgetInr" | "partySize" | "preference" | "safety"> & Pick<SharedEdits, "departAt">,
   newBudget: number | null,
+  rescue?: RescueReplay,
 ): string {
   const params: Array<[string, string]> = [
     ["q", normalizeQuery(query)],
@@ -32,9 +36,11 @@ export function planLink(
     ["pref", c.preference],
     ["safety", c.safety],
   ];
+  if (c.departAt !== undefined) params.push(["at", c.departAt ?? "none"]);
+  if (rescue) params.push(["rescue", JSON.stringify(rescue)]);
   if (newBudget !== null) params.push(["newBudget", String(newBudget)]);
   const link = `${origin}/plan#${params.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&")}`;
-  return link.length <= MAX_LINK_CHARS ? link : `${origin}/home`;
+  return link.length <= MAX_LINK_CHARS ? link : "";
 }
 
 const intIn = (v: string | undefined, min: number, max: number): number | null => {
@@ -53,7 +59,7 @@ export function readSharedHash(hash: unknown): { query: string; trip: SharedTrip
 
 /** Read the shared details. Missing or bad values are ignored, leaving what the prompt says. */
 export function parseSharedTrip(
-  p: Partial<Record<"days" | "budget" | "party" | "pref" | "safety" | "newBudget", string | undefined>>,
+  p: Partial<Record<"days" | "budget" | "party" | "pref" | "safety" | "newBudget" | "at" | "rescue", string | undefined>>,
 ): SharedTrip {
   const edits: SharedEdits = {};
   const days = intIn(p.days, 1, 7);
@@ -67,5 +73,25 @@ export function parseSharedTrip(
   if (pref.success) edits.preference = pref.data;
   const safety = SafetyPref.safeParse(p.safety);
   if (safety.success) edits.safety = safety.data;
-  return { edits, newBudget: intIn(p.newBudget, 1, 9_999_999) };
+  const when = HHMM.safeParse(p.at);
+  if (p.at === "none") edits.departAt = null;
+  else if (when.success) edits.departAt = when.data;
+  const rescue = parseRescue(p.rescue);
+  return { edits, newBudget: intIn(p.newBudget, 1, 9_999_999), ...(rescue ? { rescue } : {}) };
+}
+
+
+function parseRescue(value: string | undefined): RescueReplay | null {
+  if (!value || value.length > 2400) return null;
+  try {
+    const parsed = JSON.parse(value);
+    const settings = RescueSettings.safeParse(parsed?.change);
+    const { landmarkIds, startingBudget } = parsed;
+    if (!settings.success || !Array.isArray(landmarkIds) || landmarkIds.length > 30 ||
+        !landmarkIds.every((v: unknown) => typeof v === "string" && /^[a-z0-9_-]{1,64}$/.test(v)) ||
+        (startingBudget !== null && (typeof startingBudget !== "number" || !Number.isInteger(startingBudget) || startingBudget < 1 || startingBudget > 1_000_000))) return null;
+    return { change: settings.data, landmarkIds, startingBudget };
+  } catch {
+    return null;
+  }
 }

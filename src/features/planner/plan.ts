@@ -177,7 +177,7 @@ async function llmItems(c: Constraints, seed: PlannerSeed): Promise<{ items: Iti
 
 // ---------------------------------------------------------------- legs + totals
 
-async function estimateLeg(c: Constraints, from: string, to: string, departAt: string, day: number, id: string) {
+export async function estimateLeg(c: Constraints, from: string, to: string, departAt: string, day: number, id: string) {
   const result = await compareLeg(
     {
       city: c.city,
