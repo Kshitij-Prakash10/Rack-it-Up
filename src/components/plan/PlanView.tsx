@@ -19,8 +19,11 @@ import { budgetSliderRange } from "./budget";
 import { PlanProgress } from "./progress/PlanProgress";
 import { SaveTrip } from "./SaveTrip";
 import { planLink, type SharedTrip } from "./shareLink";
+import { requestRescue, TripRescue, type RescueReplay } from "./TripRescue";
+import type { RescueResult } from "@/features/planner/rescueContract";
+import { rescueMessages } from "./rescueMessages";
 
-type Phase = "idle" | "parsing" | "planning" | "rebudgeting";
+type Phase = "idle" | "parsing" | "planning" | "rebudgeting" | "rescuing";
 type Stage = "parse" | "plan" | "rebudget";
 
 /** One displayed plan and the budget it answers. `sliderValue` is the slider position that produced it. */
@@ -29,11 +32,13 @@ interface ShownPlan {
   /** Exact budget the user asked for; null when the original request had none. */
   budget: number | null;
   sliderValue: number;
+  sliderBase?: number;
 }
 
 export function PlanView({ initialQuery, shared }: { initialQuery: string; shared?: SharedTrip }) {
   const { nameOf } = useLandmarks();
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
+  const rescueText = rescueMessages(locale);
   const [phase, setPhase] = useState<Phase>(initialQuery ? "parsing" : "idle");
   const [error, setError] = useState<{ stage: Stage; message: string; budget?: number; coverage?: CoverageDetails | null } | null>(null);
   const [parseSource, setParseSource] = useState<Source | null>(null);
@@ -46,6 +51,14 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
   // The last rebudget result vs the original plan, and whether its summary is showing.
   const [diff, setDiff] = useState<{ result: RebudgetResponse; budget: number } | null>(null);
   const [showDiff, setShowDiff] = useState(false);
+  const [rescue, setRescue] = useState<{
+    base: ShownPlan;
+    before: ShownPlan;
+    details: RescueReplay;
+    diff: typeof diff;
+    showDiff: boolean;
+  } | null>(null);
+  const [rescueNote, setRescueNote] = useState<"share" | "replay" | null>(null);
 
   const ctrl = useRef<AbortController | null>(null);
   const seq = useRef(0); // bumps on every new request; late responses with an old id are ignored
@@ -84,6 +97,8 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
       const budget = requestedBudget !== null && requestedBudget > 0 ? requestedBudget : null;
       const sliderValue = budget === null ? 0 : budgetSliderRange(budget).initialValue;
       const view: ShownPlan = { plan: res, budget, sliderValue };
+      setRescue(null);
+      setRescueNote(null);
       setOriginal(view);
       setCurrent(view);
       setPlanned(c);
@@ -107,6 +122,8 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
     // A new query starts from nothing, so a failed parse can't rebuild the previous trip.
     setPhase("parsing");
     setError(null);
+    setRescue(null);
+    setRescueNote(null);
     setConstraints(null);
     setPlanned(null);
     plannedRef.current = null;
@@ -122,7 +139,40 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
       setConstraints(c);
       setParseSource(res.source);
       await buildPlan(c, req);
-      if (from?.newBudget != null && !isStale(req.id)) openAtBudget(from.newBudget);
+      if (isStale(req.id) || !currentRef.current) return;
+      if (from?.rescue) {
+        const previousBudget = from.rescue.startingBudget;
+        if (previousBudget !== null) await openAtBudget(previousBudget);
+        if (previousBudget !== null && currentRef.current?.sliderValue !== previousBudget) {
+          setRescueNote("replay");
+          return;
+        }
+        const view = currentRef.current;
+        const expected = from.rescue.landmarkIds;
+        const matched = view.plan.itinerary.items.filter((i) => (i.kind === "visit" || i.kind === "food") && i.placeLandmarkId && expected.includes(i.placeLandmarkId));
+        if (expected.some((id) => !matched.some((i) => i.placeLandmarkId === id))) {
+          setRescueNote("replay");
+          return;
+        }
+        const replay = begin();
+        setPhase("rescuing");
+        try {
+          const revised = await requestRescue(view.plan.itinerary, c, from.rescue.change, matched.map((i) => i.id), replay.signal);
+          if (isStale(replay.id)) return;
+          if (revised.status === "ready") {
+            commitRescue(revised, from.rescue);
+            if (from.newBudget !== null) await openAtBudget(from.newBudget);
+          } else {
+            setRescueNote("replay");
+          }
+        } catch (err) {
+          if (isAbort(err) || isStale(replay.id)) return;
+          setRescueNote("replay");
+        }
+        if (!replay.signal.aborted) setPhase("idle");
+      } else if (from?.newBudget != null) {
+        await openAtBudget(from.newBudget);
+      }
     } catch (e) {
       if (isAbort(e) || isStale(req.id)) return;
       const coverage = e instanceof ApiClientError && e.code === "city_not_covered" ? readCoverage(e.details) : null;
@@ -132,13 +182,13 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
   }
 
   /** Move the slider to a shared budget, if it is a position this plan's slider has. */
-  function openAtBudget(value: number) {
-    const base = originalRef.current?.budget;
+  async function openAtBudget(value: number) {
+    const base = originalRef.current?.sliderBase ?? originalRef.current?.budget;
     if (base == null) return;
     const { min, max, step } = budgetSliderRange(base);
     if (value < min || value > max || (value - min) % step !== 0) return;
     setSlider(value);
-    void applyBudget(value);
+    await applyBudget(value);
   }
 
   async function applyBudget(value: number) {
@@ -189,6 +239,32 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
       setError({ stage: "rebudget", message: errorMessage(e), budget: value });
       setPhase("idle");
     }
+  }
+
+  function commitRescue(revised: Extract<RescueResult, { status: "ready" }>, details: Omit<RescueReplay, "startingBudget">) {
+    const base = originalRef.current;
+    const before = currentRef.current;
+    if (!base || !before) return;
+    const startingBudget = before.sliderValue === base.sliderValue ? null : before.sliderValue;
+    const view: ShownPlan = { ...before, plan: { ...before.plan, itinerary: revised.itinerary } };
+    setRescue({ base, before, details: { ...details, startingBudget }, diff, showDiff });
+    setRescueNote(null);
+    // Rebudget continues from the rescued itinerary and its original slider range.
+    setOriginal({ ...view, sliderBase: base.sliderBase ?? base.budget ?? undefined });
+    setCurrent(view);
+    setDiff(null);
+    setShowDiff(false);
+  }
+
+  function restoreBeforeRescue() {
+    if (!rescue) return;
+    setOriginal(rescue.base);
+    setCurrent(rescue.before);
+    setSlider(rescue.before.sliderValue);
+    setDiff(rescue.diff);
+    setShowDiff(rescue.showDiff);
+    setRescue(null);
+    setRescueNote(null);
   }
 
   // Auto-run once when arriving with ?q=
@@ -294,7 +370,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
                   {t.plan.heading(plan.itinerary.days, prettifyId(plan.itinerary.city))}
                 </h2>
                 <span className="flex items-center gap-2">
-                  <SaveTrip query={shownQuery} itinerary={plan.itinerary} />
+                  <SaveTrip query={shownQuery} itinerary={rescue?.before.plan.itinerary ?? plan.itinerary} label={rescue ? rescueText.saveOriginal : undefined} />
                   <OfflineBadge source={plan.source} />
                 </span>
               </div>
@@ -303,12 +379,33 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
           </div>
           <aside className="order-1 space-y-3 md:sticky md:top-20 md:order-2">
             <TotalsCard itinerary={plan.itinerary} budget={current?.budget ?? null} partySize={planned.partySize} />
+            {rescue ? (
+              <Card className="space-y-2 p-3">
+                <p className="text-sm font-semibold">{rescueText.recalculated}</p>
+                <p className="text-xs text-ink-soft">{rescueText.bookmark}</p>
+                <Button className="w-full" variant="secondary" disabled={busy} onClick={restoreBeforeRescue}>{rescueText.restore}</Button>
+              </Card>
+            ) : phase === "idle" ? <TripRescue key={current?.sliderValue} itinerary={plan.itinerary} constraints={planned} disabled={busy} onApply={commitRescue} /> : null}
+            {phase === "rescuing" ? <p role="status">{rescueText.loading}</p> : null}
+            {rescueNote ? <p role="status" className="text-sm">{rescueNote === "share" ? rescueText.longLink : rescueText.replayFailure}</p> : null}
             <Co2Badge co2g={plan.itinerary.totals.co2g} co2AllCabG={plan.itinerary.totals.co2AllCabG} />
             <Button
               variant="secondary"
               className="w-full"
+              disabled={busy}
               onClick={() => {
                 const it = plan.itinerary;
+                const link = planLink(
+                  window.location.origin,
+                  lastRun.current.text,
+                  planned,
+                  current && original && current.sliderValue !== original.sliderValue ? current.sliderValue : null,
+                  rescue?.details,
+                );
+                if (!link) {
+                  setRescueNote("share");
+                  return;
+                }
                 const text = planShareText(
                   it,
                   {
@@ -317,12 +414,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
                     total: t.plan.shareTotal(formatInr(it.totals.totalInr)),
                     estimates: t.plan.shareEstimates,
                   },
-                  planLink(
-                    window.location.origin,
-                    lastRun.current.text,
-                    planned,
-                    current && original && current.sliderValue !== original.sliderValue ? current.sliderValue : null,
-                  ),
+                  link,
                 );
                 window.open(whatsappUrl(text), "_blank", "noopener,noreferrer");
               }}
@@ -330,7 +422,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
               {t.plan.share}
             </Button>
             {original?.budget != null ? (
-              <BudgetSlider base={original.budget} value={slider} onInput={setSlider} onCommit={(v) => void applyBudget(v)} busy={phase === "rebudgeting"} />
+              <BudgetSlider base={original.sliderBase ?? original.budget} value={slider} onInput={setSlider} onCommit={(v) => void applyBudget(v)} busy={phase === "rebudgeting"} />
             ) : null}
           </aside>
         </div>

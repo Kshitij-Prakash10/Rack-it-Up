@@ -32,7 +32,14 @@ describe("shared plan links", () => {
     expect(parseSharedTrip({ days: "9", budget: "-5", party: "0", pref: "vip", safety: "max", newBudget: "1e9" })).toEqual({ edits: {}, newBudget: null });
   });
 
-  it("falls back to the home page when the link would be too long to send", () => {
-    expect(planLink("https://example.test", "क".repeat(500), trip, null)).toBe("https://example.test/home");
+  it("replays a disruption and preserves the edited departure time", () => {
+    const rescue = { change: { kind: "delay", minutes: 120 } as const, landmarkIds: ["mys_palace"], startingBudget: 2500 };
+    const edits = { ...trip, departAt: "09:00" };
+    expect(open(planLink("https://example.test", "Mysuru", edits, 2800, rescue))?.trip)
+      .toEqual({ edits, newBudget: 2800, rescue });
+  });
+
+  it("reports when the link would be too long to send", () => {
+    expect(planLink("https://example.test", "क".repeat(500), trip, null)).toBe("");
   });
 });
