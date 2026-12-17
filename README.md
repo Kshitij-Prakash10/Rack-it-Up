@@ -8,7 +8,7 @@ Built for **Rack It Up 2026** (48-hour online hackathon by Rack'Em / Karma Enter
 
 > **Live: <https://rack-it-up-zeta.vercel.app>** — tap **See Priya's plan** on the front page for a full example in one tap. Plan, Move and Match work end to end, with or without an LLM key (rule-based fallbacks).
 >
-> **No account needed.** Everything works as a guest. An optional account exists, but it does not save trips yet; your bucket list and packing list stay in your browser. Companion profiles are fictional demo data. Verified sign-in (college email OTP, DigiLocker) is on the roadmap.
+> **Start as a guest or create a free account.** Every feature works without signing in. An account keeps your saved trips, bucket list and packing list, so they are there on any device you sign in on. Companion profiles are fictional demo data.
 
 ---
 
@@ -20,7 +20,7 @@ Meet **Priya**: 20, a student from Indore, landing at Bengaluru airport at 10 pm
 
 ## Features
 
-| Module | What it does | 48h scope |
+| Module | What it does | Status |
 |---|---|---|
 | **Move: Transport Companion** (hero) | A deterministic TypeScript scorer ranks walk, metro, bus, auto and cab, plus combinations such as bus + last-mile auto. It uses official tariffs where available, OSRM durations scaled by time-of-day traffic, and CO2 per mode. After 21:00, long walks are excluded and late buses rank lower; rain adds a penalty. The LLM only parses the request and writes a one- or two-sentence reason from the scorer's numbers. | **Solid** |
 | **Plan: Trip Planner** | The LLM writes a thin, structured JSON itinerary. Code recomputes every cost and total and checks business rules. A **budget slider** re-optimises the legs and shows a diff, e.g. "Upgraded Airport bus + auto → Cab (app) on day 1: 33 min faster for ₹1,135 more". | **Solid** |
@@ -28,29 +28,10 @@ Meet **Priya**: 20, a student from Indore, landing at Bengaluru airport at 10 pm
 | Hinglish input, CO2 badge, map | Polish | Polish / last |
 | **Semi-final additions** | On Move: the **cheapest fare for every vehicle** (one way, return or a month of commuting), an **"Is this fare fair?"** check on a driver's quote, and **"Where can ₹50 take me?"**, which lists the places a fare budget covers. A **live transit-map background** that lights up around the mouse or finger (still when animations are reduced), with new day and night themes. A **trip map** on Plan with numbered stops and rides coloured by mode. **"Leave at a better time?"** scores our pick at seven times around yours and only suggests one that is no slower and no dearer (never after dark when night rules are on). **Voice input** in browsers that support speech recognition. **Share on WhatsApp** with a link that rebuilds the trip. A **late-ride card** to send your ride to someone you trust or call 112. | Added 16–17 Dec |
 | **Explore India** | A tile map of all 28 states and 8 union territories with food, festivals, best season and places to see, plus a bucket list, a **season finder** and a **packing list**. | Added 17 Dec |
-| Offline mode, emergency assistant, live replanning, KYC | Not built in the hackathon | **Roadmap** |
+| **Accounts** | Username and password sign-up, with "Continue with Google" where it is configured. **Save a trip** from Plan and open it again later; saved trips, bucket list and packing list sync to the account. What you saved as a guest is added when you first sign in, and signing out clears it from that browser. Passwords are hashed with scrypt. | **Solid** |
+| Offline mode, emergency assistant, live replanning, KYC | Not built yet | **Roadmap** |
 
 Design rule: **code owns every rupee, minute and gram of CO2. The LLM only translates intent in and explanations out.**
-
-## Hackathon facts
-
-| | |
-|---|---|
-| Build window | **Fri 11 Dec 2026 18:00 → Sun 13 Dec 2026 18:00 IST**, online |
-| Our submit target | **Sun 13 Dec, 17:00 IST** (we don't know if there is a grace period) |
-| Judging | **30%** working deployed demo · **25%** impact · **25%** technical depth · **20%** presentation |
-| Rules | Teams of 1–4. All code is written during the hackathon. OSS, APIs and AI tools are allowed. Pre-built projects are not. |
-| After the hack | Panel review 14–15 Dec → top 10 per theme on 16 Dec → **semi-final resubmission by 17 Dec, 22:00** → finalists on 18 Dec → tech check on 19 Dec → **live Demo Day on Sun 20 Dec**. The app has to stay up until then. |
-| Sponsor tracks | Not pursued (team decision, 12 Dec) |
-
-**Submission checklist (Unstop):**
-- [x] Project name + theme (AI for Everyday India)
-- [x] Live deployed link
-- [x] Public code repository
-- [ ] Demo video, ≤ 3 minutes
-- [ ] Presentation (PPT/PDF) on the **official Rack It Up template** (a 10-slide maximum is *unverified*)
-
-Full checklist: [docs/DEMO_AND_PITCH.md §5](docs/DEMO_AND_PITCH.md#5-unstop-submission-checklist-target-sun-13-dec-1700-ist-official-deadline-1800-grace-unconfirmed).
 
 ## How it works
 
@@ -98,11 +79,11 @@ pnpm typecheck && pnpm lint && pnpm test
 ```
 
 Pages: `/` (landing page with sign-in, or continue as a guest), `/home` (prompt), `/plan` (itinerary + budget slider + CO2), `/move` (ride comparison), `/match` (split the ride), `/explore` (India atlas), `/seasons`, `/packing`, `/settings`.
-API: `GET /api/health`, `GET /api/landmarks`, `POST /api/parse`, `/api/plan`, `/api/plan/rebudget`, `/api/transport`, `/api/transport/times`, `/api/transport/vehicles`, `/api/transport/fare-check`, `/api/transport/reach`, `/api/match`, `GET /api/explore` — contracts in `src/lib/schemas/` (the types for `times`, `vehicles`, `fare-check` and `reach` are in `src/features/transport/`).
+API: `GET /api/health`, `GET /api/landmarks`, `POST /api/parse`, `/api/plan`, `/api/plan/rebudget`, `/api/transport`, `/api/transport/times`, `/api/transport/vehicles`, `/api/transport/fare-check`, `/api/transport/reach`, `/api/match`, `GET /api/explore`, `GET`/`PUT /api/account/data` (signed in) — contracts in `src/lib/schemas/` (the types for `times`, `vehicles`, `fare-check` and `reach` are in `src/features/transport/`).
 
 ### Optional accounts
 
-The front page (`/`) offers sign-in; use `/signup` to create a username and password. Signed-in visitors, and deployments without an accounts database, go straight to `/home`. Plan, Move and Match are available to guests. For local testing, run `mkdir -p .data` and set `AUTH_DATABASE_URL=file:./.data/accounts.db` in `.env.local`. The app creates the tables on first use.
+The front page (`/`) offers sign-in; use `/signup` to create a username and password. Signed-in visitors, and deployments without an accounts database, go straight to `/home`. Plan, Move and Match are available to guests. Saved data is stored as small JSON items per account (`src/lib/accounts/savedData.ts` lists what is accepted). For local testing, run `mkdir -p .data` and set `AUTH_DATABASE_URL=file:./.data/accounts.db` in `.env.local`. The app creates the tables on first use.
 
 On Vercel, set `AUTH_DATABASE_URL` to a hosted libSQL/Turso database URL and `AUTH_DATABASE_TOKEN` to its server-side token. Use a separate database for previews. Accounts stay unavailable when the database settings are missing. Password reset and email recovery are outside this flow.
 
@@ -170,7 +151,7 @@ Sources: [docs/DATA.md](docs/DATA.md).
 - [x] Planning and Move in 31 cities; ride matching pilot in Bengaluru
 - [x] Semi-final fixes (16 Dec)
 - [x] Departure times, voice input, shareable plans and late-ride card (16 Dec)
-- [x] Trip map, Explore India, travel-themed front page, live background, new themes and fare tools (17 Dec) — **846 unit tests** in 53 files (`pnpm test`)
+- [x] Trip map, Explore India, travel-themed front page, live background, new themes, fare tools and account saves (17 Dec) — **856 unit tests** in 56 files (`pnpm test`)
 
 
 **AI contributor** · OpenAI Codex assisted with the Wave 1 audit fixes and verification.
@@ -183,4 +164,4 @@ The code is released under the [MIT License](LICENSE). Third-party data and serv
 
 ## Roadmap
 
-Saved trips, verified sign-in, ride matching beyond Bengaluru, ONDC-ready ticketing (not integrated today), a one-college pilot, spoken answers.
+Verified sign-in (college email OTP, DigiLocker), ride matching beyond Bengaluru, ONDC-ready ticketing (not integrated today), a one-college pilot, spoken answers.

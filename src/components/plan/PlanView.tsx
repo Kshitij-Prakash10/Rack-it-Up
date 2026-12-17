@@ -5,6 +5,7 @@ import type { Constraints, ParseResponse, PlanResponse, RebudgetResponse, Source
 import { useI18n } from "@/i18n/client";
 import { ApiClientError, errorMessage, isAbort, postJson } from "../api";
 import { formatInr, prettifyId } from "../format";
+import { SaveTripButton } from "../account/saved/SaveTripButton";
 import { useLandmarks } from "../landmarks";
 import { MoonIcon, PinIcon, ShareIcon } from "../icons";
 import { TripMap } from "../map/TripMap";
@@ -39,6 +40,8 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
   const [error, setError] = useState<{ stage: Stage; message: string; budget?: number; coverage?: CoverageDetails | null } | null>(null);
   const [parseSource, setParseSource] = useState<Source | null>(null);
   const [constraints, setConstraints] = useState<Constraints | null>(null);
+  // The request the plan on screen came from.
+  const [planText, setPlanText] = useState(initialQuery);
   const [planned, setPlanned] = useState<Constraints | null>(null);
   // Snapshot of the plan as first built (never mutated by rebudgets) and the plan on screen.
   const [original, setOriginalState] = useState<ShownPlan | null>(null);
@@ -104,6 +107,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
   /** `from` holds the details of a shared link; a prompt typed here has none. */
   async function run(text: string, from?: SharedTrip) {
     lastRun.current = { text, shared: from };
+    setPlanText(text);
     const req = begin();
     // A new query starts from nothing, so a failed parse can't rebuild the previous trip.
     setPhase("parsing");
@@ -208,6 +212,10 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
   const dirty = useMemo(() => !!constraints && !!planned && JSON.stringify(constraints) !== JSON.stringify(planned), [constraints, planned]);
   const changedLegIds = useMemo(() => new Set(showDiff && diff ? diff.result.diff.map((d) => d.legId) : []), [diff, showDiff]);
   const busy = phase !== "idle";
+  // The slider budget, when it was moved away from the one the plan was built for.
+  const movedBudget = current && original && current.sliderValue !== original.sliderValue ? current.sliderValue : null;
+  // Undefined when the request is too long for a link; such a trip can't be saved either.
+  const tripHash = planned ? planLink("", planText, planned, movedBudget).split("#")[1] : undefined;
   const offlineParse = parseSource === "fallback" || parseSource === "fixture";
 
   const hasPlan = Boolean(plan && planned && phase !== "planning");
@@ -421,12 +429,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
                     total: t.plan.shareTotal(formatInr(it.totals.totalInr)),
                     estimates: t.plan.shareEstimates,
                   },
-                  planLink(
-                    window.location.origin,
-                    lastRun.current.text,
-                    planned,
-                    current && original && current.sliderValue !== original.sliderValue ? current.sliderValue : null,
-                  ),
+                  planLink(window.location.origin, planText, planned, movedBudget),
                 );
                 window.open(whatsappUrl(text), "_blank", "noopener,noreferrer");
               }}
@@ -434,6 +437,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
               <ShareIcon size={15} />
               {t.plan.share}
             </Button>
+            {tripHash ? <SaveTripButton trip={{ hash: tripHash, city: plan.itinerary.city, days: plan.itinerary.days, totalInr: plan.itinerary.totals.totalInr }} /> : null}
           </aside>
         </div>
       ) : null}

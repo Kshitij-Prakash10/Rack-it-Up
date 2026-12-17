@@ -1,12 +1,14 @@
 import { ViewTransition } from "react";
 import type { Metadata, Viewport } from "next";
 import { Baloo_Tamma_2, Baloo_Tammudu_2, Bricolage_Grotesque, Instrument_Sans, Mukta, Mukta_Malar } from "next/font/google";
+import { CloudSync } from "@/components/account/saved/CloudSync";
 import { LiveBackground } from "@/components/background/LiveBackground";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { I18nProvider } from "@/i18n/client";
 import { THEME_COLOR } from "@/i18n/config";
 import { getMessages, getTheme } from "@/i18n/server";
+import { sessionCookie } from "@/lib/accounts/store";
 import { cookies } from "next/headers";
 import { MOTION_COOKIE } from "@/components/motion/lessMotion";
 import "./globals.css";
@@ -96,6 +98,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <I18nProvider locale={locale}>
           <LiveBackground />
+          <CloudSync signedIn={jar.has(sessionCookie.name)} />
           <Header theme={theme} />
           <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-6 pt-6 sm:pt-10">
             <ViewTransition
