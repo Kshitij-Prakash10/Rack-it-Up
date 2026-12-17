@@ -79,6 +79,7 @@ Full checklist: [docs/DEMO_AND_PITCH.md §5](docs/DEMO_AND_PITCH.md#5-unstop-sub
 - **react-leaflet** with OpenStreetMap tiles (`tile.openstreetmap.org`), loaded client-only.
 - **Motion without libraries:** CSS keyframes, scroll-driven animations (`animation-timeline`, inside `@supports`), pointer events for every drag (swipe, wheel fling, bucket reorder), `useSyncExternalStore` over `localStorage`. All motion is disabled under `prefers-reduced-motion`.
 - **Vitest** for pure logic. **`DEMO_MODE`** and **`/api/health`** for reliability.
+- **[OxCode](https://www.oxcode.ai/)** AI coding agent for development (project skill in `.oxcode/skills/`, memory in `.oxcode-memory/`). See [docs/OXCODE.md](docs/OXCODE.md).
 
 ## Repo structure
 
@@ -168,6 +169,7 @@ Sources: [docs/DATA.md](docs/DATA.md).
 |---|---|
 | [AGENTS.md](AGENTS.md) | Rules for humans and AI coding agents working in parallel (read first) |
 | [CLAUDE.md](CLAUDE.md) | Claude Code notes (imports AGENTS.md) |
+| [docs/OXCODE.md](docs/OXCODE.md) | Building with OxCode: install, project skill and memory, example tasks |
 | [docs/PROJECT_REVIEW.md](docs/PROJECT_REVIEW.md) | Current state, known issues, next steps (review of 12 Dec 2026, fixes marked with PR numbers) |
 | [docs/PLAN.md](docs/PLAN.md) | Positioning, scope and cut list, 48h timeline by role, milestones, risks, post-hack plan |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System diagram, module boundaries, API contracts, scoring formulas, LLM policy, external APIs, env vars, reliability checklist |
