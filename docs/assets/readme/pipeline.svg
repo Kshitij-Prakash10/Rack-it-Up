@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 230" width="1200" height="230" role="img" aria-labelledby="t d">
+  <title id="t">How SmartJourney AI works</title>
+  <desc id="d">Your sentence flows through Parse, Plan, Move, Re-budget and Match. The LLM only handles words in and words out; TypeScript computes every rupee, minute and gram of CO2.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+      .flow { stroke-dasharray: 3 13; animation: march 1.2s linear infinite; }
+      @keyframes march { to { stroke-dashoffset: -16; } }
+      .packet { offset-path: path("M60 110 H 1140"); animation: go 6s linear infinite; }
+      @keyframes go { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+      .node { transform-box: fill-box; transform-origin: center; animation: lit 6s ease-in-out infinite; }
+      .n2 { animation-delay: 1.2s; } .n3 { animation-delay: 2.4s; } .n4 { animation-delay: 3.6s; } .n5 { animation-delay: 4.8s; }
+      @keyframes lit { 0%, 14%, 100% { stroke-opacity: .35; transform: scale(1); } 6% { stroke-opacity: 1; transform: scale(1.06); } }
+      @media (prefers-reduced-motion: reduce) { .flow, .packet, .node { animation: none; } .packet { offset-distance: 50%; } }
+    </style>
+  </defs>
+  <rect width="1200" height="230" rx="24" fill="#120c22"/>
+  <path class="flow" d="M60 110 H 1140" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/>
+
+  <g class="packet"><circle r="7" fill="#ffffff" stroke="#ffc93c" stroke-width="3"/></g>
+
+  <g text-anchor="middle">
+    <g transform="translate(150 110)">
+      <rect class="node" x="-95" y="-42" width="190" height="84" rx="18" fill="#1e1537" stroke="#c6a3f8" stroke-width="2"/>
+      <text y="-6" font-size="22" font-weight="700" fill="#ffffff">1 · Parse</text>
+      <text y="20" font-size="14" fill="#b5abcf">Hinglish → constraints</text>
+    </g>
+    <g transform="translate(375 110)">
+      <rect class="node n2" x="-95" y="-42" width="190" height="84" rx="18" fill="#1e1537" stroke="#c6a3f8" stroke-width="2"/>
+      <text y="-6" font-size="22" font-weight="700" fill="#ffffff">2 · Plan</text>
+      <text y="20" font-size="14" fill="#b5abcf">pick places, price days</text>
+    </g>
+    <g transform="translate(600 110)">
+      <rect class="node n3" x="-95" y="-42" width="190" height="84" rx="18" fill="#1e1537" stroke="#ffc93c" stroke-width="2"/>
+      <text y="-6" font-size="22" font-weight="700" fill="#ffc93c">3 · Move</text>
+      <text y="20" font-size="14" fill="#b5abcf">score every ride</text>
+    </g>
+    <g transform="translate(825 110)">
+      <rect class="node n4" x="-95" y="-42" width="190" height="84" rx="18" fill="#1e1537" stroke="#c6a3f8" stroke-width="2"/>
+      <text y="-6" font-size="22" font-weight="700" fill="#ffffff">4 · Re-budget</text>
+      <text y="20" font-size="14" fill="#b5abcf">slider swaps rides</text>
+    </g>
+    <g transform="translate(1050 110)">
+      <rect class="node n5" x="-95" y="-42" width="190" height="84" rx="18" fill="#1e1537" stroke="#6fd8a0" stroke-width="2"/>
+      <text y="-6" font-size="22" font-weight="700" fill="#6fd8a0">5 · Match</text>
+      <text y="20" font-size="14" fill="#b5abcf">split the fare</text>
+    </g>
+  </g>
+
+  <g font-size="15" text-anchor="middle">
+    <text x="600" y="36" fill="#f1ecfb" font-weight="600">One sentence in, one honest answer out</text>
+    <text x="600" y="198" fill="#b5abcf">LLM: words in, words out  ·  TypeScript: every ₹, minute and gram of CO₂  ·  works with no AI key</text>
+  </g>
+</svg>
