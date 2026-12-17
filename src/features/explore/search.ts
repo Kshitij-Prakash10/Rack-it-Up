@@ -1,6 +1,7 @@
 import type { City } from "@/lib/schemas";
 import type { AtlasState } from "./atlas";
 import { citySlug, type Region } from "./shared";
+import { destinationRoutes } from "./destinations";
 
 /**
  * Atlas search. Pure and dependency-free so the browser (instant search box) and
@@ -65,9 +66,12 @@ export function searchAtlas(states: AtlasState[], query: string, opts: { region?
       hits.push({ kind: "state", id: s.id, stateId: s.id, name: s.name, sub, code: s.code, region: s.region, live: s.cities.find((c) => c.live)?.live ?? null, score: stateScore + 1 });
     }
     for (const c of s.cities) {
-      const score = Math.max(nameScore(q, c.name), best(q, c.aliases) - 5);
+      const id = `${s.id}/${citySlug(c.name)}`;
+      const route = destinationRoutes[id];
+      const aliases = route ? [...c.aliases, route.toName] : c.aliases;
+      const score = Math.max(nameScore(q, c.name), best(q, aliases) - 5);
       if (score > 0) {
-        hits.push({ kind: "city", id: `${s.id}/${citySlug(c.name)}`, stateId: s.id, name: c.name, sub: s.name, code: s.code, region: s.region, live: c.live, score });
+        hits.push({ kind: "city", id, stateId: s.id, name: c.name, sub: s.name, code: s.code, region: s.region, live: c.live, score });
       }
     }
   }

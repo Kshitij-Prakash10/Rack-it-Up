@@ -1848,6 +1848,182 @@
   "vns_blue_lassi__vns_harishchandra__driving": {
    "km": 2.111,
    "minutes": 3.8
+  },
+  "vns_airport__vns_sarnath_stn__driving": {
+   "km": 27.189,
+   "minutes": 23.9
+  },
+  "vns_junction__vns_sarnath_stn__driving": {
+   "km": 9.811,
+   "minutes": 11.4
+  },
+  "vns_dashashwamedh__vns_sarnath_stn__driving": {
+   "km": 10.712,
+   "minutes": 13.6
+  },
+  "vns_vishwanath__vns_sarnath_stn__driving": {
+   "km": 10.81,
+   "minutes": 13.9
+  },
+  "vns_manikarnika__vns_sarnath_stn__driving": {
+   "km": 9.609,
+   "minutes": 12.5
+  },
+  "vns_assi__vns_sarnath_stn__driving": {
+   "km": 16.021,
+   "minutes": 19.6
+  },
+  "vns_bengali_tola__vns_sarnath_stn__driving": {
+   "km": 13.252,
+   "minutes": 14.8
+  },
+  "vns_godowlia__vns_sarnath_stn__driving": {
+   "km": 10.313,
+   "minutes": 12.4
+  },
+  "vns_sarnath__vns_sarnath_stn__driving": {
+   "km": 1.41,
+   "minutes": 2.2
+  },
+  "vns_bhu__vns_sarnath_stn__driving": {
+   "km": 17.902,
+   "minutes": 22.8
+  },
+  "vns_durga_kund__vns_sarnath_stn__driving": {
+   "km": 14.582,
+   "minutes": 15.0
+  },
+  "vns_ramnagar__vns_sarnath_stn__driving": {
+   "km": 18.644,
+   "minutes": 19.7
+  },
+  "vns_sankat_mochan__vns_sarnath_stn__driving": {
+   "km": 15.411,
+   "minutes": 17.0
+  },
+  "vns_tulsi_manas__vns_sarnath_stn__driving": {
+   "km": 14.65,
+   "minutes": 15.7
+  },
+  "vns_bharat_mata__vns_sarnath_stn__driving": {
+   "km": 10.674,
+   "minutes": 11.9
+  },
+  "vns_kedar_ghat__vns_sarnath_stn__driving": {
+   "km": 13.499,
+   "minutes": 14.9
+  },
+  "vns_lanka__vns_sarnath_stn__driving": {
+   "km": 15.305,
+   "minutes": 16.5
+  },
+  "vns_bhu_museum__vns_sarnath_stn__driving": {
+   "km": 16.908,
+   "minutes": 20.5
+  },
+  "vns_banaras_stn__vns_sarnath_stn__driving": {
+   "km": 14.332,
+   "minutes": 13.8
+  },
+  "vns_ddu__vns_sarnath_stn__driving": {
+   "km": 20.364,
+   "minutes": 19.1
+  },
+  "vns_harishchandra__vns_sarnath_stn__driving": {
+   "km": 13.466,
+   "minutes": 14.7
+  },
+  "vns_blue_lassi__vns_sarnath_stn__driving": {
+   "km": 9.776,
+   "minutes": 12.0
+  },
+  "vns_sarnath_stn__vns_airport__driving": {
+   "km": 27.1,
+   "minutes": 23.9
+  },
+  "vns_sarnath_stn__vns_junction__driving": {
+   "km": 9.589,
+   "minutes": 11.5
+  },
+  "vns_sarnath_stn__vns_dashashwamedh__driving": {
+   "km": 10.891,
+   "minutes": 13.4
+  },
+  "vns_sarnath_stn__vns_vishwanath__driving": {
+   "km": 10.989,
+   "minutes": 13.7
+  },
+  "vns_sarnath_stn__vns_manikarnika__driving": {
+   "km": 9.886,
+   "minutes": 12.6
+  },
+  "vns_sarnath_stn__vns_assi__driving": {
+   "km": 15.132,
+   "minutes": 19.4
+  },
+  "vns_sarnath_stn__vns_bengali_tola__driving": {
+   "km": 11.567,
+   "minutes": 14.5
+  },
+  "vns_sarnath_stn__vns_godowlia__driving": {
+   "km": 10.361,
+   "minutes": 12.1
+  },
+  "vns_sarnath_stn__vns_sarnath__driving": {
+   "km": 1.227,
+   "minutes": 2.4
+  },
+  "vns_sarnath_stn__vns_bhu__driving": {
+   "km": 17.025,
+   "minutes": 22.2
+  },
+  "vns_sarnath_stn__vns_durga_kund__driving": {
+   "km": 13.596,
+   "minutes": 14.3
+  },
+  "vns_sarnath_stn__vns_ramnagar__driving": {
+   "km": 17.724,
+   "minutes": 19.0
+  },
+  "vns_sarnath_stn__vns_sankat_mochan__driving": {
+   "km": 14.778,
+   "minutes": 16.7
+  },
+  "vns_sarnath_stn__vns_tulsi_manas__driving": {
+   "km": 13.838,
+   "minutes": 15.7
+  },
+  "vns_sarnath_stn__vns_bharat_mata__driving": {
+   "km": 10.698,
+   "minutes": 11.7
+  },
+  "vns_sarnath_stn__vns_kedar_ghat__driving": {
+   "km": 11.748,
+   "minutes": 14.7
+  },
+  "vns_sarnath_stn__vns_lanka__driving": {
+   "km": 14.672,
+   "minutes": 16.5
+  },
+  "vns_sarnath_stn__vns_bhu_museum__driving": {
+   "km": 16.031,
+   "minutes": 20.0
+  },
+  "vns_sarnath_stn__vns_banaras_stn__driving": {
+   "km": 13.934,
+   "minutes": 14.2
+  },
+  "vns_sarnath_stn__vns_ddu__driving": {
+   "km": 19.945,
+   "minutes": 18.8
+  },
+  "vns_sarnath_stn__vns_harishchandra__driving": {
+   "km": 11.781,
+   "minutes": 14.5
+  },
+  "vns_sarnath_stn__vns_blue_lassi__driving": {
+   "km": 9.824,
+   "minutes": 11.7
   }
  }
 }

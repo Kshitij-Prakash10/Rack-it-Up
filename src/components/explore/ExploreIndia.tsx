@@ -29,6 +29,7 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
   const [tab, setTab] = useState<Tab>(initialTab);
   const [selected, setSelected] = useState<string>(initialState ?? "karnataka");
   const [region, setRegion] = useState<Region | null>(null);
+  const [searched, setSearched] = useState(0);
   const [homeId, setHomeId] = useStored<string>("sj_home_city", "", isString);
   const bucket = useBucket();
   const { t: tr } = useI18n();
@@ -56,17 +57,22 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
     sync(t, t === "atlas" ? selected : null);
   }
 
-  function openState(id: string) {
+  function openState(id: string, destinationId?: string) {
     setSelected(id);
     setTab("atlas");
     sync("atlas", id);
     // Wait for the atlas tab to render, then bring the panel into view on small screens.
-    requestAnimationFrame(() => panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    requestAnimationFrame(() => {
+      const target = destinationId ? document.getElementById(destinationId) : null;
+      (target ?? panelRef.current)?.scrollIntoView({ block: "start" });
+      target?.focus({ preventScroll: true });
+    });
   }
 
   function onSearch(hit: SearchHit) {
     if (hit.region !== region) setRegion(null);
-    openState(hit.stateId);
+    setSearched((n) => n + 1);
+    openState(hit.stateId, hit.kind === "city" ? hit.id : undefined);
   }
 
   return (
@@ -179,6 +185,7 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
               </div>
               <div ref={panelRef} className="scroll-mt-24">
                 <StatePanel
+                  key={`${state.id}:${searched}`}
                   state={state}
                   home={home}
                   homeLabel={home ? cityName(tr, homeId, CITY_INFO[homeId as City].label) : null}
