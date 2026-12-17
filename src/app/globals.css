@@ -30,6 +30,7 @@
   --sj-signal-soft: #fce8ec;
   --sj-bus: #c84b18;
   --sj-cab: #17122b;
+  --sj-on-cab: #ffc837;
   /* Text that sits on solid auto yellow, and the dark "referee" panels */
   --sj-on-auto: #17122b;
   --sj-night: #161129;
@@ -59,6 +60,7 @@
   --sj-signal-soft: #3d1624;
   --sj-bus: #ff9c63;
   --sj-cab: #94a3f8;
+  --sj-on-cab: #17122b;
   --sj-on-auto: #17122b;
   --sj-night: #211a3c;
   --sj-on-night: #ffffff;
@@ -87,6 +89,7 @@
     --sj-signal-soft: #3d1624;
     --sj-bus: #ff9c63;
     --sj-cab: #94a3f8;
+    --sj-on-cab: #17122b;
     --sj-on-auto: #17122b;
     --sj-night: #211a3c;
     --sj-on-night: #ffffff;
@@ -686,6 +689,9 @@ html {
   animation: sj-pin-pulse 1.3s ease-out infinite;
 }
 
+/* Travel scenes: the parked illustration is hidden unless motion is reduced (rules below). */
+.sj-travel-still { display: none; }
+
 /* Reduced motion: every new animation gets a clean static end state */
 @media (prefers-reduced-motion: reduce) {
   .sj-meter-col { transition: none !important; }
@@ -730,8 +736,7 @@ html {
   }
 }
 
-/* Visible travel scene vehicles (plane, train, auto-rickshaw) */
-.sj-travel-still { display: none; }
+/* Visible travel scene vehicles (plane, train, auto-rickshaw); the parked copy is shown by the reduced-motion rules above. */
 @keyframes sj-contrail-drift {
   to { stroke-dashoffset: -44; }
 }
