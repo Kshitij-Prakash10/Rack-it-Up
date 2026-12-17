@@ -8,7 +8,7 @@ import { useCallback, useSyncExternalStore } from "react";
  */
 const listeners = new Map<string, Set<() => void>>();
 const memo = new Map<string, { raw: string | null; value: unknown }>();
-/** Observers of user writes (CloudSync pushes these to the signed-in account). */
+/** Observers of user writes (SessionProvider sends these to the signed-in account). */
 const writeObservers = new Set<(key: string, value: unknown) => void>();
 
 export function onStoredWrite(cb: (key: string, value: unknown) => void): () => void {

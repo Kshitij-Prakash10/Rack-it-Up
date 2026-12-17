@@ -1,5 +1,7 @@
 # SF12 — Transport availability and fare credibility audit
 
+> Audit of 16 Dec 2026, kept as evidence. The suspect values listed here are still estimates in the app and are labelled "~₹ est.".
+
 Base: `semifinal` @ 4d5f9f9. Branch `c/SF12-semifinal`. Accessed 2026-12-16.
 Scope: every city × mode `src/features/transport` can produce. Tariff data was **not** edited. Every value below is a proposal for the data owner (C, `data/seed/<city>/tariffs.json`).
 "Unverified" means I could not reach an official source from this sandbox (the network allowlist excludes government and news sites). URLs are the ones already cited in the tariff file, where there is one.

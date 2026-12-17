@@ -1,10 +1,10 @@
 # SmartJourney AI — India Seed Data Reference
 
-> Every number here comes from [`research_notes/…/free_apis_and_india_transport_data.md`](../research_notes/SmartJourney%20AI%20hackathon%20plan/free_apis_and_india_transport_data.md) and [`competitors_and_demo_strategy.md`](../research_notes/SmartJourney%20AI%20hackathon%20plan/competitors_and_demo_strategy.md) (research date 11 Dec 2026). Those notes were built from **search-result snippets**, not full page reads. Before quoting a number on a slide, open the source. Open checks are listed in [VERIFY.md](VERIFY.md).
+> These numbers were collected on 11 Dec 2026, mostly from **search-result snippets**, not full page reads, so open the source before quoting one on a slide. They were the starting point: what the app charges today is in `data/seed/<city>/tariffs.json`, and [reports/semifinal-fare-evidence.md](../reports/semifinal-fare-evidence.md) lists what is still unconfirmed in each city.
 >
 > Legend: **OFFICIAL** = government-notified tariff (reported) · **REPORTED** = press report, may conflict · **ESTIMATE** = our assumption / derived, ship with `estimated: true` → UI shows "~₹ est."
 
-Hero city: **Bengaluru**. Second city (optional / semi-final): **Delhi**.
+Hero city: **Bengaluru**. The app prices rides in **31 cities** (see [Other cities](#other-cities-t71-t72)); this page covers the research for Bengaluru and Delhi.
 
 ---
 
@@ -152,29 +152,20 @@ Use one basis (g/pkm, state occupancy assumptions in a tooltip). Badge: "Saved X
 
 ---
 
-## 8. Proposed seed files
+## 8. Seed files
 
 ```
-data/seed/
-  common/
-    co2_factors.json          # per mode g/pkm + provenance
-    sources.json              # id → {title, url, publisher, publishedOrEffective, accessed}
-  bengaluru/
-    city.json                 # center, timezone, nightWindow, bikeTaxiAllowed:false, detourFactor
-    auto_tariff.json
-    metro_fares.json          # slabs (+ alt 2026 table, activeTable)
-    metro_stations.json       # id, name, lat, lon, line(s)   ← build offline (Overpass/BMRCL), verify
-    bus_fares.json            # estimated model (+ airport bus if verified)
-    cab_estimates.json        # band + surge rules
-    speeds.json               # by mode, peak/offpeak
-    traffic_multipliers.json  # by hour → multiplier
-    landmarks.json            # ~30 POIs: airport, Indiranagar hostel area, MG Road, Cubbon Park, ...
-    places.json               # itinerary candidates: landmarkId, category, entryFeeInr (est.), typicalMinutes
-    profiles.json             # ~40 fictional companions (+ optional embeddings)
-  delhi/                      # optional / semi-final: same files
-data/cache/osrm/bengaluru/<fromId>__<toId>__<car|foot>.json
-data/fixtures/{parse,plan,transport,match}/<hash>.json
+data/seed/<city>/               # 31 cities
+  landmarks.json                # places with coordinates, aliases, metro access, public pickup flag
+  places.json                   # itinerary candidates: cost, duration, best time slots, interests
+  tariffs.json                  # auto, metro, bus, airport bus and cab fares, speeds, traffic, CO2, night rules
+  profiles.json                 # Bengaluru only: fictional riders for Match
+data/cache/osrm/<city>.json     # road distance and time for every landmark pair
+data/india/atlas.json           # states and union territories for Explore India
+data/fixtures/parse.json        # saved answers for DEMO_MODE
 ```
+
+§8.1 and §8.2 below are the **original design**, written before the build. The fares ended up together in `tariffs.json`; the schemas in use are in `src/lib/seed/schemas.ts`.
 
 ### 8.1 Common provenance wrapper
 

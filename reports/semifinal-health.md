@@ -52,6 +52,4 @@ and `commit` equal to the deployed SHA. `mode:"fallback"` on prod means no key r
 - `src/lib/ai/semifinalDiagnostics.test.ts`: mode selection with stubbed env (no keys -> fallback, `DEMO_MODE=true`
   -> demo, each key -> ai).
 
-`src/app/api/guards.test.ts` ("preserves key-presence flags") asserts `envPresent.GROQ_API_KEY === false`, which is the
-leak this change removes. It needs updating by its owner, e.g.
-`expect(await health().json()).toMatchObject({ demoMode: false, mode: "fallback", envPresent: {} });`
+`src/app/api/guards.test.ts` checks that `envPresent` stays empty, so key names can't leak back in.

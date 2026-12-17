@@ -733,7 +733,7 @@ export const siteEn = {
     usernameLabel: "Username",
     email: "Email",
     synced: "Synced to this account",
-    syncedBody: "Bucket list, travel passport, packing list, quiz best score and home city.",
+    syncedBody: "Saved trips, bucket list, travel passport, packing list, quiz best score and home city.",
     dashboard: "Open my dashboard",
     plan: "Plan a trip",
     signOut: "Sign out",

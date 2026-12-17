@@ -40,7 +40,7 @@ export async function PUT(req: Request) {
   if (limited) return limited;
   const origin = req.headers.get("origin");
   if (origin && origin !== new URL(req.url).origin) return errorResponse(403, "forbidden", "Cross-site request refused");
-  const parsed = await parseBody(req, DataWrite, 16_384);
+  const parsed = await parseBody(req, DataWrite, 64 * 1024);
   if (!parsed.ok) return parsed.response;
   try {
     const s = await sessionUser();

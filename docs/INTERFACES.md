@@ -49,16 +49,25 @@ fareFor(city: City, mode: Mode, km: number, departAt: string): { minInr: number;
 
 Planner and matcher call `compareLeg(..., { network: false, withReason: false })` so a multi-leg plan stays fast and never depends on external APIs.
 
+Built on `compareLeg`, one file each:
+
+```ts
+compareDepartures(req, opts?): Promise<DepartureTimes>    // departures.ts: our pick at seven times, and a better one if any
+cheapestByVehicle(req, opts?): Promise<VehicleFares>      // vehicles.ts: lowest fare per vehicle
+fareCheck(req, opts?): Promise<FareCheck | null>          // vehicles.ts: a driver's quote against our estimate
+reachWithin(req): Promise<Reach>                          // reach.ts: places a fare budget covers
+```
+
 ## `@/lib/geo/route` (owner C)
 
 ```ts
-// Committed cache (data/cache/osrm/bengaluru.json), else haversine × detour. No network, no in-memory OSRM memo.
+// Committed cache (data/cache/osrm/<city>.json), else haversine × detour. No network, no in-memory OSRM memo.
 offlineRoute(q: RouteQuery): RouteResult
 // Cache → OSRM (only when network: true) → haversine.
 getRoute(q: RouteQuery & { network?: boolean }): Promise<RouteResult>
 ```
 
-The planner prices plan legs offline and its rebudget alternatives with `offlineRoute`, so Plan and rebudget always agree (#11, #14). `/move` calls `/api/transport`, which may use live OSRM on prod; until the routing cache is warmed, Move's km can differ from the Plan row there.
+The planner prices plan legs offline and its rebudget alternatives with `offlineRoute`, so Plan and rebudget always agree (#11, #14). Every landmark pair in all 31 cities is cached, so Move shows the same distance as the Plan row.
 
 ## Budget rule (owner A)
 
@@ -83,14 +92,19 @@ Profiles live in `data/seed/bengaluru/profiles.json` (validated with `Profile` s
 parseRequest(req: ParseRequest): Promise<ParseResponse>          // LLM → rule-based fallback (source "fallback")
 buildPlan(constraints: Constraints): Promise<PlanResponse>        // LLM draft → template fallback; code owns numbers
 rebudget(req: RebudgetRequest): RebudgetResponse                  // deterministic, no LLM, no I/O beyond seed
+rescueTrip(itinerary, constraints, change, keep): Promise<RescueResult>   // rescue.ts: late arrival or early finish, no LLM
 ```
 
 `POST /api/plan` returns `400 unsupported_location` for a city with no itinerary data or an explicit starting point or destination that cannot be resolved. A one-day request with two named endpoints and no sightseeing interests or lodging destination produces a direct transfer. Sightseeing itineraries keep the named starting point and route to a named transport hub as the final stop.
 
+## Accounts (`@/lib/accounts`, `components/site/SessionProvider`)
+
+`currentUser()` returns the signed-in user for a request, or null. In the browser, read and write saved data with `useStored` (`components/explore/useStored.ts`); `SessionProvider` syncs the keys listed in its `SYNCED` table to `/api/me`. To sync something new, add it to `SYNCED`, to `DataWrite` in `lib/accounts/data.ts` and to `DATA_KEYS` in `store.ts`. See ARCHITECTURE §3.9.
+
 ## Route handlers (thin)
 
-`/api/health` (done), `/api/landmarks` (C), `/api/transport` (C), `/api/match` (D), `/api/parse`, `/api/plan`, `/api/plan/rebudget` (A). Each: `export const runtime = "nodejs"`, `maxDuration = 30` (`/api/plan`: 60), `parseBody` from `@/lib/http/respond`, `rateLimited` from `@/lib/http/ratelimit` on LLM routes, error shape via `errorResponse`.
+The full list is in ARCHITECTURE §3. Each: `export const runtime = "nodejs"`, `maxDuration = 30` (`/api/plan`: 60), `parseBody` from `@/lib/http/respond`, `rateLimited` from `@/lib/http/ratelimit` on LLM routes, error shape via `errorResponse`.
 
 ## Working in one tree
 
-Several agents edit this checkout at once. Touch only your own folders. **Do not** add dependencies, edit `package.json`/lockfile/config, or run `git commit`/`git stash`/`git checkout`. If `pnpm typecheck` fails only in someone else's files, ignore it; run your own tests with `pnpm vitest run <path>`.
+Several agents edit this checkout at once. Touch only your own folders. **Don't** add dependencies, edit `package.json`/lockfile/config, or run `git commit`/`git stash`/`git checkout`. If `pnpm typecheck` fails only in someone else's files, ignore it; run your own tests with `pnpm vitest run <path>`.

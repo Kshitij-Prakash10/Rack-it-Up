@@ -2,8 +2,8 @@
 
 Builds on [docs/DEMO_AND_PITCH.md](../../docs/DEMO_AND_PITCH.md). The Priya story stays as the opener, then the judges pick the next trip from our tested set.
 
-> **Every number in this pack was captured on base 4d5f9f9. Recapture on the integrated preview.**
-> Capture setup: local `pnpm build && pnpm start -p 3415`, **no AI key** (rule-based parser and planner, offline badge on), `DEMO_MODE` off, routing from the committed OSRM cache. Captured Wed 16 Dec 2026, 12:15–12:16 IST. Raw output: [observed.json](observed.json). Prompts: [prompts.json](prompts.json). To recapture: `node reports/semifinal-pitch/capture.mjs <base-url> > observed.json` (calls `/api/parse` then `/api/plan`, about 1 request per second, 46 requests in total; the local default limit is 60 per 10 min per route, so restart the local server or set `RATE_LIMIT_PER_10MIN` before a second full run).
+> **Numbers recaptured on 17 Dec 2026 from `main` 22ee6e9.** Capture them again if the planner or fares change.
+> Capture setup: local `pnpm build && pnpm start -p 3415`, **no AI key** (rule-based parser and planner, offline badge on), `DEMO_MODE` off, routing from the committed OSRM cache. Section 3 and the hero numbers were recaptured on 17 Dec 2026. Raw output: [observed.json](observed.json). Prompts: [prompts.json](prompts.json). To recapture: `node reports/semifinal-pitch/capture.mjs <base-url> > observed.json` (calls `/api/parse` then `/api/plan`, about 1 request per second, 46 requests in total; the local default limit is 60 per 10 min per route, so restart the local server or set `RATE_LIMIT_PER_10MIN` before a second full run).
 
 ---
 
@@ -13,15 +13,15 @@ Builds on [docs/DEMO_AND_PITCH.md](../../docs/DEMO_AND_PITCH.md). The Priya stor
 |---|---|---|---|
 | 0:00–0:30 | **Hook** | Presenter. Landing page already open. | "Priya, 20, lands at Bengaluru airport at 10 pm with ₹3,000 for two days. Metro, bus, auto, cab? Every app shows its own options. None tells her which is cheapest and sensible at night, or why." |
 | 0:30–1:00 | **Problem** | One slide, three stats max (deck slide 2). | "Booking apps sell trips. Maps shows routes. Nobody decides, explains and helps you split the cost, in the language you think in." |
-| 1:00–2:00 | **Plan → Move → Match** on the hero (S01) | Driver pastes S01. | Plan: "2 days, **₹2,935 of ₹3,000**, activities and food ₹1,950, getting around ₹985. Labelled estimates, added up by our code." Move (Compare, airport leg, 22:00): "**Airport bus + auto ₹338 ~est., 95 min**; Cab (app) ₹795–2,152 ~est. Reason: *Airport bus + auto is the cheapest option: ₹338 est., 95 min. Cab (app) is 45 min faster but costs about ₹1,136 more.*" Slider to ₹4,500: "**₹4,375**, first change Airport bus + auto → Cab (app), +₹1,136, 45 min faster." Match: "Three fictional demo students, Ananya, Meera, Riya, within 10 minutes. Cab split four ways: **₹199–538 each ~est.**, a range that includes the solo bus fare." |
+| 1:00–2:00 | **Plan → Move → Match** on the hero (S01) | Driver pastes S01. | Plan: "2 days, **₹2,925 of ₹3,000**, activities and food ₹1,950, getting around ₹975. Labelled estimates, added up by our code." Move (Compare, airport leg, 22:00): "**Airport bus + auto ₹338 ~est., 95 min**; Cab (app) ₹795–2,152 ~est. Reason: *Airport bus + auto is the cheapest option: ₹338 est., 95 min. Cab (app) is 45 min faster but costs about ₹1,136 more.*" Slider to ₹4,500: "**₹4,375**, first change Airport bus + auto → Cab (app), +₹1,136, 45 min faster." Match: "Three fictional demo students, Ananya, Meera, Riya, within 10 minutes. Cab split four ways: **₹199–538 each ~est.**, a range that includes the solo bus fare." |
 | 2:00–3:30 | **Judge challenge** | Presenter hands over; the driver pastes from section 3. | "Now you choose. Pick a city from this card and give us days and a budget." Run at most **two** judge trips. For each, read the chips aloud (city, days, budget), the total vs budget, then tap Compare on one leg. If a judge goes off-card, use the graceful lines in section 2. |
 | 3:30–4:15 | **Fallback drill** | Point at the "AI offline — rule-based mode" badge (it is already on in this setup). | "Everything you just saw ran with the AI switched off. The language model only reads intent and phrases reasons. Every rupee, minute and gram of CO2 comes from tested TypeScript, so when the AI is down the numbers do not change, only the wording." |
 | 4:15–4:40 | **6-language moment** | Switch the language picker (section 6). | "Same plan, six interface languages: English, हिन्दी, ಕನ್ನಡ, தமிழ், తెలుగు, मराठी." |
 | 4:40–5:00 | **Close** | Hero Plan screen, CO2 line. | "**3.4 kg less CO2** than a cab everywhere (3.5 kg vs 6.9 kg, estimated). Cheaper, cleaner, explained. Others sell trips; Maps shows routes; we decide, explain and split. SmartJourney AI." |
 
-Hero CO2 numbers (S01): plan 3,498 g, all-cab 6,916 g, so 3,418 g (about 49%) less, estimated.
+Hero CO2 numbers (S01): plan 3,454 g, all-cab 6,868 g, so 3,414 g (about 50%) less, estimated.
 
-**Drift alert:** docs/DEMO_AND_PITCH.md quotes ₹2,996 (plan) and ₹4,436 (rebudget) for the hero. On base 4d5f9f9 the fallback build gives **₹2,935** (activities ₹1,950, transport ₹985) and **₹4,375**. Move (₹338 / ₹795–2,152 / +₹1,136 / 45 min) and Match (₹199–538 each) are unchanged. Read numbers only from the screen in front of you.
+**Matches the demo script:** [docs/DEMO_AND_PITCH.md](../../docs/DEMO_AND_PITCH.md) was updated from the same build: ₹2,925 for the hero plan and ₹4,365 after raising the budget to ₹4,500. With an AI key the plan can pick other places, so read numbers only from the screen in front of you.
 
 ---
 
@@ -46,15 +46,15 @@ Print this card or show it as one slide while the judges choose.
 **Phrasing tips for the driver** (rephrase a judge's words before pasting, and say you are doing it):
 - Write **"budget 3000"**, "under 3000" or "with 5000 rupees". "with 3000" alone is not read as a budget (X06).
 - Name **interests** (heritage, temples, food, cafes, beaches, forts, markets), not specific attractions. Named sights such as Wagah or a zoo are not guaranteed to appear (X08).
-- A **start time** is used only with "A se B" (arrival/transfer). For city tours leave it out: the plan starts 09:30.
+- A **start time** works in a city tour ("at 5 pm") and with "A se B" (arrival/transfer). Without one, the plan starts at 09:30.
 - Use Latin script for the request. Devanagari city names are not recognised by the fallback parser (X05).
 - One city per request. Travel between cities is out of scope.
-- Group trips: totals include every person, so give a group budget. Udaipur for 4 at ₹12,000 came out over budget (X07): fine to show the honest "over budget" message, but not as a challenge pick.
+- Group trips: totals include every person, so give a group budget. Udaipur for 4 at ₹12,000 fits (X07).
 
 **Graceful lines** (memorise):
-- Unsupported city (for example Surat): *"We don't have seed data for Surat yet, so we won't guess. Here is the same request in one of our cities."* Then paste the nearest card city. **Never paste the Surat prompt**: on this base it silently plans Bengaluru instead (X02).
+- Unsupported city (for example Surat): *"We don't have seed data for Surat yet, so we won't guess. Here is the same request in one of our cities."* The app says the same if you enter it (X02). Then paste the nearest card city.
 - Between cities (for example Hyderabad → Varanasi): *"Getting between cities isn't covered yet. We plan once you arrive."* Then run a Varanasi city tour (S10).
-- Evening start (for example 5 pm): *"We plan full days from the morning today; here is the airport-at-night arrival instead."* Then show S01.
+- Evening start (for example 5 pm): the plan now starts at that time. Don't promise a particular starting place in a city tour (X03).
 - Specific attraction we don't schedule: *"The plan picks from our seeded places for that interest. Here is what it chose and why."*
 - "Is the fare real?" *"Auto fares follow the official tariff. Metro, bus and cab are labelled estimates, marked ~₹ est."*
 - "Is the matcher safe?" *"It is safety-by-design: opt-in same-gender filter, first name and college only, public pickup points, report and block. Not a guarantee, and every profile here is fictional demo data."*
@@ -63,47 +63,47 @@ Print this card or show it as one slide while the judges choose.
 
 ## 3. Tested prompt set (the brief's "safe set")
 
-Captured on base 4d5f9f9, recapture on the integrated preview. All rows: `/api/parse` source `fallback`, `/api/plan` HTTP 200 source `fallback`. Totals are in rupees, estimates included (show as ~₹ est.). "Legs" = priced rides.
+Captured on 17 Dec 2026 from `main` 22ee6e9. All rows: `/api/parse` source `fallback`, `/api/plan` HTTP 200 source `fallback`. Totals are in rupees, estimates included (show as ~₹ est.). "Legs" = priced rides.
 
 | ID | Prompt (paste exactly) | City | Days | Budget | Total (activities + transport) | Within budget | Legs | First ride |
 |---|---|---|---|---|---|---|---|---|
-| S01 | Airport se Indiranagar hostel raat 10 baje, 2 din Bangalore ghoomna hai, budget 3000, safe travel chahiye | Bengaluru | 2 | 3,000 | **2,935** (1,950 + 985) | yes | 9 | Airport → Indiranagar 22:00, Airport bus + auto ₹338 |
-| S02 | New Delhi station se Paharganj subah 9 baje, 2 din Delhi, budget 4000, heritage aur street food | Delhi | 2 | 4,000 | **2,876** (2,335 + 541) | yes | 10 | NDLS → Paharganj 09:00, Walk ₹0 |
-| S03 | Mumbai 2 days budget 4000, street food and sea face | Mumbai | 2 | 4,000 | **3,432** (2,760 + 672) | yes | 8 | Colaba → Gateway 09:30, Auto ₹27 |
+| S01 | Airport se Indiranagar hostel raat 10 baje, 2 din Bangalore ghoomna hai, budget 3000, safe travel chahiye | Bengaluru | 2 | 3,000 | **2,925** (1,950 + 975) | yes | 9 | Airport → Indiranagar 22:00, Airport bus + auto ₹338 |
+| S02 | New Delhi station se Paharganj subah 9 baje, 2 din Delhi, budget 4000, heritage aur street food | Delhi | 2 | 4,000 | **2,558** (2,065 + 493) | yes | 10 | NDLS → Paharganj 09:00, Walk ₹0 |
+| S03 | Mumbai 2 days budget 4000, street food and sea face | Mumbai | 2 | 4,000 | **2,790** (1,860 + 930) | yes | 9 | Colaba → Gateway 09:30, Auto ₹27 |
 | S04 | Mumbai 1 din, CSMT se Gateway of India, budget 1500, subah 10 baje | Mumbai | 1 | 1,500 | **40** (0 + 40) | yes | 1 | CSMT → Gateway 10:00, Auto ₹40 (single ride) |
-| S05 | 3 days in Jaipur with 5000 rupees, forts and markets | Jaipur | 3 | 5,000 | **3,220** (2,710 + 510) | yes | 10 | Bani Park → City Palace 09:30, Auto ₹48 |
-| S06 | Chennai 2 days budget 4000 temples and beach | Chennai | 2 | 4,000 | **3,909** (2,950 + 959) | yes | 8 | T. Nagar → Kapaleeshwarar 09:30, Bus + walk ₹12 |
-| S07 | Howrah station se Sudder Street, 2 din Kolkata, budget 3500, street food | Kolkata | 2 | 3,500 | **2,897** (2,750 + 147) | yes | 9 | Howrah → Sudder St 09:30, Metro + walk ₹10 |
+| S05 | 3 days in Jaipur with 5000 rupees, forts and markets | Jaipur | 3 | 5,000 | **4,065** (2,460 + 1,605) | yes | 14 | Bani Park → City Palace 09:30, Auto ₹48 |
+| S06 | Chennai 2 days budget 4000 temples and beach | Chennai | 2 | 4,000 | **3,761** (1,950 + 1,811) | yes | 9 | T. Nagar → Kapaleeshwarar 09:30, Auto ₹180 |
+| S07 | Howrah station se Sudder Street, 2 din Kolkata, budget 3500, street food | Kolkata | 2 | 3,500 | **2,147** (1,950 + 197) | yes | 10 | Howrah → Sudder St 09:30, Metro + walk ₹10 |
 | S08 | Agra Cantt se Taj Mahal subah 7 baje, 1 din Agra, budget 2000 | Agra | 1 | 2,000 | **102** (0 + 102) | yes | 1 | Agra Cantt → Taj 07:00, Auto ₹102 (single ride) |
-| S09 | Goa 3 days, budget 6000, beaches and cafes | Goa | 3 | 6,000 | **4,961** (3,150 + 1,811) | yes | 12 | Anjuna → Panaji 13:00, Bus + walk ₹30 |
-| S10 | Varanasi 2 din ghat aur temple, budget 2000 | Varanasi | 2 | 2,000 | **1,940** (1,670 + 270) | yes | 8 | Assi → Durga Kund 09:30, Walk ₹0 |
-| S11 | Hyderabad 2 days under 3500, heritage and biryani | Hyderabad | 2 | 3,500 | **3,447** (2,760 + 687) | yes | 8 | Ameerpet → Salar Jung 09:30, Metro + walk ₹47 |
-| S12 | Mysuru one day, palace and food, budget 1500 | Mysuru | 1 | 1,500 | **1,232** (1,020 + 212) | yes | 4 | Gokulam → Palace 09:30, Auto ₹91 |
-| S13 | Kochi 2 days budget 3000, Fort Kochi heritage and cafes | Kochi | 2 | 3,000 | **2,250** (2,155 + 95) | yes | 5 | Fort Kochi → Kashi Art Cafe 13:00, Walk ₹0 |
-| S14 | Amritsar 1 day Golden Temple, budget 1500 | Amritsar | 1 | 1,500 | **1,437** (1,250 + 187) | yes | 4 | Ranjit Avenue → Mata Lal Devi 09:30, Auto ₹38 |
-| S15 | Rishikesh 2 days budget 2500, ghats and cafes | Rishikesh | 2 | 2,500 | **2,290** (1,350 + 940) | yes | 8 | Tapovan → Laxman Jhula 09:30, Walk ₹0 |
+| S09 | Goa 3 days, budget 6000, beaches and cafes | Goa | 3 | 6,000 | **4,361** (2,550 + 1,811) | yes | 12 | Anjuna → Panaji 13:00, Bus + walk ₹30 |
+| S10 | Varanasi 2 din ghat aur temple, budget 2000 | Varanasi | 2 | 2,000 | **1,440** (1,170 + 270) | yes | 8 | Assi → Durga Kund 09:30, Walk ₹0 |
+| S11 | Hyderabad 2 days under 3500, heritage and biryani | Hyderabad | 2 | 3,500 | **2,736** (1,915 + 821) | yes | 9 | Ameerpet → Salar Jung 09:30, Metro + walk ₹47 |
+| S12 | Mysuru one day, palace and food, budget 1500 | Mysuru | 1 | 1,500 | **718** (470 + 248) | yes | 5 | Gokulam → Palace 09:30, Auto ₹91 |
+| S13 | Kochi 2 days budget 3000, Fort Kochi heritage and cafes | Kochi | 2 | 3,000 | **2,045** (1,905 + 140) | yes | 7 | Fort Kochi → Kashi Art Cafe 13:00, Walk ₹0 |
+| S14 | Amritsar 1 day Golden Temple, budget 1500 | Amritsar | 1 | 1,500 | **467** (250 + 217) | yes | 5 | Ranjit Avenue → Mata Lal Devi 09:30, Auto ₹38 |
+| S15 | Rishikesh 2 days budget 2500, ghats and cafes | Rishikesh | 2 | 2,500 | **1,112** (1,000 + 112) | yes | 8 | Tapovan → Laxman Jhula 09:30, Walk ₹0 |
 
 15 prompts, 14 cities, 15/15 within budget. Notes the driver should know:
-- S01 shows "Adjusted 1 ride to fit your ₹3,000 budget" and the night-rules note. S06 adjusts 4 rides and S11 adjusts 2. That is the planner working, not an error.
-- S05 warns "Day 2 omitted Bollywood film at Raj Mandir because it could not be scheduled before midnight". S09 omits the Arambol sunset on day 3. These are honest warnings; mention them if asked.
+- S01 shows "Adjusted 1 ride to fit your ₹3,000 budget" and the night-rules note. That is the planner working, not an error.
+- S09 says it left out the Arambol sunset on day 3 because it could not be scheduled before midnight. It is an honest warning; mention it if asked.
 - S04 and S08 are single rides (total = one fare). Use them to lead into **Compare**, not as "trip plans".
-- Move outside Bengaluru also works: Delhi NDLS → Red Fort at 09:00 gave 5 options (Metro + walk ₹21, 20 min recommended; auto about ₹57 more). Captured on base 4d5f9f9.
+- Move outside Bengaluru also works: Delhi NDLS → Red Fort at 09:00 gave 5 options (Metro + walk ₹21, 20 min recommended; auto about ₹57 more). Captured on 16 Dec.
 - **Match has profiles for Bengaluru only.** In Delhi it returned 0 companions (with a cab split estimate). Show Match only on the hero.
 
-### Do not demo until fixed
+### Earlier problem prompts, checked again
 
-Captured on base 4d5f9f9. These must not be pasted live, even if a judge asks for them. Use the graceful lines in section 2.
+Run on 17 Dec 2026 from `main` 22ee6e9 in the rule-based build. With an AI key the request may be read better.
 
-| ID | Prompt | Observed on base | Why it fails |
+| ID | Prompt | What happens now | Use it live? |
 |---|---|---|---|
-| X01 | Hyderabad se Varanasi 2 din, budget 5000 | Varanasi plan ₹1,947 with "Travel from Hyderabad to Varanasi isn't included" | Known failure from review: the trip between cities is dropped. |
-| X02 | Surat 2 days budget 3000 | **Bengaluru** plan ₹2,677, no warning | Known failure: unsupported city silently replaced by Bengaluru. |
-| X03 | Bengaluru 1 day from Majestic at 5 pm, budget 1500 | Parsed 17:00, but the plan starts 09:30 from Indiranagar and Majestic is ignored | Known failure: 5 pm start ignored. |
-| X04 | Bengaluru 1 day Bannerghatta sightseeing budget 2000 | Plan ₹1,749 with no Bannerghatta stop | Known failure: Bannerghatta sightseeing not scheduled. |
-| X05 | दिल्ली में 2 दिन घूमना है, बजट 4000 | **Bengaluru** plan ₹3,255 | Devanagari city name not recognised by the fallback parser (found in this capture). |
-| X06 | Kochi 2 days with 3000, Fort Kochi and backwaters | Budget not parsed (none), plan ₹2,695 | "with 3000" is not read as a budget (found in this capture). |
-| X07 | Udaipur 2 din, lakes aur palace, budget 12000, hum 4 dost | 4 people, ₹12,532, over budget | Works as designed (honest over-budget message), but not a good challenge pick. |
-| X08 | Amritsar 1 day Golden Temple and Wagah, budget 1500 | Plan ₹1,437, no Wagah stop | Named attraction not scheduled (found in this capture). |
+| X01 | Hyderabad se Varanasi 2 din, budget 5000 | Varanasi plan, ₹1,447, with a note that travel from Hyderabad isn't included | Yes, if you explain the note |
+| X02 | Surat 2 days budget 3000 | **Fixed:** a clear "We can't plan Surat yet" message with the covered cities | Yes |
+| X03 | Bengaluru 1 day from Majestic at 5 pm, budget 1500 | **Partly fixed:** the plan starts at 17:00, but from Indiranagar, not Majestic | No |
+| X04 | Bengaluru 1 day Bannerghatta sightseeing budget 2000 | Still no Bannerghatta stop. "Plan 1 day of sightseeing from Koramangala to Bannerghatta Biological Park, budget 2500" does work. | Use the longer wording |
+| X05 | दिल्ली में 2 दिन घूमना है, बजट 4000 | Still plans Bengaluru: the rule-based parser doesn't read Devanagari city names | No |
+| X06 | Kochi 2 days with 3000, Fort Kochi and backwaters | Plans Kochi, but "with 3000" is still not read as a budget | Say "budget 3000" |
+| X07 | Udaipur 2 din, lakes aur palace, budget 12000, hum 4 dost | **Fixed:** 4 people, ₹10,906, within budget | Yes |
+| X08 | Amritsar 1 day Golden Temple and Wagah, budget 1500 | Still no Wagah stop | No |
 
 ---
 
@@ -141,7 +141,7 @@ Tick each before the semifinal. Applies to slides, voiceover, answers and chat.
 
 ## 6. Six-language moment
 
-Interface languages on base 4d5f9f9 (`src/i18n/config.ts`): **en, hi, kn, ta, te, mr**. Checked locally: the landing page returns HTTP 200 with the matching `<html lang>` for all six (via the `sj-lang` cookie).
+Interface languages (`src/i18n/config.ts`): **en, hi, kn, ta, te, mr**. Checked locally: the landing page returns HTTP 200 with the matching `<html lang>` for all six (via the `sj-lang` cookie).
 
 Script (about 25 seconds, on the hero Plan screen):
 1. "Priya typed in Hinglish." (Plan from S01 is on screen.)
@@ -153,4 +153,4 @@ Limits to respect: the interface switches language; place names and some generat
 
 ---
 
-*Captured on base 4d5f9f9 — recapture on the integrated preview before reading any number aloud.*
+*Captured on 17 Dec 2026 from `main` 22ee6e9. Capture again after any planner or fare change.*
