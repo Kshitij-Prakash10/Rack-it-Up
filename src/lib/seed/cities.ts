@@ -33,6 +33,10 @@ export const CITY_INFO: Record<City, { label: string; words: string[] }> = {
   thiruvananthapuram: { label: "Thiruvananthapuram", words: ["thiruvananthapuram", "trivandrum"] },
   bhubaneswar: { label: "Bhubaneswar", words: ["bhubaneswar", "bhubaneshwar"] },
   guwahati: { label: "Guwahati", words: ["guwahati", "gauhati"] },
+  indore: { label: "Indore", words: ["indore"] },
+  visakhapatnam: { label: "Visakhapatnam", words: ["visakhapatnam", "vishakhapatnam", "vizag", "waltair"] },
+  srinagar: { label: "Srinagar", words: ["srinagar"] },
+  leh: { label: "Leh", words: ["leh"] },
 };
 
 export function cityLabel(city: City): string {

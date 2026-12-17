@@ -1,0 +1,15 @@
+[
+  {"id": "ixl_palace_pl", "landmarkId": "ixl_palace", "name": "Leh Palace", "kind": "visit", "interests": ["history"], "costInr": 25, "costEstimated": true, "durationMin": 60, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "ixl_shanti_stupa_pl", "landmarkId": "ixl_shanti_stupa", "name": "Shanti Stupa at sunset", "kind": "visit", "interests": ["spiritual", "nature"], "costInr": 0, "costEstimated": false, "durationMin": 45, "bestSlots": ["evening_peak"]},
+  {"id": "ixl_main_bazaar_pl1", "landmarkId": "ixl_main_bazaar", "name": "Main Bazaar and Tibetan market", "kind": "visit", "interests": ["shopping", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 75, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "ixl_main_bazaar_pl2", "landmarkId": "ixl_main_bazaar", "name": "Momos and thukpa in Main Bazaar", "kind": "food", "interests": ["food"], "costInr": 300, "costEstimated": true, "durationMin": 60, "bestSlots": ["evening_peak", "night"]},
+  {"id": "ixl_changspa_pl1", "landmarkId": "ixl_changspa", "name": "Cafés on Changspa Road", "kind": "food", "interests": ["cafes", "food"], "costInr": 350, "costEstimated": true, "durationMin": 60, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "ixl_hall_of_fame_pl", "landmarkId": "ixl_hall_of_fame", "name": "Hall of Fame war museum", "kind": "visit", "interests": ["history"], "costInr": 100, "costEstimated": true, "durationMin": 75, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "ixl_spituk_pl", "landmarkId": "ixl_spituk", "name": "Spituk Monastery", "kind": "visit", "interests": ["spiritual", "history"], "costInr": 30, "costEstimated": true, "durationMin": 45, "bestSlots": ["morning_peak"]},
+  {"id": "ixl_shey_pl", "landmarkId": "ixl_shey", "name": "Shey Palace and Monastery", "kind": "visit", "interests": ["history", "spiritual"], "costInr": 30, "costEstimated": true, "durationMin": 45, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "ixl_thiksey_pl", "landmarkId": "ixl_thiksey", "name": "Thiksey Monastery morning prayers", "kind": "visit", "interests": ["spiritual", "culture"], "costInr": 50, "costEstimated": true, "durationMin": 75, "bestSlots": ["early_morning", "morning_peak"]},
+  {"id": "ixl_magnetic_hill_pl", "landmarkId": "ixl_magnetic_hill", "name": "Magnetic Hill", "kind": "visit", "interests": ["nature"], "costInr": 0, "costEstimated": false, "durationMin": 20, "bestSlots": ["midday"]},
+  {"id": "ixl_sangam_pl", "landmarkId": "ixl_sangam", "name": "Indus–Zanskar confluence viewpoint", "kind": "visit", "interests": ["nature"], "costInr": 0, "costEstimated": false, "durationMin": 45, "bestSlots": ["midday"]},
+  {"id": "ixl_changspa_stay", "landmarkId": "ixl_changspa", "name": "Guesthouse in Changspa", "kind": "stay", "interests": ["culture"], "costInr": 1200, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
+  {"id": "ixl_changspa_stay2", "landmarkId": "ixl_changspa", "name": "Hostel in Changspa", "kind": "stay", "interests": ["cafes"], "costInr": 600, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]}
+]

@@ -1,0 +1,15 @@
+[
+  {"id": "vtz_rk_beach_pl", "landmarkId": "vtz_rk_beach", "name": "RK Beach promenade", "kind": "visit", "interests": ["nature"], "costInr": 0, "costEstimated": false, "durationMin": 60, "bestSlots": ["early_morning", "evening_peak"]},
+  {"id": "vtz_submarine_pl", "landmarkId": "vtz_submarine", "name": "INS Kursura Submarine Museum", "kind": "visit", "interests": ["history"], "costInr": 60, "costEstimated": true, "durationMin": 60, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "vtz_kailasagiri_pl", "landmarkId": "vtz_kailasagiri", "name": "Kailasagiri hilltop and ropeway", "kind": "visit", "interests": ["nature"], "costInr": 100, "costEstimated": true, "durationMin": 120, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "vtz_rushikonda_pl", "landmarkId": "vtz_rushikonda", "name": "Rushikonda Beach", "kind": "visit", "interests": ["nature"], "costInr": 0, "costEstimated": false, "durationMin": 90, "bestSlots": ["early_morning", "morning_peak"]},
+  {"id": "vtz_simhachalam_pl", "landmarkId": "vtz_simhachalam", "name": "Simhachalam temple", "kind": "visit", "interests": ["spiritual", "history"], "costInr": 0, "costEstimated": true, "durationMin": 90, "bestSlots": ["early_morning", "morning_peak"]},
+  {"id": "vtz_yarada_pl", "landmarkId": "vtz_yarada", "name": "Yarada Beach", "kind": "visit", "interests": ["nature"], "costInr": 0, "costEstimated": false, "durationMin": 90, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "vtz_dolphin_nose_pl", "landmarkId": "vtz_dolphin_nose", "name": "Dolphin's Nose viewpoint", "kind": "visit", "interests": ["nature"], "costInr": 0, "costEstimated": false, "durationMin": 45, "bestSlots": ["morning_peak", "evening_peak"]},
+  {"id": "vtz_vmrda_park_pl", "landmarkId": "vtz_vmrda_park", "name": "VMRDA Park", "kind": "visit", "interests": ["nature"], "costInr": 20, "costEstimated": true, "durationMin": 60, "bestSlots": ["evening_peak"]},
+  {"id": "vtz_jagadamba_pl1", "landmarkId": "vtz_jagadamba", "name": "Street food at Jagadamba", "kind": "food", "interests": ["food", "street_food"], "costInr": 200, "costEstimated": true, "durationMin": 60, "bestSlots": ["evening_peak", "night"]},
+  {"id": "vtz_jagadamba_pl2", "landmarkId": "vtz_jagadamba", "name": "Shopping around Jagadamba", "kind": "visit", "interests": ["shopping"], "costInr": 0, "costEstimated": false, "durationMin": 75, "bestSlots": ["midday"]},
+  {"id": "vtz_siripuram_pl1", "landmarkId": "vtz_siripuram", "name": "Seafood meal in Siripuram", "kind": "food", "interests": ["food"], "costInr": 400, "costEstimated": true, "durationMin": 75, "bestSlots": ["night"]},
+  {"id": "vtz_siripuram_stay", "landmarkId": "vtz_siripuram", "name": "Hostel in Siripuram", "kind": "stay", "interests": ["food"], "costInr": 700, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
+  {"id": "vtz_mvp_stay", "landmarkId": "vtz_mvp", "name": "Guesthouse in MVP Colony", "kind": "stay", "interests": ["nature"], "costInr": 1200, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]}
+]

@@ -72,7 +72,8 @@ describe("coverage guard", () => {
     expect(uncoveredPlace("3 days in Gangtok, budget 5000")).toMatchObject({ place: "Gangtok", stateId: "sikkim", suggestions: [] });
     expect(uncoveredPlace("Dharamshala 3 days")).toMatchObject({ stateId: "himachal-pradesh", suggestions: ["shimla", "manali"] });
     expect(uncoveredPlace("Kerala backwaters trip")).toMatchObject({ place: "Kerala", stateId: "kerala" });
-    expect(uncoveredPlace("leh ladakh bike trip")).toMatchObject({ stateId: "ladakh" });
+    expect(uncoveredPlace("Nubra valley bike trip")).toMatchObject({ stateId: "ladakh", suggestions: ["leh"] });
+    expect(uncoveredPlace("Gulmarg 2 days")).toMatchObject({ stateId: "jammu-and-kashmir", suggestions: ["srinagar"] });
   });
 
   it("suggests the seeded city when the state has one", () => {
@@ -88,6 +89,8 @@ describe("coverage guard", () => {
     expect(uncoveredPlace("Airport se Indiranagar hostel raat 10 baje, 2 din Bangalore ghoomna hai, budget 3000")).toBeNull();
     expect(uncoveredPlace("Majestic se MG Road at 9am")).toBeNull();
     expect(uncoveredPlace("2 days in Jaipur")).toBeNull();
+    expect(uncoveredPlace("leh ladakh bike trip")).toBeNull();
+    expect(uncoveredPlace("Vizag 2 days, RK Beach and Kailasagiri")).toBeNull();
     expect(uncoveredPlace("Delhi trip from airport, budget 4000")).toBeNull();
     expect(uncoveredPlace("Goa beaches 3 days")).toBeNull();
     expect(uncoveredPlace("Fatehpur Sikri day trip")).toBeNull();

@@ -4,7 +4,7 @@
 >
 > Legend: **OFFICIAL** = government-notified tariff (reported) · **REPORTED** = press report, may conflict · **ESTIMATE** = our assumption / derived, ship with `estimated: true` → UI shows "~₹ est."
 
-Hero city: **Bengaluru**. The app prices rides in **31 cities** (see [Other cities](#other-cities-t71-t72)); this page covers the research for Bengaluru and Delhi.
+Hero city: **Bengaluru**. The app prices rides in **35 cities** (see [Other cities](#other-cities-t71-t72)); this page covers the research for Bengaluru and Delhi.
 
 ---
 
@@ -155,7 +155,7 @@ Use one basis (g/pkm, state occupancy assumptions in a tooltip). Badge: "Saved X
 ## 8. Seed files
 
 ```
-data/seed/<city>/               # 31 cities
+data/seed/<city>/               # 35 cities
   landmarks.json                # places with coordinates, aliases, metro access, public pickup flag
   places.json                   # itinerary candidates: cost, duration, best time slots, interests
   tariffs.json                  # auto, metro, bus, airport bus and cab fares, speeds, traffic, CO2, night rules
@@ -264,3 +264,26 @@ All seed files are validated by Zod at load (`src/lib/seed/load.ts`) and by one 
 - Road distance and time between every landmark pair: OSRM table service on OSM data, stored in `data/cache/osrm/<city>.json`.
 - Entry fees, meal costs and stays: typical prices, marked `costEstimated`. Auto fares: published city notices where known (`confidence: reported`), otherwise estimates. Metro slabs only for Delhi, Hyderabad, Chennai and Kolkata.
 
+
+### Indore, Visakhapatnam, Srinagar and Leh (added 17 Dec 2026)
+
+- **Coordinates.**
+  - Every point was checked against OpenStreetMap (Nominatim).
+  - Airports use the terminal, not the middle of the airfield. Leh's airfield point routed 11 km round the runway; the terminal gives 5 km to the bazaar.
+  - Six points OSM couldn't name were checked by reverse lookup and kept: Chappan Dukan, Srinagar's TRC, Chashme Shahi, Pari Mahal, the Hall of Fame and the Indus–Zanskar confluence.
+- **Visakhapatnam airport.** Scheduled flights moved to the new Alluri Sitarama Raju International Airport at Bhogapuram on 17 Aug 2026 ([TravelBiz Monitor](https://travelbizmonitor.com/top-stories/bhogapuram-airport-begins-operations-august-17-flights-from-visakhapatnam-to-shift/)). It is about 45 km north of the city, and the seed uses it. The old airport (INS Dega) keeps only non-scheduled flights.
+- **Auto fares:**
+
+| City | Fare used | Confidence | Source |
+|---|---|---|---|
+| Indore | ₹27 for the first 1.5 km, then ₹18/km; nights +20% | reported | [The Hitavada, Dec 2022](https://thehitavada.com/Encyc/2022/12/8/RTO-to-launch-drive-to-compel-auto-rickshaw-drivers-to-ply-by-meter.html); night surcharge from the earlier [Free Press Journal](https://www.freepressjournal.in/indore/indore-now-shell-out-more-money-to-commute-in-auto-rickshaws) report (₹20 first km, ₹17/km). No newer RTO notice found. |
+| Visakhapatnam | ₹20 for the first 1.5 km, then ₹15/km | reported | [Asianet Newsable](https://newsable.asianetnews.com/andhra-pradesh/visakhapatnam-brings-relief-to-commuters-with-digital-meters-for-autos), digital meters |
+| Srinagar | ₹40 for the first 1.5 km, then ₹20/km | estimate | No published tariff; autos run without meters |
+| Leh | not offered | — | Leh has no autos (added to `NO_AUTO_CITIES` with Darjeeling and Shimla) |
+
+- **Leh taxis.** Taxis are union-run at card rates: around ₹600 for an airport drop within about 7 km, 2025–26 ([rate list](https://discoverwithdheeraj.com/leh-ladakh-taxi-rates/)). The cab range is raised to match (₹150–250 base, ₹30–45/km), as an estimate.
+- **Leh airport leg.** There is no airport bus. Local buses towards Spituk pass the airport gate, so the airport-bus option is priced as that bus (₹20–40, long waits), with `confidence: low`.
+- **Srinagar.** The shikara ride uses the J&K Tourism 2023 card, about ₹700 per boat-hour ([IBTimes](https://ibtimes.co.in/rate-list-shikaras-dal-lake-2023-check-out-rates-fixed-by-jk-tourism-dept-details-859569)), marked estimated. Mughal garden fees (~₹24), the Tulip Garden (~₹75) and stays are typical prices.
+- **Metro.** None of the four is offered:
+  - Indore's first metro stretch is short and away from the centre.
+  - Visakhapatnam, Srinagar and Leh have no metro.

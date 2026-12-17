@@ -89,7 +89,7 @@ Route handlers are thin, so `src/app/api/*` rarely conflicts: A owns the file, t
 
 Voice output, offline mode/PWA, emergency assistant, automatic live replanning, expense tracker, booking/payments, KYC/DigiLocker, chat backend, live location sharing, GTFS routing, live train status, bike taxis in Bengaluru, a separate Python backend, a vector database. If you think one of these is needed, ask a human.
 
-(Built since the original list: voice input, six interface languages, optional accounts, 31 cities, and Trip Rescue, which replans when the traveller asks.)
+(Built since the original list: voice input, six interface languages, optional accounts, 35 cities, and Trip Rescue, which replans when the traveller asks.)
 
 ## Handoff
 

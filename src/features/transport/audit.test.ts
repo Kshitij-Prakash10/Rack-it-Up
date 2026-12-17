@@ -175,9 +175,11 @@ describe("availability rules", () => {
     }
   });
 
-  it("no auto where the tariff notes say there are no autos (Darjeeling, Shimla)", () => {
+  it("no auto where the tariff notes say there are no autos (Darjeeling, Shimla, Leh)", () => {
     expect(autoAvailable("darjeeling")).toBe(false);
     expect(autoAvailable("shimla")).toBe(false);
+    expect(autoAvailable("leh")).toBe(false);
+    expect(autoAvailable("srinagar")).toBe(true);
     expect(autoAvailable("bengaluru")).toBe(true);
   });
 });

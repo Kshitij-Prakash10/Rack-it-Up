@@ -1,0 +1,14 @@
+[
+  {"id": "ixl_airport", "name": "Kushok Bakula Rimpochee Airport (IXL)", "aliases": ["airport", "leh airport", "ixl"], "lat": 34.14254, "lon": 77.55569, "area": "Leh", "kind": "airport", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ixl_bus_stand", "name": "Leh Bus Stand", "aliases": ["bus stand", "leh bus stand"], "lat": 34.15731, "lon": 77.582, "area": "Leh", "kind": "bus_stand", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ixl_main_bazaar", "name": "Leh Main Bazaar", "aliases": ["leh main bazaar", "leh market", "main bazaar leh"], "lat": 34.16414, "lon": 77.58553, "area": "Leh", "kind": "market", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ixl_palace", "name": "Leh Palace", "aliases": ["leh palace"], "lat": 34.16595, "lon": 77.5862, "area": "Leh", "kind": "attraction", "publicPickup": false, "metroStation": null, "metroAccessKm": null},
+  {"id": "ixl_shanti_stupa", "name": "Shanti Stupa", "aliases": ["shanti stupa"], "lat": 34.17376, "lon": 77.57494, "area": "Changspa", "kind": "attraction", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ixl_changspa", "name": "Changspa", "aliases": ["changspa", "changspa road"], "lat": 34.16816, "lon": 77.58014, "area": "Changspa", "kind": "hostel_area", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ixl_hall_of_fame", "name": "Hall of Fame museum", "aliases": ["hall of fame"], "lat": 34.1443, "lon": 77.5597, "area": "Leh", "kind": "attraction", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ixl_spituk", "name": "Spituk Monastery", "aliases": ["spituk", "spituk gompa"], "lat": 34.12598, "lon": 77.52631, "area": "Spituk", "kind": "attraction", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ixl_shey", "name": "Shey Palace", "aliases": ["shey", "shey palace", "shey monastery"], "lat": 34.07162, "lon": 77.63276, "area": "Shey", "kind": "attraction", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ixl_thiksey", "name": "Thiksey Monastery", "aliases": ["thiksey", "thiksey gompa"], "lat": 34.05656, "lon": 77.66674, "area": "Thiksey", "kind": "attraction", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ixl_magnetic_hill", "name": "Magnetic Hill", "aliases": ["magnetic hill"], "lat": 34.17099, "lon": 77.35248, "area": "Leh–Kargil road", "kind": "attraction", "publicPickup": true, "metroStation": null, "metroAccessKm": null},
+  {"id": "ixl_sangam", "name": "Indus–Zanskar confluence, Nimmu", "aliases": ["indus zanskar sangam", "indus zanskar confluence", "nimmu", "nimo"], "lat": 34.184, "lon": 77.333, "area": "Nimmu", "kind": "attraction", "publicPickup": true, "metroStation": null, "metroAccessKm": null}
+]

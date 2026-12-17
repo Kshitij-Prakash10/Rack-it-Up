@@ -1,0 +1,15 @@
+[
+  {"id": "sxr_dal_gate_pl", "landmarkId": "sxr_dal_gate", "name": "Shikara ride on Dal Lake (1 hour, per boat)", "kind": "visit", "interests": ["nature", "culture"], "costInr": 700, "costEstimated": true, "durationMin": 60, "bestSlots": ["early_morning", "evening_peak"]},
+  {"id": "sxr_lal_chowk_pl1", "landmarkId": "sxr_lal_chowk", "name": "Shopping at Lal Chowk and Polo View", "kind": "visit", "interests": ["shopping"], "costInr": 0, "costEstimated": false, "durationMin": 60, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "sxr_lal_chowk_pl2", "landmarkId": "sxr_lal_chowk", "name": "Wazwan meal", "kind": "food", "interests": ["food"], "costInr": 700, "costEstimated": true, "durationMin": 75, "bestSlots": ["evening_peak", "night"]},
+  {"id": "sxr_shankaracharya_pl", "landmarkId": "sxr_shankaracharya", "name": "Shankaracharya Temple", "kind": "visit", "interests": ["spiritual", "history", "nature"], "costInr": 0, "costEstimated": false, "durationMin": 90, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "sxr_chashme_shahi_pl", "landmarkId": "sxr_chashme_shahi", "name": "Chashme Shahi garden", "kind": "visit", "interests": ["history", "nature"], "costInr": 24, "costEstimated": true, "durationMin": 45, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "sxr_tulip_pl", "landmarkId": "sxr_tulip", "name": "Tulip Garden (blooms in late March and April)", "kind": "visit", "interests": ["nature"], "costInr": 75, "costEstimated": true, "durationMin": 60, "bestSlots": ["morning_peak", "midday"]},
+  {"id": "sxr_pari_mahal_pl", "landmarkId": "sxr_pari_mahal", "name": "Pari Mahal terraces", "kind": "visit", "interests": ["history", "nature"], "costInr": 24, "costEstimated": true, "durationMin": 45, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "sxr_nishat_pl", "landmarkId": "sxr_nishat", "name": "Nishat Bagh", "kind": "visit", "interests": ["history", "nature"], "costInr": 24, "costEstimated": true, "durationMin": 60, "bestSlots": ["midday", "evening_peak"]},
+  {"id": "sxr_shalimar_pl", "landmarkId": "sxr_shalimar", "name": "Shalimar Bagh", "kind": "visit", "interests": ["history", "nature"], "costInr": 24, "costEstimated": true, "durationMin": 60, "bestSlots": ["midday"]},
+  {"id": "sxr_hazratbal_pl", "landmarkId": "sxr_hazratbal", "name": "Hazratbal Shrine", "kind": "visit", "interests": ["spiritual", "culture"], "costInr": 0, "costEstimated": false, "durationMin": 45, "bestSlots": ["midday"]},
+  {"id": "sxr_jamia_pl", "landmarkId": "sxr_jamia", "name": "Jamia Masjid", "kind": "visit", "interests": ["spiritual", "history"], "costInr": 0, "costEstimated": false, "durationMin": 45, "bestSlots": ["midday"]},
+  {"id": "sxr_houseboats_stay", "landmarkId": "sxr_houseboats", "name": "Houseboat on Dal Lake", "kind": "stay", "interests": ["nature", "culture"], "costInr": 2000, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]},
+  {"id": "sxr_rajbagh_stay", "landmarkId": "sxr_rajbagh", "name": "Guesthouse in Rajbagh", "kind": "stay", "interests": ["food"], "costInr": 1500, "costEstimated": true, "durationMin": 600, "bestSlots": ["late_night"]}
+]

@@ -104,5 +104,5 @@ Production notes: keep a second take in the other mode as backup; upload as unli
 - [ ] **Public code repository**, with the README up to date
 - [ ] **Demo video, 3 minutes or less**; the link plays in a private window
 - [ ] **Presentation** (PPT or PDF) on the official Rack It Up template
-- [ ] **Short change note** — e.g. "Planning in 31 cities; Trip Rescue; fare tools; Explore India; six languages; saved trips with optional accounts; fixes from panel feedback"
+- [ ] **Short change note** — e.g. "Planning in 35 cities; Trip Rescue; fare tools; Explore India; six languages; saved trips with optional accounts; fixes from panel feedback"
 - [ ] Submission confirmation screenshotted and shared in team chat

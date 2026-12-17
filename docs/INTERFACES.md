@@ -67,7 +67,7 @@ offlineRoute(q: RouteQuery): RouteResult
 getRoute(q: RouteQuery & { network?: boolean }): Promise<RouteResult>
 ```
 
-The planner prices plan legs offline and its rebudget alternatives with `offlineRoute`, so Plan and rebudget always agree (#11, #14). Every landmark pair in all 31 cities is cached, so Move shows the same distance as the Plan row.
+The planner prices plan legs offline and its rebudget alternatives with `offlineRoute`, so Plan and rebudget always agree (#11, #14). Every landmark pair in all 35 cities is cached, so Move shows the same distance as the Plan row.
 
 ## Budget rule (owner A)
 

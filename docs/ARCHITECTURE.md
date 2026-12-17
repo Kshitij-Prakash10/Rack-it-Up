@@ -88,7 +88,7 @@ src/
   i18n/         six languages: interface messages and the Explore atlas
   components/   one folder per page, plus ui/, site/, motion/, background/, voice/
 data/
-  seed/<city>/  landmarks, places, tariffs (31 cities); profiles for Bengaluru
+  seed/<city>/  landmarks, places, tariffs (35 cities); profiles for Bengaluru
   cache/osrm/   road distance and time for every landmark pair, one file per city
   india/        atlas.json
   fixtures/     parse.json for DEMO_MODE
@@ -112,7 +112,7 @@ Schema rules for every LLM-facing schema: **flat**, no unions, no recursion, no 
 
 ```ts
 // CONTRACT SPEC
-City         = z.enum(["bengaluru", "delhi", …])       // 31 cities
+City         = z.enum(["bengaluru", "delhi", …])       // 35 cities
 Mode         = z.enum(["walk", "metro", "bus", "auto", "cab"])   // no bike_taxi in Bengaluru
 TimeSlot     = z.enum(["early_morning", "morning_peak", "midday", "evening_peak", "night", "late_night"])
 Preference   = z.enum(["balanced", "cheapest", "fastest", "greenest", "safest"])
@@ -440,7 +440,7 @@ Commit a `.env.example` with names only. Never commit `.env*` with values.
 | Layer | What is cached | Where | Invalidation |
 |---|---|---|---|
 | Demo fixtures | `parse` answers for the hero prompts; plans come from the template planner | `data/fixtures/parse.json` (schema-validated in a test) | regenerate after a schema change |
-| Routing | OSRM road distance and time for every landmark pair in all 31 cities | `data/cache/osrm/<city>.json`, built by `src/lib/geo/warmCache.ts` | manual |
+| Routing | OSRM road distance and time for every landmark pair in all 35 cities | `data/cache/osrm/<city>.json`, built by `src/lib/geo/warmCache.ts` | manual |
 | Geocode | landmark list | `data/seed/<city>/landmarks.json` | manual |
 | Weather | per city per hour | in-memory | 1 h TTL |
 | LLM | successful live responses | in-memory LRU | instance lifetime |

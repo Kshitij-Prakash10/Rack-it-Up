@@ -52,7 +52,7 @@ describe("Explore destination routes", () => {
     expect(searchAtlas(getAtlas().states, "Amer Fort")[0]?.id).toBe("rajasthan/amer");
   });
 
-  it.each(["gujarat/surat", "andhra-pradesh/visakhapatnam", "madhya-pradesh/indore"])(
+  it.each(["gujarat/surat", "andhra-pradesh/vijayawada", "madhya-pradesh/bhopal"])(
     "shows no pricing or planning links for %s", (id) => {
       expect(atlas.has(id)).toBe(true);
       expect(destinationLinks(id, atlas.get(id)!, planQuery)).toMatchObject({ city: null, planHref: null, moveHref: null });
