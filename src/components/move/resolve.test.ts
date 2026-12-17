@@ -89,6 +89,7 @@ describe("Plan Compare link handoff", () => {
     expect(parseMoveParams({ city: "pune", from: "pnq_station", to: "pnq_airport", at: "06:15", party: "4", pref: "greenest", safety: "standard" })).toEqual({
       ...MOVE_DEFAULTS,
       city: "pune",
+      toCity: "pune",
       from: "pnq_station",
       to: "pnq_airport",
       at: "06:15",
