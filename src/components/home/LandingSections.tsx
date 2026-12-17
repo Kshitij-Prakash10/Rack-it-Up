@@ -4,10 +4,10 @@ import type { Messages } from "@/i18n/messages";
 /** Sections shared by the front page (/) and the app home (/home). */
 
 const STEP_STYLES = [
-  { accent: "bg-auto text-on-auto", ring: "border-auto-deep/40" },
-  { accent: "bg-metro text-white", ring: "border-metro/40" },
-  { accent: "bg-night text-on-night", ring: "border-ink/30" },
-  { accent: "bg-leaf text-white", ring: "border-leaf/40" },
+  { accent: "bg-auto text-on-auto", ring: "border-[var(--line-soft)]" },
+  { accent: "bg-metro text-white", ring: "border-[var(--line-soft)]" },
+  { accent: "bg-night text-on-night", ring: "border-[var(--line-soft)]" },
+  { accent: "bg-leaf text-white", ring: "border-[var(--line-soft)]" },
 ] as const;
 
 const MODULES = [
@@ -16,19 +16,33 @@ const MODULES = [
   { key: "match", href: "/match", dot: "bg-leaf", topBar: "bg-leaf", linkClass: "text-leaf hover:text-ink" },
 ] as const;
 
+type SectionProps = {
+  t: Messages;
+  /** Draw a station dot on the page's left-gutter route line (desktop). */
+  rail?: boolean;
+};
+
+/** A station on the left-gutter route line; only drawn inside a rail wrapper. */
+function Station({ top, fill }: { top: string; fill: string }) {
+  return (
+    <span
+      aria-hidden
+      className={`absolute -left-[30px] hidden h-3.5 w-3.5 rounded-full border-[3px] border-metro lg:block ${top} ${fill}`}
+    />
+  );
+}
+
 /** The four steps from a sentence to a split ride. */
-export function HowItWorks({ t }: { t: Messages }) {
+export function HowItWorks({ t, rail = false }: SectionProps) {
   const h = t.home;
   return (
-    <section id="how-it-works" aria-labelledby="how-heading" className="sj-reveal scroll-mt-20">
-      <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <section id="how-it-works" aria-labelledby="how-heading" className="relative scroll-mt-20">
+      {rail && <Station top="top-3" fill="bg-auto" />}
+      <div className="sj-station-reveal mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">
-            {h.howHeading}
-          </p>
           <h2
             id="how-heading"
-            className="font-display mt-1 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl"
+            className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl"
           >
             {h.howTitle}
           </h2>
@@ -44,11 +58,11 @@ export function HowItWorks({ t }: { t: Messages }) {
           className="pointer-events-none absolute left-10 right-10 top-7 hidden h-[3px] rounded-full bg-metro/20 lg:block"
         />
 
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {h.steps.map((step, i) => (
             <li
               key={i}
-              className={`relative flex flex-col rounded-[22px] border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-ink/40 hover:shadow-md ${STEP_STYLES[i % STEP_STYLES.length].ring}`}
+              className={`relative flex w-[78vw] max-w-[280px] shrink-0 snap-start flex-col rounded-[20px] border bg-card p-5 shadow-[var(--lift-soft)] transition-transform hover:-translate-y-0.5 sm:w-auto sm:max-w-none ${STEP_STYLES[i % STEP_STYLES.length].ring}`}
             >
               <div className="mb-4 flex items-center justify-between">
                 <span
@@ -76,7 +90,7 @@ export function HowItWorks({ t }: { t: Messages }) {
         </p>
         <Link
           href="/plan"
-          className="inline-flex shrink-0 items-center justify-center rounded-full bg-night px-4 py-2 text-xs font-bold text-on-night transition-colors hover:bg-metro"
+          className="press inline-flex shrink-0 items-center justify-center rounded-full bg-night px-4 py-2 text-xs font-bold text-on-night transition-colors hover:bg-metro"
         >
           {h.trySample}
         </Link>
@@ -86,17 +100,15 @@ export function HowItWorks({ t }: { t: Messages }) {
 }
 
 /** Plan → Move → Match, one card each. */
-export function Modules({ t }: { t: Messages }) {
+export function Modules({ t, rail = false }: SectionProps) {
   const h = t.home;
   return (
-    <section aria-labelledby="modules-heading" className="sj-reveal">
-      <div className="mb-6">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">
-          {h.modulesKicker}
-        </p>
+    <section aria-labelledby="modules-heading" className="relative">
+      {rail && <Station top="top-3" fill="bg-card" />}
+      <div className="sj-station-reveal mb-6">
         <h2
           id="modules-heading"
-          className="font-display mt-1 text-3xl font-extrabold tracking-tight text-ink"
+          className="font-display text-3xl font-extrabold tracking-tight text-ink"
         >
           {t.nav.plan} → {t.nav.move} → {t.nav.match}
         </h2>
@@ -107,12 +119,12 @@ export function Modules({ t }: { t: Messages }) {
           <Link
             key={m.href}
             href={m.href}
-            className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-line bg-card transition-all hover:-translate-y-0.5 hover:border-ink hover:shadow-[0_18px_40px_-24px_rgba(30,21,55,0.28)]"
+            className="group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-[var(--line-soft)] bg-card shadow-[var(--lift-soft)] transition-all hover:-translate-y-0.5 hover:border-ink/60"
           >
             <div aria-hidden className={`h-1.5 w-full ${m.topBar}`} />
             <div className="flex flex-1 flex-col p-6">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-soft">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold text-ink-soft">
                   <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${m.dot}`} />
                   {`0${i + 1} · ${t.nav[m.key]}`}
                 </span>
@@ -143,7 +155,7 @@ export function Modules({ t }: { t: Messages }) {
               </ul>
 
               <span
-                className={`mt-5 inline-flex items-center gap-1.5 text-sm font-bold underline-offset-4 group-hover:underline ${m.linkClass}`}
+                className={`mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-bold underline-offset-4 group-hover:underline ${m.linkClass}`}
               >
                 {h.open(t.nav[m.key])} <span aria-hidden>→</span>
               </span>
@@ -156,15 +168,13 @@ export function Modules({ t }: { t: Messages }) {
 }
 
 /** Why the ranking can be trusted. */
-export function Referee({ t }: { t: Messages }) {
+export function Referee({ t, rail = false }: SectionProps) {
   const h = t.home;
   return (
-    <section className="sj-reveal grid gap-8 rounded-[28px] bg-night px-6 py-8 text-on-night sm:px-10 sm:py-10 lg:grid-cols-[1.1fr_1.1fr] lg:items-center">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-auto">
-          {h.refereeKicker}
-        </p>
-        <h2 className="font-display mt-2 text-3xl font-extrabold leading-tight sm:text-4xl">
+    <section className="relative grid gap-8 rounded-[28px] bg-night px-6 py-8 text-on-night sm:px-10 sm:py-10 lg:grid-cols-[1.1fr_1.1fr] lg:items-center">
+      {rail && <Station top="top-10" fill="bg-leaf" />}
+      <div className="sj-station-reveal">
+        <h2 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">
           {h.refereeTitle}
         </h2>
         <p className="mt-3 max-w-md text-[15px] leading-relaxed text-on-night/75">
@@ -174,13 +184,13 @@ export function Referee({ t }: { t: Messages }) {
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/move"
-            className="rounded-full bg-auto px-5 py-2.5 text-sm font-bold text-on-auto transition-transform hover:scale-[1.02]"
+            className="press rounded-full bg-auto px-5 py-2.5 text-sm font-bold text-on-auto"
           >
             {h.compareNow}
           </Link>
           <Link
             href="/match"
-            className="rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-bold text-on-night transition-colors hover:bg-white/20"
+            className="press rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-bold text-on-night transition-colors hover:bg-white/20"
           >
             {h.exploreMatch}
           </Link>

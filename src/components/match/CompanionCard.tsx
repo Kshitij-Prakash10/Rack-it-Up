@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Companion } from "@/lib/schemas";
 import { useI18n } from "@/i18n/client";
+import { PinIcon, ReceiptIcon, ShieldIcon } from "../icons";
 import { Badge, Button } from "../ui";
 
 function scorePct(score: number): number {
@@ -32,19 +33,17 @@ export function CompanionCard({
   const apart = c.minutesApart === 0 ? k.sameTime : k.apart(Math.abs(c.minutesApart));
 
   return (
-    <li className="rounded-[18px] border border-line bg-card p-4">
+    <li className="flex h-full flex-col rounded-[20px] border border-[var(--line-soft)] bg-card p-4 shadow-[var(--lift-soft)]">
       <div className="flex items-start gap-3">
         <span aria-hidden className="font-display grid h-11 w-11 shrink-0 place-items-center rounded-full bg-metro-soft text-lg font-extrabold text-metro">
           {c.firstName.charAt(0)}
         </span>
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-            <h3 className="text-lg font-bold leading-tight">{c.firstName}</h3>
-            <span className="text-sm text-ink-soft">
-              {k.leaves(c.departAt, apart)}
-            </span>
-          </div>
-          <p className="text-sm text-ink-soft">{c.college}</p>
+          <h3 className="line-clamp-1 text-lg font-bold leading-tight">{c.firstName}</h3>
+          <p className="line-clamp-1 text-xs font-medium text-ink-soft">
+            {k.leaves(c.departAt, apart)}
+          </p>
+          <p className="mt-0.5 line-clamp-1 text-sm text-ink-soft">{c.college}</p>
         </div>
       </div>
 
@@ -54,7 +53,7 @@ export function CompanionCard({
           <span className="font-semibold text-ink">{pct}%</span>
         </div>
         <div className="mt-1 h-2 overflow-hidden rounded-full bg-paper" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={k.score}>
-          <div className="h-full rounded-full bg-leaf" style={{ width: `${pct}%` }} />
+          <div className="h-full rounded-full bg-leaf transition-[width] duration-300" style={{ width: `${pct}%` }} />
         </div>
       </div>
 
@@ -76,39 +75,49 @@ export function CompanionCard({
       </p>
 
       {shareLine ? (
-        <p className="mt-2 text-sm font-semibold">
-          <span aria-hidden>🧾 </span>
-          {shareLine} <span className="rounded bg-auto/40 px-1 font-normal text-ink" title={t.common.estTitle}>{t.common.est}</span>
+        <p className="mt-2.5 flex items-center gap-1.5 text-sm font-semibold">
+          <ReceiptIcon size={15} className="text-metro" />
+          <span>
+            {shareLine}{" "}
+            <span className="rounded bg-auto/40 px-1 font-normal text-ink" title={t.common.estTitle}>
+              {t.common.est}
+            </span>
+          </span>
         </p>
       ) : null}
 
-      <p className="mt-2 text-sm text-ink-soft">
-        <span aria-hidden>📍 </span>{k.meet(meetingPoint)}
+      <p className="mt-2 flex items-start gap-1.5 text-sm text-ink-soft">
+        <PinIcon size={15} className="mt-0.5 text-metro" />
+        <span>{k.meet(meetingPoint)}</span>
       </p>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        {requested ? (
-          <p role="status" className="rounded-full bg-leaf-soft px-3 py-1.5 text-sm font-semibold text-leaf">
-            {k.requested}
-          </p>
-        ) : (
-          <Button size="sm" onClick={() => setRequested(true)}>
-            {k.request}
+      <div className="mt-auto pt-4">
+        <div className="flex flex-wrap items-center gap-2">
+          {requested ? (
+            <p role="status" className="sj-pop inline-flex items-center gap-1.5 rounded-full bg-leaf-soft px-3 py-1.5 text-sm font-semibold text-leaf">
+              <span aria-hidden>✓</span>
+              {k.requested}
+            </p>
+          ) : (
+            <Button size="sm" onClick={() => setRequested(true)}>
+              {k.request}
+            </Button>
+          )}
+          <Button size="sm" variant="secondary" onClick={onShare}>
+            {k.share}
           </Button>
-        )}
-        <Button size="sm" variant="secondary" onClick={onShare}>
-          {k.share}
-        </Button>
-        <span className="ml-auto flex gap-1">
-          <Button size="sm" variant="ghost" disabled={reported} onClick={() => setReported(true)}>
+        </div>
+        <div className="mt-2 flex items-center gap-1.5 border-t border-line/70 pt-2">
+          <Button size="sm" variant="danger" disabled={reported} onClick={() => setReported(true)} className="flex-1 text-xs">
+            <ShieldIcon size={13} />
             {reported ? k.reported : k.report}
           </Button>
-          <Button size="sm" variant="danger" onClick={onBlock}>
+          <Button size="sm" variant="danger" onClick={onBlock} className="flex-1 text-xs">
             {k.block}
           </Button>
-        </span>
+        </div>
+        {reported ? <p className="mt-1.5 text-xs text-ink-soft">{k.reportNote}</p> : null}
       </div>
-      {reported ? <p className="mt-1 text-xs text-ink-soft">{k.reportNote}</p> : null}
     </li>
   );
 }
