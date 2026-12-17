@@ -1,7 +1,10 @@
 import type { Messages } from "./en";
 
 /** తెలుగు — everyday Telugu with the transport words people actually say (ఆటో, క్యాబ్, మెట్రో). */
+import { siteTe } from "./site/te";
+
 export const te: Messages = {
+  ...siteTe,
   meta: {
     description:
       "భారతదేశం కోసం నిష్పక్షపాతమైన, బడ్జెట్-ముందు ప్రయాణ సహాయకుడు. ఒక్క వాక్యంలో మీ ట్రిప్ చెప్పండి, మెట్రో, బస్, ఆటో, క్యాబ్, నడక ₹, సమయం, ట్రాఫిక్, CO2 ఆధారంగా పోల్చండి — కారణంతో సహా — అదే దారిలో వెళ్లే విద్యార్థులతో ఛార్జీ పంచుకోండి.",
@@ -13,6 +16,7 @@ export const te: Messages = {
     move: "ప్రయాణం",
     match: "తోడు",
     account: "ఖాతా",
+    explore: "అన్వేషణ",
   },
   prefs: {
     language: "భాష",

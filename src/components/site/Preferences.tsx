@@ -5,7 +5,7 @@ import { useSyncExternalStore, useTransition } from "react";
 import { isLocale, isTheme, LOCALE_COOKIE, LOCALE_NAMES, LOCALES, PREF_COOKIE_MAX_AGE, THEME_COOKIE, type Theme } from "@/i18n/config";
 import { useI18n } from "@/i18n/client";
 
-const THEME_EVENT = "sj-theme-change";
+export const THEME_EVENT = "sj-theme-change";
 
 function setCookie(name: string, value: string) {
   document.cookie = `${name}=${value}; path=/; max-age=${PREF_COOKIE_MAX_AGE}; samesite=lax`;

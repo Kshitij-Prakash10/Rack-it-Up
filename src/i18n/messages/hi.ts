@@ -1,7 +1,10 @@
 import type { Messages } from "./en";
 
 /** हिन्दी — everyday Hindi with the transport words people actually say (ऑटो, कैब, मेट्रो). */
+import { siteHi } from "./site/hi";
+
 export const hi: Messages = {
+  ...siteHi,
   meta: {
     description:
       "भारत के लिए एक निष्पक्ष, बजट-पहले यात्रा साथी। एक वाक्य में ट्रिप बताइए, मेट्रो, बस, ऑटो, कैब और पैदल की तुलना ₹, समय, ट्रैफ़िक और CO2 पर कीजिए — वजह के साथ — और उसी रास्ते पर जा रहे छात्रों के साथ किराया बाँटिए।",
@@ -13,6 +16,7 @@ export const hi: Messages = {
     move: "सफ़र",
     match: "साथी",
     account: "खाता",
+    explore: "घूमें",
   },
   prefs: {
     language: "भाषा",

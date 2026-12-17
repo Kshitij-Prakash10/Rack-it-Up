@@ -4,6 +4,8 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { I18nProvider } from "@/i18n/client";
 import { getMessages, getTheme } from "@/i18n/server";
+import { cookies } from "next/headers";
+import { MOTION_COOKIE } from "@/components/motion/lessMotion";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -74,11 +76,13 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const [{ locale }, theme] = await Promise.all([getMessages(), getTheme()]);
+  const [{ locale }, theme, jar] = await Promise.all([getMessages(), getTheme(), cookies()]);
+  const reduceMotion = jar.get(MOTION_COOKIE)?.value === "reduce";
   return (
     <html
       lang={locale}
       data-theme={theme ?? undefined}
+      data-motion={reduceMotion ? "reduce" : undefined}
       className={`${display.variable} ${body.variable} ${devanagari.variable} ${kannada.variable} ${tamil.variable} ${telugu.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">

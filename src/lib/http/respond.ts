@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import type { z } from "zod";
 
-export function errorResponse(status: number, code: string, message: string, fallbackUsed = false, headers?: HeadersInit) {
-  return NextResponse.json({ error: { code, message }, fallbackUsed }, { status, headers });
+/** Consistent error shape `{ error: { code, message, details? }, fallbackUsed }`. `details` is optional, non-sensitive context for the UI. */
+export function errorResponse(status: number, code: string, message: string, fallbackUsed = false, headers?: HeadersInit, details?: Record<string, unknown>) {
+  return NextResponse.json({ error: details ? { code, message, details } : { code, message }, fallbackUsed }, { status, headers });
 }
 
 class BodyTooLarge extends Error {}

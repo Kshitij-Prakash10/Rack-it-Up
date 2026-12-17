@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Constraints, ParseResponse, PlanResponse, RebudgetResponse, Source } from "@/lib/schemas";
 import { useI18n } from "@/i18n/client";
-import { errorMessage, isAbort, postJson } from "../api";
+import { ApiClientError, errorMessage, isAbort, postJson } from "../api";
 import { formatInr, prettifyId } from "../format";
 import { useLandmarks } from "../landmarks";
 import { TripMap } from "../map/TripMap";
@@ -11,6 +11,7 @@ import { PromptBox } from "../PromptBox";
 import { planShareText, whatsappUrl } from "../share";
 import { Badge, Button, Card, ErrorState, OfflineBadge, Skeleton, SkeletonStack, Spinner } from "../ui";
 import { ConstraintChips } from "./ConstraintChips";
+import { CoverageNotice, readCoverage, type CoverageDetails } from "./CoverageNotice";
 import { ItineraryView } from "./Itinerary";
 import { BudgetSlider, Co2Badge, DiffBanner, TotalsCard } from "./PlanSummary";
 import { budgetSliderRange } from "./budget";
@@ -32,7 +33,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
   const { nameOf } = useLandmarks();
   const { t } = useI18n();
   const [phase, setPhase] = useState<Phase>(initialQuery ? "parsing" : "idle");
-  const [error, setError] = useState<{ stage: Stage; message: string; budget?: number } | null>(null);
+  const [error, setError] = useState<{ stage: Stage; message: string; budget?: number; coverage?: CoverageDetails | null } | null>(null);
   const [parseSource, setParseSource] = useState<Source | null>(null);
   const [constraints, setConstraints] = useState<Constraints | null>(null);
   const [planned, setPlanned] = useState<Constraints | null>(null);
@@ -120,7 +121,8 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
       if (from?.newBudget != null && !isStale(req.id)) openAtBudget(from.newBudget);
     } catch (e) {
       if (isAbort(e) || isStale(req.id)) return;
-      setError({ stage: "parse", message: errorMessage(e) });
+      const coverage = e instanceof ApiClientError && e.code === "city_not_covered" ? readCoverage(e.details) : null;
+      setError({ stage: "parse", message: errorMessage(e), coverage });
       setPhase("idle");
     }
   }
@@ -212,7 +214,8 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
 
       <PromptBox initial={initialQuery} busy={phase === "parsing" || phase === "planning"} onSubmit={(text) => void run(text)} />
 
-      {error?.stage === "parse" ? <ErrorState title={t.plan.parseError} message={error.message} onRetry={() => run(lastRun.current.text, lastRun.current.shared)} /> : null}
+      {error?.stage === "parse" && error.coverage ? <CoverageNotice hit={error.coverage} message={error.message} /> : null}
+      {error?.stage === "parse" && !error.coverage ? <ErrorState title={t.plan.parseError} message={error.message} onRetry={() => run(lastRun.current.text, lastRun.current.shared)} /> : null}
 
       {phase === "parsing" || phase === "planning" ? <PlanProgress stage={phase} /> : null}
 

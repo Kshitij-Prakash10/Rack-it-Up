@@ -3,9 +3,12 @@
  * (see `Messages`). Data from the server — place names, ride labels, reasons,
  * warnings — is not translated here.
  */
+import { siteEn } from "./site/en";
+
 const n = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
 export const en = {
+  ...siteEn,
   meta: {
     description:
       "A neutral, budget-first travel co-pilot for India. Plan a trip from one Hinglish or English sentence, compare metro, bus, auto, cab and walking on ₹, time, traffic and CO2 — with a reason — and find students on the same leg to split the ride.",
@@ -17,6 +20,7 @@ export const en = {
     move: "Move",
     match: "Match",
     account: "Account",
+    explore: "Explore",
   },
   prefs: {
     language: "Language",

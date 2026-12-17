@@ -1,0 +1,708 @@
+{
+  "version": 1,
+  "accessed": "2026-12-17",
+  "note": "Travel-inspiration atlas for all 28 states and 8 union territories. Capitals, languages and highlights are general knowledge; city coordinates are approximate (about 0.05 deg; town points cross-checked against OpenStreetMap on 2026-12-17) and are used only for straight-line distances labelled approx. Regions follow the Zonal Council grouping, with the island UTs shown on their own. Ride pricing exists only for cities with a `live` value.",
+  "states": [
+    {
+      "id": "andhra-pradesh", "code": "AP", "name": "Andhra Pradesh", "type": "state", "region": "south",
+      "capital": "Amaravati", "languages": ["Telugu", "Urdu"],
+      "tagline": "Temple hills, a long eastern coastline and fiery Andhra meals",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["Tirumala Venkateswara Temple", "Araku Valley", "Borra Caves", "Gandikota canyon", "Visakhapatnam beaches"],
+      "foods": ["Andhra meals with podi", "Pesarattu", "Gongura pachadi", "Pootharekulu"],
+      "festivals": ["Sankranti", "Ugadi"],
+      "funFact": "Gandikota, where the Penna river cuts through red granite, is nicknamed the Grand Canyon of India.",
+      "tip": null,
+      "grid": { "row": 5, "col": 3 },
+      "cities": [
+        { "name": "Visakhapatnam", "aliases": ["vizag"], "lat": 17.69, "lon": 83.22, "blurb": "Port city with beaches and a submarine museum on RK Beach", "live": null },
+        { "name": "Vijayawada", "aliases": [], "lat": 16.51, "lon": 80.65, "blurb": "Kanaka Durga temple above the Krishna river", "live": null },
+        { "name": "Tirupati", "aliases": ["tirumala"], "lat": 13.63, "lon": 79.42, "blurb": "Gateway to the Tirumala hill temple", "live": null },
+        { "name": "Amaravati", "aliases": [], "lat": 16.51, "lon": 80.52, "blurb": "Capital region on the Krishna, near an ancient Buddhist stupa site", "live": null },
+        { "name": "Araku Valley", "aliases": ["araku"], "lat": 18.33, "lon": 82.87, "blurb": "Coffee-growing valley in the Eastern Ghats", "live": null },
+        { "name": "Guntur", "aliases": [], "lat": 16.31, "lon": 80.44, "blurb": "Home of the famously fiery Guntur chilli", "live": null }
+      ]
+    },
+    {
+      "id": "arunachal-pradesh", "code": "AR", "name": "Arunachal Pradesh", "type": "state", "region": "northeast",
+      "capital": "Itanagar", "languages": ["English", "Nyishi", "Adi", "Monpa"],
+      "tagline": "Land of the dawn-lit mountains",
+      "bestTime": "Oct–Apr",
+      "famousFor": ["Tawang Monastery", "Ziro Valley", "Sela Pass", "Namdapha National Park"],
+      "foods": ["Thukpa", "Momos", "Bamboo-shoot curries", "Apong rice beer"],
+      "festivals": ["Losar", "Ziro Festival of Music", "Solung"],
+      "funFact": "Dong village in Anjaw district is among the first places in India to see the sunrise.",
+      "tip": "Indian visitors need an Inner Line Permit (ILP); apply online before you travel.",
+      "grid": { "row": 2, "col": 8 },
+      "cities": [
+        { "name": "Itanagar", "aliases": [], "lat": 27.08, "lon": 93.61, "blurb": "Capital with the brick ruins of Ita Fort", "live": null },
+        { "name": "Tawang", "aliases": [], "lat": 27.59, "lon": 91.86, "blurb": "Home of India's largest monastery", "live": null },
+        { "name": "Ziro", "aliases": [], "lat": 27.54, "lon": 93.83, "blurb": "Rice-field valley of the Apatani people and a music festival", "live": null },
+        { "name": "Pasighat", "aliases": [], "lat": 28.07, "lon": 95.33, "blurb": "Arunachal's oldest town, on the Siang river", "live": null },
+        { "name": "Bomdila", "aliases": [], "lat": 27.26, "lon": 92.42, "blurb": "Apple orchards and monasteries on the road to Tawang", "live": null }
+      ]
+    },
+    {
+      "id": "assam", "code": "AS", "name": "Assam", "type": "state", "region": "northeast",
+      "capital": "Dispur", "languages": ["Assamese", "Bengali", "Bodo"],
+      "tagline": "Tea gardens, one-horned rhinos and the mighty Brahmaputra",
+      "bestTime": "Nov–Apr",
+      "famousFor": ["Kaziranga National Park", "Majuli river island", "Kamakhya Temple", "Tea estates"],
+      "foods": ["Masor tenga", "Pitha", "Khar", "Assam tea"],
+      "festivals": ["Bihu", "Ambubachi Mela"],
+      "funFact": "Kaziranga shelters about two-thirds of the world's greater one-horned rhinos.",
+      "tip": null,
+      "grid": { "row": 3, "col": 7 },
+      "cities": [
+        { "name": "Guwahati", "aliases": [], "lat": 26.14, "lon": 91.74, "blurb": "Gateway to the North-East and home of Kamakhya Temple", "live": "guwahati" },
+        { "name": "Kaziranga", "aliases": [], "lat": 26.58, "lon": 93.42, "blurb": "Rhino safaris through tall elephant grass", "live": null },
+        { "name": "Majuli", "aliases": [], "lat": 26.95, "lon": 94.17, "blurb": "One of the world's largest river islands, dotted with Vaishnav satras", "live": null },
+        { "name": "Jorhat", "aliases": [], "lat": 26.75, "lon": 94.2, "blurb": "Tea town and ferry point for Majuli", "live": null },
+        { "name": "Tezpur", "aliases": [], "lat": 26.63, "lon": 92.8, "blurb": "Riverside town of legends on the Brahmaputra", "live": null },
+        { "name": "Dibrugarh", "aliases": [], "lat": 27.47, "lon": 94.91, "blurb": "The 'Tea City of India'", "live": null }
+      ]
+    },
+    {
+      "id": "bihar", "code": "BR", "name": "Bihar", "type": "state", "region": "east",
+      "capital": "Patna", "languages": ["Hindi", "Urdu", "Maithili", "Bhojpuri"],
+      "tagline": "Where the Buddha found enlightenment and Nalanda taught the world",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["Mahabodhi Temple", "Nalanda ruins", "Rajgir hills", "Vikramshila"],
+      "foods": ["Litti chokha", "Sattu paratha", "Thekua", "Khaja"],
+      "festivals": ["Chhath Puja", "Sonepur Mela"],
+      "funFact": "Nalanda was a great centre of learning from about the 5th century CE; its ruins are a UNESCO World Heritage Site.",
+      "tip": null,
+      "grid": { "row": 2, "col": 5 },
+      "cities": [
+        { "name": "Patna", "aliases": [], "lat": 25.59, "lon": 85.14, "blurb": "Ancient Pataliputra on the banks of the Ganga", "live": null },
+        { "name": "Bodh Gaya", "aliases": ["bodhgaya"], "lat": 24.7, "lon": 84.99, "blurb": "The Mahabodhi Temple, a UNESCO site", "live": null },
+        { "name": "Rajgir", "aliases": [], "lat": 25.03, "lon": 85.42, "blurb": "Hills, hot springs and the Vishwa Shanti Stupa", "live": null },
+        { "name": "Nalanda", "aliases": [], "lat": 25.14, "lon": 85.44, "blurb": "Red-brick ruins of the ancient university", "live": null },
+        { "name": "Gaya", "aliases": [], "lat": 24.79, "lon": 85.0, "blurb": "Pilgrim city on the Falgu river", "live": null },
+        { "name": "Vaishali", "aliases": [], "lat": 25.99, "lon": 85.13, "blurb": "Ancient republic with an Ashokan pillar", "live": null }
+      ]
+    },
+    {
+      "id": "chhattisgarh", "code": "CG", "name": "Chhattisgarh", "type": "state", "region": "central",
+      "capital": "Raipur", "languages": ["Hindi", "Chhattisgarhi"],
+      "tagline": "Waterfalls, forests and tribal craft in India's rice bowl",
+      "bestTime": "Jul–Mar",
+      "famousFor": ["Chitrakote Falls", "Bastar", "Kanger Valley National Park", "Bhoramdeo Temple"],
+      "foods": ["Chila", "Fara", "Chapda (red ant) chutney"],
+      "festivals": ["Bastar Dussehra", "Madai"],
+      "funFact": "Horseshoe-shaped Chitrakote Falls on the Indravati is often called India's Niagara.",
+      "tip": "The waterfalls are at their fullest just after the monsoon (Aug–Oct).",
+      "grid": { "row": 3, "col": 3 },
+      "cities": [
+        { "name": "Raipur", "aliases": [], "lat": 21.25, "lon": 81.63, "blurb": "Capital and gateway to the state", "live": null },
+        { "name": "Jagdalpur", "aliases": [], "lat": 19.07, "lon": 82.03, "blurb": "Heart of Bastar, close to Chitrakote Falls", "live": null },
+        { "name": "Bilaspur", "aliases": [], "lat": 22.08, "lon": 82.15, "blurb": "Base for the Achanakmar tiger reserve", "live": null },
+        { "name": "Bhilai", "aliases": [], "lat": 21.21, "lon": 81.38, "blurb": "India's best-known steel town", "live": null },
+        { "name": "Ambikapur", "aliases": [], "lat": 23.12, "lon": 83.2, "blurb": "Near the cool Mainpat plateau", "live": null }
+      ]
+    },
+    {
+      "id": "goa", "code": "GA", "name": "Goa", "type": "state", "region": "west",
+      "capital": "Panaji", "languages": ["Konkani", "Marathi"],
+      "tagline": "Beaches, Portuguese-era churches and susegad living",
+      "bestTime": "Nov–Feb",
+      "famousFor": ["Basilica of Bom Jesus", "Baga & Calangute beaches", "Dudhsagar Falls", "Fontainhas Latin Quarter"],
+      "foods": ["Fish curry rice", "Bebinca", "Xacuti", "Pork vindaloo"],
+      "festivals": ["Goa Carnival", "Shigmo", "Christmas"],
+      "funFact": "Goa is India's smallest state by area.",
+      "tip": null,
+      "grid": { "row": 5, "col": 1 },
+      "cities": [
+        { "name": "Panaji", "aliases": ["panjim"], "lat": 15.5, "lon": 73.83, "blurb": "Capital with the colourful Fontainhas quarter", "live": "goa" },
+        { "name": "Old Goa", "aliases": [], "lat": 15.5, "lon": 73.91, "blurb": "UNESCO churches including Bom Jesus", "live": "goa" },
+        { "name": "Margao", "aliases": ["madgaon"], "lat": 15.28, "lon": 73.96, "blurb": "Market town and rail hub of South Goa", "live": "goa" },
+        { "name": "Mapusa", "aliases": [], "lat": 15.59, "lon": 73.81, "blurb": "Friday market town in North Goa", "live": "goa" },
+        { "name": "Vasco da Gama", "aliases": ["vasco"], "lat": 15.4, "lon": 73.81, "blurb": "Port town beside Dabolim airport", "live": "goa" }
+      ]
+    },
+    {
+      "id": "gujarat", "code": "GJ", "name": "Gujarat", "type": "state", "region": "west",
+      "capital": "Gandhinagar", "languages": ["Gujarati"],
+      "tagline": "Lions, white salt desert and India's most colourful festivals",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["Gir National Park", "Rann of Kutch", "Statue of Unity", "Somnath Temple", "Rani ki Vav"],
+      "foods": ["Dhokla", "Thepla", "Undhiyu", "Khandvi"],
+      "festivals": ["Navratri garba", "Uttarayan kite festival", "Rann Utsav"],
+      "funFact": "Gir is the only place in the world where Asiatic lions live in the wild.",
+      "tip": null,
+      "grid": { "row": 3, "col": 1 },
+      "cities": [
+        { "name": "Ahmedabad", "aliases": ["amdavad"], "lat": 23.03, "lon": 72.58, "blurb": "India's first UNESCO World Heritage City", "live": "ahmedabad" },
+        { "name": "Gandhinagar", "aliases": [], "lat": 23.22, "lon": 72.65, "blurb": "Planned green capital with Akshardham", "live": null },
+        { "name": "Vadodara", "aliases": ["baroda"], "lat": 22.31, "lon": 73.18, "blurb": "Laxmi Vilas Palace and a garba-mad Navratri", "live": null },
+        { "name": "Surat", "aliases": [], "lat": 21.17, "lon": 72.83, "blurb": "Diamond and textile city with legendary street food", "live": null },
+        { "name": "Bhuj", "aliases": [], "lat": 23.24, "lon": 69.67, "blurb": "Gateway to the Rann of Kutch and its craft villages", "live": null },
+        { "name": "Dwarka", "aliases": [], "lat": 22.24, "lon": 68.97, "blurb": "Ancient Krishna pilgrimage town on the Arabian Sea", "live": null },
+        { "name": "Somnath", "aliases": [], "lat": 20.89, "lon": 70.4, "blurb": "Seaside Jyotirlinga temple", "live": null }
+      ]
+    },
+    {
+      "id": "haryana", "code": "HR", "name": "Haryana", "type": "state", "region": "north",
+      "capital": "Chandigarh", "languages": ["Hindi", "Haryanvi", "Punjabi"],
+      "tagline": "Mahabharata country, highway dhabas and Delhi's busy neighbour",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["Kurukshetra's Brahma Sarovar", "Sultanpur bird sanctuary", "Pinjore Gardens", "Surajkund Crafts Mela"],
+      "foods": ["Bajra roti with white butter", "Kadhi pakora", "Lassi"],
+      "festivals": ["Surajkund International Crafts Mela", "Gita Jayanti"],
+      "funFact": "Kurukshetra is traditionally the battlefield of the Mahabharata, where the Bhagavad Gita was spoken.",
+      "tip": null,
+      "grid": { "row": 2, "col": 2 },
+      "cities": [
+        { "name": "Gurugram", "aliases": ["gurgaon"], "lat": 28.46, "lon": 77.03, "blurb": "Glass towers, Cyber Hub and malls", "live": null },
+        { "name": "Faridabad", "aliases": [], "lat": 28.41, "lon": 77.32, "blurb": "Industrial city next to the Surajkund crafts fair", "live": null },
+        { "name": "Kurukshetra", "aliases": [], "lat": 29.97, "lon": 76.88, "blurb": "Brahma Sarovar and Mahabharata sites", "live": null },
+        { "name": "Panchkula", "aliases": [], "lat": 30.69, "lon": 76.86, "blurb": "Pinjore Gardens and the Morni Hills nearby", "live": null },
+        { "name": "Panipat", "aliases": [], "lat": 29.39, "lon": 76.97, "blurb": "Site of three historic battles; a textile hub", "live": null }
+      ]
+    },
+    {
+      "id": "himachal-pradesh", "code": "HP", "name": "Himachal Pradesh", "type": "state", "region": "north",
+      "capital": "Shimla", "languages": ["Hindi", "Pahari languages"],
+      "tagline": "Snow peaks, apple orchards and toy-train hill stations",
+      "bestTime": "Mar–Jun, Sep–Nov",
+      "famousFor": ["Kalka–Shimla toy train", "Spiti Valley", "Atal Tunnel & Rohtang", "McLeod Ganj", "Parvati Valley"],
+      "foods": ["Siddu", "Chha gosht", "Himachali dham", "Babru"],
+      "festivals": ["Kullu Dussehra", "Losar in Spiti", "Minjar Mela"],
+      "funFact": "The Kalka–Shimla railway is part of the UNESCO-listed Mountain Railways of India.",
+      "tip": "Snow can close high passes from December to April; check road status before driving.",
+      "grid": { "row": 1, "col": 3 },
+      "cities": [
+        { "name": "Shimla", "aliases": [], "lat": 31.1, "lon": 77.17, "blurb": "Colonial summer capital and the Mall Road", "live": "shimla" },
+        { "name": "Manali", "aliases": [], "lat": 32.24, "lon": 77.19, "blurb": "Adventure base for Solang and the Atal Tunnel", "live": "manali" },
+        { "name": "Dharamshala", "aliases": ["mcleod ganj", "mcleodganj"], "lat": 32.22, "lon": 76.32, "blurb": "McLeod Ganj, home of the Dalai Lama", "live": null },
+        { "name": "Kullu", "aliases": [], "lat": 31.96, "lon": 77.11, "blurb": "Valley of the gods and its famous Dussehra", "live": null },
+        { "name": "Kasol", "aliases": [], "lat": 32.01, "lon": 77.31, "blurb": "Backpacker village in the Parvati Valley", "live": null },
+        { "name": "Kaza", "aliases": ["spiti"], "lat": 32.23, "lon": 78.07, "blurb": "Cold-desert capital of Spiti", "live": null }
+      ]
+    },
+    {
+      "id": "jharkhand", "code": "JH", "name": "Jharkhand", "type": "state", "region": "east",
+      "capital": "Ranchi", "languages": ["Hindi", "Urdu", "Santali"],
+      "tagline": "Waterfalls, sal forests and tribal heritage on the Chota Nagpur plateau",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["Hundru Falls", "Betla National Park", "Netarhat", "Baidyanath Dham", "Parasnath Hill"],
+      "foods": ["Dhuska", "Rugra mushroom curry", "Thekua"],
+      "festivals": ["Sarhul", "Karma", "Shravani Mela"],
+      "funFact": "Jharkhand literally means 'land of forests'.",
+      "tip": null,
+      "grid": { "row": 3, "col": 4 },
+      "cities": [
+        { "name": "Ranchi", "aliases": [], "lat": 23.34, "lon": 85.31, "blurb": "City of waterfalls", "live": null },
+        { "name": "Jamshedpur", "aliases": [], "lat": 22.8, "lon": 86.2, "blurb": "Planned steel city built around Tata Steel", "live": null },
+        { "name": "Deoghar", "aliases": [], "lat": 24.48, "lon": 86.7, "blurb": "Baidyanath Jyotirlinga temple", "live": null },
+        { "name": "Netarhat", "aliases": [], "lat": 23.48, "lon": 84.27, "blurb": "'Queen of Chota Nagpur' with sunrise and sunset points", "live": null },
+        { "name": "Dhanbad", "aliases": [], "lat": 23.8, "lon": 86.43, "blurb": "The coal capital of India", "live": null }
+      ]
+    },
+    {
+      "id": "karnataka", "code": "KA", "name": "Karnataka", "type": "state", "region": "south",
+      "capital": "Bengaluru", "languages": ["Kannada"],
+      "tagline": "Palaces, coffee hills, Hampi's ruins and India's tech capital",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["Mysuru Palace", "Hampi", "Coorg coffee estates", "Gokarna beaches", "Jog Falls"],
+      "foods": ["Bisi bele bath", "Mysore pak", "Masala dosa", "Neer dosa", "Ragi mudde"],
+      "festivals": ["Mysuru Dasara", "Ugadi", "Kambala buffalo races"],
+      "funFact": "Hampi was the capital of the Vijayanagara Empire; its ruins are a UNESCO World Heritage Site.",
+      "tip": null,
+      "grid": { "row": 5, "col": 2 },
+      "cities": [
+        { "name": "Bengaluru", "aliases": ["bangalore"], "lat": 12.97, "lon": 77.59, "blurb": "Garden city of cafés, pubs and startups", "live": "bengaluru" },
+        { "name": "Mysuru", "aliases": ["mysore"], "lat": 12.3, "lon": 76.64, "blurb": "Palace city of Dasara and silk", "live": "mysuru" },
+        { "name": "Hampi", "aliases": [], "lat": 15.34, "lon": 76.46, "blurb": "Boulder-strewn ruins of Vijayanagara", "live": "hampi" },
+        { "name": "Madikeri", "aliases": ["coorg", "kodagu"], "lat": 12.42, "lon": 75.74, "blurb": "Misty heart of Coorg's coffee country", "live": null },
+        { "name": "Gokarna", "aliases": [], "lat": 14.55, "lon": 74.32, "blurb": "Temple town with quiet beaches", "live": null },
+        { "name": "Mangaluru", "aliases": ["mangalore"], "lat": 12.91, "lon": 74.86, "blurb": "Coastal city of ghee roast and Kambala", "live": null },
+        { "name": "Udupi", "aliases": [], "lat": 13.34, "lon": 74.74, "blurb": "Krishna Temple and the home of Udupi cooking", "live": null },
+        { "name": "Chikkamagaluru", "aliases": ["chikmagalur"], "lat": 13.32, "lon": 75.77, "blurb": "Coffee estates below Mullayanagiri peak", "live": null }
+      ]
+    },
+    {
+      "id": "kerala", "code": "KL", "name": "Kerala", "type": "state", "region": "south",
+      "capital": "Thiruvananthapuram", "languages": ["Malayalam"],
+      "tagline": "Backwaters, spice hills and God's Own Country",
+      "bestTime": "Sep–Mar",
+      "famousFor": ["Alappuzha backwaters", "Munnar tea hills", "Fort Kochi", "Varkala cliffs", "Periyar Tiger Reserve"],
+      "foods": ["Onam sadya", "Appam with stew", "Karimeen pollichathu", "Puttu and kadala"],
+      "festivals": ["Onam", "Thrissur Pooram", "Vishu"],
+      "funFact": "The Nehru Trophy snake-boat race is held on Punnamada Lake in Alappuzha every August.",
+      "tip": null,
+      "grid": { "row": 6, "col": 1 },
+      "cities": [
+        { "name": "Kochi", "aliases": ["cochin", "fort kochi"], "lat": 9.93, "lon": 76.27, "blurb": "Chinese fishing nets, art cafés and the Biennale", "live": "kochi" },
+        { "name": "Thiruvananthapuram", "aliases": ["trivandrum"], "lat": 8.52, "lon": 76.94, "blurb": "Capital with the Padmanabhaswamy Temple", "live": "thiruvananthapuram" },
+        { "name": "Alappuzha", "aliases": ["alleppey"], "lat": 9.5, "lon": 76.34, "blurb": "Houseboats on the backwaters", "live": null },
+        { "name": "Munnar", "aliases": [], "lat": 10.09, "lon": 77.06, "blurb": "Rolling tea estates in the Western Ghats", "live": null },
+        { "name": "Varkala", "aliases": [], "lat": 8.73, "lon": 76.71, "blurb": "Cliff-top beach town", "live": null },
+        { "name": "Kozhikode", "aliases": ["calicut"], "lat": 11.26, "lon": 75.78, "blurb": "Malabar biryani and halwa street", "live": null },
+        { "name": "Thekkady", "aliases": [], "lat": 9.6, "lon": 77.16, "blurb": "Periyar Tiger Reserve and spice gardens", "live": null }
+      ]
+    },
+    {
+      "id": "madhya-pradesh", "code": "MP", "name": "Madhya Pradesh", "type": "state", "region": "central",
+      "capital": "Bhopal", "languages": ["Hindi"],
+      "tagline": "The heart of India: tigers, temples and hill forts",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["Khajuraho temples", "Kanha & Bandhavgarh tiger reserves", "Sanchi Stupa", "Gwalior Fort", "Orchha"],
+      "foods": ["Indori poha-jalebi", "Dal bafla", "Bhutte ka kees", "Mawa bati"],
+      "festivals": ["Khajuraho Dance Festival", "Simhastha Kumbh in Ujjain", "Bhagoria"],
+      "funFact": "Known as India's 'Tiger State', it recorded the most wild tigers in the 2022 national tiger estimate.",
+      "tip": null,
+      "grid": { "row": 3, "col": 2 },
+      "cities": [
+        { "name": "Bhopal", "aliases": [], "lat": 23.26, "lon": 77.41, "blurb": "City of lakes", "live": null },
+        { "name": "Indore", "aliases": [], "lat": 22.72, "lon": 75.86, "blurb": "Street-food capital and repeat 'cleanest city' winner", "live": null },
+        { "name": "Gwalior", "aliases": [], "lat": 26.22, "lon": 78.18, "blurb": "Hilltop fort and the music heritage of Tansen", "live": null },
+        { "name": "Ujjain", "aliases": [], "lat": 23.18, "lon": 75.78, "blurb": "Mahakaleshwar Jyotirlinga and the Kumbh", "live": null },
+        { "name": "Khajuraho", "aliases": [], "lat": 24.85, "lon": 79.93, "blurb": "UNESCO temples with intricate carvings", "live": null },
+        { "name": "Orchha", "aliases": [], "lat": 25.35, "lon": 78.64, "blurb": "Riverside Bundela palaces and cenotaphs", "live": null },
+        { "name": "Jabalpur", "aliases": [], "lat": 23.18, "lon": 79.95, "blurb": "Marble Rocks at Bhedaghat", "live": null },
+        { "name": "Pachmarhi", "aliases": [], "lat": 22.47, "lon": 78.43, "blurb": "'Queen of Satpura' hill station", "live": null }
+      ]
+    },
+    {
+      "id": "maharashtra", "code": "MH", "name": "Maharashtra", "type": "state", "region": "west",
+      "capital": "Mumbai", "languages": ["Marathi"],
+      "tagline": "Bollywood, Ajanta's caves and the Sahyadri forts",
+      "bestTime": "Oct–Feb",
+      "famousFor": ["Gateway of India", "Ajanta & Ellora caves", "Sahyadri forts", "Lonavala in the monsoon", "Mahabaleshwar"],
+      "foods": ["Vada pav", "Misal pav", "Puran poli", "Pav bhaji", "Modak"],
+      "festivals": ["Ganesh Chaturthi", "Gudi Padwa", "Pandharpur Wari"],
+      "funFact": "Ajanta and Ellora are two separate UNESCO World Heritage Sites a short drive apart.",
+      "tip": null,
+      "grid": { "row": 4, "col": 2 },
+      "cities": [
+        { "name": "Mumbai", "aliases": ["bombay"], "lat": 19.08, "lon": 72.88, "blurb": "Maximum city of local trains and Marine Drive", "live": "mumbai" },
+        { "name": "Pune", "aliases": [], "lat": 18.52, "lon": 73.86, "blurb": "Shaniwar Wada and a buzzing student city", "live": "pune" },
+        { "name": "Nagpur", "aliases": [], "lat": 21.15, "lon": 79.09, "blurb": "Orange city near India's Zero Mile marker", "live": null },
+        { "name": "Chhatrapati Sambhajinagar", "aliases": ["aurangabad", "sambhajinagar"], "lat": 19.88, "lon": 75.34, "blurb": "Base for the Ajanta and Ellora caves", "live": null },
+        { "name": "Nashik", "aliases": [], "lat": 19.99, "lon": 73.79, "blurb": "Vineyards and the Kumbh on the Godavari", "live": null },
+        { "name": "Lonavala", "aliases": [], "lat": 18.75, "lon": 73.41, "blurb": "Monsoon hill escape famous for chikki", "live": null },
+        { "name": "Mahabaleshwar", "aliases": [], "lat": 17.92, "lon": 73.66, "blurb": "Strawberry hills of the Sahyadris", "live": null },
+        { "name": "Kolhapur", "aliases": [], "lat": 16.7, "lon": 74.24, "blurb": "Mahalaxmi temple, fiery misal and Kolhapuri chappals", "live": null }
+      ]
+    },
+    {
+      "id": "manipur", "code": "MN", "name": "Manipur", "type": "state", "region": "northeast",
+      "capital": "Imphal", "languages": ["Meitei (Manipuri)"],
+      "tagline": "Floating lakes, polo's homeland and classical dance",
+      "bestTime": "Oct–Apr",
+      "famousFor": ["Loktak Lake", "Keibul Lamjao National Park", "Ima Keithel market", "Kangla Fort"],
+      "foods": ["Eromba", "Chak-hao kheer (black rice)", "Singju", "Kangshoi"],
+      "festivals": ["Sangai Festival", "Yaoshang", "Lai Haraoba"],
+      "funFact": "Keibul Lamjao, on Loktak Lake, is the world's only floating national park.",
+      "tip": "Indian visitors need an Inner Line Permit; check the latest state travel advisories before you go.",
+      "grid": { "row": 4, "col": 8 },
+      "cities": [
+        { "name": "Imphal", "aliases": [], "lat": 24.82, "lon": 93.94, "blurb": "Ima Keithel, one of Asia's largest women-run markets", "live": null },
+        { "name": "Moirang", "aliases": [], "lat": 24.5, "lon": 93.77, "blurb": "Lakeside town on Loktak", "live": null },
+        { "name": "Ukhrul", "aliases": [], "lat": 25.05, "lon": 94.36, "blurb": "Hill town of the Shirui lily", "live": null }
+      ]
+    },
+    {
+      "id": "meghalaya", "code": "ML", "name": "Meghalaya", "type": "state", "region": "northeast",
+      "capital": "Shillong", "languages": ["English", "Khasi", "Garo"],
+      "tagline": "The abode of clouds: living root bridges and record rainfall",
+      "bestTime": "Oct–May",
+      "famousFor": ["Living root bridges", "Mawlynnong", "Umngot river at Dawki", "Sohra waterfalls", "Laitlum canyons"],
+      "foods": ["Jadoh", "Dohneiiong", "Tungrymbai", "Pukhlein"],
+      "festivals": ["Wangala", "Shad Suk Mynsiem", "Nongkrem Dance"],
+      "funFact": "Mawsynram and Sohra (Cherrapunji) are among the wettest places on Earth.",
+      "tip": null,
+      "grid": { "row": 4, "col": 7 },
+      "cities": [
+        { "name": "Shillong", "aliases": [], "lat": 25.58, "lon": 91.89, "blurb": "Pine-clad capital with a live-music scene", "live": null },
+        { "name": "Sohra", "aliases": ["cherrapunji", "cherrapunjee"], "lat": 25.27, "lon": 91.73, "blurb": "Waterfalls and record-breaking rain", "live": null },
+        { "name": "Mawlynnong", "aliases": [], "lat": 25.2, "lon": 91.92, "blurb": "Often called Asia's cleanest village", "live": null },
+        { "name": "Dawki", "aliases": [], "lat": 25.18, "lon": 92.02, "blurb": "Boats on the glass-clear Umngot river", "live": null },
+        { "name": "Tura", "aliases": [], "lat": 25.51, "lon": 90.22, "blurb": "Hub of the Garo Hills", "live": null }
+      ]
+    },
+    {
+      "id": "mizoram", "code": "MZ", "name": "Mizoram", "type": "state", "region": "northeast",
+      "capital": "Aizawl", "languages": ["Mizo", "English"],
+      "tagline": "Rolling blue hills and a famously orderly capital",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["Aizawl ridge views", "Phawngpui (Blue Mountain)", "Vantawng Falls", "Reiek heritage village"],
+      "foods": ["Bai", "Sawhchiar", "Smoked pork (vawksa rep)"],
+      "festivals": ["Chapchar Kut", "Mim Kut", "Pawl Kut"],
+      "funFact": "Cheraw, the bamboo dance, is Mizoram's best-known traditional dance.",
+      "tip": "Indian visitors need an Inner Line Permit (ILP).",
+      "grid": { "row": 5, "col": 8 },
+      "cities": [
+        { "name": "Aizawl", "aliases": [], "lat": 23.73, "lon": 92.72, "blurb": "Ridge-top capital known for quiet, no-honk traffic", "live": null },
+        { "name": "Lunglei", "aliases": [], "lat": 22.89, "lon": 92.73, "blurb": "Its name means 'bridge of rock'", "live": null },
+        { "name": "Champhai", "aliases": [], "lat": 23.47, "lon": 93.33, "blurb": "Rice bowl of Mizoram near the Myanmar border", "live": null },
+        { "name": "Reiek", "aliases": [], "lat": 23.69, "lon": 92.62, "blurb": "Hill with a heritage village and valley views", "live": null }
+      ]
+    },
+    {
+      "id": "nagaland", "code": "NL", "name": "Nagaland", "type": "state", "region": "northeast",
+      "capital": "Kohima", "languages": ["English", "Nagamese"],
+      "tagline": "Hornbill drums, warrior heritage and misty hill villages",
+      "bestTime": "Oct–May",
+      "famousFor": ["Hornbill Festival at Kisama", "Dzükou Valley", "Kohima War Cemetery", "Khonoma green village"],
+      "foods": ["Smoked pork with bamboo shoot", "Axone", "Galho", "Raja mircha chutney"],
+      "festivals": ["Hornbill Festival (1–10 Dec)", "Moatsü", "Sekrenyi"],
+      "funFact": "Khonoma is often called India's first green village.",
+      "tip": "Indian visitors need an Inner Line Permit (ILP).",
+      "grid": { "row": 3, "col": 8 },
+      "cities": [
+        { "name": "Kohima", "aliases": [], "lat": 25.67, "lon": 94.11, "blurb": "WWII war cemetery and the Hornbill Festival", "live": null },
+        { "name": "Dimapur", "aliases": [], "lat": 25.91, "lon": 93.73, "blurb": "Commercial hub and rail gateway", "live": null },
+        { "name": "Mokokchung", "aliases": [], "lat": 26.33, "lon": 94.52, "blurb": "Cultural heart of the Ao Nagas", "live": null },
+        { "name": "Khonoma", "aliases": [], "lat": 25.65, "lon": 94.02, "blurb": "Green village of terraced fields", "live": null },
+        { "name": "Mon", "aliases": [], "lat": 26.72, "lon": 95.0, "blurb": "Land of the Konyak Nagas", "live": null }
+      ]
+    },
+    {
+      "id": "odisha", "code": "OD", "name": "Odisha", "type": "state", "region": "east",
+      "capital": "Bhubaneswar", "languages": ["Odia"],
+      "tagline": "Sun temples, Rath Yatra and a long Bay of Bengal coast",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["Konark Sun Temple", "Jagannath Temple, Puri", "Chilika Lake", "Lingaraj Temple", "Simlipal"],
+      "foods": ["Dalma", "Chhena poda", "Pakhala bhata", "Rasagola"],
+      "festivals": ["Rath Yatra", "Durga Puja", "Konark Dance Festival"],
+      "funFact": "Chilika is Asia's largest brackish-water lagoon and a winter home for migratory birds.",
+      "tip": null,
+      "grid": { "row": 4, "col": 4 },
+      "cities": [
+        { "name": "Bhubaneswar", "aliases": [], "lat": 20.3, "lon": 85.82, "blurb": "Temple city of the Lingaraj", "live": "bhubaneswar" },
+        { "name": "Puri", "aliases": [], "lat": 19.81, "lon": 85.83, "blurb": "Jagannath Temple and the Rath Yatra", "live": null },
+        { "name": "Konark", "aliases": [], "lat": 19.89, "lon": 86.09, "blurb": "UNESCO Sun Temple shaped like a chariot", "live": null },
+        { "name": "Cuttack", "aliases": [], "lat": 20.46, "lon": 85.88, "blurb": "Silver filigree (tarakasi) city", "live": null },
+        { "name": "Gopalpur", "aliases": [], "lat": 19.26, "lon": 84.91, "blurb": "Quiet old port and beach town", "live": null }
+      ]
+    },
+    {
+      "id": "punjab", "code": "PB", "name": "Punjab", "type": "state", "region": "north",
+      "capital": "Chandigarh", "languages": ["Punjabi"],
+      "tagline": "The Golden Temple, langar and buttery parathas",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["Golden Temple (Harmandir Sahib)", "Attari–Wagah border ceremony", "Jallianwala Bagh", "Anandpur Sahib"],
+      "foods": ["Sarson da saag & makki di roti", "Amritsari kulcha", "Chole bhature", "Lassi"],
+      "festivals": ["Baisakhi", "Lohri", "Hola Mohalla"],
+      "funFact": "The Golden Temple's langar serves free meals to tens of thousands of people every day.",
+      "tip": null,
+      "grid": { "row": 1, "col": 1 },
+      "cities": [
+        { "name": "Amritsar", "aliases": [], "lat": 31.63, "lon": 74.87, "blurb": "Golden Temple and the Attari–Wagah ceremony", "live": "amritsar" },
+        { "name": "Ludhiana", "aliases": [], "lat": 30.9, "lon": 75.85, "blurb": "Industrial hub and hosiery capital", "live": null },
+        { "name": "Patiala", "aliases": [], "lat": 30.34, "lon": 76.39, "blurb": "Royal city of Qila Mubarak and the Patiala salwar", "live": null },
+        { "name": "Jalandhar", "aliases": [], "lat": 31.33, "lon": 75.58, "blurb": "India's sports-goods capital", "live": null },
+        { "name": "Anandpur Sahib", "aliases": [], "lat": 31.24, "lon": 76.5, "blurb": "Birthplace of the Khalsa and Hola Mohalla", "live": null }
+      ]
+    },
+    {
+      "id": "rajasthan", "code": "RJ", "name": "Rajasthan", "type": "state", "region": "north",
+      "capital": "Jaipur", "languages": ["Hindi", "Rajasthani"],
+      "tagline": "Forts, palaces, camel dunes and the colours of the desert",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["Amber Fort", "Jaisalmer's golden fort", "Udaipur's lakes", "Ranthambore tigers", "Pushkar camel fair"],
+      "foods": ["Dal baati churma", "Laal maas", "Ghevar", "Pyaaz kachori"],
+      "festivals": ["Pushkar Camel Fair", "Jaisalmer Desert Festival", "Teej", "Gangaur"],
+      "funFact": "Rajasthan is India's largest state by area.",
+      "tip": null,
+      "grid": { "row": 2, "col": 1 },
+      "cities": [
+        { "name": "Jaipur", "aliases": [], "lat": 26.91, "lon": 75.79, "blurb": "The Pink City of Hawa Mahal and Amber Fort", "live": "jaipur" },
+        { "name": "Udaipur", "aliases": [], "lat": 24.59, "lon": 73.71, "blurb": "City of lakes and palaces", "live": "udaipur" },
+        { "name": "Jodhpur", "aliases": [], "lat": 26.24, "lon": 73.02, "blurb": "Blue city beneath Mehrangarh Fort", "live": "jodhpur" },
+        { "name": "Jaisalmer", "aliases": [], "lat": 26.92, "lon": 70.91, "blurb": "Golden fort and Thar desert dunes", "live": "jaisalmer" },
+        { "name": "Pushkar", "aliases": [], "lat": 26.49, "lon": 74.55, "blurb": "Sacred lake and the camel fair", "live": null },
+        { "name": "Bikaner", "aliases": [], "lat": 28.02, "lon": 73.31, "blurb": "Junagarh Fort and the original bhujia", "live": null },
+        { "name": "Mount Abu", "aliases": [], "lat": 24.59, "lon": 72.71, "blurb": "Rajasthan's only hill station and the Dilwara temples", "live": null },
+        { "name": "Sawai Madhopur", "aliases": ["ranthambore"], "lat": 26.02, "lon": 76.35, "blurb": "Tiger safaris in Ranthambore", "live": null }
+      ]
+    },
+    {
+      "id": "sikkim", "code": "SK", "name": "Sikkim", "type": "state", "region": "northeast",
+      "capital": "Gangtok", "languages": ["Nepali", "Sikkimese", "Lepcha", "English"],
+      "tagline": "Kanchenjunga views, monasteries and India's first organic state",
+      "bestTime": "Mar–May, Oct–Dec",
+      "famousFor": ["Tsomgo (Changu) Lake", "Nathula Pass", "Rumtek Monastery", "Yumthang Valley", "Pelling's Kanchenjunga views"],
+      "foods": ["Momos", "Thukpa", "Phagshapa", "Sel roti", "Gundruk"],
+      "festivals": ["Losar", "Saga Dawa", "Pang Lhabsol"],
+      "funFact": "Sikkim became India's first fully organic state in 2016.",
+      "tip": "Protected areas such as Nathula and North Sikkim need permits, arranged through registered tour operators.",
+      "grid": { "row": 2, "col": 6 },
+      "cities": [
+        { "name": "Gangtok", "aliases": [], "lat": 27.33, "lon": 88.61, "blurb": "MG Marg promenade and monasteries", "live": null },
+        { "name": "Pelling", "aliases": [], "lat": 27.3, "lon": 88.24, "blurb": "Close-up Kanchenjunga views and Pemayangtse", "live": null },
+        { "name": "Lachung", "aliases": [], "lat": 27.69, "lon": 88.74, "blurb": "Base for the Yumthang valley of flowers", "live": null },
+        { "name": "Namchi", "aliases": [], "lat": 27.17, "lon": 88.36, "blurb": "Char Dham and a giant Guru Padmasambhava statue", "live": null },
+        { "name": "Ravangla", "aliases": [], "lat": 27.31, "lon": 88.36, "blurb": "Buddha Park and tea gardens", "live": null }
+      ]
+    },
+    {
+      "id": "tamil-nadu", "code": "TN", "name": "Tamil Nadu", "type": "state", "region": "south",
+      "capital": "Chennai", "languages": ["Tamil"],
+      "tagline": "Towering gopurams, filter coffee and Marina sunrises",
+      "bestTime": "Nov–Feb",
+      "famousFor": ["Meenakshi Amman Temple", "Mahabalipuram shore temple", "Thanjavur Big Temple", "Ooty & Kodaikanal", "Kanyakumari"],
+      "foods": ["Idli & sambar", "Chettinad chicken", "Filter coffee", "Pongal", "Kothu parotta"],
+      "festivals": ["Pongal", "Madurai Chithirai festival", "Chennai December music season"],
+      "funFact": "Tamil was the first language to be declared a classical language of India, in 2004.",
+      "tip": null,
+      "grid": { "row": 6, "col": 2 },
+      "cities": [
+        { "name": "Chennai", "aliases": ["madras"], "lat": 13.08, "lon": 80.27, "blurb": "Marina Beach, Kapaleeshwarar Temple and filter coffee", "live": "chennai" },
+        { "name": "Mahabalipuram", "aliases": ["mamallapuram"], "lat": 12.62, "lon": 80.19, "blurb": "UNESCO shore temple and rock carvings", "live": "chennai" },
+        { "name": "Madurai", "aliases": [], "lat": 9.93, "lon": 78.12, "blurb": "Meenakshi Temple and jasmine markets", "live": "madurai" },
+        { "name": "Ooty", "aliases": ["udhagamandalam", "ootacamund"], "lat": 11.41, "lon": 76.7, "blurb": "Nilgiri toy train and tea gardens", "live": "ooty" },
+        { "name": "Kodaikanal", "aliases": [], "lat": 10.24, "lon": 77.49, "blurb": "'Princess of hill stations' around a star-shaped lake", "live": null },
+        { "name": "Thanjavur", "aliases": ["tanjore"], "lat": 10.79, "lon": 79.14, "blurb": "The Chola-era Big Temple", "live": null },
+        { "name": "Kanyakumari", "aliases": [], "lat": 8.08, "lon": 77.54, "blurb": "Sunrise at India's southern tip", "live": null },
+        { "name": "Rameswaram", "aliases": [], "lat": 9.29, "lon": 79.31, "blurb": "Temple corridors and the Pamban bridge", "live": null },
+        { "name": "Coimbatore", "aliases": [], "lat": 11.02, "lon": 76.96, "blurb": "Textile hub at the foot of the Nilgiris", "live": null }
+      ]
+    },
+    {
+      "id": "telangana", "code": "TG", "name": "Telangana", "type": "state", "region": "south",
+      "capital": "Hyderabad", "languages": ["Telugu", "Urdu"],
+      "tagline": "Biryani, Charminar and the Deccan's royal past",
+      "bestTime": "Oct–Feb",
+      "famousFor": ["Charminar", "Golconda Fort", "Ramoji Film City", "Ramappa Temple", "Warangal Fort"],
+      "foods": ["Hyderabadi biryani", "Haleem", "Irani chai & Osmania biscuits", "Qubani ka meetha"],
+      "festivals": ["Bathukamma", "Bonalu", "Medaram Jatara"],
+      "funFact": "Ramappa Temple near Warangal became a UNESCO World Heritage Site in 2021.",
+      "tip": null,
+      "grid": { "row": 4, "col": 3 },
+      "cities": [
+        { "name": "Hyderabad", "aliases": ["secunderabad"], "lat": 17.39, "lon": 78.49, "blurb": "City of pearls, biryani and the Charminar", "live": "hyderabad" },
+        { "name": "Warangal", "aliases": [], "lat": 17.97, "lon": 79.59, "blurb": "Kakatiya fort and the Thousand Pillar Temple", "live": null },
+        { "name": "Palampet", "aliases": ["ramappa"], "lat": 18.26, "lon": 79.94, "blurb": "Home of the UNESCO-listed Ramappa Temple", "live": null },
+        { "name": "Karimnagar", "aliases": [], "lat": 18.44, "lon": 79.13, "blurb": "Silver filigree craft town", "live": null },
+        { "name": "Nagarjuna Sagar", "aliases": [], "lat": 16.58, "lon": 79.31, "blurb": "Giant masonry dam on the Krishna", "live": null }
+      ]
+    },
+    {
+      "id": "tripura", "code": "TR", "name": "Tripura", "type": "state", "region": "northeast",
+      "capital": "Agartala", "languages": ["Bengali", "Kokborok"],
+      "tagline": "Lake palaces, rock carvings and bamboo craft",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["Ujjayanta Palace", "Neermahal lake palace", "Unakoti rock carvings", "Tripura Sundari Temple"],
+      "foods": ["Mui borok (berma)", "Chakhwi", "Wahan mosdeng"],
+      "festivals": ["Kharchi Puja", "Garia Puja", "Durga Puja"],
+      "funFact": "Neermahal is a royal summer palace built in the middle of Rudrasagar Lake.",
+      "tip": null,
+      "grid": { "row": 5, "col": 7 },
+      "cities": [
+        { "name": "Agartala", "aliases": [], "lat": 23.83, "lon": 91.29, "blurb": "White Ujjayanta Palace and its gardens", "live": null },
+        { "name": "Udaipur (Tripura)", "aliases": [], "lat": 23.53, "lon": 91.48, "blurb": "Lake town of the Tripura Sundari temple", "live": null },
+        { "name": "Melaghar", "aliases": ["neermahal"], "lat": 23.49, "lon": 91.32, "blurb": "Boats to the Neermahal water palace", "live": null },
+        { "name": "Kailashahar", "aliases": ["unakoti"], "lat": 24.33, "lon": 92.01, "blurb": "Gateway to the giant Unakoti rock carvings", "live": null }
+      ]
+    },
+    {
+      "id": "uttar-pradesh", "code": "UP", "name": "Uttar Pradesh", "type": "state", "region": "central",
+      "capital": "Lucknow", "languages": ["Hindi", "Urdu"],
+      "tagline": "The Taj, the ghats of Kashi and nawabi kebabs",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["Taj Mahal", "Varanasi ghats", "Fatehpur Sikri", "Prayagraj Sangam", "Sarnath"],
+      "foods": ["Awadhi biryani", "Galouti kebab", "Banarasi paan", "Agra petha"],
+      "festivals": ["Kumbh Mela", "Dev Deepawali", "Holi in Braj"],
+      "funFact": "Uttar Pradesh is India's most populous state.",
+      "tip": null,
+      "grid": { "row": 2, "col": 4 },
+      "cities": [
+        { "name": "Agra", "aliases": [], "lat": 27.18, "lon": 78.01, "blurb": "The Taj Mahal and Agra Fort", "live": "agra" },
+        { "name": "Fatehpur Sikri", "aliases": [], "lat": 27.09, "lon": 77.66, "blurb": "Akbar's red-sandstone capital", "live": "agra" },
+        { "name": "Varanasi", "aliases": ["banaras", "kashi", "benares"], "lat": 25.32, "lon": 82.97, "blurb": "Ganga aarti on the ghats of Kashi", "live": "varanasi" },
+        { "name": "Sarnath", "aliases": [], "lat": 25.38, "lon": 83.02, "blurb": "Where the Buddha gave his first sermon", "live": "varanasi" },
+        { "name": "Lucknow", "aliases": [], "lat": 26.85, "lon": 80.95, "blurb": "City of nawabs, Bara Imambara and chikankari", "live": "lucknow" },
+        { "name": "Prayagraj", "aliases": ["allahabad"], "lat": 25.44, "lon": 81.85, "blurb": "Triveni Sangam and the Kumbh Mela", "live": null },
+        { "name": "Mathura", "aliases": ["vrindavan"], "lat": 27.49, "lon": 77.67, "blurb": "Krishna's birthplace and Braj Holi", "live": null },
+        { "name": "Ayodhya", "aliases": [], "lat": 26.8, "lon": 82.2, "blurb": "Ancient temple town on the Saryu", "live": null }
+      ]
+    },
+    {
+      "id": "uttarakhand", "code": "UK", "name": "Uttarakhand", "type": "state", "region": "central",
+      "capital": "Dehradun", "languages": ["Hindi", "Garhwali", "Kumaoni"],
+      "tagline": "Dev Bhoomi: Himalayan shrines, yoga by the Ganga and tiger country",
+      "bestTime": "Mar–Jun, Sep–Nov",
+      "famousFor": ["Rishikesh", "Valley of Flowers", "Jim Corbett National Park", "Kedarnath & Badrinath", "Nainital"],
+      "foods": ["Kafuli", "Aloo ke gutke", "Bal mithai", "Bhatt ki churkani"],
+      "festivals": ["Kumbh at Haridwar", "Phool Dei", "Nanda Devi Raj Jat"],
+      "funFact": "Jim Corbett, created in 1936 as Hailey National Park, is India's oldest national park.",
+      "tip": "Char Dham shrines close in winter; the monsoon (Jul–Aug) brings landslides.",
+      "grid": { "row": 1, "col": 4 },
+      "cities": [
+        { "name": "Dehradun", "aliases": [], "lat": 30.32, "lon": 78.03, "blurb": "Capital in the Doon valley", "live": null },
+        { "name": "Rishikesh", "aliases": [], "lat": 30.09, "lon": 78.27, "blurb": "Yoga, ashrams and river rafting", "live": "rishikesh" },
+        { "name": "Haridwar", "aliases": [], "lat": 29.95, "lon": 78.16, "blurb": "Ganga aarti at Har Ki Pauri", "live": null },
+        { "name": "Nainital", "aliases": [], "lat": 29.38, "lon": 79.46, "blurb": "Lake town of the Kumaon hills", "live": null },
+        { "name": "Mussoorie", "aliases": [], "lat": 30.46, "lon": 78.07, "blurb": "'Queen of the hills'", "live": null },
+        { "name": "Auli", "aliases": [], "lat": 30.53, "lon": 79.57, "blurb": "Ski slopes facing Nanda Devi", "live": null },
+        { "name": "Ramnagar", "aliases": ["corbett", "jim corbett"], "lat": 29.39, "lon": 79.13, "blurb": "Gateway to Jim Corbett", "live": null }
+      ]
+    },
+    {
+      "id": "west-bengal", "code": "WB", "name": "West Bengal", "type": "state", "region": "east",
+      "capital": "Kolkata", "languages": ["Bengali", "Nepali"],
+      "tagline": "Durga Puja, Darjeeling tea and the Sundarbans tigers",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["Victoria Memorial", "Darjeeling Himalayan Railway", "Sundarbans mangroves", "Howrah Bridge", "Shantiniketan"],
+      "foods": ["Macher jhol", "Rosogolla", "Kathi roll", "Mishti doi", "Kosha mangsho"],
+      "festivals": ["Durga Puja", "Poila Boishakh", "Poush Mela"],
+      "funFact": "Durga Puja in Kolkata is on UNESCO's list of Intangible Cultural Heritage (2021).",
+      "tip": null,
+      "grid": { "row": 3, "col": 5 },
+      "cities": [
+        { "name": "Kolkata", "aliases": ["calcutta"], "lat": 22.57, "lon": 88.36, "blurb": "Trams, book streets and the Victoria Memorial", "live": "kolkata" },
+        { "name": "Darjeeling", "aliases": [], "lat": 27.04, "lon": 88.26, "blurb": "Toy train and Tiger Hill sunrise over Kanchenjunga", "live": "darjeeling" },
+        { "name": "Siliguri", "aliases": [], "lat": 26.73, "lon": 88.4, "blurb": "Gateway to the hills and the North-East", "live": null },
+        { "name": "Shantiniketan", "aliases": ["santiniketan"], "lat": 23.68, "lon": 87.68, "blurb": "Tagore's university town", "live": null },
+        { "name": "Kalimpong", "aliases": [], "lat": 27.06, "lon": 88.47, "blurb": "Orchid nurseries and monasteries", "live": null },
+        { "name": "Digha", "aliases": [], "lat": 21.63, "lon": 87.51, "blurb": "Popular seaside escape", "live": null },
+        { "name": "Bishnupur", "aliases": [], "lat": 23.07, "lon": 87.32, "blurb": "Terracotta temples", "live": null }
+      ]
+    },
+    {
+      "id": "andaman-and-nicobar", "code": "AN", "name": "Andaman and Nicobar Islands", "type": "ut", "region": "islands",
+      "capital": "Sri Vijaya Puram", "languages": ["Hindi", "English", "Bengali"],
+      "tagline": "Turquoise reefs, white sand and the Cellular Jail story",
+      "bestTime": "Oct–May",
+      "famousFor": ["Radhanagar Beach", "Cellular Jail", "Scuba diving", "Ross Island"],
+      "foods": ["Fresh seafood", "Coconut prawn curry", "Grilled fish"],
+      "festivals": ["Island Tourism Festival"],
+      "funFact": "Barren Island is India's only confirmed active volcano.",
+      "tip": "Tribal reserve areas are strictly off-limits to visitors.",
+      "grid": { "row": 6, "col": 6 },
+      "cities": [
+        { "name": "Sri Vijaya Puram", "aliases": ["port blair"], "lat": 11.62, "lon": 92.73, "blurb": "Capital (formerly Port Blair) and the Cellular Jail show", "live": null },
+        { "name": "Swaraj Dweep", "aliases": ["havelock"], "lat": 11.97, "lon": 92.99, "blurb": "Radhanagar Beach and dive schools", "live": null },
+        { "name": "Shaheed Dweep", "aliases": ["neil island"], "lat": 11.83, "lon": 93.05, "blurb": "Natural rock bridge and quiet beaches", "live": null },
+        { "name": "Diglipur", "aliases": [], "lat": 13.27, "lon": 92.97, "blurb": "Saddle Peak, the islands' highest point", "live": null }
+      ]
+    },
+    {
+      "id": "chandigarh", "code": "CH", "name": "Chandigarh", "type": "ut", "region": "north",
+      "capital": "Chandigarh", "languages": ["Hindi", "Punjabi", "English"],
+      "tagline": "Le Corbusier's planned garden city",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["Nek Chand's Rock Garden", "Sukhna Lake", "Capitol Complex", "Rose Garden"],
+      "foods": ["Chole kulche", "Punjabi dhaba thali", "Lassi"],
+      "festivals": ["Chandigarh Rose Festival", "Teej"],
+      "funFact": "Chandigarh is the shared capital of both Punjab and Haryana.",
+      "tip": null,
+      "grid": { "row": 1, "col": 2 },
+      "cities": [
+        { "name": "Chandigarh", "aliases": [], "lat": 30.73, "lon": 76.78, "blurb": "Sectors, gardens and Sukhna Lake", "live": "chandigarh" }
+      ]
+    },
+    {
+      "id": "dnh-daman-diu", "code": "DD", "name": "Dadra and Nagar Haveli and Daman and Diu", "type": "ut", "region": "west",
+      "capital": "Daman", "languages": ["Gujarati", "Hindi"],
+      "tagline": "Portuguese forts, quiet beaches and forested hills",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["Diu Fort", "Naida Caves", "Jampore Beach", "Vanganga Lake Garden"],
+      "foods": ["Coastal seafood", "Gujarati thali"],
+      "festivals": ["Navratri", "Christmas"],
+      "funFact": "This union territory was formed in 2020 by merging two former union territories.",
+      "tip": null,
+      "grid": { "row": 4, "col": 1 },
+      "cities": [
+        { "name": "Daman", "aliases": [], "lat": 20.41, "lon": 72.83, "blurb": "Twin forts and Devka beach", "live": null },
+        { "name": "Diu", "aliases": [], "lat": 20.71, "lon": 70.98, "blurb": "Sea fort and the Naida Caves", "live": null },
+        { "name": "Silvassa", "aliases": [], "lat": 20.27, "lon": 73.01, "blurb": "Forested hub of Dadra and Nagar Haveli", "live": null }
+      ]
+    },
+    {
+      "id": "delhi", "code": "DL", "name": "Delhi", "type": "ut", "region": "north",
+      "capital": "New Delhi", "languages": ["Hindi", "English", "Punjabi", "Urdu"],
+      "tagline": "Centuries of history, one plate of chaat at a time",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["Red Fort", "Qutub Minar", "Humayun's Tomb", "India Gate", "Chandni Chowk"],
+      "foods": ["Chole bhature", "Paranthe Wali Gali parathas", "Chaat", "Butter chicken"],
+      "festivals": ["Republic Day parade", "Diwali", "Phool Walon Ki Sair"],
+      "funFact": "Delhi has three UNESCO World Heritage Sites: the Red Fort, Qutub Minar and Humayun's Tomb.",
+      "tip": null,
+      "grid": { "row": 2, "col": 3 },
+      "cities": [
+        { "name": "New Delhi", "aliases": ["delhi"], "lat": 28.61, "lon": 77.21, "blurb": "India Gate, Connaught Place and the metro", "live": "delhi" },
+        { "name": "Old Delhi", "aliases": ["chandni chowk"], "lat": 28.65, "lon": 77.23, "blurb": "Chandni Chowk lanes and the Jama Masjid", "live": "delhi" },
+        { "name": "Mehrauli", "aliases": [], "lat": 28.52, "lon": 77.18, "blurb": "Qutub Minar and stepwells", "live": "delhi" }
+      ]
+    },
+    {
+      "id": "jammu-and-kashmir", "code": "JK", "name": "Jammu and Kashmir", "type": "ut", "region": "north",
+      "capital": "Srinagar (summer), Jammu (winter)", "languages": ["Kashmiri", "Dogri", "Urdu", "Hindi", "English"],
+      "tagline": "Houseboats, saffron fields and Himalayan meadows",
+      "bestTime": "Mar–Oct (snow: Dec–Feb)",
+      "famousFor": ["Dal Lake shikaras", "Gulmarg gondola", "Pahalgam", "Vaishno Devi", "Sonamarg"],
+      "foods": ["Wazwan", "Rogan josh", "Kahwa", "Yakhni"],
+      "festivals": ["Srinagar Tulip Festival", "Amarnath Yatra"],
+      "funFact": "Srinagar's tulip garden on the Zabarwan foothills is Asia's largest.",
+      "tip": null,
+      "grid": { "row": 0, "col": 2 },
+      "cities": [
+        { "name": "Srinagar", "aliases": [], "lat": 34.08, "lon": 74.8, "blurb": "Dal Lake houseboats and Mughal gardens", "live": null },
+        { "name": "Jammu", "aliases": [], "lat": 32.73, "lon": 74.86, "blurb": "City of temples and the winter capital", "live": null },
+        { "name": "Gulmarg", "aliases": [], "lat": 34.05, "lon": 74.38, "blurb": "Gondola rides and skiing", "live": null },
+        { "name": "Pahalgam", "aliases": [], "lat": 34.02, "lon": 75.32, "blurb": "Valley of shepherds on the Lidder river", "live": null },
+        { "name": "Katra", "aliases": [], "lat": 32.99, "lon": 74.93, "blurb": "Base for the Vaishno Devi trek", "live": null },
+        { "name": "Sonamarg", "aliases": [], "lat": 34.3, "lon": 75.29, "blurb": "'Meadow of gold' below the glaciers", "live": null }
+      ]
+    },
+    {
+      "id": "ladakh", "code": "LA", "name": "Ladakh", "type": "ut", "region": "north",
+      "capital": "Leh", "languages": ["Ladakhi", "Purgi", "Hindi"],
+      "tagline": "High passes, blue lakes and monasteries on the roof of India",
+      "bestTime": "May–Sep",
+      "famousFor": ["Pangong Tso", "Nubra Valley", "Khardung La", "Thiksey Monastery", "Hemis"],
+      "foods": ["Thukpa", "Skyu", "Butter tea", "Momos"],
+      "festivals": ["Hemis Tsechu", "Losar", "Ladakh Festival"],
+      "funFact": "Hanle is home to an astronomical observatory and India's first dark-sky reserve.",
+      "tip": "Spend 24–48 hours acclimatising in Leh before going higher; some border areas need permits.",
+      "grid": { "row": 0, "col": 3 },
+      "cities": [
+        { "name": "Leh", "aliases": [], "lat": 34.15, "lon": 77.58, "blurb": "Leh Palace and the old town", "live": null },
+        { "name": "Kargil", "aliases": [], "lat": 34.56, "lon": 76.13, "blurb": "Gateway to Zanskar and the Suru Valley", "live": null },
+        { "name": "Diskit", "aliases": ["nubra"], "lat": 34.55, "lon": 77.56, "blurb": "Nubra's dunes and double-humped camels", "live": null },
+        { "name": "Spangmik", "aliases": ["pangong"], "lat": 33.93, "lon": 78.43, "blurb": "Shore of colour-changing Pangong Tso", "live": null },
+        { "name": "Hanle", "aliases": [], "lat": 32.78, "lon": 78.97, "blurb": "Dark-sky reserve and observatory", "live": null }
+      ]
+    },
+    {
+      "id": "lakshadweep", "code": "LD", "name": "Lakshadweep", "type": "ut", "region": "islands",
+      "capital": "Kavaratti", "languages": ["Malayalam", "Jeseri", "Mahl"],
+      "tagline": "Coral atolls and glassy lagoons in the Arabian Sea",
+      "bestTime": "Oct–May",
+      "famousFor": ["Agatti lagoon", "Bangaram atoll", "Minicoy lighthouse", "Snorkelling and diving"],
+      "foods": ["Tuna mas podi", "Coconut seafood curries"],
+      "festivals": ["Eid al-Fitr", "Eid al-Adha"],
+      "funFact": "India's smallest union territory has 36 islands, of which only about 10 are inhabited.",
+      "tip": "Every visitor needs an entry permit from the Lakshadweep administration.",
+      "grid": { "row": 6, "col": 0 },
+      "cities": [
+        { "name": "Kavaratti", "aliases": [], "lat": 10.57, "lon": 72.64, "blurb": "Capital island with a calm lagoon", "live": null },
+        { "name": "Agatti", "aliases": [], "lat": 10.86, "lon": 72.19, "blurb": "Airstrip island and coral lagoon", "live": null },
+        { "name": "Minicoy", "aliases": [], "lat": 8.28, "lon": 73.05, "blurb": "Southernmost island with a 19th-century lighthouse", "live": null },
+        { "name": "Bangaram", "aliases": [], "lat": 10.94, "lon": 72.29, "blurb": "Teardrop atoll with a lagoon", "live": null }
+      ]
+    },
+    {
+      "id": "puducherry", "code": "PY", "name": "Puducherry", "type": "ut", "region": "south",
+      "capital": "Puducherry", "languages": ["Tamil", "French", "English"],
+      "tagline": "French-quarter promenades and pastel streets",
+      "bestTime": "Oct–Mar",
+      "famousFor": ["White Town (French Quarter)", "Promenade Beach", "Paradise Beach", "Auroville, just across the border"],
+      "foods": ["Creole seafood", "French bakes and crêpes", "Tamil-French fusion"],
+      "festivals": ["Bastille Day", "Masi Magam", "Pongal"],
+      "funFact": "The UT is four separate enclaves — Puducherry, Karaikal, Mahe and Yanam — spread across three states.",
+      "tip": null,
+      "grid": { "row": 6, "col": 3 },
+      "cities": [
+        { "name": "Puducherry", "aliases": ["pondicherry", "pondy"], "lat": 11.93, "lon": 79.83, "blurb": "Pastel streets of the French Quarter", "live": "puducherry" },
+        { "name": "Karaikal", "aliases": [], "lat": 10.92, "lon": 79.84, "blurb": "Coastal enclave near the Tirunallar temple", "live": null },
+        { "name": "Mahe", "aliases": [], "lat": 11.7, "lon": 75.54, "blurb": "Tiny enclave on Kerala's coast", "live": null },
+        { "name": "Yanam", "aliases": [], "lat": 16.73, "lon": 82.22, "blurb": "Riverside enclave in the Godavari delta", "live": null }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,10 @@
 import type { Messages } from "./en";
 
 /** தமிழ் — everyday Tamil with the transport words people actually say (ஆட்டோ, கேப், மெட்ரோ). */
+import { siteTa } from "./site/ta";
+
 export const ta: Messages = {
+  ...siteTa,
   meta: {
     description:
       "இந்தியாவுக்கான நடுநிலையான, பட்ஜெட்-முதல் பயணத் துணை. ஒரே வாக்கியத்தில் பயணத்தைச் சொல்லுங்கள், மெட்ரோ, பஸ், ஆட்டோ, கேப், நடை ஆகியவற்றை ₹, நேரம், டிராஃபிக், CO2 அடிப்படையில் ஒப்பிடுங்கள் — காரணத்துடன் — அதே வழியில் செல்லும் மாணவர்களுடன் கட்டணத்தைப் பகிருங்கள்.",
@@ -13,6 +16,7 @@ export const ta: Messages = {
     move: "பயணம்",
     match: "துணை",
     account: "கணக்கு",
+    explore: "ஆராய்",
   },
   prefs: {
     language: "மொழி",
