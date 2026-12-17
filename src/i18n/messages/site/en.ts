@@ -101,6 +101,18 @@ export const siteEn = {
     signup: "Sign up",
   },
 
+  travel: {
+    boardTitle: (n: number) => `Now planning trips in ${n} cities`,
+    boardNote: "Counted from the city data bundled with the app: landmarks we can price rides between, and places the planner can visit.",
+    boardCta: "Compare rides",
+    dest: "Destination",
+    landmarks: "Landmarks",
+    places: "Places",
+    tools: "Tools",
+    allCities: (n: number) => `See all ${n} cities`,
+    landmarksShort: (n: number) => `${n} landmarks`,
+    routeLabel: "Illustration: a metro coach and an auto-rickshaw travelling between cities we cover",
+  },
   landing: {
     sections: { benefits: "Benefits", how: "How it works", demo: "Live sample", explore: "Explore India", faq: "FAQ", label: "Sections" },
     dashboard: "Dashboard",
@@ -127,7 +139,7 @@ export const siteEn = {
     account: "Account",
     createFree: "Create your free account",
     welcome: "Welcome back",
-    signupSub: "10 seconds. Syncs your trips across devices.",
+    signupSub: "10 seconds, free. Or skip it and continue as a guest.",
     loginSub: "Pick up right where you left off.",
     orSignup: "or sign up with a username",
     orLogin: "or log in with a username",

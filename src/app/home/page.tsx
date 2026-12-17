@@ -4,6 +4,11 @@ import { CoverageSection } from "@/components/home/CoverageSection";
 import { seedCoverage } from "@/components/home/coverage";
 import { ExamplePrompts } from "@/components/home/ExamplePrompts";
 import { getMessages } from "@/i18n/server";
+import { DepartureBoard, type BoardRow } from "@/components/travel/DepartureBoard";
+import { RouteRibbon } from "@/components/travel/RouteRibbon";
+import { cityName } from "@/i18n/names";
+import { cityLabel } from "@/lib/seed/cities";
+import { getLandmarks, getPlaces } from "@/lib/seed/load";
 
 const STEP_STYLES = [
   { accent: "bg-auto text-on-auto", ring: "border-auto-deep/40" },
@@ -23,6 +28,15 @@ export default async function Home() {
   const h = t.home;
   const coverage = seedCoverage();
   const s = h.sample;
+  const stops = (["delhi", "jaipur", "agra", "varanasi"] as const).map((c) => cityName(t, c, cityLabel(c)));
+  const board: BoardRow[] = coverage.plan.map((c) => ({
+    id: c,
+    name: cityName(t, c, cityLabel(c)),
+    landmarks: getLandmarks(c).length,
+    places: getPlaces(c).length,
+    move: coverage.move.includes(c),
+    match: coverage.match.includes(c),
+  }));
   /** Illustrative card, not a computed result: labelled as a sample in the UI. */
   const sampleOptions = [
     { id: "metro", mode: `${t.modes.metro} + ${t.modes.walk}`, fare: "₹30", time: s.minutes(25), co2: "0.1 kg CO₂", badge: s.best, winner: true, note: s.saves },
@@ -34,38 +48,9 @@ export default async function Home() {
     <div className="space-y-16 pb-4">
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden rounded-[28px] border border-line bg-card p-6 shadow-[0_20px_50px_-28px_rgba(30,21,55,0.2)] sm:p-10">
-        {/* Decorative transit SVG backdrop */}
-        <svg
-          aria-hidden
-          viewBox="0 0 800 400"
-          className="pointer-events-none absolute -right-12 -top-10 h-[115%] w-[65%] opacity-[0.07]"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          <path
-            d="M20 80 C 180 80, 220 220, 420 220 S 660 110, 820 110"
-            fill="none"
-            stroke="#6b2fa0"
-            strokeWidth="12"
-            strokeLinecap="round"
-          />
-          <path
-            d="M0 280 C 160 280, 240 160, 460 160 S 660 320, 820 320"
-            fill="none"
-            stroke="#ffc93c"
-            strokeWidth="10"
-            strokeLinecap="round"
-            strokeDasharray="6 18"
-          />
-          <path
-            d="M140 -20 C 190 120, 320 180, 380 420"
-            fill="none"
-            stroke="#176b3b"
-            strokeWidth="8"
-            strokeLinecap="round"
-          />
-          <circle cx="420" cy="220" r="14" fill="#6b2fa0" />
-          <circle cx="460" cy="160" r="12" fill="#ffc93c" />
-        </svg>
+        {/* Sunrise wash: auto yellow top-left, metro purple right. Static on purpose. */}
+        <div aria-hidden className="pointer-events-none absolute -left-24 -top-28 h-[360px] w-[460px] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-auto)_50%,transparent),transparent)] opacity-70 blur-2xl" />
+        <div aria-hidden className="pointer-events-none absolute -right-28 top-10 h-[340px] w-[400px] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-metro)_32%,transparent),transparent)] opacity-70 blur-2xl" />
 
         <div className="relative z-10 grid gap-8 lg:grid-cols-[1.28fr_0.92fr] lg:items-center">
           <div>
@@ -176,7 +161,12 @@ export default async function Home() {
             </div>
           </aside>
         </div>
+        <div className="relative -mx-6 -mb-6 mt-6 sm:-mx-10 sm:-mb-10">
+          <RouteRibbon stops={stops} label={t.travel.routeLabel} />
+        </div>
       </section>
+
+      <DepartureBoard rows={board} />
 
       {/* 2. HOW IT WORKS — 4-STEP BRIEF */}
       <section id="how-it-works" aria-labelledby="how-heading" className="scroll-mt-20">
