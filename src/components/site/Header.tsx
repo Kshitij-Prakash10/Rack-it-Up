@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ViewTransition } from "react";
 import type { Theme } from "@/i18n/config";
 import { useI18n } from "@/i18n/client";
+import { AutoRickshaw } from "../travel/RouteRibbon";
 import { LogoMark } from "./Logo";
 import { LanguagePicker, ThemeToggle } from "./Preferences";
 
@@ -48,7 +49,7 @@ export function Header({ theme }: { theme: Theme | null }) {
                       href={href}
                       transitionTypes={[dir]}
                       aria-current={active ? "page" : undefined}
-                      className={`relative flex items-center gap-1.5 rounded-full border-2 px-2.5 py-1 text-[13px] font-semibold transition-colors sm:px-3 sm:text-sm ${
+                      className={`relative isolate flex items-center gap-1.5 rounded-full border-2 px-2.5 py-1 text-[13px] font-semibold transition-colors sm:px-3 sm:text-sm ${
                         active ? "border-ink text-on-auto" : "border-metro/30 bg-paper text-ink-soft hover:border-metro hover:text-metro"
                       }`}
                     >
@@ -71,6 +72,13 @@ export function Header({ theme }: { theme: Theme | null }) {
           <LanguagePicker />
           <ThemeToggle initial={theme} />
         </div>
+      </div>
+      {/* Reading progress: an auto drives along the header's edge as the page scrolls (CSS only). */}
+      <div aria-hidden className="sj-progress pointer-events-none absolute inset-x-0 -bottom-px">
+        <span className="sj-progress-road absolute inset-x-0 bottom-0 h-[3px] origin-left bg-auto" />
+        <span className="sj-progress-auto absolute bottom-[1px] left-0">
+          <svg viewBox="-20 -24 40 32" className="block h-[18px] w-[23px]"><AutoRickshaw /></svg>
+        </span>
       </div>
     </header>
   );

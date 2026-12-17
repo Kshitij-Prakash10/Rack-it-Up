@@ -90,7 +90,7 @@ export function DepartureBoard({
                   <Link
                     href={`/move?city=${r.id}`}
                     className="inline-flex flex-col gap-1.5 focus-visible:outline-2 focus-visible:outline-auto"
-                    aria-label={`${r.name}: compare rides`}
+                    aria-label={t.redesign.compareRides(r.name)}
                   >
                     <span className="inline-flex gap-[2px] text-[13px] min-[400px]:text-[15px] sm:gap-[3px] sm:text-[17px]" aria-hidden>
                       {pad(r.name).map((ch, j) => <Flap key={j} ch={ch} delay={j * 35 + i * 90} />)}
@@ -109,7 +109,7 @@ export function DepartureBoard({
                     ) : null}
                     {r.match ? (
                       <Link href="/match" className="rounded-full bg-leaf px-2 py-0.5 text-white">
-                        {t.nav.match} · demo
+                        {t.nav.match} · {t.redesign.demo}
                       </Link>
                     ) : null}
                   </div>
@@ -137,7 +137,7 @@ export function DepartureBoard({
                         href="/match"
                         className="rounded-full bg-leaf px-2.5 py-0.5 text-white transition-transform hover:scale-105"
                       >
-                        {t.nav.match} · demo
+                        {t.nav.match} · {t.redesign.demo}
                       </Link>
                     ) : null}
                   </span>
@@ -150,13 +150,9 @@ export function DepartureBoard({
 
       {/* Honest-scope summary absorbed from CoverageSection */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 py-3 text-xs text-on-night/75 sm:px-8">
-        <span>
-          <strong className="text-on-night">{rows.length} cities</strong> with Plan &amp; Move ·{" "}
-          <strong className="text-on-night">{landmarksSum}</strong> landmarks ·{" "}
-          <strong className="text-on-night">{placesSum}</strong> places
-        </span>
+        <span>{t.redesign.boardTotals(rows.length, landmarksSum, placesSum)}</span>
         <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-auto">
-          Match pilot: {matchCount} {matchCount === 1 ? "city" : "cities"} (Bengaluru · demo data — fictional)
+          {t.redesign.matchPilot(matchCount)}
         </span>
       </div>
 

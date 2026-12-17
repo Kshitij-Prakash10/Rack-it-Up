@@ -8,11 +8,7 @@ import { ModeIcon, MoonIcon, RainIcon, SunIcon } from "../icons";
 import { FareMeter } from "../ui";
 import type { HeroScenario, ScenarioId } from "./heroScenarios";
 
-const TABS: ReadonlyArray<{ id: ScenarioId; label: string }> = [
-  { id: "day", label: "Afternoon" },
-  { id: "night", label: "Night" },
-  { id: "rain", label: "Rain" },
-];
+const TABS: ReadonlyArray<ScenarioId> = ["day", "night", "rain"];
 
 function TabIcon({ id }: { id: ScenarioId }) {
   if (id === "night") return <MoonIcon size={14} />;
@@ -38,6 +34,7 @@ export function HeroRefereeCard({
   estLabel: string;
 }) {
   const { t } = useI18n();
+  const r = t.redesign;
   const [active, setActive] = useState<ScenarioId>("night");
   const [announcement, setAnnouncement] = useState("");
   const current = scenarios[active];
@@ -49,14 +46,14 @@ export function HeroRefereeCard({
       addTransitionType("rerank");
       setActive(next);
       if (winner) {
-        setAnnouncement(`${winner.label} is first for ${next}: ${scenarios[next].reason}`);
+        setAnnouncement(r.hero.first(winner.label, r.hero[next], scenarios[next].reason));
       }
     });
   }
 
   return (
     <aside
-      aria-label="Sample route, real scoring"
+      aria-label={r.hero.label}
       className={`relative overflow-hidden rounded-[24px] border p-4 shadow-[var(--lift-soft)] transition-colors duration-300 sm:p-5 ${
         active === "night"
           ? "border-metro/35 bg-paper"
@@ -85,7 +82,7 @@ export function HeroRefereeCard({
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
         <div>
           <p className="text-xs font-semibold text-metro">
-            Sample route, real scoring · fares {estLabel}
+            {r.hero.kicker(estLabel)}
           </p>
           <p className="font-display text-base font-extrabold text-ink">
             {routeLabel}
@@ -99,23 +96,23 @@ export function HeroRefereeCard({
       {/* Interactive Sun / Moon / Rain segmented toggle */}
       <div
         role="group"
-        aria-label="Switch time and weather scenario"
+        aria-label={r.hero.switcher}
         className="relative z-10 mt-3 grid grid-cols-3 gap-1 rounded-full border border-line bg-card p-1"
       >
-        {TABS.map((tab) => {
-          const on = active === tab.id;
+        {TABS.map((id) => {
+          const on = active === id;
           return (
             <button
-              key={tab.id}
+              key={id}
               type="button"
               aria-pressed={on}
-              onClick={() => selectScenario(tab.id)}
+              onClick={() => selectScenario(id)}
               className={`press inline-flex items-center justify-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-bold transition-colors ${
                 on ? "bg-ink text-paper shadow-sm" : "text-ink-soft hover:text-ink"
               }`}
             >
-              <TabIcon id={tab.id} />
-              <span>{tab.label}</span>
+              <TabIcon id={id} />
+              <span>{r.hero[id]}</span>
             </button>
           );
         })}
@@ -144,12 +141,12 @@ export function HeroRefereeCard({
                   ) : opt.hasRainPenalty ? (
                     <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-signal-soft px-2 py-0.5 text-[10px] font-bold text-signal">
                       <RainIcon size={11} />
-                      Rain
+                      {r.hero.rain}
                     </span>
                   ) : opt.hasNightPenalty ? (
                     <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-signal-soft px-2 py-0.5 text-[10px] font-bold text-signal">
                       <MoonIcon size={11} />
-                      Night
+                      {r.hero.night}
                     </span>
                   ) : null}
                 </div>
@@ -162,7 +159,7 @@ export function HeroRefereeCard({
                   {t.option.time}: <strong className="text-ink">{formatMinutes(opt.minutes)}</strong>
                 </span>
                 <span>
-                  CO2: <strong className="text-ink">{formatCo2(opt.co2g)}</strong>
+                  CO₂: <strong className="text-ink">{formatCo2(opt.co2g)}</strong>
                 </span>
               </div>
             </li>
@@ -188,7 +185,7 @@ export function HeroRefereeCard({
         }}
         className="relative z-10 mt-3 flex w-full items-center justify-between rounded-xl bg-leaf-soft px-3.5 py-2 text-xs font-bold text-leaf transition-colors hover:bg-leaf hover:text-white"
       >
-        <span>Compare all modes for this leg</span>
+        <span>{r.hero.compareAll}</span>
         <span className="shrink-0">{tryMoveLabel}</span>
       </Link>
     </aside>

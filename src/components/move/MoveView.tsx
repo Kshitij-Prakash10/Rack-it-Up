@@ -108,7 +108,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
         setData({ res, snap, request: body });
         if (opts.collapseAndFocus) setFormOpen(false);
         if (opts.rerank && top) {
-          setRankAnnouncement(`${top.label} is now first: ${res.reason}`);
+          setRankAnnouncement(t.redesign.nowFirst(top.label, res.reason));
         }
       };
       if (opts.rerank) {
@@ -187,12 +187,12 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
       <RequestBar
         expanded={formOpen || !shown}
         onToggle={() => setFormOpen((o) => !o)}
-        editLabel="Edit trip"
-        doneLabel="Hide"
+        editLabel={t.redesign.editTrip}
+        doneLabel={t.redesign.hide}
         viewTransitionName={legFrom && legTo ? `leg-${legFrom}-${legTo}` : undefined}
         summary={
           <>
-            <span className="inline-flex items-center gap-1.5 font-bold text-ink">
+            <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 font-bold text-ink">
               <PinIcon size={15} className="text-metro" />
               <span className="truncate">
                 {legFrom ? nameOf(legFrom) : cityLabel} → {legTo ? nameOf(legTo) : "…"}
@@ -202,7 +202,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
               {safety === "high" ? <MoonIcon size={14} className="text-metro" /> : null}
               {at}
             </span>
-            <span className="text-ink-soft">{partySize} {partySize === 1 ? "rider" : "riders"}</span>
+            <span className="text-ink-soft">{t.redesign.riders(partySize)}</span>
             {safety === "high" ? <Badge tone="metro">{m.nightRules}</Badge> : null}
           </>
         }

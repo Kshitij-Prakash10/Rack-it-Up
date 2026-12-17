@@ -52,7 +52,7 @@ export function RequestBar({
       <div
         id={panelId}
         className={`sj-collapse ${expanded ? "sj-collapse-open" : ""}`}
-        aria-hidden={!expanded}
+        inert={!expanded}
       >
         <div className="overflow-hidden">
           <div className="border-t border-line px-4 pb-4 pt-3">{children}</div>

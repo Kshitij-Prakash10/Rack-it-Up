@@ -94,7 +94,7 @@ export function TripMap({
               }}
               className="press rounded-full border border-line bg-paper px-3 py-1 text-xs font-bold text-ink transition-colors hover:border-metro hover:text-metro"
             >
-              {replaying ? "■ Stop replay" : "▶ Replay day"}
+              {replaying ? t.redesign.stopReplay : t.redesign.replayDay}
             </button>
           ) : null}
         </div>

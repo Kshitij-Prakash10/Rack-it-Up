@@ -237,11 +237,11 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
         <RequestBar
           expanded={requestOpen}
           onToggle={() => setRequestOpen((o) => !o)}
-          editLabel="Edit trip"
-          doneLabel="Hide"
+          editLabel={t.redesign.editTrip}
+          doneLabel={t.redesign.hide}
           summary={
             <>
-              <span className="inline-flex items-center gap-1.5 font-bold text-ink">
+              <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 font-bold text-ink">
                 <PinIcon size={15} className="text-metro" />
                 {prettifyId(plan.itinerary.city)}
               </span>

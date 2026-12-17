@@ -223,11 +223,11 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
       <RequestBar
         expanded={formOpen || (!res && !loading)}
         onToggle={() => setFormOpen((o) => !o)}
-        editLabel="Edit ride & filters"
-        doneLabel="Hide"
+        editLabel={t.redesign.editRide}
+        doneLabel={t.redesign.hide}
         summary={
           <>
-            <span className="inline-flex items-center gap-1.5 font-bold text-ink">
+            <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 font-bold text-ink">
               <PinIcon size={15} className="text-metro" />
               <span className="truncate">
                 {nameOf(from)} → {nameOf(to)}
@@ -368,9 +368,9 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
                     </h2>
                   </div>
                   {/* Visual seat-fill diagram: cab 4 seats, auto 3 seats */}
-                  <div className="flex items-center gap-1.5" aria-label={`${1 + seatedCompanions.length} of ${totalSeats} seats filled`}>
-                    <span className="grid h-8 w-8 place-items-center rounded-full border-2 border-ink bg-auto font-display text-[11px] font-extrabold text-on-auto" title="You">
-                      You
+                  <div className="flex items-center gap-1.5" aria-label={t.redesign.seatsFilled(1 + seatedCompanions.length, totalSeats)}>
+                    <span className="grid h-8 w-8 place-items-center rounded-full border-2 border-ink bg-auto font-display text-[11px] font-extrabold text-on-auto" title={t.redesign.you}>
+                      {t.redesign.you}
                     </span>
                     {Array.from({ length: Math.max(0, totalSeats - 1) }).map((_, i) => {
                       const rider = seatedCompanions[i];
@@ -386,7 +386,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
                         <span
                           key={`open-${i}`}
                           className="grid h-8 w-8 place-items-center rounded-full border-2 border-dashed border-line bg-paper text-[10px] font-semibold text-ink-soft"
-                          title="Open seat"
+                          title={t.redesign.openSeat}
                         >
                           +
                         </span>

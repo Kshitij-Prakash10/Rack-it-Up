@@ -114,7 +114,6 @@ export function Co2Badge({ co2g, co2AllCabG }: { co2g: number; co2AllCabG: numbe
   );
 }
 
-const PRESET_LABEL = { tight: "Tight", yours: "Yours", comfort: "Comfort" } as const;
 
 export function BudgetSlider({
   base,
@@ -193,7 +192,7 @@ export function BudgetSlider({
                   : "border-line bg-paper text-ink-soft hover:border-metro hover:text-metro"
               }`}
             >
-              {PRESET_LABEL[p.id]} {formatInr(p.value)}
+              {t.redesign.presets[p.id]} {formatInr(p.value)}
             </button>
           );
         })}
@@ -207,7 +206,7 @@ export function BudgetSlider({
             }}
             className="ml-auto text-xs font-bold text-metro underline underline-offset-4 hover:text-ink disabled:opacity-50"
           >
-            Reset
+            {t.redesign.reset}
           </button>
         ) : null}
       </div>

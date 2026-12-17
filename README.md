@@ -8,11 +8,11 @@ Built for **Rack It Up 2026** (48-hour online hackathon by Rack'Em / Karma Enter
 
 > **Live: <https://rack-it-up-zeta.vercel.app>** — tap **See Priya's plan** on the front page for a full example in one tap. Plan, Move and Match work end to end, with or without an LLM key (rule-based fallbacks).
 >
-> **No account needed.** Everything works as a guest. An optional username and password account exists, but it does not save trips yet. Companion profiles are fictional demo data. Verified sign-in (college email OTP, DigiLocker) is on the roadmap.
+> **No account needed.** Everything works as a guest. An optional account exists, but it does not save trips yet; your bucket list and packing list stay in your browser. Companion profiles are fictional demo data. Verified sign-in (college email OTP, DigiLocker) is on the roadmap.
 
 ---
 
-## The problem statement :
+## The problem statement
 
 A traveller in India uses several apps for one trip, and none of them answers the small daily question: *"Metro, bus, auto or cab — which is cheapest, fast enough and sensible at 10 pm, and why?"* Every operator app shows its own inventory. Maps shows routes, but it doesn't weigh your budget, the time of day, safety and CO2 together across operators. Cheap, safe options are hardest to find for students and solo women. The original brief is in [docs/PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md).
 
@@ -26,7 +26,8 @@ Meet **Priya**: 20, a student from Indore, landing at Bengaluru airport at 10 pm
 | **Plan: Trip Planner** | The LLM writes a thin, structured JSON itinerary. Code recomputes every cost and total and checks business rules. A **budget slider** re-optimises the legs and shows a diff, e.g. "Upgraded Airport bus + auto → Cab (app) on day 1: 33 min faster for ₹1,135 more". | **Solid** |
 | **Match: Companion Matcher** | "Split the ride, not your safety." It finds people on the **same leg** within ±20 min, using seeded fictional profiles. Hard filters (18+, opt-in same-gender) run before similarity scoring. It shows the per-head fare and has safety-by-design UI: first name only, masked connect, public pickup points, share-trip and report/block. | **Thin** |
 | Hinglish input, CO2 badge, map | Polish | Polish / last |
-| **Semi-final additions** | A **trip map** on Plan with numbered stops and rides coloured by mode. **"Leave at a better time?"** scores our pick at seven times around yours and only suggests one that is no slower and no dearer (never after dark when night rules are on). **Voice input** in browsers that support speech recognition. **Share on WhatsApp** with a link that rebuilds the trip. A **late-ride card** to send your ride to someone you trust or call 112. | Added 16 Dec |
+| **Semi-final additions** | A **live transit-map background** that lights up around the mouse or finger (still when animations are reduced), with new day and night themes. A **trip map** on Plan with numbered stops and rides coloured by mode. **"Leave at a better time?"** scores our pick at seven times around yours and only suggests one that is no slower and no dearer (never after dark when night rules are on). **Voice input** in browsers that support speech recognition. **Share on WhatsApp** with a link that rebuilds the trip. A **late-ride card** to send your ride to someone you trust or call 112. | Added 16–17 Dec |
+| **Explore India** | A tile map of all 28 states and 8 union territories with food, festivals, best season and places to see, plus a bucket list, a **season finder** and a **packing list**. | Added 17 Dec |
 | Offline mode, emergency assistant, live replanning, KYC | Not built in the hackathon | **Roadmap** |
 
 Design rule: **code owns every rupee, minute and gram of CO2. The LLM only translates intent in and explanations out.**
@@ -71,14 +72,16 @@ Full checklist: [docs/DEMO_AND_PITCH.md §5](docs/DEMO_AND_PITCH.md#5-unstop-sub
 ## Repo structure
 
 ```
-src/app/                 pages (/, /plan, /move, /match) + api/{health,landmarks,parse,plan,plan/rebudget,transport,match}
+src/app/                 pages + api/ route handlers
 src/features/planner/    itinerary prompt, validation, recompute, re-budget
 src/features/transport/  fares, time, CO2, scorer (+ tests), grounded reason
 src/features/matcher/    filters, score, split, explanation (+ tests)
+src/features/explore/    India atlas, search, seasons, packing rules (+ tests)
 src/lib/schemas/         Zod contracts (frozen)
 src/lib/ai/client.ts     the only way to call an LLM
 src/lib/geo/             OSRM, committed cache, haversine, weather, warm-cache CLI (warmCache.ts)
 data/seed/<city>/        tariffs, landmarks, places (31 cities); profiles for Bengaluru only
+data/india/atlas.json    states and union territories for Explore India
 data/cache/osrm/         committed road routes for all landmark pairs (OSRM)
 data/fixtures/           parse fixtures for DEMO_MODE
 docs/                    plan, architecture, data, demo, interfaces, problem statement
@@ -94,8 +97,8 @@ pnpm dev                     # http://localhost:3000
 pnpm typecheck && pnpm lint && pnpm test
 ```
 
-Pages: `/` (sign in, or continue as a guest), `/home` (prompt), `/plan` (itinerary + budget slider + CO2), `/move` (ride comparison), `/match` (split the ride).
-API: `GET /api/health`, `GET /api/landmarks`, `POST /api/parse`, `/api/plan`, `/api/plan/rebudget`, `/api/transport`, `/api/transport/times`, `/api/match` — contracts in `src/lib/schemas/` (the `times` response type is in `src/features/transport/departures.ts`).
+Pages: `/` (landing page with sign-in, or continue as a guest), `/home` (prompt), `/plan` (itinerary + budget slider + CO2), `/move` (ride comparison), `/match` (split the ride), `/explore` (India atlas), `/seasons`, `/packing`, `/settings`.
+API: `GET /api/health`, `GET /api/landmarks`, `POST /api/parse`, `/api/plan`, `/api/plan/rebudget`, `/api/transport`, `/api/transport/times`, `/api/match`, `GET /api/explore` — contracts in `src/lib/schemas/` (the `times` response type is in `src/features/transport/departures.ts`).
 
 ### Optional accounts
 
@@ -116,6 +119,7 @@ The app deploys as-is: no `vercel.json` and no build settings to change. It buil
    | `AI_PROVIDER`, `AI_MODEL`, `AI_FALLBACK_PROVIDER`, `AI_FALLBACK_MODEL` | Optional | Pin a provider/model and a fallback. Empty means the first key found. |
    | `AI_TIMEOUT_MS` | Optional | LLM timeout, default `18000`. |
    | `AUTH_DATABASE_URL` + `AUTH_DATABASE_TOKEN` (or `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN`) | Optional, for sign-in | A hosted libSQL/Turso database (`libsql://…` URL and its token). The `TURSO_*` names, which Turso's Vercel integration creates, also work; `AUTH_*` wins if both are set. A `file:` URL is ignored on Vercel because its disk is read-only, so accounts stay off. |
+   | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `AUTH_URL` | Optional | Adds "Continue with Google" (needs the accounts database; setup notes in `.env.example`). Hidden when not set. |
    | `DEMO_MODE` | Optional | `true` serves saved fixture answers with no LLM calls, a safe mode for a live demo. |
    | `RATE_LIMIT_PER_10MIN` | Optional | Per-IP API limit, default `60`. Sign-in attempts are capped at 10. |
    | `OSRM_BASE_URL`, `ORS_API_KEY`, `GEOCODER_USER_AGENT` | Optional | Routing overrides. The defaults use the public OSRM server. |
@@ -124,7 +128,7 @@ The app deploys as-is: no `vercel.json` and no build settings to change. It buil
 4. Deploy. Every push to `main` redeploys production; every PR gets a preview URL.
 5. **After each deploy**, check:
    - `/api/health` returns `ok: true`, the provider you expect (or `null` for rule-based mode), `accounts: true` if you configured Turso, and the deployed `commit`.
-   - The hero journey: on `/`, choose **Continue as a guest**, then on `/home` pick "Airport to Indiranagar at 10 pm…" → **Plan** shows ₹3,000 or less → **Compare** opens Move with "Our pick" → **Match** finds ride partners.
+   - The hero journey: on `/`, choose **See Priya's plan** → **Plan** shows ₹3,000 or less → **Compare** opens Move with "Our pick" → **Match** finds ride partners.
    - `/signup` creates an account and `/account` shows it (only if accounts are on).
    - The dark-mode toggle and language picker persist after a reload.
 
@@ -165,14 +169,17 @@ Sources: [docs/DATA.md](docs/DATA.md).
 - [x] Vercel production deploy with an LLM key: <https://rack-it-up-zeta.vercel.app>
 - [x] Planning and Move in 31 cities; ride matching pilot in Bengaluru
 - [x] Semi-final fixes (16 Dec)
-- [x] Departure times, voice input, shareable plans and late-ride card (16 Dec) — **770 unit tests** in 45 files (`pnpm test`)
+- [x] Departure times, voice input, shareable plans and late-ride card (16 Dec)
+- [x] Trip map, Explore India, travel-themed front page, live background and new themes (17 Dec) — **837 unit tests** in 52 files (`pnpm test`)
 
 
 **AI contributor** · OpenAI Codex assisted with the Wave 1 audit fixes and verification.
 
 Data and services: Routing © OpenStreetMap contributors (OSRM) · Weather by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) · Map tiles © OpenStreetMap contributors (`tile.openstreetmap.org`) · Fare and emission sources are listed in [docs/DATA.md](docs/DATA.md).
 
-License: _TBD_ (the team hasn't picked one yet).
+## License
+
+The code is released under the [MIT License](LICENSE). Third-party data and services keep their own terms: OpenStreetMap data, including the routes cached in `data/cache/osrm/`, is © OpenStreetMap contributors under the [ODbL](https://www.openstreetmap.org/copyright), and Open-Meteo weather is CC BY 4.0.
 
 ## Roadmap
 
