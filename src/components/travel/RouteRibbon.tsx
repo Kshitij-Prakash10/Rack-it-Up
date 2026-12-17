@@ -24,7 +24,7 @@ const ROAD: readonly Pt[] = [[-20, 112], [250, 112], [470, 52], [700, 116], [930
 /** Station points on the metro line (indexes into METRO) that get a city label. */
 const STATIONS = [1, 2, 3, 4] as const;
 
-function MetroCoach() {
+export function MetroCoach() {
   return (
     <g>
       <rect x="-30" y="-9" width="60" height="18" rx="7" fill="var(--color-metro)" />
@@ -51,7 +51,7 @@ export function AutoRickshaw() {
   );
 }
 
-function Bus() {
+export function Bus() {
   return (
     <g transform="translate(0 -4)">
       <rect x="-24" y="-10" width="48" height="18" rx="5" fill="var(--color-leaf)" />

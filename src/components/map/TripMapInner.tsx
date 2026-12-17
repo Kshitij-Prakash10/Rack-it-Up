@@ -18,25 +18,63 @@ function Fit({ stops }: { stops: TripStop[] }) {
 
 // The number is the only HTML here; names go through Leaflet's text options and React.
 const PIN = 28;
-const pin = (n: number, [dx, dy]: [number, number]) =>
-  L.divIcon({ className: "trip-pin", html: String(n), iconSize: [PIN, PIN], iconAnchor: [PIN / 2 - dx, PIN / 2 - dy] });
+const pin = (n: number, [dx, dy]: [number, number], active: boolean) =>
+  L.divIcon({
+    className: active ? "trip-pin trip-pin-active" : "trip-pin",
+    html: String(n),
+    iconSize: [PIN, PIN],
+    iconAnchor: [PIN / 2 - dx, PIN / 2 - dy],
+  });
 
 /** Pins that would overlap at this zoom are nudged apart; the lines still end at the real places. */
-function Pins({ stops }: { stops: TripStop[] }) {
+function Pins({
+  stops,
+  activeLandmarkId,
+  onPickLandmark,
+}: {
+  stops: TripStop[];
+  activeLandmarkId: string | null;
+  onPickLandmark?: (id: string) => void;
+}) {
   const map = useMap();
   const [zoom, setZoom] = useState(() => map.getZoom());
   useMapEvents({ zoomend: () => setZoom(map.getZoom()) });
   const nudges = spreadPins(stops.map((s) => map.project([s.lat, s.lon], zoom)), PIN + 1);
-  return stops.map((s, i) => (
-    // The list below the map names every stop, so markers don't add tab stops.
-    <Marker key={s.id} position={[s.lat, s.lon]} icon={pin(s.n, nudges[i])} keyboard={false} alt={s.label}>
-      <Tooltip key={nudges[i].join()} direction="top" offset={[nudges[i][0], nudges[i][1] - PIN / 2]}>{s.label}</Tooltip>
-    </Marker>
-  ));
+  return stops.map((s, i) => {
+    const active = s.id === activeLandmarkId;
+    return (
+      // The list below the map names every stop, so markers don't add tab stops.
+      <Marker
+        key={s.id}
+        position={[s.lat, s.lon]}
+        icon={pin(s.n, nudges[i], active)}
+        keyboard={false}
+        alt={s.label}
+        eventHandlers={onPickLandmark ? { click: () => onPickLandmark(s.id) } : undefined}
+      >
+        <Tooltip key={nudges[i].join()} direction="top" offset={[nudges[i][0], nudges[i][1] - PIN / 2]}>
+          {s.label}
+        </Tooltip>
+      </Marker>
+    );
+  });
 }
 
-export default function TripMapInner({ stops, lines, onTilesFailed }: { stops: TripStop[]; lines: TripLine[]; onTilesFailed: () => void }) {
+export default function TripMapInner({
+  stops,
+  lines,
+  activeLandmarkId = null,
+  onPickLandmark,
+  onTilesFailed,
+}: {
+  stops: TripStop[];
+  lines: TripLine[];
+  activeLandmarkId?: string | null;
+  onPickLandmark?: (id: string) => void;
+  onTilesFailed: () => void;
+}) {
   const tileEvents = useTileWatch(onTilesFailed);
+  const activeStop = activeLandmarkId ? stops.find((s) => s.id === activeLandmarkId) ?? null : null;
   return (
     <MapContainer center={[stops[0].lat, stops[0].lon]} zoom={12} scrollWheelZoom={false} className="h-full w-full">
       <TileLayer
@@ -48,15 +86,33 @@ export default function TripMapInner({ stops, lines, onTilesFailed }: { stops: T
       <Fit stops={stops} />
       {lines.map(({ id, mode, from, to }) => {
         const positions: Array<[number, number]> = [[from.lat, from.lon], [to.lat, to.lon]];
+        const connected =
+          activeStop !== null &&
+          ((from.lat === activeStop.lat && from.lon === activeStop.lon) ||
+            (to.lat === activeStop.lat && to.lon === activeStop.lon));
+        const dimmed = activeStop !== null && !connected;
         return (
           <Fragment key={`${id}-${mode}`}>
             {/* White edge, so dark cab lines stay visible on the night map. */}
-            <Polyline positions={positions} pathOptions={{ color: "#ffffff", weight: 8, opacity: 0.9 }} interactive={false} />
-            <Polyline positions={positions} pathOptions={{ color: MODE_META[mode].color, weight: 5, dashArray: mode === "walk" ? "2 9" : undefined }} interactive={false} />
+            <Polyline
+              positions={positions}
+              pathOptions={{ color: "#ffffff", weight: connected ? 10 : 8, opacity: dimmed ? 0.35 : 0.9 }}
+              interactive={false}
+            />
+            <Polyline
+              positions={positions}
+              pathOptions={{
+                color: MODE_META[mode].color,
+                weight: connected ? 7 : 5,
+                opacity: dimmed ? 0.35 : 1,
+                dashArray: mode === "walk" ? "2 9" : undefined,
+              }}
+              interactive={false}
+            />
           </Fragment>
         );
       })}
-      <Pins stops={stops} />
+      <Pins stops={stops} activeLandmarkId={activeLandmarkId} onPickLandmark={onPickLandmark} />
     </MapContainer>
   );
 }
