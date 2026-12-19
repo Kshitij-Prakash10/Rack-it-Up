@@ -78,10 +78,13 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
   return (
     <div className="space-y-8">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-[32px] bg-night p-6 text-on-night sm:p-10">
-        <div aria-hidden className="sj-blob pointer-events-none absolute -left-16 -top-24 h-72 w-72 rounded-full bg-[#f47230] opacity-40 blur-3xl" />
-        <div aria-hidden className="sj-blob pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-[#00b894] opacity-30 blur-3xl [animation-delay:-6s]" />
-        <div aria-hidden className="sj-blob pointer-events-none absolute right-1/3 top-10 h-48 w-48 rounded-full bg-[#6a4ce2] opacity-35 blur-3xl [animation-delay:-3s]" />
+      {/* The blobs are clipped by their own layer, not the section, so the search dropdown can hang below the card. */}
+      <section className="relative z-10 rounded-[32px] bg-night p-6 text-on-night sm:p-10">
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[32px]">
+          <div className="sj-blob absolute -left-16 -top-24 h-72 w-72 rounded-full bg-[#f47230] opacity-40 blur-3xl" />
+          <div className="sj-blob absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-[#00b894] opacity-30 blur-3xl [animation-delay:-6s]" />
+          <div className="sj-blob absolute right-1/3 top-10 h-48 w-48 rounded-full bg-[#6a4ce2] opacity-35 blur-3xl [animation-delay:-3s]" />
+        </div>
         <div className="relative grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <div className="space-y-4">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ffc861]">{E.kicker}</p>

@@ -23,6 +23,7 @@ import { planLink, type SharedTrip } from "./shareLink";
 import { requestRescue, TripRescue, type RescueReplay } from "./TripRescue";
 import type { RescueResult } from "@/features/planner/rescueContract";
 import { rescueMessages } from "./rescueMessages";
+import { isVagueRequest, VAGUE_COPY } from "./vague";
 
 type Phase = "idle" | "parsing" | "planning" | "rebudgeting" | "rescuing";
 type Stage = "parse" | "plan" | "rebudget";
@@ -43,6 +44,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
   const [phase, setPhase] = useState<Phase>(initialQuery ? "parsing" : "idle");
   const [error, setError] = useState<{ stage: Stage; message: string; budget?: number; coverage?: CoverageDetails | null } | null>(null);
   const [parseSource, setParseSource] = useState<Source | null>(null);
+  const [vague, setVague] = useState(false);
   const [constraints, setConstraints] = useState<Constraints | null>(null);
   const [planned, setPlanned] = useState<Constraints | null>(null);
   // Snapshot of the plan as first built (never mutated by rebudgets) and the plan on screen.
@@ -129,6 +131,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
     setPlanned(null);
     plannedRef.current = null;
     setParseSource(null);
+    setVague(false);
     setOriginal(null);
     setCurrent(null);
     setDiff(null);
@@ -139,6 +142,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
       const c = { ...res.constraints, ...from?.edits };
       setConstraints(c);
       setParseSource(res.source);
+      setVague(!from?.edits && isVagueRequest(text, res.constraints));
       await buildPlan(c, req);
       if (isStale(req.id) || !currentRef.current) return;
       if (from?.rescue) {
@@ -282,6 +286,10 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
 
   const plan = current?.plan ?? null;
   const dirty = useMemo(() => !!constraints && !!planned && JSON.stringify(constraints) !== JSON.stringify(planned), [constraints, planned]);
+  // After the budget slider re-plans, the chips show the budget the plan on screen answers.
+  const shownConstraints = constraints && !dirty && current?.plan.itinerary.budgetInr != null
+    ? { ...constraints, budgetInr: current.plan.itinerary.budgetInr }
+    : constraints;
   const changedLegIds = useMemo(() => new Set(showDiff && diff ? diff.result.diff.map((d) => d.legId) : []), [diff, showDiff]);
   const busy = phase !== "idle";
   const offlineParse = parseSource === "fallback" || parseSource === "fixture";
@@ -324,7 +332,8 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
               {offlineParse ? <OfflineBadge source={parseSource} /> : <Badge tone="metro">{t.plan.readByAi}</Badge>}
             </div>
           </div>
-          <ConstraintChips value={constraints} onChange={setConstraints} nameOf={nameOf} />
+          {vague ? <p role="status" className="mb-3 rounded-xl bg-metro-soft px-3 py-2 text-sm text-ink">{VAGUE_COPY[locale]}</p> : null}
+          <ConstraintChips value={shownConstraints ?? constraints} onChange={setConstraints} nameOf={nameOf} />
           {dirty || (!plan && phase === "idle") ? (
             <div className="mt-3 flex items-center gap-2">
               <Button

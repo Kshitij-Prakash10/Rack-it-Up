@@ -157,7 +157,7 @@ export const siteEn = {
     benefitsTitleEm: "in one place.",
     benefits: [
       { title: "Spend less on every ride", body: "Metro, bus, auto, cab and walking ranked side by side on real fares, so the ₹40-vs-₹180 choice is obvious." },
-      { title: "Safer at night", body: "After 21:00 long walks and late buses rank lower automatically — useful for students and solo women travellers." },
+      { title: "Night rules after 21:00", body: "After 21:00 long walks and late buses rank lower automatically — useful for students and solo women travellers." },
       { title: "Plan in one sentence", body: "Type in English or Hinglish. We pull out days, budget, time and places, and build a priced day-by-day plan." },
       { title: "Drag your budget", body: "Slide the budget and watch the plan re-optimise, with the exact rupees and minutes that changed." },
       { title: "Split the fare", body: "Find someone on the same leg within 20 minutes. First name only, public pickup points, report and block." },
@@ -181,7 +181,7 @@ export const siteEn = {
     demoCta: "Compare your own ride →",
     rideOption: "Ride option",
     sample: [
-      { mode: "Metro + Auto", tag: "Best pick", why: "Cheapest sensible option; the metro corridor is well lit after 21:00 and the auto covers only the last kilometre." },
+      { mode: "Metro + Auto", tag: "Best pick", why: "Cheapest sensible option; after 21:00 it keeps walking short and the auto covers only the last kilometre." },
       { mode: "Auto-rickshaw", tag: "Faster", why: "Door to door and 5 minutes faster, at about 3× the price. Uses the official notified meter tariff." },
       { mode: "Cab", tag: "~₹ est.", why: "Quickest and most comfortable, but the most expensive and the most CO₂. Split 2 ways it's about ₹210 each." },
     ],
@@ -198,7 +198,7 @@ export const siteEn = {
     builtTitle: "Everyday travellers across India.",
     people: [
       { who: "Students", what: "Stretch a small budget, travel safely late, and split rides with peers." },
-      { who: "Solo women", what: "Night-safe ranking, public pickup points and same-gender split filters." },
+      { who: "Solo women", what: "Night rules in the ranking, public pickup points and same-gender split filters." },
       { who: "Families", what: "Plan a weekend in one line and see the full cost before you go." },
       { who: "First-time visitors", what: "Land in a new city and know which ride makes sense, and why." },
       { who: "Backpackers", what: "Explore all 36 states and UTs, collect stamps, pack right for the season." },
@@ -242,7 +242,7 @@ export const siteEn = {
     sampleRoute: "MG Road → Indiranagar",
     sampleTime: "9:40 pm",
     options: [
-      { mode: "Metro + Auto", badge: "Best pick", note: "Saves ₹342 vs cab · Night-safe corridor" },
+      { mode: "Metro + Auto", badge: "Best pick", note: "Cheapest option that keeps walking short" },
       { mode: "Auto-rickshaw", badge: "Faster", note: "Official notified meter tariff" },
       { mode: "Cab", badge: "~₹ est.", note: "Split 2 ways → ₹210/head with Match" },
     ],
@@ -265,7 +265,7 @@ export const siteEn = {
     statesAndUts: "States and union territories",
     tileNote: "Tile map — one tile per state/UT, placed roughly by geography; not to scale. Dashed tiles are UTs, white dots have priced rides.",
     howTitle: "From one sentence to your smartest ride.",
-    howBody: "A quick 4-step look at how SmartJourney turns everyday travel decisions into clear, budget-safe recommendations.",
+    howBody: "A quick 4-step look at how SmartJourney turns everyday travel decisions into clear, budget-first recommendations.",
     steps: [
       { title: "Ask in one sentence", brief: "Type your trip naturally in English or Hinglish — include your budget, days, and travel time.", tag: "e.g. “2 days Bengaluru, ₹3000”" },
       { title: "Get a priced day plan", brief: "SmartJourney builds a realistic itinerary with every cost totaled in code. Drag the budget slider to re-optimize live.", tag: "Live ₹ diff updates" },
@@ -278,7 +278,7 @@ export const siteEn = {
     modulesKicker: "One app, three tools",
     modules: {
       plan: { badge: "01 · Plan", bullets: ["Hinglish & English parser", "Deterministic cost totals", "Live budget slider diff"], stat: "Auto-recalculates every ₹" },
-      move: { badge: "02 · Move", bullets: ["Official & ~est. fare labels", "Time-of-day traffic scaling", "Night-safe scoring after 21:00"], stat: "Ranked by ₹ + time + CO₂" },
+      move: { badge: "02 · Move", bullets: ["Official & ~est. fare labels", "Time-of-day traffic scaling", "Night rules after 21:00"], stat: "Ranked by ₹ + time + CO₂" },
       match: { badge: "03 · Match", bullets: ["First name & college only", "Opt-in same-gender filter", "Public pickup points & report"], stat: "Cut fare up to 50%" },
     },
     builtKicker: "Built for everyday India",
@@ -287,7 +287,7 @@ export const siteEn = {
     pillars: [
       { title: "₹0 commission", desc: "We don’t sell tickets or take a cut from any operator." },
       { title: "Transparent estimates", desc: "Official tariffs where available; estimates clearly tagged ~₹ est." },
-      { title: "Night-safe by default", desc: "Long walks and late buses rank lower automatically after 21:00." },
+      { title: "Night rules by default", desc: "Long walks and late buses rank lower automatically after 21:00." },
       { title: "Privacy-first Match", desc: "First name only, masked connect, and public pickup landmarks." },
     ],
     readyTitle: "Ready to plan your next trip?",

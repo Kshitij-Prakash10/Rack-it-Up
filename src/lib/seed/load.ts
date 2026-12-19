@@ -140,6 +140,7 @@ import lehPlaces from "../../../data/seed/leh/places.json";
 import lehTariffs from "../../../data/seed/leh/tariffs.json";
 import lehRoutes from "../../../data/cache/osrm/leh.json";
 import { CITY_INFO } from "./cities";
+import { devanagariToLatin } from "./translit";
 import { Landmark, Place, RouteCache, Tariffs } from "./schemas";
 
 export type { Landmark, LandmarkKind, Place, Tariffs, RouteCache } from "./schemas";
@@ -260,7 +261,7 @@ const STOPWORDS = new Set([
 const GENERIC_LANDMARKS = new Set(["airport", "station", "railway station", "bus stand", "airport terminal", "palace", "food street", "zoo", "safari"]);
 
 export function normalizeText(text: string): string {
-  return text
+  return devanagariToLatin(text)
     .toLowerCase()
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")

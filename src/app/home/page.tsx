@@ -7,6 +7,7 @@ import { CountUp } from "@/components/motion/CountUp";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { TravelScene } from "@/components/travel/TravelScene";
 import { atlasStats, getAtlas } from "@/features/explore";
+import { compareLeg } from "@/features/transport";
 import { cityName, stateName } from "@/i18n/names";
 import { getMessages } from "@/i18n/server";
 import type { City } from "@/lib/schemas";
@@ -51,11 +52,41 @@ const MODULES = [
   },
 ] as const;
 
-const EXAMPLE_OPTIONS = [
-  { fare: "₹78", time: 44, co2: "0.4 kg CO₂", winner: true },
-  { fare: "₹240", time: 39, co2: "1.1 kg CO₂", winner: false },
-  { fare: "₹420", time: 36, co2: "2.3 kg CO₂", winner: false },
-] as const;
+// The sample card is computed by the same offline scorer Move uses, so its numbers always match the app.
+const SAMPLE_REQ = {
+  city: "bengaluru",
+  fromLandmarkId: "mg_road",
+  toLandmarkId: "indiranagar",
+  from: null,
+  to: null,
+  departAt: "21:40",
+  preference: "balanced",
+  safety: "standard",
+  partySize: 1,
+  rainCheck: true,
+} as const;
+const SAMPLE_HREF = `/move?city=${SAMPLE_REQ.city}&from=${SAMPLE_REQ.fromLandmarkId}&to=${SAMPLE_REQ.toLandmarkId}&at=${SAMPLE_REQ.departAt}`;
+
+async function sampleOptions() {
+  try {
+    const res = await compareLeg(SAMPLE_REQ, { network: false });
+    return res.options
+      .filter((o) => !o.excluded)
+      .sort((a, b) => a.rank - b.rank)
+      .slice(0, 3)
+      .map((o, i) => ({
+        id: o.id,
+        label: o.label,
+        fare: `${o.costEstimated ? "~" : ""}₹${o.costMinInr === o.costMaxInr ? o.costMinInr : `${o.costMinInr}–${o.costMaxInr}`}`,
+        estimated: o.costEstimated,
+        time: o.minutes,
+        co2: `${(o.co2g / 1000).toFixed(1)} kg CO₂`,
+        winner: i === 0,
+      }));
+  } catch {
+    return [];
+  }
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getMessages();
@@ -69,6 +100,7 @@ export default async function Home() {
   const { states } = getAtlas();
   const stats = atlasStats(states);
   const byCell = new Map(states.map((s) => [`${s.grid.row}:${s.grid.col}`, s]));
+  const sample = await sampleOptions();
 
   return (
     <div className="space-y-16 pb-4">
@@ -149,9 +181,9 @@ export default async function Home() {
             </div>
 
             <ul className="stagger mt-3 space-y-2.5">
-              {EXAMPLE_OPTIONS.map((opt, i) => (
+              {sample.map((opt) => (
                 <li
-                  key={opt.fare}
+                  key={opt.id}
                   className={`rounded-2xl border p-3 transition-colors ${
                     opt.winner ? "border-metro bg-card shadow-sm" : "border-line bg-card/65"
                   }`}
@@ -160,22 +192,18 @@ export default async function Home() {
                     <div className="flex items-center gap-2">
                       <span className="flex items-center gap-1.5 font-display text-sm font-extrabold text-ink">
                         {opt.winner ? <span aria-hidden className="sj-live-dot h-2 w-2 rounded-full bg-leaf" /> : null}
-                        {H.options[i]?.mode}
+                        {opt.label}
                       </span>
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                          opt.winner ? "bg-auto text-on-auto" : "bg-paper text-ink-soft"
-                        }`}
-                      >
-                        {H.options[i]?.badge}
-                      </span>
+                      {opt.winner ? (
+                        <span className="rounded-full bg-auto px-2 py-0.5 text-[10px] font-bold text-on-auto">{H.options[0]?.badge}</span>
+                      ) : null}
                     </div>
                     <span className="font-display text-base font-extrabold text-ink">
                       {opt.fare}
                     </span>
                   </div>
                   <div className="mt-1 flex flex-wrap items-center justify-between gap-1 text-[11px] text-ink-soft">
-                    <span>{H.options[i]?.note}</span>
+                    <span>{opt.estimated ? "~₹ est." : ""}</span>
                     <span className="font-semibold">
                       {opt.time} {H.min} · {opt.co2}
                     </span>
@@ -186,7 +214,7 @@ export default async function Home() {
 
             <div className="mt-3 flex items-center justify-between rounded-xl bg-leaf-soft px-3 py-2 text-xs font-semibold text-leaf">
               <span>{H.explains}</span>
-              <Link href="/move" className="underline underline-offset-2 hover:text-ink">
+              <Link href={SAMPLE_HREF} className="underline underline-offset-2 hover:text-ink">
                 {H.tryMove}
               </Link>
             </div>

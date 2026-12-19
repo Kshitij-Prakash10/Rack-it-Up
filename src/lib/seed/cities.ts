@@ -1,4 +1,5 @@
 import type { City } from "@/lib/schemas";
+import { devanagariToLatin } from "./translit";
 
 /** Supported cities: display name and the words people use for them (lowercase). Pure: no I/O. */
 export const CITY_INFO: Record<City, { label: string; words: string[] }> = {
@@ -44,7 +45,7 @@ export function cityLabel(city: City): string {
 }
 
 function normalise(text: string): string {
-  return ` ${text.toLowerCase().replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim()} `;
+  return ` ${devanagariToLatin(text).toLowerCase().replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim()} `;
 }
 
 /** The supported city named in the text (longest name wins), or null. */

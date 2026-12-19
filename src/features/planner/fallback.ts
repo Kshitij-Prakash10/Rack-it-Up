@@ -1,5 +1,6 @@
 import type { City, Constraints, Language, Preference, SafetyPref, TimeSlot } from "@/lib/schemas";
 import { cityIn } from "@/lib/seed/cities";
+import { devanagariToLatin } from "@/lib/seed/translit";
 import { extractTripIntent } from "./tripIntent";
 
 /**
@@ -63,7 +64,7 @@ function pad(n: number): string {
 }
 
 export function normalizeText(text: string): string {
-  return text
+  return devanagariToLatin(text)
     .toLowerCase()
     .replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - 0x0966))
     .replace(/₹\s*/g, " rs ")

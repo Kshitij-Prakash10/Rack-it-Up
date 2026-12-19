@@ -371,7 +371,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
                 </>
               ) : (
                 <p className="mt-1 text-sm text-ink-soft">
-                  Ride-split demo profiles are Bengaluru-only for now, so Match isn&apos;t shown for {CITY_INFO[snap.city].label}. Fares and rankings above are live for this city.
+                  Ride-split demo profiles are Bengaluru-only for now, so Match isn&apos;t shown for {CITY_INFO[snap.city].label}. Fares and rankings above are computed for this city (estimates are marked ~₹ est.).
                 </p>
               )}
             </Card>
