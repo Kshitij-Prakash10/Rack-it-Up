@@ -19,6 +19,7 @@ import { BudgetSlider, Co2Badge, DiffBanner, TotalsCard } from "./PlanSummary";
 import { budgetSliderRange } from "./budget";
 import { PlanProgress } from "./progress/PlanProgress";
 import { SaveTrip } from "./SaveTrip";
+import { SavingsCard } from "./SavingsCard";
 import { planLink, type SharedTrip } from "./shareLink";
 import { requestRescue, TripRescue, type RescueReplay } from "./TripRescue";
 import type { RescueResult } from "@/features/planner/rescueContract";
@@ -385,6 +386,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
           </div>
           <aside className="order-1 space-y-3 md:sticky md:top-20 md:order-2">
             <TotalsCard itinerary={plan.itinerary} budget={current?.budget ?? null} partySize={planned.partySize} />
+            <SavingsCard itinerary={plan.itinerary} partySize={planned.partySize} />
             {rescue ? (
               <Card className="space-y-2 p-3">
                 <p className="text-sm font-semibold">{rescueText.recalculated}</p>
