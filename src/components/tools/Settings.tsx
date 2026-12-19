@@ -158,7 +158,7 @@ export function Settings({ theme, user, features }: {
 
       <Card title={S.travel} emoji="🧭">
         <Row title={S.homeCity} hint={S.homeCityHint}>
-          <select value={home} onChange={(e) => setHome(e.target.value)} className="rounded-full border border-line bg-paper px-3 py-2 text-sm font-bold">
+          <select aria-label={S.homeCity} value={home} onChange={(e) => setHome(e.target.value)} className="rounded-full border border-line bg-paper px-3 py-2 text-sm font-bold">
             <option value="">{S.notSet}</option>
             {CITIES.map((c) => <option key={c} value={c}>{cityName(t, c, CITY_INFO[c].label)}</option>)}
           </select>

@@ -30,7 +30,7 @@ export const PROMPT_LANGUAGES: readonly PromptLanguage[] = [
     helperLabel: "Language",
     examples: [
       "Airport to Indiranagar at 10 pm, 2 days, ₹3,000 budget",
-      "Safe weekend trip in Bengaluru under ₹2,500",
+      "Weekend trip in Bengaluru under ₹2,500, night rules on",
     ],
   },
   {

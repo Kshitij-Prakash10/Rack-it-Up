@@ -204,7 +204,7 @@ export function SpinWheel({ states, onOpenState }: { states: AtlasState[]; onOpe
             <div className="space-y-3 p-5">
               <p className="font-semibold">{result.tagline}</p>
               <p className="text-sm text-ink-soft">
-                {W.startWith(cityLabel(result.cities[0]), result.cities[0].blurb.charAt(0).toLowerCase() + result.cities[0].blurb.slice(1), result.bestTime)}
+                {W.startWith(cityLabel(result.cities[0]), result.cities[0].blurb, result.bestTime)}
               </p>
               <button type="button" onClick={() => onOpenState(result.id)} className="press rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-paper">
                 {W.open(stateName(t, result))}

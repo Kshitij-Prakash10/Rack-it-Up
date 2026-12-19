@@ -59,7 +59,7 @@ export function FareCheck({ request, options, sourceNames }: {
     }
   }
 
-  const verdict = (r: Result) => r.overInr > 0 ? `${copy.above}: ${formatInr(r.overInr)}` : r.verdict === "below" ? c.below : c.fair;
+  const verdict = (r: Result) => r.overInr > 0 ? `+${formatInr(r.overInr)} · ${copy.above}` : r.verdict === "below" ? c.below : c.fair;
   const range = (r: Result) => formatInrRange(r.expectedMinInr, r.expectedMaxInr);
 
   return (

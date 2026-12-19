@@ -98,7 +98,7 @@ export function SeasonFinder({ states, initialMonth }: { states: AtlasState[]; i
       {/* Year calendar: one row per state */}
       <section className="space-y-3">
         <h2 className="font-display text-2xl font-extrabold">{S.year}</h2>
-        <div className="overflow-x-auto rounded-2xl border border-line bg-card">
+        <div className="relative overflow-x-auto rounded-2xl border border-line bg-card">
           <table className="w-full min-w-[640px] border-separate border-spacing-0 text-xs">
             <caption className="sr-only">{S.caption}</caption>
             <thead>

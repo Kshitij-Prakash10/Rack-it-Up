@@ -20,7 +20,9 @@ function FitBounds({ a, b, c, d }: { a: number; b: number; c: number; d: number 
         [c, d],
       ],
       // Extra padding so labels and the "straight line" badge never clip at edges.
-      { paddingTopLeft: [52, 68], paddingBottomRight: [52, 48] },
+      // No animation: if tiles fail we swap this map for the schematic, and an unfinished
+      // zoom animation on a removed map throws Leaflet's "_leaflet_pos" error.
+      { paddingTopLeft: [52, 68], paddingBottomRight: [52, 48], animate: false },
     );
   }, [map, a, b, c, d]);
   return null;

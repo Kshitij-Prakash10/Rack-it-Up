@@ -11,7 +11,7 @@ import { spreadPins, type TripLine, type TripStop } from "./tripStops";
 function Fit({ stops }: { stops: TripStop[] }) {
   const map = useMap();
   useEffect(() => {
-    map.fitBounds(stops.map((s) => [s.lat, s.lon] as [number, number]), { padding: [36, 36], maxZoom: 15 });
+    map.fitBounds(stops.map((s) => [s.lat, s.lon] as [number, number]), { padding: [36, 36], maxZoom: 15, animate: false });
   }, [map, stops]);
   return null;
 }
