@@ -6,6 +6,7 @@ import { Badge, EstBadge } from "../ui";
 import { formatCo2, formatInrRange, formatMeters, formatMinutes } from "../format";
 import { publisherNames, routingAwareFareBadge, type SourceNames } from "./labels";
 import { ModeStrip } from "./ModeStrip";
+import { CalcPanel, type ExplainState } from "./CalcPanel";
 
 function FareBadge({ option, routingSource }: { option: TransportOption; routingSource: TransportResponse["routingSource"] }) {
   const { t } = useI18n();
@@ -39,11 +40,13 @@ function PenaltyChips({ p }: { p: TransportOption["penalties"] }) {
   );
 }
 
-export function OptionCard({ option, recommended, routingSource, sourceNames }: {
+export function OptionCard({ option, recommended, routingSource, sourceNames, explain }: {
   option: TransportOption;
   recommended: boolean;
   routingSource: TransportResponse["routingSource"];
   sourceNames: SourceNames;
+  /** "How we calculated this" state for this comparison; omitted = no panel. */
+  explain?: { state: ExplainState; load: () => void };
 }) {
   const o = option;
   const { t } = useI18n();
@@ -112,6 +115,7 @@ export function OptionCard({ option, recommended, routingSource, sourceNames }: 
           ) : null}
         </div>
       ) : null}
+      {explain ? <CalcPanel option={o} state={explain.state} onLoad={explain.load} /> : null}
     </li>
   );
 }

@@ -23,9 +23,9 @@ export function autoFare(t: Tariffs, km: number, departAt: string): number {
 }
 
 /** Metro slab fare for in-vehicle km. */
-export function metroFare(t: Tariffs, km: number): { fareInr: number; estimated: boolean } {
+export function metroFare(t: Tariffs, km: number): { fareInr: number; estimated: boolean; slabMaxKm: number | null } {
   const slab = t.metro.slabs.find((s) => s.maxKm === null || km <= s.maxKm) ?? t.metro.slabs[t.metro.slabs.length - 1];
-  return { fareInr: slab.fareInr, estimated: slab.estimated || t.metro.estimated };
+  return { fareInr: slab.fareInr, estimated: slab.estimated || t.metro.estimated, slabMaxKm: slab.maxKm };
 }
 
 /** City bus (BMTC non-AC) estimate. */

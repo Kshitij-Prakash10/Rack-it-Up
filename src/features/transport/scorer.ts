@@ -3,7 +3,7 @@ import { haversineKm } from "@/lib/geo/haversine";
 import { getTariffs, hasTariffs, type Landmark, type Tariffs } from "@/lib/seed/load";
 import { autoAvailable, metroAvailable } from "./availability";
 import { segmentCo2g } from "./co2";
-import { airportBusFare, autoFare, busFare, cabFare, metroFare } from "./fares";
+import { airportBusFare, autoFare, busFare, cabFare, cabSurge, metroFare } from "./fares";
 import { inWindow, isNight, maxTrafficMultiplier, roadMinutes, trafficMultiplier, walkMinutes } from "./time";
 
 /**
@@ -75,7 +75,33 @@ export function effectiveWeights(ctx: Pick<LegContext, "city" | "departAt" | "pr
 
 // ---------- option building ----------
 
-interface SegDraft {
+/**
+ * How one segment's fare and time were worked out: the tariff inputs the fare
+ * functions used, captured where the segment is priced so the
+ * "How we calculated this" panel shows exactly the numbers that were ranked.
+ */
+export type SegCalc =
+  | { kind: "walk"; kmh: number }
+  | { kind: "auto"; baseInr: number; baseKm: number; perKmInr: number; night: { multiplier: number; from: string; to: string } | null; perVehicleInr: number; vehicles: number; waitMin: number }
+  | { kind: "metro"; slabMaxKm: number | null; fareInr: number; people: number; waitMin: number; kmh: number }
+  | { kind: "bus"; baseInr: number; baseKm: number; perKmInr: number; capInr: number; perPersonInr: number; people: number; waitMin: number; kmh: number }
+  | { kind: "airport_bus"; perKmInr: number; minInr: number; maxInr: number; perPersonInr: number; people: number; waitMin: number; kmh: number }
+  | {
+      kind: "cab";
+      baseInr: [number, number];
+      perKmInr: [number, number];
+      perMinInr: [number, number];
+      rideMin: number;
+      surge: number;
+      surgeCap: number;
+      feeInr: number;
+      lowInr: number;
+      highInr: number;
+      vehicles: number;
+      waitMin: number;
+    };
+
+export interface SegDraft {
   mode: Mode;
   km: number;
   minutes: number;
@@ -84,9 +110,10 @@ interface SegDraft {
   costMax: number;
   costEstimated: boolean;
   road: boolean;
+  calc: SegCalc;
 }
 
-interface Draft {
+export interface Draft {
   id: string;
   label: string;
   segs: SegDraft[];
@@ -111,12 +138,16 @@ function makeLabel(main: string, segs: SegDraft[], mainMode: Mode): string {
 
 function walkSeg(t: Tariffs, km: number): SegDraft {
   const m = walkMinutes(t, km);
-  return { mode: "walk", km, minutes: m, minutesFreeFlow: m, costMin: 0, costMax: 0, costEstimated: false, road: false };
+  return { mode: "walk", km, minutes: m, minutesFreeFlow: m, costMin: 0, costMax: 0, costEstimated: false, road: false, calc: { kind: "walk", kmh: t.speeds.walkKmh } };
 }
 
 function autoSeg(t: Tariffs, ctx: LegContext, km: number, carFreeFlowMin: number, mult: number, withHailWait = true): SegDraft {
   const wait = withHailWait ? t.speeds.autoHailWaitMin : 0;
-  const fare = autoFare(t, km, ctx.departAt) * vehiclesFor(t, "auto", ctx.partySize);
+  const perVehicle = autoFare(t, km, ctx.departAt);
+  const vehicles = vehiclesFor(t, "auto", ctx.partySize);
+  const fare = perVehicle * vehicles;
+  const a = t.auto;
+  const night = inWindow(ctx.departAt, a.night) ? { multiplier: a.night.multiplier, from: a.night.from, to: a.night.to } : null;
   return {
     mode: "auto",
     km,
@@ -126,6 +157,25 @@ function autoSeg(t: Tariffs, ctx: LegContext, km: number, carFreeFlowMin: number
     costMax: fare,
     costEstimated: t.auto.estimated,
     road: true,
+    calc: { kind: "auto", baseInr: a.baseFareInr, baseKm: a.baseKm, perKmInr: a.perKmInr, night, perVehicleInr: perVehicle, vehicles, waitMin: wait },
+  };
+}
+
+function cabCalc(t: Tariffs, ctx: LegContext, band: { minInr: number; maxInr: number }, rideMin: number, mult: number, feeInr: number, vehicles: number): SegCalc {
+  const c = t.cab;
+  return {
+    kind: "cab",
+    baseInr: [c.baseInr[0], c.baseInr[1]],
+    perKmInr: [c.perKmInr[0], c.perKmInr[1]],
+    perMinInr: [c.perMinInr[0], c.perMinInr[1]],
+    rideMin,
+    surge: cabSurge(t, ctx.departAt, mult),
+    surgeCap: c.surge.max,
+    feeInr,
+    lowInr: band.minInr + feeInr,
+    highInr: band.maxInr + feeInr,
+    vehicles,
+    waitMin: c.pickupWaitMin,
   };
 }
 
@@ -142,6 +192,7 @@ function cabSeg(t: Tariffs, ctx: LegContext, km: number, carFreeFlowMin: number,
     costMax: band.maxInr * vehicles,
     costEstimated: true,
     road: true,
+    calc: cabCalc(t, ctx, band, rideMin, mult, 0, vehicles),
   };
 }
 
@@ -160,7 +211,8 @@ function isAirport(e: Endpoint) {
   return e.landmark?.kind === "airport";
 }
 
-function buildDrafts(ctx: LegContext): Draft[] {
+/** Every candidate option as unrounded drafts (exported for the explanation panel). */
+export function buildDrafts(ctx: LegContext): Draft[] {
   const t = getTariffs(ctx.city);
   const mult = trafficMultiplier(ctx.city, ctx.departAt);
   const night = isNight(ctx.city, ctx.departAt);
@@ -205,6 +257,7 @@ function buildDrafts(ctx: LegContext): Draft[] {
         costMax: fare.fareInr * party,
         costEstimated: fare.estimated,
         road: false,
+        calc: { kind: "metro", slabMaxKm: fare.slabMaxKm, fareInr: fare.fareInr, people: party, waitMin: night ? m.waitMinNight : m.waitMinDay, kmh: m.inVehicleKmh },
       });
       const egress = accessSeg(t, ctx, tl.metroAccessKm, m.walkAccessMaxKm, mult);
       if (egress) segs.push(egress);
@@ -236,6 +289,7 @@ function buildDrafts(ctx: LegContext): Draft[] {
       costMax: airportBusFare(t, busKm) * party,
       costEstimated: a.estimated,
       road: true,
+      calc: { kind: "airport_bus", perKmInr: a.perKmInr, minInr: a.minInr, maxInr: a.maxInr, perPersonInr: airportBusFare(t, busKm), people: party, waitMin: wait, kmh: a.freeFlowKmh / mult },
     };
     const last = accessSeg(t, ctx, lastMileKm, LAST_MILE_WALK_MAX_KM, mult);
     const segs = isAirport(ctx.from) ? [busSeg, ...(last ? [last] : [])] : [...(last ? [last] : []), busSeg];
@@ -263,6 +317,7 @@ function buildDrafts(ctx: LegContext): Draft[] {
         costMax: fare,
         costEstimated: b.estimated,
         road: true,
+        calc: { kind: "bus", baseInr: b.baseFareInr, baseKm: b.baseKm, perKmInr: b.perKmInr, capInr: b.capInr, perPersonInr: busFare(t, roadKm), people: party, waitMin: wait, kmh: b.freeFlowKmh / mult },
       },
       walkSeg(t, b.accessWalkKm),
     ];
@@ -305,6 +360,7 @@ function buildDrafts(ctx: LegContext): Draft[] {
         costMax: (band.maxInr + surcharge) * vehicles,
         costEstimated: true,
         road: true,
+        calc: cabCalc(t, ctx, band, rideMin, mult, surcharge, vehicles),
       },
     ],
     sources: t.cab.sourceIds,
@@ -315,7 +371,7 @@ function buildDrafts(ctx: LegContext): Draft[] {
   return drafts;
 }
 
-function finalize(ctx: LegContext, d: Draft): TransportOption {
+export function finalize(ctx: LegContext, d: Draft): TransportOption {
   const t = getTariffs(ctx.city);
   const night = isNight(ctx.city, ctx.departAt);
   const mult = trafficMultiplier(ctx.city, ctx.departAt);
@@ -407,12 +463,22 @@ function trafficExposure(o: TransportOption, maxMult: number): number {
   return ((o.trafficMultiplier - 1) / (maxMult - 1)) * share;
 }
 
+export interface ScoreParts {
+  cost: number;
+  time: number;
+  co2: number;
+  walk: number;
+  traffic: number;
+  safety: number;
+  rain: number;
+}
+
 /**
- * Score and rank options (lower score = better). Normalization is over
- * non-excluded options; excluded options are ranked after all others.
- * Tie-break: lower cost midpoint, then fewer minutes.
+ * Weighted score parts per option (lower = better). Normalization is over
+ * non-excluded options. `rankOptions` sums these, so the explanation panel
+ * shows exactly the numbers that decided the order.
  */
-export function rankOptions(options: TransportOption[], ctx: Pick<LegContext, "city" | "departAt" | "preference" | "safety">): TransportOption[] {
+export function scoreParts(options: TransportOption[], ctx: Pick<LegContext, "city" | "departAt" | "preference" | "safety">): Map<string, ScoreParts> {
   const w = effectiveWeights(ctx);
   const pool = options.filter((o) => !o.excluded);
   const base = pool.length ? pool : options;
@@ -421,17 +487,32 @@ export function rankOptions(options: TransportOption[], ctx: Pick<LegContext, "c
   const nCo2 = normalizer(base.map((o) => o.co2g), MIN_SPAN.co2g);
   const nWalk = normalizer(base.map((o) => o.walkMeters), MIN_SPAN.walkMeters);
   const maxMult = maxTrafficMultiplier(ctx.city);
+  return new Map(
+    options.map((o) => [
+      o.id,
+      {
+        cost: w.cost * nCost(costMid(o)),
+        time: w.time * nTime(o.minutes),
+        co2: w.co2 * nCo2(o.co2g),
+        walk: w.walk * nWalk(o.walkMeters),
+        traffic: w.traffic * trafficExposure(o, maxMult),
+        safety: w.safety * Math.min(1, o.penalties.nightWalk + o.penalties.nightBus),
+        rain: o.penalties.rain,
+      },
+    ]),
+  );
+}
 
+export const sumParts = (p: ScoreParts) => p.cost + p.time + p.co2 + p.walk + p.traffic + p.safety + p.rain;
+
+/**
+ * Score and rank options (lower score = better). Excluded options are ranked
+ * after all others. Tie-break: lower cost midpoint, then fewer minutes.
+ */
+export function rankOptions(options: TransportOption[], ctx: Pick<LegContext, "city" | "departAt" | "preference" | "safety">): TransportOption[] {
+  const parts = scoreParts(options, ctx);
   const scored = options.map((o) => {
-    const safetyPenalty = Math.min(1, o.penalties.nightWalk + o.penalties.nightBus);
-    const s =
-      w.cost * nCost(costMid(o)) +
-      w.time * nTime(o.minutes) +
-      w.co2 * nCo2(o.co2g) +
-      w.walk * nWalk(o.walkMeters) +
-      w.traffic * trafficExposure(o, maxMult) +
-      w.safety * safetyPenalty +
-      o.penalties.rain;
+    const s = sumParts(parts.get(o.id)!);
     return { ...o, score: Number.isFinite(s) ? Math.round(s * 10000) / 10000 : 1 };
   });
 
