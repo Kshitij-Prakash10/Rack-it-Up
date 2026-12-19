@@ -25,6 +25,9 @@ import { reachCopy } from "./reachCopy";
 import { DepartureStrip } from "./DepartureStrip";
 import { FareCheck } from "./FareCheck";
 import { OptionCard } from "./OptionCard";
+import type { ExplainState } from "./CalcPanel";
+import { CALC_COPY } from "./calcCopy";
+import type { LegExplain } from "@/features/transport";
 import type { MoveInitial } from "./params";
 import { VehicleBoard } from "./VehicleBoard";
 import { createRequestGate, matchHrefFor, resolveLeg, sameSnapshot, type MoveSnapshot } from "./resolve";
@@ -55,6 +58,8 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
   const [error, setError] = useState<string | null>(null);
   // Results carry the exact inputs they were computed for; everything below the form reads only `data.snap`.
   const [data, setData] = useState<{ res: TransportResponse; snap: MoveSnapshot; request: TransportRequestInput } | null>(null);
+  // "How we calculated this": loaded once per comparison, on the first panel opened.
+  const [explain, setExplain] = useState<{ of: NonNullable<typeof data>; state: ExplainState } | null>(null);
   const [gate] = useState(createRequestGate);
   const [budgetPick, setBudgetPick] = useState<{ place: ReachPlace; budget: number; snap: MoveSnapshot } | null>(null);
   const autoRan = useRef(false);
@@ -133,6 +138,18 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
 
   const shown = local && data && data.snap.city === city ? data : null;
   const res = shown?.res;
+  const explainState: ExplainState = shown && explain?.of === shown ? explain.state : { status: "idle" };
+  async function loadExplain() {
+    const target = shown;
+    if (!target) return;
+    setExplain({ of: target, state: { status: "loading" } });
+    try {
+      const leg = await postJson<LegExplain>("/api/transport/explain", { ...target.request, precipProbability: target.res.weather.precipProbability });
+      setExplain((cur) => (cur?.of === target ? { of: target, state: { status: "ok", data: leg } } : cur));
+    } catch {
+      setExplain((cur) => (cur?.of === target ? { of: target, state: { status: "failed" } } : cur));
+    }
+  }
   const snap = shown?.snap;
   const stale = Boolean(shown && !loading && (!current || !sameSnapshot(shown.snap, current)));
   const picked = budgetPick && snap && sameSnapshot(budgetPick.snap, snap) ? budgetPick : null;
@@ -298,6 +315,9 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
                   {rec.costEstimated ? m.estSuffix : ""} · {formatMinutes(rec.minutes)} · {formatCo2(rec.co2g)} CO2
                 </p>
                 <p className="mt-3 max-w-prose leading-relaxed text-on-night/90">{res.reason}</p>
+                <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-on-night/25 px-2.5 py-0.5 text-xs font-semibold text-on-night/80">
+                  <span aria-hidden>🧮</span> {CALC_COPY[locale].badge}
+                </p>
                 {res.facts.length > 0 ? (
                   <details className="group mt-3">
                     <summary className="cursor-pointer list-none text-sm font-semibold text-auto underline-offset-4 hover:underline">
@@ -330,7 +350,14 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
 
             <ol className="stagger space-y-3" aria-label={m.allOptions}>
               {options.map((o) => (
-                <OptionCard key={o.id} option={o} recommended={!picked && o.id === res.recommendedId} routingSource={res.routingSource} sourceNames={sourceNames} />
+                <OptionCard
+                  key={o.id}
+                  option={o}
+                  recommended={!picked && o.id === res.recommendedId}
+                  routingSource={res.routingSource}
+                  sourceNames={sourceNames}
+                  explain={{ state: explainState, load: () => void loadExplain() }}
+                />
               ))}
             </ol>
 

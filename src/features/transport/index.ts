@@ -5,10 +5,13 @@ import { precipProbability, type WeatherResult } from "@/lib/geo/weather";
 import { getLandmark, getLandmarks, getTariffs, type Landmark } from "@/lib/seed/load";
 import { buildFacts } from "./facts";
 import { llmReason, templateReason } from "./reason";
-import { scoreLeg, type Endpoint } from "./scorer";
+import { scoreLeg, type Endpoint, type LegContext } from "./scorer";
+import { explainLeg, type LegExplain } from "./explain";
 import { isNight } from "./time";
 
 export { fareFor } from "./fares";
+export type { LegExplain, OptionExplain, SegmentExplain } from "./explain";
+export type { SegCalc, ScoreParts, Weights } from "./scorer";
 export type { Fare } from "./fares";
 export { isNight, timeSlotFor, trafficMultiplier } from "./time";
 export { cabCo2g } from "./co2";
@@ -64,9 +67,12 @@ const NO_WEATHER: WeatherResult = { precipProbability: null, source: "none" };
  * Full comparison for one leg. network=false → no OSRM/Open-Meteo calls
  * (committed cache or haversine only); withReason=false → template reason, no LLM.
  */
-export async function compareLeg(req: TransportRequest, opts: { network?: boolean; withReason?: boolean } = {}): Promise<TransportResponse> {
-  const network = opts.network ?? false;
-  const withReason = opts.withReason ?? false;
+type Resolved =
+  | { same: true }
+  | { same: false; ctx: LegContext; road: Awaited<ReturnType<typeof getRoute>>; weather: WeatherResult };
+
+/** Validate the leg and gather the scorer's inputs (route, walking distance, weather). */
+async function resolveLeg(req: TransportRequest, network: boolean, weatherOverride?: number | null): Promise<Resolved> {
   const from = resolveEndpoint(req, "from");
   const to = resolveEndpoint(req, "to");
   const directKm = haversineKm(from, to);
@@ -76,7 +82,53 @@ export async function compareLeg(req: TransportRequest, opts: { network?: boolea
   if (isOutsideCity(req.city, from, to)) {
     throw new TransportInputError("Both endpoints must be within the selected city's service area.");
   }
-  if (directKm === 0) {
+  if (directKm === 0) return { same: true };
+  const partySize = Math.min(6, Math.max(1, Math.round(req.partySize ?? 1)));
+
+  const [road, weather] = await Promise.all([
+    getRoute({ city: req.city, from, to, fromId: from.landmark?.id, toId: to.landmark?.id, profile: "driving", network }),
+    weatherOverride !== undefined
+      ? Promise.resolve<WeatherResult>({ precipProbability: weatherOverride, source: weatherOverride === null ? "none" : "open-meteo" })
+      : network && req.rainCheck ? precipProbability(from, req.departAt) : Promise.resolve(NO_WEATHER),
+  ]);
+  const walkKm = Math.min(road.km, directKm * getTariffs(req.city).detourFactor);
+  return {
+    same: false,
+    road,
+    weather,
+    ctx: {
+      city: req.city,
+      departAt: req.departAt,
+      preference: req.preference,
+      safety: req.safety,
+      partySize,
+      from,
+      to,
+      road: { km: road.km, minutesFreeFlow: road.minutesFreeFlow },
+      walkKm,
+      precipProbability: weather.precipProbability,
+    },
+  };
+}
+
+/**
+ * The "How we calculated this" breakdown for a leg. Pass the rain chance the
+ * comparison used so the explanation reproduces the same ranking.
+ */
+export async function explainTransport(req: TransportRequest, opts: { network?: boolean; precipProbability: number | null }): Promise<LegExplain | null> {
+  const r = await resolveLeg(req, opts.network ?? false, opts.precipProbability);
+  return r.same ? null : explainLeg(r.ctx);
+}
+
+/**
+ * Full comparison for one leg. network=false → no OSRM/Open-Meteo calls
+ * (committed cache or haversine only); withReason=false → template reason, no LLM.
+ */
+export async function compareLeg(req: TransportRequest, opts: { network?: boolean; withReason?: boolean } = {}): Promise<TransportResponse> {
+  const network = opts.network ?? false;
+  const withReason = opts.withReason ?? false;
+  const resolved = await resolveLeg(req, network);
+  if (resolved.same) {
     return {
       options: [],
       recommendedId: "",
@@ -88,26 +140,8 @@ export async function compareLeg(req: TransportRequest, opts: { network?: boolea
       estTrafficLabel: "est. traffic",
     };
   }
-  const partySize = Math.min(6, Math.max(1, Math.round(req.partySize ?? 1)));
-
-  const [road, weather] = await Promise.all([
-    getRoute({ city: req.city, from, to, fromId: from.landmark?.id, toId: to.landmark?.id, profile: "driving", network }),
-    network && req.rainCheck ? precipProbability(from, req.departAt) : Promise.resolve(NO_WEATHER),
-  ]);
-  const walkKm = Math.min(road.km, directKm * getTariffs(req.city).detourFactor);
-
-  const options = scoreLeg({
-    city: req.city,
-    departAt: req.departAt,
-    preference: req.preference,
-    safety: req.safety,
-    partySize,
-    from,
-    to,
-    road: { km: road.km, minutesFreeFlow: road.minutesFreeFlow },
-    walkKm,
-    precipProbability: weather.precipProbability,
-  });
+  const { ctx, road, weather } = resolved;
+  const options = scoreLeg(ctx);
   if (road.source === "osrm" || road.source === "cache") {
     for (const o of options) if (o.modes.some((m) => m !== "metro")) o.sources = [...o.sources, "osm-routing"];
   }
