@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useI18n } from "@/i18n/client";
 import { LogoMark } from "./Logo";
+import { TRUST_COPY } from "../trust/copy";
 
 export function Footer() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const f = t.footer;
   const sf = t.shell.footer;
   const items = t.shell.items;
@@ -22,6 +23,7 @@ export function Footer() {
     { href: "/explore?tab=swipe", label: sf.swipe },
     { href: "/explore?tab=spin", label: items.spin.label },
     { href: "/explore?tab=quiz", label: sf.quiz },
+    { href: "/trust", label: TRUST_COPY[locale].title },
   ];
   return (
     <footer className="relative mt-20 overflow-hidden border-t border-line bg-card/60">
