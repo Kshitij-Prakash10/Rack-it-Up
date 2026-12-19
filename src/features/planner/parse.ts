@@ -148,6 +148,11 @@ function withNightRules<T extends Constraints>(c: T): T {
   return c.departAt && isNight(c.city, c.departAt) ? { ...c, safety: "high" } : c;
 }
 
+/** The no-AI path: rule-based parse with the same trip, landmark, city and night rules as the live path. */
+export function offlineParse(req: ParseRequest): Constraints {
+  return withNightRules(cityFromMessage(req, withLandmarks(applyTripIntent(req.text, fallbackParse(req.text, req.city)))));
+}
+
 export async function parseRequest(req: ParseRequest): Promise<ParseResponse> {
   const llm = await generateStructured({
     feature: "parse",
@@ -165,6 +170,5 @@ export async function parseRequest(req: ParseRequest): Promise<ParseResponse> {
     return { constraints: withNightRules(constraints), source: "live", provider: llm.provider };
   }
 
-  const constraints = cityFromMessage(req, withLandmarks(applyTripIntent(req.text, fallbackParse(req.text, req.city))));
-  return { constraints: withNightRules(constraints), source: "fallback", provider: null };
+  return { constraints: offlineParse(req), source: "fallback", provider: null };
 }
