@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ItineraryItem, Leg } from "@/lib/schemas";
-import { spreadPins, stopOrder, tripDay } from "./tripStops";
+import { spreadPins, stopOrder, tripAll, tripDay } from "./tripStops";
 
 const leg = (id: string, from: string, to: string, day = 1): Leg => ({
   id, day, fromLandmarkId: from, toLandmarkId: to, departAt: "09:30", chosenMode: "auto", chosenOptionId: "auto", chosenLabel: "Auto", costInr: 50, minutes: 10, co2g: 100,
@@ -21,6 +21,14 @@ describe("trip map stops", () => {
   it("numbers places in travel order, once each, per day", () => {
     expect(stopOrder(plan, 1)).toEqual(["hostel", "fort", "cafe"]);
     expect(stopOrder(plan, 2)).toEqual(["hostel", "museum"]);
+  });
+
+  it("all days: every day's stops tagged with the day, unique keys, numbers as in each day's list", () => {
+    const withMuseum: typeof places = { ...places, museum: { name: "Museum", lat: 3, lon: 3 } };
+    const { stops, lines } = tripAll({ ...plan, days: 2 }, (id) => withMuseum[id]);
+    expect(stops.map((s) => [s.day, s.id, s.n])).toEqual([[1, "hostel", 1], [1, "fort", 2], [2, "hostel", 1], [2, "museum", 2]]);
+    expect(new Set(stops.map((s) => s.key)).size).toBe(stops.length);
+    expect(lines.map((l) => l.id)).toEqual(["a", "d"]);
   });
 
   it("uses item order when a day has no rides", () => {

@@ -704,6 +704,15 @@ html {
   0% { box-shadow: 0 0 0 0 rgba(107, 47, 160, 0.55); }
   100% { box-shadow: 0 0 0 14px rgba(107, 47, 160, 0); }
 }
+/* All-days view: one pin colour per day (dark text on every colour, >= 7:1). */
+.trip-pin-d1.leaflet-marker-icon { background: #ffc93c; }
+.trip-pin-d2.leaflet-marker-icon { background: #7fd3ff; }
+.trip-pin-d3.leaflet-marker-icon { background: #ff9ecb; }
+.trip-pin-d4.leaflet-marker-icon { background: #9be38a; }
+.trip-pin-d5.leaflet-marker-icon { background: #c9adff; }
+.trip-pin-d6.leaflet-marker-icon { background: #ffb27a; }
+.trip-pin-d7.leaflet-marker-icon { background: #7fe3d3; }
+
 .trip-pin-active.leaflet-marker-icon {
   transform-origin: center;
   background: var(--color-metro);

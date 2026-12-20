@@ -22,6 +22,10 @@ export interface TripStop extends LatLon {
   /** Position in stopOrder, from 1. The itinerary list shows the same number. */
   n: number;
   label: string;
+  /** Set in the all-days view: which day the stop belongs to (pins take that day's colour). */
+  day?: number;
+  /** Unique across days; a place visited on two days (the hostel) has one stop per day. */
+  key?: string;
 }
 
 export interface TripLine {
@@ -76,4 +80,19 @@ export function spreadPins(points: Array<{ x: number; y: number }>, gap: number)
     if (!moved) break;
   }
   return at.map((p, i) => [Math.round(p.x - points[i].x), Math.round(p.y - points[i].y)]);
+}
+
+/** Every day at once: each day's numbered stops (numbers as in that day's list) and rides, tagged with the day. */
+export function tripAll(
+  itinerary: Day & { days: number },
+  place: (id: string) => { name: string; lat: number | null; lon: number | null } | undefined,
+): { stops: TripStop[]; lines: TripLine[] } {
+  const stops: TripStop[] = [];
+  const lines: TripLine[] = [];
+  for (let day = 1; day <= itinerary.days; day++) {
+    const one = tripDay(itinerary, day, place);
+    stops.push(...one.stops.map((s) => ({ ...s, day, key: `${day}:${s.id}` })));
+    lines.push(...one.lines);
+  }
+  return { stops, lines };
 }
