@@ -349,7 +349,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
                 </h2>
                 {fitNote ? <p className="text-sm text-ink-soft">{fitNote}</p> : null}
               </div>
-              <ul className="grid gap-3 md:grid-cols-3">
+              <ul className="grid auto-rows-fr gap-3 md:grid-cols-3">
                 {companions.map((c) => (
                   <CompanionCard
                     key={c.profileId}
