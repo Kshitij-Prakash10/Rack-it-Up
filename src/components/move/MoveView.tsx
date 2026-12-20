@@ -301,7 +301,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
                   <p className="text-sm text-on-night/70">{t.common.at(nameOf(snap.from), nameOf(snap.to), snap.at)}</p>
                   <span className="ml-auto">
                     {res.reasonSource === "llm" ? (
-                      <Badge tone="auto" title={m.aiReasonTitle}>{m.aiReason}</Badge>
+                      <Badge tone="auto" title={m.aiReasonTitle} className="border-auto-deep! bg-auto! text-on-auto!">{m.aiReason}</Badge>
                     ) : (
                       <Badge tone="neutral" title={m.ruleReasonTitle}>{m.ruleReason}</Badge>
                     )}

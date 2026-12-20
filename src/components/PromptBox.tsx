@@ -25,13 +25,14 @@ export const HERO_PROMPTS = [
 
 const langListeners = new Set<() => void>();
 
-function readSavedLang(): PromptLanguageCode {
-  if (typeof window === "undefined") return "en";
+/** The language the traveller picked for the prompt, or null to follow the app's language. */
+function readSavedLang(): PromptLanguageCode | null {
+  if (typeof window === "undefined") return null;
   try {
     const raw = window.localStorage.getItem(PROMPT_LANG_STORAGE_KEY);
-    return getPromptLanguage(raw).code;
+    return raw ? getPromptLanguage(raw).code : null;
   } catch {
-    return "en";
+    return null;
   }
 }
 
@@ -47,8 +48,8 @@ function subscribeLang(listener: () => void) {
   };
 }
 
-function getLangServerSnapshot(): PromptLanguageCode {
-  return "en";
+function getLangServerSnapshot(): PromptLanguageCode | null {
+  return null;
 }
 
 function setSavedLang(code: PromptLanguageCode) {
@@ -73,13 +74,13 @@ export function PromptBox({
   submitLabel?: string;
   autoFocus?: boolean;
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [text, setText] = useState(initial);
   const [autoConvert, setAutoConvert] = useState(true);
   const [converting, setConverting] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
-  const langCode = useSyncExternalStore(subscribeLang, readSavedLang, getLangServerSnapshot);
+  const langCode = useSyncExternalStore(subscribeLang, readSavedLang, getLangServerSnapshot) ?? locale;
   const activeLang = getPromptLanguage(langCode);
   const canTransliterate = supportsTransliteration(activeLang.code);
   const trimmed = text.trim();

@@ -176,6 +176,18 @@ describe("buildPlan (LLM draft)", () => {
     expect(finalizeDraft(draft, { ...constraints, departAt: "17:00" }, seedFor("bengaluru"))).toBeNull();
   });
 
+  it("never returns to the same landmark on another day (neighbouring places share one)", async () => {
+    const { constraints } = await parseRequest({ text: "2 days in Bangalore", city: null });
+    const draft: LlmItineraryDraft = { items: [
+      { day: 1, order: 1, timeSlot: "midday", title: "Venkatappa Art Gallery", placeLandmarkId: "visvesvaraya_museum", kind: "visit", estCostInr: 0, note: null },
+      { day: 1, order: 2, timeSlot: "evening_peak", title: "Lalbagh", placeLandmarkId: "lalbagh", kind: "visit", estCostInr: 0, note: null },
+      { day: 2, order: 1, timeSlot: "morning_peak", title: "Visvesvaraya Industrial & Technological Museum", placeLandmarkId: "visvesvaraya_museum", kind: "visit", estCostInr: 85, note: null },
+      { day: 2, order: 2, timeSlot: "midday", title: "Cubbon Park", placeLandmarkId: "cubbon_park", kind: "visit", estCostInr: 0, note: null },
+    ] };
+    const days = finalizeDraft(draft, constraints, seedFor("bengaluru"));
+    expect(days?.[1].map((i) => i.placeLandmarkId)).not.toContain("visvesvaraya_museum");
+  });
+
   it("falls back to the template when a day is empty after validation", async () => {
     generateStructured.mockReset().mockImplementation(async (o: { feature: string }) => (o.feature === "plan" ? { provider: "mock", data: { items: [] } } : null));
     const { constraints } = await parseRequest({ text: "2 days in bangalore", city: null });

@@ -95,6 +95,9 @@ export function finalizeDraft(draft: LlmItineraryDraft, c: Constraints, seed: Pl
   const days = c.days;
   const byDay: Array<Array<{ order: number; item: ActivityDraft }>> = Array.from({ length: days }, () => []);
   const usedPlaces = new Set<string>();
+  // Neighbouring places can share a landmark (Venkatappa Art Gallery sits by the Visvesvaraya
+  // Museum). Keep one landmark to one day, so a trip never returns to the same spot.
+  const landmarkDay = new Map<string, number>();
   for (const it of draft.items) {
     if (it.kind === "transit" || it.kind === "stay") continue;
     if (!Number.isInteger(it.day) || it.day < 1 || it.day > days) continue;
@@ -105,6 +108,9 @@ export function finalizeDraft(draft: LlmItineraryDraft, c: Constraints, seed: Pl
     const atLm = seed.places.filter((p) => p.landmarkId === it.placeLandmarkId && p.kind !== "stay" && !usedPlaces.has(p.id));
     const place = atLm.find((p) => p.name.toLowerCase() === it.title.toLowerCase()) ?? atLm.find((p) => p.kind === it.kind) ?? atLm[0];
     if (!place) continue;
+    const seenOn = landmarkDay.get(place.landmarkId);
+    if (seenOn !== undefined && seenOn !== it.day) continue;
+    landmarkDay.set(place.landmarkId, it.day);
     usedPlaces.add(place.id);
     byDay[it.day - 1].push({
       order: it.order,
@@ -162,6 +168,15 @@ async function llmItems(c: Constraints, seed: PlannerSeed): Promise<{ items: Iti
       if (bad.length) return `unknown placeLandmarkId(s): ${bad.slice(0, 5).join(", ")} — use only IDs from the candidate list`;
       const daysSeen = new Set(d.items.map((i) => i.day));
       for (let day = 1; day <= c.days; day++) if (!daysSeen.has(day) && dayNeedsActivities(day, bound)) return `day ${day} has no items`;
+      // Every full day needs a meal stop, so "Stay, activities & food" really includes food.
+      if (candidates.some((x) => x.kind === "food")) {
+        const kindOf = new Map(candidates.map((x) => [x.placeLandmarkId, x.kind]));
+        for (let day = 1; day <= c.days; day++) {
+          const fullDay = day > 1 || bound === null;
+          const hasFood = d.items.some((i) => i.day === day && (i.kind === "food" || (i.placeLandmarkId !== null && kindOf.get(i.placeLandmarkId) === "food")));
+          if (fullDay && !hasFood) return `day ${day} has no food item — include at least one food candidate (midday or night) on every day`;
+        }
+      }
       return null;
     },
   });
