@@ -313,7 +313,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
                       {k.splitHeading(split.riders)} · {t.modes[split.vehicle]}
                     </h2>
                   </div>
-                  <Badge tone={cheaper && !stale ? "leaf" : "neutral"}>{compareToSolo(split, m)}</Badge>
+                  <Badge tone={cheaper && !stale ? "leaf" : "neutral"} className="max-w-full whitespace-normal! rounded-2xl text-left">{compareToSolo(split, m)}</Badge>
                 </div>
 
                 <dl className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">

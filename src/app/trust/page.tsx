@@ -51,7 +51,7 @@ const FLOW_COPY: Record<Locale, FlowCopy> = {
     step3Body: "Applies published meter tariffs, road-distance cache/OSRM, est. traffic, CO₂ factors, and Math.ceil splits.",
     step4Title: "4. Transparent output",
     step4Body: "Ranked rides & itineraries labelled “~₹ est.” with an openable formula breakdown.",
-    workedTitle: "Worked calculation example (live from tariff data)",
+    workedTitle: "Worked calculation example (computed from tariff data)",
     workedSub: "6 km daytime auto-rickshaw in Bengaluru using the active tariff table:",
     workedRide: "Bengaluru Auto · 6 km",
     workedFareLabel: "Meter fare",
@@ -75,7 +75,7 @@ const FLOW_COPY: Record<Locale, FlowCopy> = {
     step3Body: "प्रकाशित मीटर दरें, सड़क दूरी, अनुमानित ट्रैफ़िक, CO₂ कारक और Math.ceil बँटवारा लगाता है।",
     step4Title: "4. पारदर्शी नतीजा",
     step4Body: "“~₹ अनुमान” लेबल और खुलने वाले सूत्र के साथ रैंक किए गए विकल्प।",
-    workedTitle: "सीधा गणना उदाहरण (सक्रिय किराया तालिका से)",
+    workedTitle: "गणना का उदाहरण (किराया तालिका से गणना)",
     workedSub: "बेंगलुरु में दिन के समय 6 किमी ऑटो-रिक्शा:",
     workedRide: "बेंगलुरु ऑटो · 6 किमी",
     workedFareLabel: "मीटर किराया",
@@ -99,7 +99,7 @@ const FLOW_COPY: Record<Locale, FlowCopy> = {
     step3Body: "ಪ್ರಕಟಿತ ಮೀಟರ್ ದರಗಳು, ರಸ್ತೆ ದೂರ, ಅಂದಾಜು ಟ್ರಾಫಿಕ್ ಮತ್ತು CO₂ ಅಂಶಗಳನ್ನು ಅನ್ವಯಿಸುತ್ತದೆ.",
     step4Title: "4. ಪಾರದರ್ಶಕ ಫಲಿತಾಂಶ",
     step4Body: "“~₹ ಅಂದಾಜು” ಲೇಬಲ್ ಮತ್ತು ತೆರೆಯಬಹುದಾದ ಲೆಕ್ಕಾಚಾರದೊಂದಿಗೆ ಫಲಿತಾಂಶ.",
-    workedTitle: "ಲೆಕ್ಕಾಚಾರದ ಉದಾಹರಣೆ (ದರ ಪಟ್ಟಿಯಿಂದ ನೇರ)",
+    workedTitle: "ಲೆಕ್ಕಾಚಾರದ ಉದಾಹರಣೆ (ದರ ಪಟ್ಟಿಯಿಂದ ಲೆಕ್ಕಹಾಕಿದ್ದು)",
     workedSub: "ಬೆಂಗಳೂರಿನಲ್ಲಿ ಹಗಲು 6 ಕಿ.ಮೀ ಆಟೋ ಪ್ರಯಾಣ:",
     workedRide: "ಬೆಂಗಳೂರು ಆಟೋ · 6 ಕಿ.ಮೀ",
     workedFareLabel: "ಮೀಟರ್ ದರ",
@@ -123,7 +123,7 @@ const FLOW_COPY: Record<Locale, FlowCopy> = {
     step3Body: "வெளியிடப்பட்ட கட்டணங்கள், சாலை தூரம், மதிப்பீட்டு போக்குவரத்து, CO₂ காரணிகளைப் பயன்படுத்துகிறது.",
     step4Title: "4. வெளிப்படையான முடிவு",
     step4Body: "“~₹ மதிப்பீடு” லேபிள் மற்றும் திறக்கக்கூடிய கணக்கீட்டு விளக்கத்துடன்.",
-    workedTitle: "நேரடி கணக்கீட்டு எடுத்துக்காட்டு",
+    workedTitle: "கணக்கீட்டு எடுத்துக்காட்டு (கட்டண அட்டவணையிலிருந்து)",
     workedSub: "பெங்களூருவில் பகலில் 6 கி.மீ ஆட்டோ பயணம்:",
     workedRide: "பெங்களூரு ஆட்டோ · 6 கி.மீ",
     workedFareLabel: "மீட்டர் கட்டணம்",
@@ -147,7 +147,7 @@ const FLOW_COPY: Record<Locale, FlowCopy> = {
     step3Body: "ప్రచురించిన మీటర్ ఛార్జీలు, రోడ్డు దూరం, అంచనా ట్రాఫిక్ మరియు CO₂ కారకాలను వర్తిస్తుంది.",
     step4Title: "4. పారదర్శక ఫలితం",
     step4Body: "“~₹ అంచనా” లేబుల్ మరియు తెరవగల సూత్ర వివరణతో ఫలితాలు.",
-    workedTitle: "ప్రత్యక్ష లెక్కింపు ఉదాహరణ",
+    workedTitle: "లెక్కింపు ఉదాహరణ (ఛార్జీల పట్టిక నుండి)",
     workedSub: "బెంగళూరులో పగలు 6 కి.మీ ఆటో ప్రయాణం:",
     workedRide: "బెంగళూరు ఆటో · 6 కి.మీ",
     workedFareLabel: "మీటర్ ఛార్జీ",
@@ -171,7 +171,7 @@ const FLOW_COPY: Record<Locale, FlowCopy> = {
     step3Body: "प्रकाशित मीटर दर, रस्ता अंतर, अंदाजे वाहतूक आणि CO₂ घटक लागू करते.",
     step4Title: "4. पारदर्शक निकाल",
     step4Body: "“~₹ अंदाज” लेबल आणि उघडता येणाऱ्या सूत्रासह क्रमवारी.",
-    workedTitle: "थेट गणनेचे उदाहरण (सक्रिय दरपत्रकातून)",
+    workedTitle: "गणनेचे उदाहरण (दरपत्रकावरून मोजलेले)",
     workedSub: "बेंगळुरूमध्ये दिवसा 6 किमी ऑटो प्रवास:",
     workedRide: "बेंगळुरू ऑटो · 6 किमी",
     workedFareLabel: "मीटर भाडे",
@@ -310,7 +310,7 @@ export default async function TrustPage() {
         <Link href="/move" className={`${buttonClass("secondary", "sm")} mt-4 rounded-xl`}>{c.tryIt} →</Link>
       </Card>
 
-      {/* Concise Worked Calculation Example (live from bengaluru/tariffs.json) */}
+      {/* Concise Worked Calculation Example (computed from bengaluru/tariffs.json) */}
       <Card className="rounded-[20px] p-5 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
