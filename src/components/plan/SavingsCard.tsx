@@ -126,7 +126,7 @@ export function SavingsCard({ itinerary, partySize }: { itinerary: Itinerary; pa
   if (!s || s.pricedRides === 0 || s.savedInr <= 0) return null;
 
   return (
-    <Card className="relative overflow-hidden border-leaf/40 p-4">
+    <Card className="sj-savings-glow relative overflow-hidden border-leaf/45 p-4">
       <div className="pointer-events-none absolute -right-8 -top-10 size-32 rounded-full bg-leaf-soft blur-2xl" aria-hidden />
       <p className="text-xs font-bold uppercase tracking-[0.14em] text-leaf">{c.title}</p>
       <p className="mt-1 flex items-baseline gap-2">
@@ -148,7 +148,7 @@ export function SavingsCard({ itinerary, partySize }: { itinerary: Itinerary; pa
       </p>
       <Button
         variant="secondary"
-        className="mt-3 w-full"
+        className="mt-3 w-full border-leaf/40 text-leaf hover:border-leaf hover:bg-leaf-soft/50"
         onClick={() => window.open(whatsappUrl(c.shareText(`~${formatInr(s.savedInr)}`, formatCo2(Math.max(0, s.savedCo2g)), window.location.origin)), "_blank", "noopener,noreferrer")}
       >
         {c.share}

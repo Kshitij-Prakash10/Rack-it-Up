@@ -408,7 +408,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
             <Co2Badge co2g={plan.itinerary.totals.co2g} co2AllCabG={plan.itinerary.totals.co2AllCabG} />
             <Button
               variant="secondary"
-              className="w-full"
+              className="w-full border-leaf/40 text-leaf hover:border-leaf hover:bg-leaf-soft/50"
               disabled={busy}
               onClick={() => {
                 const it = plan.itinerary;
@@ -436,6 +436,9 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
                 window.open(whatsappUrl(text), "_blank", "noopener,noreferrer");
               }}
             >
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 shrink-0">
+                <path d="M13.5 6.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM6.5 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM13.5 17.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM8.2 9l3.6-2M8.2 11l3.6 2" />
+              </svg>
               {t.plan.share}
             </Button>
             {original?.budget != null ? (

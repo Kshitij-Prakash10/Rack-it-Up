@@ -32,19 +32,17 @@ export function CompanionCard({
   const apart = c.minutesApart === 0 ? k.sameTime : k.apart(Math.abs(c.minutesApart));
 
   return (
-    <li className="rounded-[18px] border border-line bg-card p-4">
+    <li className="flex h-full flex-col rounded-[18px] border border-line bg-card p-4">
       <div className="flex items-start gap-3">
         <span aria-hidden className="font-display grid h-11 w-11 shrink-0 place-items-center rounded-full bg-metro-soft text-lg font-extrabold text-metro">
           {c.firstName.charAt(0)}
         </span>
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-            <h3 className="text-lg font-bold leading-tight">{c.firstName}</h3>
-            <span className="text-sm text-ink-soft">
-              {k.leaves(c.departAt, apart)}
-            </span>
-          </div>
-          <p className="text-sm text-ink-soft">{c.college}</p>
+          <h3 className="truncate text-lg font-bold leading-tight">{c.firstName}</h3>
+          <p className="mt-0.5 text-xs font-semibold text-ink-soft">
+            {k.leaves(c.departAt, apart)}
+          </p>
+          <p className="truncate text-sm text-ink-soft">{c.college}</p>
         </div>
       </div>
 
@@ -86,29 +84,31 @@ export function CompanionCard({
         <span aria-hidden>📍 </span>{k.meet(meetingPoint)}
       </p>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        {requested ? (
-          <p role="status" className="rounded-full bg-leaf-soft px-3 py-1.5 text-sm font-semibold text-leaf">
-            {k.requested}
-          </p>
-        ) : (
-          <Button size="sm" onClick={() => setRequested(true)}>
-            {k.request}
+      <div className="mt-auto pt-4">
+        <div className="flex flex-wrap items-center gap-2">
+          {requested ? (
+            <p role="status" className="rounded-full bg-leaf-soft px-3 py-1.5 text-sm font-semibold text-leaf">
+              {k.requested}
+            </p>
+          ) : (
+            <Button size="sm" onClick={() => setRequested(true)}>
+              {k.request}
+            </Button>
+          )}
+          <Button size="sm" variant="secondary" onClick={onShare}>
+            {k.share}
           </Button>
-        )}
-        <Button size="sm" variant="secondary" onClick={onShare}>
-          {k.share}
-        </Button>
-        <span className="ml-auto flex gap-1">
-          <Button size="sm" variant="ghost" disabled={reported} onClick={() => setReported(true)}>
-            {reported ? k.reported : k.report}
-          </Button>
-          <Button size="sm" variant="danger" onClick={onBlock}>
-            {k.block}
-          </Button>
-        </span>
+          <span className="ml-auto flex gap-1.5">
+            <Button size="sm" variant="danger" disabled={reported} onClick={() => setReported(true)}>
+              {reported ? k.reported : k.report}
+            </Button>
+            <Button size="sm" variant="danger" onClick={onBlock}>
+              {k.block}
+            </Button>
+          </span>
+        </div>
+        {reported ? <p className="mt-1.5 text-xs text-ink-soft">{k.reportNote}</p> : null}
       </div>
-      {reported ? <p className="mt-1 text-xs text-ink-soft">{k.reportNote}</p> : null}
     </li>
   );
 }

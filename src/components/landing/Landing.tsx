@@ -108,17 +108,17 @@ function AuthCard({ accounts, google, user, mode, setMode }: { accounts: boolean
     );
   }
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <div role="tablist" aria-label={L.account} className="grid grid-cols-2 rounded-full border border-line bg-paper p-1">
         {(["signup", "login"] as const).map((m) => (
-          <button key={m} role="tab" type="button" aria-selected={mode === m} onClick={() => setMode(m)} className={`press rounded-full py-2 text-sm font-extrabold transition ${mode === m ? "bg-ink text-paper shadow" : "text-ink-soft hover:text-ink"}`}>
+          <button key={m} role="tab" type="button" aria-selected={mode === m} onClick={() => setMode(m)} className={`press rounded-full py-1.5 text-sm font-extrabold transition ${mode === m ? "bg-ink text-paper shadow" : "text-ink-soft hover:text-ink"}`}>
             {m === "signup" ? L.signUp : L.logIn}
           </button>
         ))}
       </div>
-      <div key={mode} className="sj-rise space-y-4">
+      <div key={mode} className="sj-rise space-y-3">
         <div>
-          <h2 className="font-display text-2xl font-extrabold">{mode === "signup" ? L.createFree : L.welcome}</h2>
+          <h2 className="font-display text-xl font-extrabold sm:text-2xl">{mode === "signup" ? L.createFree : L.welcome}</h2>
           <p className="text-sm text-ink-soft">{mode === "signup" ? L.signupSub : L.loginSub}</p>
         </div>
         <GoogleButton enabled={google} />
@@ -127,8 +127,8 @@ function AuthCard({ accounts, google, user, mode, setMode }: { accounts: boolean
       </div>
       <Divider label={L.noAccount} />
       <form action={continueAsGuest.bind(null, "/")} className="grid gap-2 sm:grid-cols-2">
-        <button type="submit" className="press rounded-full border-2 border-ink bg-auto px-4 py-3 text-sm font-extrabold text-on-auto shadow-[3px_3px_0_0_var(--color-ink)]">{L.guest}</button>
-        <button type="submit" formAction={continueAsGuest.bind(null, "/explore")} className="press rounded-full border border-line bg-card px-4 py-3 text-sm font-bold hover:border-ink">{L.exploreIndia}</button>
+        <button type="submit" className="press sj-cta-sheen rounded-full border-2 border-ink bg-auto px-4 py-2.5 text-sm font-extrabold text-on-auto shadow-[3px_3px_0_0_var(--color-ink)]">{L.guest}</button>
+        <button type="submit" formAction={continueAsGuest.bind(null, "/explore")} className="press rounded-full border border-line bg-card px-4 py-2.5 text-sm font-bold hover:border-ink">{L.exploreIndia}</button>
       </form>
     </div>
   );
@@ -220,7 +220,7 @@ export function Landing({ theme, accounts, google, user, stats, headlines, tiles
               <p className="mt-1 min-h-[1.6rem] font-display text-base font-bold sm:text-lg">“<Typewriter />”</p>
             </div>
             <div className="flex flex-wrap gap-3 pt-1">
-              <button type="button" onClick={() => join("signup")} className="press rounded-full border-2 border-ink bg-auto px-6 py-3 font-extrabold text-on-auto shadow-[4px_4px_0_0_var(--color-ink)]">{L.getStarted}</button>
+              <button type="button" onClick={() => join("signup")} className="press sj-cta-sheen rounded-full border-2 border-ink bg-auto px-6 py-3 font-extrabold text-on-auto shadow-[4px_4px_0_0_var(--color-ink)]">{L.getStarted}</button>
               <a href="#demo" className="press rounded-full border border-line bg-card px-6 py-3 font-bold hover:border-metro hover:text-metro">{L.seeSample}</a>
             </div>
             <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-semibold text-ink-soft">
@@ -228,7 +228,7 @@ export function Landing({ theme, accounts, google, user, stats, headlines, tiles
             </ul>
           </div>
 
-          <div id="join" className="relative scroll-mt-24 rounded-[26px] border-2 border-ink bg-card p-5 shadow-[6px_6px_0_0_var(--color-ink)] sm:p-7">
+          <div id="join" className="relative scroll-mt-24 rounded-[26px] border-2 border-ink bg-card p-4 shadow-[6px_6px_0_0_var(--color-ink)] sm:p-5">
             <span aria-hidden className="absolute -right-3 -top-3 rotate-6 rounded-full bg-metro px-3 py-1 text-xs font-extrabold text-white shadow">{L.freeForever}</span>
             <AuthCard accounts={accounts} google={google} user={user} mode={mode} setMode={setMode} />
           </div>

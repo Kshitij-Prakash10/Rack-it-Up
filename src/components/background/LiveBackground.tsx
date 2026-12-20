@@ -62,11 +62,11 @@ export function LiveBackground() {
     /** How strongly resting lines show at x: full in the side margins, faint behind the content. */
     const strength = (x: number) => {
       const outside = Math.abs(x - w / 2) - COLUMN / 2;
-      return 0.35 + 0.65 * Math.max(0, Math.min(1, outside / 60));
+      return 0.22 + 0.78 * Math.max(0, Math.min(1, outside / 60));
     };
     const resting = (color: string, a: number, on: CanvasRenderingContext2D = ctx) => {
       const left = (w - COLUMN) / 2;
-      if (left < 80) return fade(color, a * 0.35);
+      if (left < 80) return fade(color, a * 0.22);
       const g = on.createLinearGradient(0, 0, w, 0);
       for (const x of [0, left - 60, left, w - left, w - left + 60, w]) g.addColorStop(x / w, fade(color, a * strength(x)));
       return g;

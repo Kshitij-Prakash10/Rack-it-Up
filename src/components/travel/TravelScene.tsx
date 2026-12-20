@@ -43,6 +43,8 @@ function MetroTrain() {
       <path d="M20 -9 H44 Q54 -9 56 1 V3 Q56 7 50 7 H20 Z" fill="var(--color-metro)" stroke="var(--color-ink)" strokeWidth="1.5" strokeLinejoin="round" />
       <rect x="24" y="-5" width="10" height="6" rx="1.5" fill="#fff" opacity="0.92" />
       <path d="M38 -5 H46 Q51 -5 52.5 1 H38 Z" fill="var(--color-auto)" />
+      {/* Warm dark-mode headlight cone */}
+      <polygon points="55,1 86,-6 86,9 55,4" fill="var(--color-auto)" className="sj-night-headlight" />
       <line x1="20" y1="3.5" x2="55" y2="3.5" stroke="var(--color-auto)" strokeWidth="2.2" />
     </g>
   );
@@ -52,6 +54,8 @@ function MetroTrain() {
 function AutoVehicle() {
   return (
     <g transform="translate(0 -6)">
+      {/* Warm dark-mode headlight cone */}
+      <polygon points="16,0 44,-6 44,6 16,3" fill="var(--color-auto)" className="sj-night-headlight" />
       <path d="M-14 5 V-5 Q-14 -12 -6 -12 H5 Q13 -12 15 -2 L17 5 Z" fill="var(--color-auto)" stroke="var(--color-ink)" strokeWidth="1.6" strokeLinejoin="round" />
       <path d="M-14 0 H16.5 V5 H-14 Z" fill="var(--color-leaf)" />
       <path d="M-14 0 H16.5" stroke="var(--color-ink)" strokeWidth="1.3" />
@@ -105,6 +109,13 @@ export function TravelScene({
     const skyPath = "M -40 46 Q 220 8, 500 32 T 1040 18";
     return (
       <svg aria-hidden="true" viewBox="0 0 1000 64" preserveAspectRatio="xMidYMid slice" className={`pointer-events-none block w-full ${className}`}>
+        {/* Delicate sky cloud wisps */}
+        <g fill="var(--color-metro)" opacity="0.08">
+          <rect x="82" y="10" width="54" height="8" rx="4" />
+          <rect x="330" y="42" width="68" height="9" rx="4.5" />
+          <rect x="650" y="12" width="58" height="8" rx="4" />
+          <rect x="875" y="38" width="48" height="7" rx="3.5" />
+        </g>
         <path
           d={skyPath}
           fill="none"
@@ -134,7 +145,7 @@ export function TravelScene({
       <svg aria-hidden="true" viewBox="0 0 1000 46" preserveAspectRatio="xMidYMid slice" className={`pointer-events-none block w-full ${className}`}>
         <path d={railPath} fill="none" stroke="var(--color-metro)" strokeWidth="5" opacity="0.28" strokeLinecap="round" />
         {[160, 420, 680, 880].map((cx) => (
-          <circle key={cx} cx={cx} cy="30" r="5" fill="var(--color-card)" stroke="var(--color-metro)" strokeWidth="2.5" />
+          <circle key={cx} cx={cx} cy={30} r="5" fill="var(--color-card)" stroke="var(--color-metro)" strokeWidth="2.5" />
         ))}
         <Glide path={railPath} dur="14s">
           <MetroTrain />
@@ -172,6 +183,12 @@ export function TravelScene({
 
   return (
     <svg aria-hidden="true" viewBox="0 0 1000 122" preserveAspectRatio="xMidYMid slice" className={`pointer-events-none block w-full ${className}`}>
+      {/* Delicate sky cloud wisps */}
+      <g fill="var(--color-metro)" opacity="0.08">
+        <rect x="90" y="8" width="56" height="8" rx="4" />
+        <rect x="380" y="18" width="64" height="8" rx="4" />
+        <rect x="720" y="9" width="52" height="7" rx="3.5" />
+      </g>
       {/* Sky flight path */}
       <path d={skyPath} fill="none" stroke="var(--color-metro)" strokeWidth="1.8" strokeDasharray="5 10" strokeLinecap="round" opacity="0.32" className="sj-contrail" />
       {/* Metro rail */}

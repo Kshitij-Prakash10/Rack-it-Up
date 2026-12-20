@@ -81,14 +81,14 @@ export default function LegMapInner({ from, to, onTilesFailed }: { from: MapPoin
         eventHandlers={tileEvents}
       />
       <FitBounds a={from.lat} b={from.lon} c={to.lat} d={to.lon} />
-      <Polyline positions={bounds} pathOptions={{ color: "#6b2fa0", weight: 4, dashArray: "6 8", opacity: 0.9 }} />
-      <CircleMarker center={[from.lat, from.lon]} radius={9} pathOptions={{ color: "#1e1537", weight: 3, fillColor: "#ffc93c", fillOpacity: 1 }}>
-        <Tooltip permanent direction={fromDir} offset={fromDir === "left" ? [-10, 0] : [10, 0]}>
+      <Polyline positions={bounds} pathOptions={{ color: "#5324c4", weight: 4, dashArray: "6 8", opacity: 0.9 }} />
+      <CircleMarker center={[from.lat, from.lon]} radius={9} pathOptions={{ color: "#120d24", weight: 3, fillColor: "#ffc837", fillOpacity: 1 }}>
+        <Tooltip permanent direction={fromDir} offset={fromDir === "left" ? [-10, 0] : [10, 0]} className="sj-map-tip">
           {from.label}
         </Tooltip>
       </CircleMarker>
-      <CircleMarker center={[to.lat, to.lon]} radius={9} pathOptions={{ color: "#1e1537", weight: 3, fillColor: "#1e8a4c", fillOpacity: 1 }}>
-        <Tooltip permanent direction={toDir} offset={toDir === "left" ? [-10, 0] : [10, 0]}>
+      <CircleMarker center={[to.lat, to.lon]} radius={9} pathOptions={{ color: "#120d24", weight: 3, fillColor: "#117045", fillOpacity: 1 }}>
+        <Tooltip permanent direction={toDir} offset={toDir === "left" ? [-10, 0] : [10, 0]} className="sj-map-tip">
           {to.label}
         </Tooltip>
       </CircleMarker>
