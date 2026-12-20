@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, type ComponentProps, type PointerEvent } from "react";
+import { lessMotion } from "./lessMotion";
 
-/** Wraps content in a card that tilts toward the pointer (mouse/pen only) with a soft glare. */
-export function TiltCard({ className = "", max = 7, children, ...rest }: ComponentProps<"div"> & { max?: number }) {
+/** Wraps content in a card that subtly tilts toward the pointer (mouse/pen only) with a soft glare. */
+export function TiltCard({ className = "", max = 4, children, ...rest }: ComponentProps<"div"> & { max?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const set = (rx: number, ry: number, mx = 50, my = 50) => {
     const el = ref.current;
@@ -14,7 +15,7 @@ export function TiltCard({ className = "", max = 7, children, ...rest }: Compone
     el.style.setProperty("--my", `${my}%`);
   };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === "touch") return;
+    if (e.pointerType === "touch" || lessMotion()) return;
     const r = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width;
     const py = (e.clientY - r.top) / r.height;

@@ -5,18 +5,19 @@ type Variant = "primary" | "secondary" | "ghost" | "danger";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-semibold rounded-full transition-[transform,background-color,box-shadow,border-color,color] disabled:cursor-not-allowed select-none";
+  "inline-flex items-center justify-center gap-2 font-semibold rounded-[12px] transition-[transform,background-color,box-shadow,border-color,color,filter] duration-[var(--t-press)] disabled:cursor-not-allowed select-none active:scale-[0.98]";
 const variants: Record<Variant, string> = {
   primary:
-    "bg-auto text-on-auto border-2 border-ink shadow-[3px_3px_0_0_var(--color-ink)] hover:shadow-[1px_1px_0_0_var(--color-ink)] hover:translate-x-[2px] hover:translate-y-[2px] active:shadow-none active:translate-x-[3px] active:translate-y-[3px] disabled:bg-paper disabled:text-ink-soft disabled:border-line disabled:shadow-none disabled:hover:translate-x-0 disabled:hover:translate-y-0",
-  secondary: "bg-card text-ink border border-line hover:border-metro hover:text-metro disabled:opacity-55",
-  ghost: "text-ink-soft hover:text-ink hover:bg-metro-soft disabled:opacity-55",
+    "sj-cta-primary sj-cta-sheen border border-transparent shadow-[0_8px_20px_-8px_rgba(89,54,216,0.55)] hover:shadow-[0_12px_24px_-8px_rgba(89,54,216,0.65)] disabled:bg-none disabled:bg-elevated disabled:text-ink-soft disabled:border-line disabled:shadow-none",
+  secondary:
+    "bg-card text-ink border border-line shadow-xs hover:border-metro/60 hover:bg-elevated hover:text-metro disabled:opacity-55",
+  ghost: "text-ink-soft hover:text-ink hover:bg-elevated disabled:opacity-55",
   danger: "text-signal border border-signal/30 hover:bg-signal-soft disabled:opacity-55",
 };
 const sizes: Record<Size, string> = {
-  sm: "text-sm px-3 py-1.5",
+  sm: "text-sm px-3.5 py-1.5",
   md: "text-[15px] px-5 py-2.5",
-  lg: "text-base px-6 py-3.5",
+  lg: "text-base px-6 py-3",
 };
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", extra = "") {

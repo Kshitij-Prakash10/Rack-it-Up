@@ -3,9 +3,9 @@ import { Baloo_Tamma_2, Baloo_Tammudu_2, Bricolage_Grotesque, Instrument_Sans, M
 import { LiveBackground } from "@/components/background/LiveBackground";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { ClickSpark } from "@/components/motion/ClickSpark";
 import { BackBar } from "@/components/site/BackBar";
 import { SessionProvider } from "@/components/site/SessionProvider";
+import { MobileNav } from "@/components/site/MobileNav";
 import { Sidebar } from "@/components/site/Sidebar";
 import { I18nProvider } from "@/i18n/client";
 import { THEME_COLOR } from "@/i18n/config";
@@ -105,14 +105,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <div className="flex flex-1">
               <Sidebar />
               <div className="flex min-w-0 flex-1 flex-col">
-                <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-6 pt-5 sm:px-6 sm:pt-7">
+                <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-5 sm:px-6 sm:pt-7 lg:pb-8">
                   <BackBar />
                   {children}
                 </main>
                 <Footer />
               </div>
             </div>
-            <ClickSpark />
+            <MobileNav />
           </SessionProvider>
         </I18nProvider>
       </body>
