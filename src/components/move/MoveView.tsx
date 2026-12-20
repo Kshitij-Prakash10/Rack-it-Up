@@ -11,13 +11,13 @@ import { errorMessage, isAbort, postJson } from "../api";
 import { useLandmarks } from "../landmarks";
 import { fieldLabel, inputCls, LegPicker, Segmented, Toggle } from "../LegPicker";
 import { LegMap } from "../map/LegMap";
-import { TravelScene } from "../travel/TravelScene";
 import { SafetyCard } from "../SafetyCard";
 import { lessMotion } from "../motion/lessMotion";
 import { isLateRide } from "../share";
 import { Badge, Button, Card, ErrorState, SkeletonStack, Spinner, buttonClass } from "../ui";
 import { formatCo2, formatInrRange, formatMinutes } from "../format";
 import { MOVE_COPY } from "./copy";
+import { FARE_COPY } from "./fareCopy";
 import type { SourceNames } from "./labels";
 import { BudgetReach, ReachMetrics } from "./BudgetReach";
 import type { ReachPlace } from "@/features/transport/reach";
@@ -154,29 +154,35 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
   const stale = Boolean(shown && !loading && (!current || !sameSnapshot(shown.snap, current)));
   const picked = budgetPick && snap && sameSnapshot(budgetPick.snap, snap) ? budgetPick : null;
   const options = res ? [...res.options].sort((a, b) => Number(a.excluded) - Number(b.excluded) || a.rank - b.rank) : [];
+  const eligible = options.filter((o) => !o.excluded);
+  const cheapestId = eligible.length >= 2 ? eligible.reduce((best, o) => (o.costMaxInr < best.costMaxInr ? o : best)).id : null;
+  const fastestId = eligible.length >= 2 ? eligible.reduce((best, o) => (o.minutes < best.minutes ? o : best)).id : null;
+  const greenestId = eligible.length >= 2 ? eligible.reduce((best, o) => (o.co2g < best.co2g ? o : best)).id : null;
   const rec = res?.options.find((o) => o.id === res.recommendedId) ?? null;
   const fromL = snap ? byId(snap.from) : undefined;
   const toL = snap ? byId(snap.to) : undefined;
   const pt = (l: typeof fromL) => (l && l.lat !== null && l.lon !== null ? { lat: l.lat, lon: l.lon, label: l.name } : null);
   const matchHref = snap ? matchHrefFor(snap) : null;
   const cityLabel = CITY_INFO[city].label;
+  const fareCopy = FARE_COPY[locale];
 
   return (
     <div className="space-y-6">
-      <div className="space-y-3">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{t.ui.moveKicker}</p>
-          <h1 className="mt-1 text-4xl font-extrabold sm:text-5xl">
-            {m.title} <span className="text-gradient">{local ? t.ui.moveTitleEm(t.names.cities[city] ?? cityLabel) : `${t.names.cities[city] ?? cityLabel} → ${t.names.cities[toCity] ?? CITY_INFO[toCity].label}`}</span>
-          </h1>
-          <p className="mt-2 max-w-xl text-ink-soft">{local ? m.lede : cityRouteCopy[locale].intro}</p>
-        </div>
-        <div className="overflow-hidden rounded-2xl border border-line/70 bg-card/85 px-2">
-          <TravelScene variant="rail" className="h-10 sm:h-11" />
-        </div>
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{t.ui.moveKicker}</p>
+        <h1 className="mt-1 text-4xl font-extrabold sm:text-5xl">
+          {m.title}{" "}
+          <span className="text-gradient">
+            {local
+              ? t.ui.moveTitleEm(t.names.cities[city] ?? cityLabel)
+              : `${t.names.cities[city] ?? cityLabel} → ${t.names.cities[toCity] ?? CITY_INFO[toCity].label}`}
+          </span>
+        </h1>
+        <p className="mt-2 max-w-2xl text-ink-soft">{local ? m.lede : cityRouteCopy[locale].intro}</p>
       </div>
 
-      <Card className="space-y-4 p-4">
+      {/* Connected route selector: FROM CITY ⇄ TO CITY + local leg details */}
+      <Card className="space-y-4 rounded-[20px] p-4 sm:p-5">
         <CityRoutePicker
           from={city}
           to={toCity}
@@ -189,96 +195,111 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
               setToCity(newTo);
               setCityInvalid(false);
               setData(null);
+              setExplain(null);
             });
           }}
         />
         {cityInvalid ? <p role="status" className="text-sm text-ink-soft">{cityRouteCopy[locale].invalid}</p> : null}
+
+        {local ? (
+          <form
+            className="space-y-4 border-t border-line/80 pt-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void compare();
+            }}
+          >
+            <LegPicker
+              from={legFrom}
+              to={legTo}
+              onFrom={(v) => edit(() => setFrom(v))}
+              onTo={(v) => edit(() => setTo(v))}
+              landmarks={landmarks}
+            />
+            {offline && city === "bengaluru" ? <p className="text-xs text-ink-soft">{m.fewPlaces}</p> : null}
+            {leg.kind === "unavailable" ? (
+              <p role="alert" className="rounded-xl border border-signal/30 bg-signal-soft px-4 py-3 text-sm text-ink">
+                {mc.offlineCity(cityLabel)}
+              </p>
+            ) : null}
+            {leg.kind === "invalid" ? (
+              <div role="alert" className="rounded-xl border border-signal/30 bg-signal-soft px-4 py-3">
+                {leg.badFrom ? <p className="text-sm font-semibold text-signal">{mc.foreign(nameOf(leg.from), cityLabel)}</p> : null}
+                {leg.badTo ? <p className="text-sm font-semibold text-signal">{mc.foreign(nameOf(leg.to), cityLabel)}</p> : null}
+                <p className="mt-0.5 text-sm text-ink">{mc.fixHint(cityLabel)}</p>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  className="mt-2"
+                  onClick={() =>
+                    edit(() => {
+                      if (leg.badFrom) setFrom(null);
+                      if (leg.badTo) setTo(null);
+                    })
+                  }
+                >
+                  {mc.useSuggested}
+                </Button>
+              </div>
+            ) : null}
+
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-[140px_120px_1fr]">
+              <label className="block">
+                <span className={fieldLabel}>{t.common.leaveAt}</span>
+                <input
+                  type="time"
+                  className={inputCls}
+                  value={at}
+                  required
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    edit(() => setAt(v));
+                  }}
+                />
+              </label>
+              <label className="block">
+                <span className={fieldLabel}>{t.common.people}</span>
+                <select
+                  className={inputCls}
+                  value={partySize}
+                  onChange={(e) => {
+                    const v = Number(e.target.value);
+                    edit(() => setPartySize(v));
+                  }}
+                >
+                  {[1, 2, 3, 4, 5, 6].map((n) => (
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <div className="col-span-2 self-end sm:col-span-1">
+                <Toggle label={m.nightRules} hint={m.nightHint} checked={safety === "high"} onChange={(v) => edit(() => setSafety(v ? "high" : "standard"))} />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <Segmented
+                label={m.matters}
+                value={preference}
+                options={PREFS.map((value) => ({ value, label: t.prefsLabel[value] }))}
+                onChange={(p) => {
+                  edit(() => setPreference(p));
+                  if (shown) void compare({ preference: p });
+                }}
+              />
+              <Button type="submit" disabled={loading || leg.kind !== "ok"} size="lg" className="w-full sm:w-auto">
+                {loading ? <Spinner /> : null}
+                {m.compare}
+              </Button>
+            </div>
+          </form>
+        ) : null}
       </Card>
 
       {!local ? <IntercityResults from={city} to={toCity} /> : (
       <>
-      <Card className="p-4">
-        <form
-          className="space-y-4"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void compare();
-          }}
-        >
-          <LegPicker
-            from={legFrom}
-            to={legTo}
-            onFrom={(v) => edit(() => setFrom(v))}
-            onTo={(v) => edit(() => setTo(v))}
-            landmarks={landmarks}
-          />
-          {offline && city === "bengaluru" ? <p className="text-xs text-ink-soft">{m.fewPlaces}</p> : null}
-          {leg.kind === "unavailable" ? (
-            <p role="alert" className="rounded-2xl border border-signal/30 bg-signal-soft px-4 py-3 text-sm text-ink">
-              {mc.offlineCity(cityLabel)}
-            </p>
-          ) : null}
-          {leg.kind === "invalid" ? (
-            <div role="alert" className="rounded-2xl border border-signal/30 bg-signal-soft px-4 py-3">
-              {leg.badFrom ? <p className="text-sm font-semibold text-signal">{mc.foreign(nameOf(leg.from), cityLabel)}</p> : null}
-              {leg.badTo ? <p className="text-sm font-semibold text-signal">{mc.foreign(nameOf(leg.to), cityLabel)}</p> : null}
-              <p className="mt-0.5 text-sm text-ink">{mc.fixHint(cityLabel)}</p>
-              <Button
-                variant="secondary"
-                size="sm"
-                className="mt-2"
-                onClick={() =>
-                  edit(() => {
-                    if (leg.badFrom) setFrom(null);
-                    if (leg.badTo) setTo(null);
-                  })
-                }
-              >
-                {mc.useSuggested}
-              </Button>
-            </div>
-          ) : null}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-[140px_120px_1fr]">
-            <label className="block">
-              <span className={fieldLabel}>{t.common.leaveAt}</span>
-              <input type="time" className={inputCls} value={at} required onChange={(e) => {
-                  const v = e.target.value;
-                  edit(() => setAt(v));
-                }} />
-            </label>
-            <label className="block">
-              <span className={fieldLabel}>{t.common.people}</span>
-              <select className={inputCls} value={partySize} onChange={(e) => {
-                  const v = Number(e.target.value);
-                  edit(() => setPartySize(v));
-                }}>
-                {[1, 2, 3, 4, 5, 6].map((n) => (
-                  <option key={n} value={n}>
-                    {n}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <div className="col-span-2 self-end sm:col-span-1">
-              <Toggle label={m.nightRules} hint={m.nightHint} checked={safety === "high"} onChange={(v) => edit(() => setSafety(v ? "high" : "standard"))} />
-            </div>
-          </div>
-          <Segmented
-            label={m.matters}
-            value={preference}
-            options={PREFS.map((value) => ({ value, label: t.prefsLabel[value] }))}
-            onChange={(p) => {
-              edit(() => setPreference(p));
-              if (shown) void compare({ preference: p });
-            }}
-          />
-          <Button type="submit" disabled={loading || leg.kind !== "ok"} size="lg" className="w-full sm:w-auto">
-            {loading ? <Spinner /> : null}
-            {m.compare}
-          </Button>
-        </form>
-      </Card>
-
       {error ? <ErrorState title={m.error} message={error} onRetry={() => compare()} /> : null}
 
       {loading && !res ? <SkeletonStack rows={4} label={placesLoading ? mc.loadingPlaces : m.comparing} /> : null}
@@ -289,16 +310,17 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
         <div className={`grid items-start gap-5 md:grid-cols-[1fr_340px] ${loading ? "opacity-60 transition-opacity" : ""}`} aria-busy={loading}>
           <div className="min-w-0 space-y-4">
             {picked ? (
-              <Card className="border-metro p-4">
+              <Card className="rounded-[20px] border-metro p-4">
                 <Badge tone="metro">{reachCopy(locale).selected}</Badge>
                 <h2 className="my-1 text-xl font-bold">{nameOf(picked.place.landmarkId)}</h2>
                 <ReachMetrics place={picked.place} budget={picked.budget} />
               </Card>
             ) : null}
+
             {rec && !picked ? (
-              <section className="sj-rise relative overflow-hidden rounded-[22px] bg-night p-4 text-on-night sm:p-5" aria-labelledby="rec-heading">
+              <section className="sj-rise relative overflow-hidden rounded-[20px] bg-night p-4 text-on-night sm:p-5" aria-labelledby="rec-heading">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-sm text-on-night/70">{t.common.at(nameOf(snap.from), nameOf(snap.to), snap.at)}</p>
+                  <p className="text-sm text-on-night/75">{t.common.at(nameOf(snap.from), nameOf(snap.to), snap.at)}</p>
                   <span className="ml-auto">
                     {res.reasonSource === "llm" ? (
                       <Badge tone="auto" title={m.aiReasonTitle} className="border-auto-deep! bg-auto! text-on-auto!">{m.aiReason}</Badge>
@@ -310,9 +332,9 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
                 <h2 id="rec-heading" className="mt-2 text-2xl font-extrabold leading-tight sm:text-3xl">
                   {rec.label}
                 </h2>
-                <p className="mt-1 text-lg font-semibold text-auto">
+                <p className="mt-1 text-lg font-semibold tabular-nums text-auto">
                   {formatInrRange(rec.costMinInr, rec.costMaxInr)}
-                  {rec.costEstimated ? m.estSuffix : ""} · {formatMinutes(rec.minutes)} · {formatCo2(rec.co2g)} CO2
+                  {rec.costEstimated ? m.estSuffix : ""} · {formatMinutes(rec.minutes)} · {formatCo2(rec.co2g)} CO₂
                 </p>
                 <p className="mt-3 max-w-prose leading-relaxed text-on-night/90">{res.reason}</p>
                 <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-on-night/25 px-2.5 py-0.5 text-xs font-semibold text-on-night/80">
@@ -336,7 +358,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
               </section>
             ) : null}
 
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <Badge tone="metro">{m.routing[res.routingSource]}</Badge>
               {res.weather.source === "open-meteo" && res.weather.precipProbability !== null ? (
                 <Badge tone={res.weather.precipProbability > RAIN_WARN_PCT ? "signal" : "neutral"}>{m.rain(Math.round(res.weather.precipProbability))}</Badge>
@@ -344,6 +366,12 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
                 <Badge>{m.noWeather}</Badge>
               )}
               <Badge>{m.traffic(res.estTrafficLabel)}</Badge>
+              <a
+                href="#fare-check"
+                className="ml-auto rounded-full border border-metro/35 bg-metro-soft px-3 py-1 text-xs font-bold text-metro hover:border-metro"
+              >
+                {fareCopy.check.title} ↓
+              </a>
             </div>
 
             <RaceBars options={res.options} recommendedId={picked ? "" : res.recommendedId} />
@@ -354,6 +382,11 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
                   key={o.id}
                   option={o}
                   recommended={!picked && o.id === res.recommendedId}
+                  highlights={{
+                    cheapest: o.id === cheapestId,
+                    fastest: o.id === fastestId,
+                    greenest: o.id === greenestId,
+                  }}
                   routingSource={res.routingSource}
                   sourceNames={sourceNames}
                   explain={{ state: explainState, load: () => void loadExplain() }}
@@ -361,21 +394,47 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
               ))}
             </ol>
 
-            <VehicleBoard request={shown.request} />
+            {/* Secondary ride details neatly grouped & expandable */}
+            <div className="space-y-3">
+              <details className="group rounded-[20px] border border-line bg-card">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3.5 text-base font-extrabold text-ink sm:px-5">
+                  <span>{fareCopy.board.title}</span>
+                  <span aria-hidden className="text-sm text-ink-soft transition-transform group-open:rotate-90">▸</span>
+                </summary>
+                <div className="px-2 pb-2">
+                  <VehicleBoard request={shown.request} />
+                </div>
+              </details>
 
-            <DepartureStrip
-              request={shown.request}
-              disabled={loading}
-              onPick={(next) => {
-                edit(() => setAt(next));
-                void compare({ at: next });
-              }}
-            />
+              <details className="group rounded-[20px] border border-line bg-card">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3.5 text-base font-extrabold text-ink sm:px-5">
+                  <span>{m.times.title}</span>
+                  <span aria-hidden className="text-sm text-ink-soft transition-transform group-open:rotate-90">▸</span>
+                </summary>
+                <div className="px-2 pb-2">
+                  <DepartureStrip
+                    request={shown.request}
+                    disabled={loading}
+                    onPick={(next) => {
+                      edit(() => setAt(next));
+                      void compare({ at: next });
+                    }}
+                  />
+                </div>
+              </details>
+            </div>
           </div>
 
-          <aside className="space-y-3 md:sticky md:top-20">
+          <aside className="space-y-3.5 md:sticky md:top-20">
             <LegMap from={pt(fromL)} to={pt(toL)} />
-            {current && sameSnapshot(snap, current) ? <FareCheck key={[snap.city, snap.from, snap.to, snap.at, snap.partySize, snap.safety].join()} request={shown.request} options={res.options} sourceNames={sourceNames} /> : null}
+            {current && sameSnapshot(snap, current) ? (
+              <FareCheck
+                key={[snap.city, snap.from, snap.to, snap.at, snap.partySize, snap.safety].join()}
+                request={shown.request}
+                options={res.options}
+                sourceNames={sourceNames}
+              />
+            ) : null}
             {rec && isLateRide(snap.at) ? (
               <SafetyCard
                 rideText={m.rideMessage(
@@ -387,7 +446,7 @@ export function MoveView({ initial, sourceNames }: { initial: MoveInitial; sourc
                 )}
               />
             ) : null}
-            <Card className="p-4">
+            <Card className="rounded-[20px] p-4">
               <h2 className="text-lg font-bold">{m.alone}</h2>
               {matchHref ? (
                 <>

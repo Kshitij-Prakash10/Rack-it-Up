@@ -42,9 +42,10 @@ type State =
   | { status: "error"; preview: string | null; message: string };
 
 /** Snap a meter, app quote or fare chart. AI reads the fare; code judges it. */
-export function PhotoFare({ request, renderVerdict }: {
+export function PhotoFare({ request, renderVerdict, embedded = false }: {
   request: TransportRequestInput;
   renderVerdict: (check: FareCheck) => React.ReactNode;
+  embedded?: boolean;
 }) {
   const { t, locale } = useI18n();
   const c = PHOTO_COPY[locale];
@@ -91,9 +92,9 @@ export function PhotoFare({ request, renderVerdict }: {
   const busy = state.status === "busy";
 
   return (
-    <section className="mt-4 border-t border-line pt-4" aria-labelledby="photo-fare-title">
-      <h3 id="photo-fare-title" className="font-bold">{c.title}</h3>
-      <p className="mt-1 text-sm text-ink-soft">{c.lede}</p>
+    <section className={embedded ? "pt-1" : "mt-4 border-t border-line pt-4"} aria-labelledby={embedded ? undefined : "photo-fare-title"}>
+      {!embedded ? <h3 id="photo-fare-title" className="font-bold">{c.title}</h3> : null}
+      <p className={`${embedded ? "" : "mt-1"} text-sm text-ink-soft`}>{c.lede}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button
           type="button"
