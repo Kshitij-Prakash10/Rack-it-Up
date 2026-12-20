@@ -9,7 +9,6 @@ import { errorMessage, isAbort, postJson } from "../api";
 import { useLandmarks } from "../landmarks";
 import { fieldLabel, inputCls, LegPicker, Segmented, Toggle } from "../LegPicker";
 import { Badge, Button, Card, ErrorState, SkeletonStack, Spinner } from "../ui";
-import { TravelScene } from "../travel/TravelScene";
 import { formatInr, formatInrRange } from "../format";
 import { CompanionCard } from "./CompanionCard";
 import { MATCH_COPY } from "./copy";
@@ -181,22 +180,17 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
 
   return (
     <div className="space-y-6">
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h1 className="text-4xl font-extrabold sm:text-5xl">{m.title}</h1>
-            <p className="mt-2 max-w-xl text-ink-soft">{m.lede}</p>
-          </div>
-          <Badge tone="auto" className="text-sm">
-            {m.demo}
-          </Badge>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-4xl font-extrabold sm:text-5xl">{m.title}</h1>
+          <p className="mt-2 max-w-2xl text-ink-soft">{m.lede}</p>
         </div>
-        <div className="overflow-hidden rounded-2xl border border-line/70 bg-card/85 px-2">
-          <TravelScene variant="road" className="h-10 sm:h-11" />
-        </div>
+        <Badge tone="auto" className="text-sm">
+          {m.demo}
+        </Badge>
       </div>
 
-      <section aria-labelledby="match-scope" className="rounded-[18px] border border-auto-deep/30 bg-auto/15 px-4 py-3 text-sm leading-relaxed">
+      <section aria-labelledby="match-scope" className="rounded-[20px] border border-auto-deep/35 bg-auto/15 px-4 py-3 text-sm leading-relaxed">
         <h2 id="match-scope" className="font-bold text-ink">{k.scopeTitle}</h2>
         <p className="mt-0.5 text-ink-soft">{k.scopeBody}</p>
         <p className="mt-0.5 font-semibold text-ink">{k.noContact}</p>
@@ -210,7 +204,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
           void find();
         }}
       >
-        <Card className="space-y-4 p-4">
+        <Card className="space-y-4 rounded-[20px] p-4 sm:p-5">
           <h2 className="text-lg font-bold">{m.yourRide}</h2>
           <LegPicker
             from={from}
@@ -242,7 +236,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
           <Segmented label={m.shareA} value={vehicle} options={VEHICLES.map((value) => ({ value, label: m.vehicles[value] }))} onChange={setVehicle} />
         </Card>
 
-        <Card className="space-y-4 p-4">
+        <Card className="space-y-4 rounded-[20px] p-4 sm:p-5">
           <h2 className="text-lg font-bold">{m.aboutYou}</h2>
           <p className="-mt-3 text-sm text-ink-soft">{m.aboutNote}</p>
           <Segmented label={m.age} value={ageBand} options={AGE_BANDS} onChange={setAgeBand} />
@@ -303,59 +297,73 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
       {loading && !res ? <SkeletonStack rows={3} label={m.finding} /> : null}
 
       {res && data ? (
-        <div className="space-y-4">
+        <div className="space-y-5">
           {split ? (
             <>
-              <section className={`rounded-[22px] border-2 p-4 sm:p-5 ${cheaper && !stale ? "border-leaf bg-leaf-soft" : "border-line bg-card"}`} aria-labelledby="split-heading">
-                <p className="text-sm text-ink-soft">{t.common.at(nameOf(data.from), nameOf(data.to), data.at)}</p>
-                <h2 id="split-heading" className="mt-1 text-lg font-bold">
-                  {k.splitHeading(split.riders)} · {t.modes[split.vehicle]}
-                </h2>
-                <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  <div className="rounded-2xl bg-card/80 px-3 py-2">
-                    <dt className="text-xs text-ink-soft">{k.soloFare}</dt>
-                    <dd className="font-display text-xl font-extrabold">{formatInr(split.bestSoloInr)}</dd>
+              <section
+                className={`rounded-[20px] border-2 p-4 sm:p-5 ${cheaper && !stale ? "border-leaf bg-leaf-soft/80" : "border-line bg-card"}`}
+                aria-labelledby="split-heading"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-metro">
+                      {t.common.at(nameOf(data.from), nameOf(data.to), data.at)}
+                    </p>
+                    <h2 id="split-heading" className="mt-0.5 text-xl font-extrabold text-ink">
+                      {k.splitHeading(split.riders)} · {t.modes[split.vehicle]}
+                    </h2>
+                  </div>
+                  <Badge tone={cheaper && !stale ? "leaf" : "neutral"}>{compareToSolo(split, m)}</Badge>
+                </div>
+
+                <dl className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                  <div className="rounded-xl border border-line/70 bg-card/90 px-3 py-2.5">
+                    <dt className="text-xs font-medium text-ink-soft">{k.soloFare}</dt>
+                    <dd className="mt-0.5 font-display text-xl font-extrabold tabular-nums text-ink">{formatInr(split.bestSoloInr)}</dd>
                     <dd className="text-xs text-ink-soft">{split.bestSoloOptionLabel}</dd>
                   </div>
-                  <div className="rounded-2xl bg-card/80 px-3 py-2">
-                    <dt className="text-xs text-ink-soft">{k.sharedFare}</dt>
-                    <dd className="font-display text-xl font-extrabold">{formatInrRange(split.totalFareMinInr, split.totalFareMaxInr)}</dd>
+                  <div className="rounded-xl border border-line/70 bg-card/90 px-3 py-2.5">
+                    <dt className="text-xs font-medium text-ink-soft">{k.sharedFare}</dt>
+                    <dd className="mt-0.5 font-display text-xl font-extrabold tabular-nums text-ink">{formatInrRange(split.totalFareMinInr, split.totalFareMaxInr)}</dd>
                     <dd className="text-xs text-ink-soft">{m.fare(t.modes[split.vehicle], split.riders)}</dd>
                   </div>
-                  <div className="rounded-2xl border-2 border-ink bg-card px-3 py-2">
-                    <dt className="text-xs text-ink-soft">{k.yourShare}</dt>
-                    <dd className="font-display text-xl font-extrabold sm:text-2xl">
+                  <div className="rounded-xl border-2 border-ink bg-card px-3 py-2.5">
+                    <dt className="text-xs font-semibold text-ink-soft">{k.yourShare}</dt>
+                    <dd className="mt-0.5 font-display text-xl font-extrabold tabular-nums text-ink sm:text-2xl">
                       {yourShare}
                       <span className="text-sm font-semibold text-ink-soft">{m.each}</span>
                     </dd>
                   </div>
-                  <div className="rounded-2xl bg-card/80 px-3 py-2">
-                    <dt className="text-xs text-ink-soft">{k.saving}</dt>
-                    <dd className={`font-display text-xl font-extrabold ${saving ? "text-leaf" : "text-ink-soft"}`}>
+                  <div className="rounded-xl border border-line/70 bg-card/90 px-3 py-2.5">
+                    <dt className="text-xs font-medium text-ink-soft">{k.saving}</dt>
+                    <dd className={`mt-0.5 font-display text-xl font-extrabold tabular-nums ${saving ? "text-leaf" : "text-ink-soft"}`}>
                       {saving ? formatInrRange(saving.minInr, saving.maxInr) : split.perHeadMinInr < split.bestSoloInr ? k.maybeSaving : k.noSaving}
                     </dd>
                     <dd className="text-xs text-ink-soft">{compareToSolo(split, m)}</dd>
                   </div>
                 </dl>
-                <p className="mt-2 text-xs text-ink-soft">
-                  <span className="rounded bg-auto/40 px-1 text-ink" title={t.common.estTitle}>{t.common.est}</span> {k.fromMatcher}
+
+                <p className="mt-3 text-xs text-ink-soft">
+                  <span className="rounded bg-auto/40 px-1.5 py-0.5 font-semibold text-ink" title={t.common.estTitle}>{t.common.est}</span> {k.fromMatcher}
                 </p>
                 {stale ? <p role="status" className="mt-2 rounded-xl bg-signal-soft px-3 py-2 text-sm text-signal">{k.staleSplit(split.riders)}</p> : null}
               </section>
 
-              <div role="status">
-                <h2 className="text-xl font-extrabold">
+              <div role="status" className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="text-xl font-extrabold text-ink">
                   {m.onRoute(companions.length)}
                 </h2>
                 {fitNote ? <p className="text-sm text-ink-soft">{fitNote}</p> : null}
               </div>
-              <ul className="grid auto-rows-fr gap-3 md:grid-cols-3">
+
+              <ul className="grid auto-rows-fr gap-3.5 md:grid-cols-3">
                 {companions.map((c) => (
                   <CompanionCard
                     key={c.profileId}
                     c={c}
                     meetingPoint={meetingPoint}
                     shareLine={inSplit.has(c.profileId) && !stale ? k.cardShare(split.riders, yourShare) : null}
+                    soloInr={split.bestSoloInr}
                     onShare={share}
                     onBlock={() => block(c.profileId)}
                   />
@@ -363,7 +371,7 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
               </ul>
             </>
           ) : (
-            <Card className="p-5 text-center">
+            <Card className="rounded-[20px] p-5 text-center">
               <p role="status" className="font-semibold">{m.nobody(windowMinutes)}</p>
               <p className="mt-1 text-sm text-ink-soft">{m.nobodyHint}</p>
               <p className="mt-1 text-sm text-ink-soft">{k.nobodyNote}</p>
@@ -376,9 +384,9 @@ export function MatchView({ initial }: { initial: { from: string; to: string; at
             </p>
           ) : null}
 
-          <div className="rounded-[18px] border border-line bg-card px-4 py-3 text-sm leading-relaxed text-ink-soft">
-            <p className="font-semibold text-ink">{m.before}</p>
-            <ul className="mt-1 list-disc space-y-0.5 pl-5">
+          <div className="rounded-[20px] border border-line bg-card px-4 py-3.5 text-sm leading-relaxed text-ink-soft">
+            <p className="font-bold text-ink">{m.before}</p>
+            <ul className="mt-1.5 list-disc space-y-0.5 pl-5">
               {m.rules.map((r) => (
                 <li key={r}>{r}</li>
               ))}
