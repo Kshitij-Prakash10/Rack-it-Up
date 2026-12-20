@@ -10,6 +10,7 @@ import { fieldLabel, inputCls, Segmented } from "../LegPicker";
 import { Button, Card, Spinner } from "../ui";
 import { FARE_COPY } from "./fareCopy";
 import { publisherNames, type SourceNames } from "./labels";
+import { PhotoFare } from "./PhotoFare";
 import { reachCopy } from "./reachCopy";
 import { createRequestGate } from "./resolve";
 
@@ -61,6 +62,16 @@ export function FareCheck({ request, options, sourceNames }: {
 
   const verdict = (r: Result) => r.overInr > 0 ? `+${formatInr(r.overInr)} · ${copy.above}` : r.verdict === "below" ? c.below : c.fair;
   const range = (r: Result) => formatInrRange(r.expectedMinInr, r.expectedMaxInr);
+  const renderVerdict = (r: Result) => (
+    <div className={`diff-in mt-3 rounded-2xl border p-3 ${TONE[r.verdict]}`}>
+      <p className="font-bold">{verdict(r)}</p>
+      <p className="mt-1 text-sm">{copy.quote}: {formatInr(r.quotedInr)}</p>
+      <p className="text-sm">{c.expected(`~${range(r)}`)}</p>
+      <p className="mt-1 text-sm text-ink-soft">{r.vehicle === "auto" ? copy.meter : copy.cab}</p>
+      {r.model ? <FareModelDetails result={r} sourceNames={sourceNames} /> : null}
+      {r.vehicle === "auto" && r.overInr > 0 ? <p className="mt-2 text-sm italic">{c.say(range(r))}</p> : null}
+    </div>
+  );
 
   return (
     <Card className="p-4">
@@ -102,17 +113,9 @@ export function FareCheck({ request, options, sourceNames }: {
       </form>
       <div role="status">
         {result === "failed" ? <p className="mt-3 text-sm text-signal">{c.failed}</p> : null}
-        {result && result !== "failed" ? (
-          <div className={`diff-in mt-3 rounded-2xl border p-3 ${TONE[result.verdict]}`}>
-            <p className="font-bold">{verdict(result)}</p>
-            <p className="mt-1 text-sm">{copy.quote}: {formatInr(result.quotedInr)}</p>
-            <p className="text-sm">{c.expected(`~${range(result)}`)}</p>
-            <p className="mt-1 text-sm text-ink-soft">{result.vehicle === "auto" ? copy.meter : copy.cab}</p>
-            {result.model ? <FareModelDetails result={result} sourceNames={sourceNames} /> : null}
-            {result.vehicle === "auto" && result.overInr > 0 ? <p className="mt-2 text-sm italic">{c.say(range(result))}</p> : null}
-          </div>
-        ) : null}
+        {result && result !== "failed" ? renderVerdict(result) : null}
       </div>
+      <PhotoFare request={request} renderVerdict={renderVerdict} />
     </Card>
   );
 }
