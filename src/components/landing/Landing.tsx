@@ -237,7 +237,7 @@ export function Landing({ theme, accounts, google, user, stats, headlines, tiles
   ];
 
   return (
-    <div className="-mt-5 space-y-16 sm:-mt-7">
+    <div className="-mt-5 space-y-16 max-lg:overflow-x-clip sm:-mt-7">
       {/* Top bar: seamless glass strip over the page canvas */}
       <header className="sticky top-0 z-[1000] -mx-4 border-b border-line/70 bg-paper/80 px-4 backdrop-blur-md sm:-mx-6 sm:px-6">
         <div className="flex h-15 items-center justify-between gap-3">
