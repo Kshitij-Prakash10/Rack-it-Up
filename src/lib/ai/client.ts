@@ -138,6 +138,51 @@ export async function generateStructured<S extends z.ZodType>(opts: {
   });
 }
 
+/**
+ * Read an image into a schema. Only providers that accept images are tried
+ * (Google, OpenAI). The model reads what is printed; it never computes.
+ */
+export async function generateFromImage<S extends z.ZodType>(opts: {
+  feature: string;
+  schema: S;
+  system: string;
+  prompt: string;
+  image: { base64: string; mediaType: "image/jpeg" | "image/png" | "image/webp"; digest: string };
+  timeoutMs?: number;
+}): Promise<StructuredResult<z.infer<S>> | null> {
+  const key = JSON.stringify(["image", opts.feature, opts.system, opts.prompt, opts.image.digest]);
+  return runWithFallback(key, STRUCTURED_BUDGET_MS, opts.timeoutMs, async ({ name, model }, signal) => {
+    if (!visionCapable(name)) return null;
+    const { output } = await generateText({
+      model,
+      system: opts.system,
+      messages: [{
+        role: "user",
+        content: [
+          { type: "text", text: opts.prompt },
+          { type: "image", image: opts.image.base64, mediaType: opts.image.mediaType },
+        ],
+      }],
+      output: Output.object({ schema: jsonSchema(providerSchema(opts.schema)) }),
+      abortSignal: signal,
+      maxRetries: 0,
+      temperature: 0,
+    });
+    const parsed = opts.schema.safeParse(output);
+    return parsed.success ? { data: parsed.data, provider: name } : null;
+  });
+}
+
+/** Providers whose default models accept images. */
+function visionCapable(name: string): boolean {
+  return name.startsWith("google:") || name.startsWith("openai:");
+}
+
+/** True when at least one configured provider can read images. */
+export function visionConfigured(): boolean {
+  return providerChain().some(({ name }) => visionCapable(name));
+}
+
 export async function generateReason(opts: {
   feature: string;
   system: string;

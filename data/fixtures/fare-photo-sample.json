@@ -1,0 +1,12 @@
+{
+  "note": "Saved reading of public/samples/taxi-meter-sample.jpg, a sample image made for the demo. Used only when no model can read images (no key, DEMO_MODE or provider down).",
+  "sha256": "199ff57d3e53efc8bce45414565e215154df920e541c894c35e0f509eb659660",
+  "read": {
+    "readable": true,
+    "kind": "meter",
+    "vehicle": "taxi",
+    "amountInr": 2650,
+    "distanceKm": 35.4,
+    "text": "Taxi meter showing the fare, distance and waiting time"
+  }
+}
