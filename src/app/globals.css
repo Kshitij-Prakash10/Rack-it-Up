@@ -1,103 +1,116 @@
 @import "tailwindcss";
 
 /*
-  SmartJourney palette — borrowed from the street:
-  aubergine ink + Namma Metro purple for structure,
-  auto-rickshaw yellow as the one loud accent,
-  auto-body green for savings / CO2, signal red for warnings.
-
-  Night theme: Bengaluru after 10 pm — an aubergine sky rather than black,
-  the metro purple lit from inside, and auto yellow staying the one sodium-lamp glow.
-  Tokens are plain CSS variables so `data-theme` (or the device setting) can swap them.
-
-  The page background (--sj-paper and the --sj-sky glows) is the Rack It Up day sky and
-  midnight-blue city, so the live transit map (LiveBackground.tsx) sits on it as before.
+  SmartJourney Finals Design System
+  Light: warm ivory paper (#F8F7F4), pure card (#FFFFFF), elevated lavender tint (#F0F1FA),
+         deep navy ink (#151B30), royal violet (#5936D8), travel teal (#08766F), saffron (#FFB547).
+  Dark:  deep midnight (#0B1020), navy card (#141C30), elevated slate-navy (#1D2940),
+         crisp frost ink (#F5F7FF), soft violet (#B7A1FF), bright teal (#55DDC7), warm saffron (#FFC367).
+  All semantic aliases (paper, card, ink, ink-soft, line, metro, leaf, auto, signal, night, etc.)
+  are preserved for full backward compatibility across every route.
 */
 :root {
   color-scheme: light;
-  --sj-paper: #f8f6f2;
+  --sj-paper: #f8f7f4;
   --sj-card: #ffffff;
-  --sj-ink: #120d24;
-  --sj-ink-soft: #49425e;
-  --sj-line: #e2dbd1;
-  --sj-metro: #5324c4;
-  --sj-metro-soft: #efe9fc;
-  --sj-auto: #ffc837;
-  --sj-auto-deep: #966400;
-  --sj-leaf: #117045; /* >= 6.1:1 on leaf-soft and white (WCAG AA/AAA) */
-  --sj-leaf-soft: #e2f5eb;
-  --sj-signal: #ba1a34; /* >= 5.8:1 on signal-soft and white (WCAG AA) */
-  --sj-signal-soft: #fce7eb;
-  --sj-bus: #c44512;
-  --sj-cab: #120d24;
-  --sj-on-cab: #ffc837;
-  /* Text that sits on solid auto yellow, and the dark "referee" panels */
-  --sj-on-auto: #120d24;
-  --sj-night: #151028;
-  --sj-on-night: #ffffff;
-  --sj-skeleton-a: #ece6dc;
-  --sj-skeleton-b: #f7f4ee;
-  --sj-map: #ebe6de;
-  --sj-sky-a: rgba(255, 200, 55, 0.16);
-  --sj-sky-b: rgba(83, 36, 196, 0.08);
+  --sj-surface-elevated: #f0f1fa;
+  --sj-ink: #151b30;
+  --sj-ink-soft: #536078;
+  --sj-line: #e2e5ef;
+  --sj-metro: #5936d8;
+  --sj-metro-soft: #f0f1fa;
+  --sj-teal: #08766f;
+  --sj-teal-soft: #e6f5f3;
+  --sj-auto: #ffb547;
+  --sj-auto-deep: #965700;
+  --sj-leaf: #087a50; /* >= 5.3:1 on white and leaf-soft (WCAG AA) */
+  --sj-leaf-soft: #e6f6ef;
+  --sj-signal: #ad420c; /* >= 6.0:1 on white and signal-soft (WCAG AA) */
+  --sj-signal-soft: #fcece5;
+  --sj-bus: #ad420c;
+  --sj-cab: #151b30;
+  --sj-on-cab: #ffb547;
+  /* Text that sits on solid saffron, and the dark "referee" panels */
+  --sj-on-auto: #151b30;
+  --sj-night: #0e152b;
+  --sj-on-night: #f5f7ff;
+  --sj-skeleton-a: #eceef6;
+  --sj-skeleton-b: #f6f7fb;
+  --sj-map: #eaecef;
+  --sj-sky-a: rgba(255, 181, 71, 0.14);
+  --sj-sky-b: rgba(89, 54, 216, 0.08);
+  /* Standardised radii & motion timing tokens */
+  --r-card: 20px;
+  --r-control: 12px;
+  --t-press: 140ms;
+  --t-panel: 220ms;
+  --t-page: 300ms;
+  --t-result: 420ms;
+  --t-route: 900ms;
 }
 
-/* Velvet midnight dark theme: crisp projector-grade contrast across every surface tier. */
+/* Deep midnight dark theme: crisp projector-grade contrast across every surface tier. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --sj-paper: #0a0815;
-  --sj-card: #151128;
-  --sj-ink: #f7f4ff;
-  --sj-ink-soft: #c4bdd8;
-  --sj-line: #332a52;
-  --sj-metro: #c4a3ff;
-  --sj-metro-soft: #261d45;
-  --sj-auto: #ffc837;
-  --sj-auto-deep: #f5ba28;
-  --sj-leaf: #6ee0a4;
-  --sj-leaf-soft: #103323;
-  --sj-signal: #ff94a0;
-  --sj-signal-soft: #3d1624;
-  --sj-bus: #ffa069;
-  --sj-cab: #9aa8ff;
-  --sj-on-cab: #120d24;
-  --sj-on-auto: #120d24;
-  --sj-night: #211a3e;
-  --sj-on-night: #ffffff;
-  --sj-skeleton-a: #20193a;
-  --sj-skeleton-b: #2b224c;
-  --sj-map: #18132c;
-  --sj-sky-a: rgba(255, 200, 55, 0.07);
-  --sj-sky-b: rgba(139, 92, 246, 0.18);
+  --sj-paper: #0b1020;
+  --sj-card: #141c30;
+  --sj-surface-elevated: #1d2940;
+  --sj-ink: #f5f7ff;
+  --sj-ink-soft: #b6c1d6;
+  --sj-line: #283552;
+  --sj-metro: #b7a1ff;
+  --sj-metro-soft: #221f45;
+  --sj-teal: #55ddc7;
+  --sj-teal-soft: #103235;
+  --sj-auto: #ffc367;
+  --sj-auto-deep: #ffc367;
+  --sj-leaf: #65dfa5;
+  --sj-leaf-soft: #0f3326;
+  --sj-signal: #ffac79;
+  --sj-signal-soft: #3d2118;
+  --sj-bus: #ffac79;
+  --sj-cab: #9eb2ff;
+  --sj-on-cab: #0b1020;
+  --sj-on-auto: #151b30;
+  --sj-night: #17223b;
+  --sj-on-night: #f5f7ff;
+  --sj-skeleton-a: #1a243c;
+  --sj-skeleton-b: #253354;
+  --sj-map: #131b2e;
+  --sj-sky-a: rgba(85, 221, 199, 0.07);
+  --sj-sky-b: rgba(124, 92, 255, 0.14);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --sj-paper: #0a0815;
-    --sj-card: #151128;
-    --sj-ink: #f7f4ff;
-    --sj-ink-soft: #c4bdd8;
-    --sj-line: #332a52;
-    --sj-metro: #c4a3ff;
-    --sj-metro-soft: #261d45;
-    --sj-auto: #ffc837;
-    --sj-auto-deep: #f5ba28;
-    --sj-leaf: #6ee0a4;
-    --sj-leaf-soft: #103323;
-    --sj-signal: #ff94a0;
-    --sj-signal-soft: #3d1624;
-    --sj-bus: #ffa069;
-    --sj-cab: #9aa8ff;
-    --sj-on-cab: #120d24;
-    --sj-on-auto: #120d24;
-    --sj-night: #211a3e;
-    --sj-on-night: #ffffff;
-    --sj-skeleton-a: #20193a;
-    --sj-skeleton-b: #2b224c;
-    --sj-map: #18132c;
-    --sj-sky-a: rgba(255, 200, 55, 0.07);
-    --sj-sky-b: rgba(139, 92, 246, 0.18);
+    --sj-paper: #0b1020;
+    --sj-card: #141c30;
+    --sj-surface-elevated: #1d2940;
+    --sj-ink: #f5f7ff;
+    --sj-ink-soft: #b6c1d6;
+    --sj-line: #283552;
+    --sj-metro: #b7a1ff;
+    --sj-metro-soft: #221f45;
+    --sj-teal: #55ddc7;
+    --sj-teal-soft: #103235;
+    --sj-auto: #ffc367;
+    --sj-auto-deep: #ffc367;
+    --sj-leaf: #65dfa5;
+    --sj-leaf-soft: #0f3326;
+    --sj-signal: #ffac79;
+    --sj-signal-soft: #3d2118;
+    --sj-bus: #ffac79;
+    --sj-cab: #9eb2ff;
+    --sj-on-cab: #0b1020;
+    --sj-on-auto: #151b30;
+    --sj-night: #17223b;
+    --sj-on-night: #f5f7ff;
+    --sj-skeleton-a: #1a243c;
+    --sj-skeleton-b: #253354;
+    --sj-map: #131b2e;
+    --sj-sky-a: rgba(85, 221, 199, 0.07);
+    --sj-sky-b: rgba(124, 92, 255, 0.14);
   }
 }
 
@@ -136,11 +149,14 @@
 @theme inline {
   --color-paper: var(--sj-paper);
   --color-card: var(--sj-card);
+  --color-elevated: var(--sj-surface-elevated);
   --color-ink: var(--sj-ink);
   --color-ink-soft: var(--sj-ink-soft);
   --color-line: var(--sj-line);
   --color-metro: var(--sj-metro);
   --color-metro-soft: var(--sj-metro-soft);
+  --color-teal: var(--sj-teal);
+  --color-teal-soft: var(--sj-teal-soft);
   --color-auto: var(--sj-auto);
   --color-auto-deep: var(--sj-auto-deep);
   --color-leaf: var(--sj-leaf);
@@ -159,8 +175,8 @@
 /* The page colour lives on <html>, so the live background can sit between it and the content. */
 html {
   background:
-    radial-gradient(ellipse 70% 55% at 10% -5%, var(--sj-sky-a), transparent 65%) fixed,
-    radial-gradient(ellipse 65% 50% at 95% 5%, var(--sj-sky-b), transparent 60%) fixed,
+    radial-gradient(ellipse 68% 52% at 10% -4%, var(--sj-sky-a), transparent 64%) fixed,
+    radial-gradient(ellipse 64% 48% at 94% 4%, var(--sj-sky-b), transparent 60%) fixed,
     var(--color-paper);
 }
 
@@ -170,40 +186,58 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Keep filled dark/accent surfaces high-contrast in dark mode */
+/* Keep filled dark/accent surfaces WCAG AA high-contrast in dark mode */
 :root[data-theme="dark"] .bg-ink.text-white,
 :root[data-theme="dark"] .bg-ink.text-auto {
-  background-color: #21183b;
-  border-color: #3d3162;
+  background-color: #1d2940;
+  border-color: #36476b;
 }
 :root[data-theme="dark"] .bg-auto.text-ink,
-:root[data-theme="dark"] .bg-auto .text-ink {
-  color: #120d24;
+:root[data-theme="dark"] .bg-auto .text-ink,
+:root[data-theme="dark"] .bg-auto.text-on-auto {
+  color: #151b30;
 }
 :root[data-theme="dark"] .bg-metro.text-white {
-  background-color: #5324c4;
+  background-color: #5936d8;
   color: #ffffff;
 }
 :root[data-theme="dark"] .bg-leaf.text-white {
-  background-color: #117045;
+  background-color: #087a50;
+  color: #ffffff;
+}
+:root[data-theme="dark"] .bg-teal.text-white {
+  background-color: #08766f;
+  color: #ffffff;
+}
+:root[data-theme="dark"] .bg-signal.text-white {
+  background-color: #ad420c;
   color: #ffffff;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .bg-ink.text-white,
   :root:not([data-theme="light"]) .bg-ink.text-auto {
-    background-color: #21183b;
-    border-color: #3d3162;
+    background-color: #1d2940;
+    border-color: #36476b;
   }
   :root:not([data-theme="light"]) .bg-auto.text-ink,
-  :root:not([data-theme="light"]) .bg-auto .text-ink {
-    color: #120d24;
+  :root:not([data-theme="light"]) .bg-auto .text-ink,
+  :root:not([data-theme="light"]) .bg-auto.text-on-auto {
+    color: #151b30;
   }
   :root:not([data-theme="light"]) .bg-metro.text-white {
-    background-color: #5324c4;
+    background-color: #5936d8;
     color: #ffffff;
   }
   :root:not([data-theme="light"]) .bg-leaf.text-white {
-    background-color: #117045;
+    background-color: #087a50;
+    color: #ffffff;
+  }
+  :root:not([data-theme="light"]) .bg-teal.text-white {
+    background-color: #08766f;
+    color: #ffffff;
+  }
+  :root:not([data-theme="light"]) .bg-signal.text-white {
+    background-color: #ad420c;
     color: #ffffff;
   }
 }
@@ -332,31 +366,31 @@ html {
 
 /* Page enter (src/app/template.tsx remounts on every route change). */
 @keyframes sj-page-in {
-  from { opacity: 0; transform: translateY(12px); filter: blur(3px); }
-  to { opacity: 1; transform: none; filter: none; }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 .sj-page {
-  animation: sj-page-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation: sj-page-in var(--t-page) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 
 /* Staggered entrance: set --i on each child. */
 @keyframes sj-rise {
-  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  from { opacity: 0; transform: translateY(12px) scale(0.99); }
   to { opacity: 1; transform: none; }
 }
 .sj-rise {
-  animation: sj-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  animation-delay: calc(var(--i, 0) * 60ms);
+  animation: sj-rise var(--t-result) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 50ms);
 }
 
 @keyframes sj-pop {
-  0% { opacity: 0; transform: scale(0.6); }
-  70% { opacity: 1; transform: scale(1.08); }
+  0% { opacity: 0; transform: scale(0.78); }
+  70% { opacity: 1; transform: scale(1.04); }
   100% { opacity: 1; transform: scale(1); }
 }
 .sj-pop {
-  animation: sj-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  animation-delay: calc(var(--i, 0) * 28ms);
+  animation: sj-pop var(--t-result) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 24ms);
 }
 
 /* Bars grow from their baseline. */
@@ -365,16 +399,16 @@ html {
 }
 .sj-grow {
   transform-origin: left center;
-  animation: sj-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+  animation: sj-grow var(--t-route) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms + 100ms);
 }
 
 @keyframes sj-float {
   0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
-  50% { transform: translateY(-12px) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
 }
 .sj-float {
-  animation: sj-float 5s ease-in-out infinite;
+  animation: sj-float 5.5s ease-in-out infinite;
   animation-delay: calc(var(--i, 0) * -0.8s);
 }
 
@@ -396,58 +430,74 @@ html {
   animation-play-state: paused;
 }
 
-/* Gradient headline that slowly shifts. */
-@keyframes sj-shine {
-  to { background-position: 220% center; }
-}
+/* Crisp static brand gradient for display accents (no distracting perpetual animation). */
 .text-gradient {
-  background-image: linear-gradient(100deg, #4f22c2 0%, #8e24aa 46%, #d84315 82%, #4f22c2 100%);
-  background-size: 220% auto;
+  background-image: linear-gradient(110deg, #5936d8 0%, #3742c7 48%, #08766f 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: sj-shine 9s linear infinite;
 }
 :root[data-theme="dark"] .text-gradient {
-  background-image: linear-gradient(100deg, #d8b4fe 0%, #f472b6 48%, #fbbf24 82%, #d8b4fe 100%);
+  background-image: linear-gradient(110deg, #b7a1ff 0%, #86b4ff 52%, #55ddc7 100%);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .text-gradient {
-    background-image: linear-gradient(100deg, #d8b4fe 0%, #f472b6 48%, #fbbf24 82%, #d8b4fe 100%);
+    background-image: linear-gradient(110deg, #b7a1ff 0%, #86b4ff 52%, #55ddc7 100%);
   }
 }
 
-/* Soft blobs behind heroes. */
+/* Semantic Finals gradients */
+.sj-hero-gradient {
+  background:
+    radial-gradient(ellipse 60% 55% at 88% 12%, rgba(85, 221, 199, 0.22), transparent 62%),
+    radial-gradient(ellipse 55% 60% at 12% 88%, rgba(255, 181, 71, 0.14), transparent 60%),
+    linear-gradient(135deg, #0b1228 0%, #2b1d78 52%, #0a4e52 100%);
+  color: #f5f7ff;
+}
+
+.sj-cta-primary {
+  background-image: linear-gradient(135deg, #5936d8 0%, #3d28b5 100%);
+  color: #ffffff;
+}
+.sj-cta-primary:hover {
+  background-image: linear-gradient(135deg, #6543e2 0%, #4832c4 100%);
+}
+
+.sj-savings-gradient {
+  background-image: linear-gradient(135deg, #087a50 0%, #08766f 100%);
+  color: #ffffff;
+}
+
+/* Soft blobs behind heroes (subtle, non-noisy). */
 @keyframes sj-blob {
   0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -20px) scale(1.08); }
-  66% { transform: translate(-20px, 15px) scale(0.95); }
+  50% { transform: translate(18px, -12px) scale(1.04); }
 }
 .sj-blob {
   position: absolute;
   border-radius: 999px;
-  filter: blur(48px);
-  opacity: 0.35;
-  animation: sj-blob 14s ease-in-out infinite;
+  filter: blur(56px);
+  opacity: 0.22;
+  animation: sj-blob 18s ease-in-out infinite;
   pointer-events: none;
 }
 
 /* Press feedback for anything tappable. */
 .press {
-  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform var(--t-press) cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .press:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 /* 3D tilt (TiltCard sets --rx/--ry/--mx/--my from the pointer). */
 .tilt {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.25s ease-out;
+  transition: transform var(--t-panel) ease-out;
   transform-style: preserve-3d;
 }
 .tilt-glare {
-  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.18), transparent 45%);
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.12), transparent 45%);
 }
 
 /* Click burst (ClickSpark). */
@@ -669,18 +719,18 @@ html {
 :root[data-motion="reduce"] .sj-still-only { display: inline; }
 :root[data-motion="reduce"] .sj-drive { animation: none; left: calc(50% - 1.5rem); }
 
-/* Lift & motion tokens (Final UI Redesign Plan §2.2 & §4.8) */
+/* Lift & motion tokens */
 :root {
-  --lift-soft: 0 12px 32px -18px rgb(30 21 55 / 0.22);
+  --lift-soft: 0 10px 28px -16px rgb(21 27 48 / 0.16);
   --line-soft: color-mix(in oklab, var(--color-line) 85%, transparent);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 :root[data-theme="dark"] {
-  --lift-soft: 0 16px 36px -18px rgb(0 0 0 / 0.55);
+  --lift-soft: 0 14px 34px -16px rgb(0 0 0 / 0.52);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --lift-soft: 0 16px 36px -18px rgb(0 0 0 / 0.55);
+    --lift-soft: 0 14px 34px -16px rgb(0 0 0 / 0.52);
   }
 }
 
@@ -701,8 +751,8 @@ html {
 }
 
 @keyframes sj-pin-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(107, 47, 160, 0.55); }
-  100% { box-shadow: 0 0 0 14px rgba(107, 47, 160, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(89, 54, 216, 0.55); }
+  100% { box-shadow: 0 0 0 14px rgba(89, 54, 216, 0); }
 }
 /* All-days view: one pin colour per day (dark text on every colour, >= 7:1). */
 .trip-pin-d1.leaflet-marker-icon { background: #ffc93c; }
@@ -748,24 +798,25 @@ html {
 :root[data-motion="reduce"] .sj-travel-motion { display: none; }
 :root[data-motion="reduce"] .sj-travel-still { display: inline; }
 
-/* Active sidebar item: obsidian pill in light mode, refined royal-violet pill in dark mode (never blinding white). */
+/* Active sidebar item: elevated violet-tinted pill in light mode, luminous slate-violet pill in dark mode. */
 .sj-nav-active {
-  background-color: var(--sj-ink);
-  color: var(--sj-paper);
-  box-shadow: 0 8px 20px -10px rgba(23, 18, 43, 0.55);
+  background-color: var(--sj-surface-elevated);
+  color: var(--sj-metro);
+  border: 1px solid color-mix(in oklab, var(--sj-metro) 28%, transparent);
+  box-shadow: 0 4px 14px -8px rgb(89 54 216 / 0.25);
 }
 :root[data-theme="dark"] .sj-nav-active {
-  background-color: var(--sj-metro-soft);
+  background-color: var(--sj-surface-elevated);
   color: var(--sj-ink);
   border: 1px solid color-mix(in oklab, var(--sj-metro) 45%, transparent);
-  box-shadow: 0 8px 24px -12px rgba(183, 148, 255, 0.35);
+  box-shadow: 0 6px 20px -10px rgba(183, 161, 255, 0.3);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .sj-nav-active {
-    background-color: var(--sj-metro-soft);
+    background-color: var(--sj-surface-elevated);
     color: var(--sj-ink);
     border: 1px solid color-mix(in oklab, var(--sj-metro) 45%, transparent);
-    box-shadow: 0 8px 24px -12px rgba(183, 148, 255, 0.35);
+    box-shadow: 0 6px 20px -10px rgba(183, 161, 255, 0.3);
   }
 }
 

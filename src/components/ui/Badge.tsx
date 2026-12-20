@@ -3,14 +3,15 @@
 import type { ReactNode } from "react";
 import { useI18n } from "@/i18n/client";
 
-type Tone = "neutral" | "metro" | "leaf" | "signal" | "auto" | "ink";
+type Tone = "neutral" | "metro" | "teal" | "leaf" | "signal" | "auto" | "ink";
 
 const tones: Record<Tone, string> = {
-  neutral: "bg-paper text-ink-soft border-line",
-  metro: "bg-metro-soft text-metro border-metro/20",
-  leaf: "bg-leaf-soft text-leaf border-leaf/20",
-  signal: "bg-signal-soft text-signal border-signal/20",
-  auto: "bg-auto/30 text-ink border-auto-deep/30",
+  neutral: "bg-elevated text-ink-soft border-line",
+  metro: "bg-metro-soft text-metro border-metro/25",
+  teal: "bg-teal-soft text-teal border-teal/25",
+  leaf: "bg-leaf-soft text-leaf border-leaf/25",
+  signal: "bg-signal-soft text-signal border-signal/25",
+  auto: "bg-auto/25 text-ink border-auto-deep/30",
   ink: "bg-ink text-paper border-ink",
 };
 

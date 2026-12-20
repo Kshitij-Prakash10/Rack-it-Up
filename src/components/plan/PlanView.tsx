@@ -7,14 +7,13 @@ import { ApiClientError, errorMessage, isAbort, postJson } from "../api";
 import { formatCo2, formatInr, prettifyId } from "../format";
 import { useLandmarks } from "../landmarks";
 import { TripMap } from "../map/TripMap";
-import { TravelScene } from "../travel/TravelScene";
 import { PromptBox } from "../PromptBox";
 import { planShareText, whatsappUrl } from "../share";
-import { TravelLoader } from "../travel/TravelLoader";
 import { Badge, Button, Card, ErrorState, OfflineBadge, Skeleton, SkeletonStack, Spinner } from "../ui";
 import { ConstraintChips } from "./ConstraintChips";
 import { CoverageNotice, readCoverage, type CoverageDetails } from "./CoverageNotice";
 import { ItineraryView } from "./Itinerary";
+import { PlanEmptyHero } from "./PlanEmptyHero";
 import { BudgetSlider, Co2Badge, DiffBanner, TotalsCard } from "./PlanSummary";
 import { budgetSliderRange } from "./budget";
 import { PlanProgress } from "./progress/PlanProgress";
@@ -61,6 +60,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
     base: ShownPlan;
     before: ShownPlan;
     details: RescueReplay;
+    affectedIds: string[];
     diff: typeof diff;
     showDiff: boolean;
   } | null>(null);
@@ -69,6 +69,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
   const [edits, setEdits] = useState<Array<{ title: string; base: ShownPlan; before: ShownPlan; beforeTotal: number; beforeCo2: number }>>([]);
   const [removingId, setRemovingId] = useState<string | null>(null);
   const [editError, setEditError] = useState(false);
+  const [promptKey, setPromptKey] = useState(0);
 
   const ctrl = useRef<AbortController | null>(null);
   const seq = useRef(0); // bumps on every new request; late responses with an old id are ignored
@@ -263,7 +264,8 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
     if (!base || !before) return;
     const startingBudget = before.sliderValue === base.sliderValue ? null : before.sliderValue;
     const view: ShownPlan = { ...before, plan: { ...before.plan, itinerary: revised.itinerary } };
-    setRescue({ base, before, details: { ...details, startingBudget }, diff, showDiff });
+    const affectedIds = revised.changes.filter((edit) => edit.toDay !== null).map((edit) => edit.id);
+    setRescue({ base, before, details: { ...details, startingBudget }, affectedIds, diff, showDiff });
     setRescueNote(null);
     // Rebudget continues from the rescued itinerary and its original slider range.
     setOriginal({ ...view, sliderBase: base.sliderBase ?? base.budget ?? undefined });
@@ -337,29 +339,44 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
     ? { ...constraints, budgetInr: current.plan.itinerary.budgetInr }
     : constraints;
   const changedLegIds = useMemo(() => new Set(showDiff && diff ? diff.result.diff.map((d) => d.legId) : []), [diff, showDiff]);
+  const rescuedItemIds = useMemo(() => new Set(rescue ? rescue.affectedIds : []), [rescue]);
   const busy = phase !== "idle";
   const offlineParse = parseSource === "fallback" || parseSource === "fixture";
+  const isStateA = !plan && !constraints && phase === "idle" && !error;
 
   return (
     <div className="space-y-6">
-      <div className="space-y-3">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{t.ui.planKicker}</p>
-          <h1 className="mt-1 text-4xl font-extrabold sm:text-5xl">
-            {t.plan.title} <span className="text-gradient">{t.ui.planTitleEm}</span>
-          </h1>
-          <p className="mt-2 max-w-xl text-ink-soft">{t.plan.lede}</p>
-        </div>
-        <div className="overflow-hidden rounded-2xl border border-line/70 bg-card/85 px-2">
-          <TravelScene variant="sky" className="h-11 sm:h-12" />
-        </div>
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{t.ui.planKicker}</p>
+        <h1 className="mt-1 text-4xl font-extrabold sm:text-5xl">
+          {t.plan.title} <span className="text-gradient">{t.ui.planTitleEm}</span>
+        </h1>
+        <p className="mt-2 max-w-2xl text-ink-soft">{t.plan.lede}</p>
       </div>
 
-      <PromptBox initial={initialQuery} busy={phase === "parsing" || phase === "planning"} onSubmit={(text) => void run(text)} />
+      <PromptBox
+        key={promptKey}
+        initial={shownQuery}
+        busy={phase === "parsing" || phase === "planning"}
+        onSubmit={(text) => void run(text)}
+      />
 
       {error?.stage === "parse" && error.coverage ? <CoverageNotice hit={error.coverage} message={error.message} /> : null}
       {error?.stage === "parse" && !error.coverage ? <ErrorState title={t.plan.parseError} message={error.message} onRetry={() => run(lastRun.current.text, lastRun.current.shared)} /> : null}
 
+      {/* STATE A: Before planning */}
+      {isStateA ? (
+        <PlanEmptyHero
+          disabled={busy}
+          onPick={(sample) => {
+            setShownQuery(sample);
+            setPromptKey((k) => k + 1);
+            void run(sample);
+          }}
+        />
+      ) : null}
+
+      {/* STATE B: Planning */}
       {phase === "parsing" || phase === "planning" ? <PlanProgress stage={phase} /> : null}
 
       {phase === "parsing" ? (
@@ -371,7 +388,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
       ) : null}
 
       {constraints && phase !== "parsing" ? (
-        <Card className="p-4">
+        <Card className="rounded-[20px] p-4 sm:p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-bold">{t.plan.understood}</h2>
             <div className="flex items-center gap-1.5">
@@ -402,116 +419,141 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
         <ErrorState title={t.plan.planError} message={error.message} onRetry={() => constraints && buildPlan(constraints, begin())} />
       ) : null}
 
-      {phase === "planning" ? <TravelLoader /> : null}
       {phase === "planning" ? (
-        <div className="grid gap-4 md:grid-cols-[1fr_320px]" aria-hidden>
+        <div className="grid gap-4 md:grid-cols-[1fr_340px]" aria-hidden>
           <SkeletonStack rows={5} label={t.plan.building} />
           <div className="space-y-3">
-            <Skeleton className="h-40" />
-            <Skeleton className="h-24" />
+            <Skeleton className="h-44 rounded-[20px]" />
+            <Skeleton className="h-28 rounded-[20px]" />
           </div>
         </div>
       ) : null}
 
+      {/* STATE C: Completed itinerary */}
       {plan && planned && phase !== "planning" ? (
-        <div className="grid items-start gap-5 md:grid-cols-[1fr_320px]">
-          <div className="order-2 min-w-0 space-y-4 md:order-1">
-            {showDiff && diff ? <DiffBanner result={diff.result} budget={diff.budget} onDismiss={() => setShowDiff(false)} /> : null}
-            {error?.stage === "rebudget" ? (
-              <ErrorState
-                title={t.plan.rebudgetError(formatInr(error.budget ?? slider))}
-                message={`${error.message} ${t.plan.unchanged}`}
-                onRetry={error.budget !== undefined ? () => void applyBudget(error.budget as number) : undefined}
-              />
-            ) : null}
-            {edits[0] ? (
-              <Card className="diff-in flex flex-wrap items-center justify-between gap-3 border-leaf/40 bg-leaf-soft p-3" role="status">
-                <div className="min-w-0 text-sm">
-                  <p className="font-bold">{editText.removed(edits[0].title)}</p>
-                  <p>
-                    {editText.total(formatInr(edits[0].beforeTotal), formatInr(plan.itinerary.totals.totalInr))}
-                    {" · "}
-                    {editText.co2(formatCo2(edits[0].beforeCo2), formatCo2(plan.itinerary.totals.co2g))}
-                  </p>
-                  <p className="text-xs text-ink-soft">🧮 {editText.how}</p>
-                </div>
-                <Button variant="secondary" size="sm" disabled={busy || removingId !== null} onClick={undoEdit}>{editText.undo}</Button>
-              </Card>
-            ) : null}
-            {editError ? <p role="status" className="text-sm text-signal">{editText.failed}</p> : null}
-            <TripMap itinerary={plan.itinerary} />
-            <Card className="p-4 sm:p-5">
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-lg font-bold">
-                  {t.plan.heading(plan.itinerary.days, prettifyId(plan.itinerary.city))}
-                </h2>
-                <span className="flex items-center gap-2">
-                  <SaveTrip query={shownQuery} itinerary={rescue?.before.plan.itinerary ?? plan.itinerary} label={rescue ? rescueText.saveOriginal : undefined} />
-                  <OfflineBadge source={plan.source} />
-                </span>
-              </div>
-              <ItineraryView itinerary={plan.itinerary} constraints={planned} nameOf={nameOf} changedLegIds={changedLegIds} onRemove={rescue || busy ? undefined : (item) => void removeStop(item)} removingId={removingId} />
-            </Card>
-          </div>
-          <aside className="order-1 space-y-3 md:sticky md:top-20 md:order-2">
-            <TotalsCard itinerary={plan.itinerary} budget={current?.budget ?? null} partySize={planned.partySize} />
-            <SavingsCard itinerary={plan.itinerary} partySize={planned.partySize} />
-            {rescue ? (
-              <Card className="space-y-2 p-3">
-                <p className="text-sm font-semibold">{rescueText.recalculated}</p>
-                <p className="text-xs text-ink-soft">{rescueText.bookmark}</p>
-                <Button className="w-full" variant="secondary" disabled={busy} onClick={restoreBeforeRescue}>{rescueText.restore}</Button>
-              </Card>
-            ) : phase === "idle" ? <TripRescue key={current?.sliderValue} itinerary={plan.itinerary} constraints={planned} disabled={busy} onApply={commitRescue} /> : null}
-            {phase === "rescuing" ? <p role="status">{rescueText.loading}</p> : null}
-            {rescueNote ? <p role="status" className="text-sm">{rescueNote === "share" ? rescueText.longLink : rescueText.replayFailure}</p> : null}
-            <Co2Badge co2g={plan.itinerary.totals.co2g} co2AllCabG={plan.itinerary.totals.co2AllCabG} />
-            <Button
-              variant="secondary"
-              className="w-full border-leaf/40 text-leaf hover:border-leaf hover:bg-leaf-soft/50"
-              disabled={busy}
-              onClick={() => {
-                const it = plan.itinerary;
-                const link = planLink(
-                  window.location.origin,
-                  lastRun.current.text,
-                  planned,
-                  current && original && current.sliderValue !== original.sliderValue ? current.sliderValue : null,
-                  rescue?.details,
-                );
-                if (!link) {
-                  setRescueNote("share");
-                  return;
-                }
-                const text = planShareText(
-                  it,
-                  {
-                    heading: t.plan.heading(it.days, prettifyId(it.city)),
-                    day: t.plan.day,
-                    total: t.plan.shareTotal(formatInr(it.totals.totalInr)),
-                    estimates: t.plan.shareEstimates,
-                  },
-                  link,
-                );
-                window.open(whatsappUrl(text), "_blank", "noopener,noreferrer");
-              }}
-            >
-              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 shrink-0">
-                <path d="M13.5 6.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM6.5 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM13.5 17.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM8.2 9l3.6-2M8.2 11l3.6 2" />
-              </svg>
-              {t.plan.share}
-            </Button>
-            {original?.budget != null ? (
-              <BudgetSlider base={original.sliderBase ?? original.budget} value={slider} onInput={setSlider} onCommit={(v) => void applyBudget(v)} busy={phase === "rebudgeting"} />
-            ) : null}
-          </aside>
-        </div>
-      ) : null}
+        <div className="space-y-5">
+          {/* 1. Destination & duration header */}
+          <Card className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] p-4 sm:px-5">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-metro">
+                {prettifyId(plan.itinerary.city)} · {t.totals.group(Math.max(1, Math.round(planned.partySize)))}
+              </p>
+              <h2 className="mt-0.5 text-2xl font-extrabold text-ink">
+                {t.plan.heading(plan.itinerary.days, prettifyId(plan.itinerary.city))}
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <SaveTrip query={shownQuery} itinerary={rescue?.before.plan.itinerary ?? plan.itinerary} label={rescue ? rescueText.saveOriginal : undefined} />
+              <OfflineBadge source={plan.source} />
+            </div>
+          </Card>
 
-      {!plan && !constraints && phase === "idle" && !error ? (
-        <p className="rounded-[20px] border border-dashed border-line px-4 py-6 text-center text-ink-soft">
-          {t.plan.empty}
-        </p>
+          <div className="grid items-start gap-5 md:grid-cols-[1fr_340px]">
+            {/* 4. Daily itinerary vertical timeline & map */}
+            <div className="order-2 min-w-0 space-y-4 md:order-1">
+              {showDiff && diff ? <DiffBanner result={diff.result} budget={diff.budget} onDismiss={() => setShowDiff(false)} /> : null}
+              {error?.stage === "rebudget" ? (
+                <ErrorState
+                  title={t.plan.rebudgetError(formatInr(error.budget ?? slider))}
+                  message={`${error.message} ${t.plan.unchanged}`}
+                  onRetry={error.budget !== undefined ? () => void applyBudget(error.budget as number) : undefined}
+                />
+              ) : null}
+              {edits[0] ? (
+                <Card className="diff-in flex flex-wrap items-center justify-between gap-3 border-leaf/40 bg-leaf-soft p-3" role="status">
+                  <div className="min-w-0 text-sm">
+                    <p className="font-bold">{editText.removed(edits[0].title)}</p>
+                    <p>
+                      {editText.total(formatInr(edits[0].beforeTotal), formatInr(plan.itinerary.totals.totalInr))}
+                      {" · "}
+                      {editText.co2(formatCo2(edits[0].beforeCo2), formatCo2(plan.itinerary.totals.co2g))}
+                    </p>
+                    <p className="text-xs text-ink-soft">🧮 {editText.how}</p>
+                  </div>
+                  <Button variant="secondary" size="sm" disabled={busy || removingId !== null} onClick={undoEdit}>{editText.undo}</Button>
+                </Card>
+              ) : null}
+              {editError ? <p role="status" className="text-sm text-signal">{editText.failed}</p> : null}
+              <TripMap itinerary={plan.itinerary} />
+              <Card className="rounded-[20px] p-4 sm:p-5">
+                <ItineraryView
+                  itinerary={plan.itinerary}
+                  constraints={planned}
+                  nameOf={nameOf}
+                  changedLegIds={changedLegIds}
+                  rescuedItemIds={rescuedItemIds}
+                  onRemove={rescue || busy ? undefined : (item) => void removeStop(item)}
+                  removingId={removingId}
+                />
+              </Card>
+            </div>
+
+            {/* 2. Totals & breakdown, 3. Savings vs cab, 5. Budget & Trip Rescue, 6. Share */}
+            <aside className="order-1 space-y-3.5 md:sticky md:top-20 md:order-2">
+              <TotalsCard itinerary={plan.itinerary} budget={current?.budget ?? null} partySize={planned.partySize} />
+              <SavingsCard itinerary={plan.itinerary} partySize={planned.partySize} />
+              <Co2Badge co2g={plan.itinerary.totals.co2g} co2AllCabG={plan.itinerary.totals.co2AllCabG} />
+
+              {original?.budget != null ? (
+                <BudgetSlider base={original.sliderBase ?? original.budget} value={slider} onInput={setSlider} onCommit={(v) => void applyBudget(v)} busy={phase === "rebudgeting"} />
+              ) : null}
+
+              {rescue ? (
+                <Card className="space-y-2.5 rounded-[20px] border-2 border-metro/40 bg-metro-soft/45 p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-bold text-ink">{rescueText.recalculated}</p>
+                    <Badge tone="metro">{rescue.affectedIds.length}</Badge>
+                  </div>
+                  <p className="text-xs text-ink-soft">{rescueText.bookmark}</p>
+                  <Button className="w-full" variant="secondary" disabled={busy} onClick={restoreBeforeRescue}>
+                    {rescueText.restore}
+                  </Button>
+                </Card>
+              ) : phase === "idle" ? (
+                <TripRescue key={current?.sliderValue} itinerary={plan.itinerary} constraints={planned} disabled={busy} onApply={commitRescue} />
+              ) : null}
+
+              {phase === "rescuing" ? <p role="status" className="text-sm text-ink-soft">{rescueText.loading}</p> : null}
+              {rescueNote ? <p role="status" className="rounded-xl bg-signal-soft px-3 py-2 text-sm text-signal">{rescueNote === "share" ? rescueText.longLink : rescueText.replayFailure}</p> : null}
+
+              <Button
+                variant="secondary"
+                className="w-full border-leaf/40 text-leaf hover:border-leaf hover:bg-leaf-soft/50"
+                disabled={busy}
+                onClick={() => {
+                  const it = plan.itinerary;
+                  const link = planLink(
+                    window.location.origin,
+                    lastRun.current.text,
+                    planned,
+                    current && original && current.sliderValue !== original.sliderValue ? current.sliderValue : null,
+                    rescue?.details,
+                  );
+                  if (!link) {
+                    setRescueNote("share");
+                    return;
+                  }
+                  const text = planShareText(
+                    it,
+                    {
+                      heading: t.plan.heading(it.days, prettifyId(it.city)),
+                      day: t.plan.day,
+                      total: t.plan.shareTotal(formatInr(it.totals.totalInr)),
+                      estimates: t.plan.shareEstimates,
+                    },
+                    link,
+                  );
+                  window.open(whatsappUrl(text), "_blank", "noopener,noreferrer");
+                }}
+              >
+                <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 shrink-0">
+                  <path d="M13.5 6.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM6.5 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM13.5 17.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM8.2 9l3.6-2M8.2 11l3.6 2" />
+                </svg>
+                {t.plan.share}
+              </Button>
+            </aside>
+          </div>
+        </div>
       ) : null}
     </div>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { lessMotion, MOTION_EVENT } from "../motion/lessMotion";
 import { THEME_EVENT } from "../motion/switchTheme";
@@ -19,8 +20,8 @@ function readPalette(): Palette {
   const css = getComputedStyle(document.documentElement);
   const v = (name: string) => css.getPropertyValue(`--sj-${name}`).trim();
   const dark = css.colorScheme === "dark";
-  // By day the streets are drawn in purple ink; at night the pointer is a street lamp.
-  return { metro: v("metro"), auto: v("auto"), leaf: v("leaf"), bus: v("bus"), paper: v("paper"), street: dark ? v("auto") : v("metro"), glow: dark ? v("auto") : v("metro"), dark };
+  // By day the streets are drawn in violet ink; at night the pointer is a soft street lamp.
+  return { metro: v("metro"), auto: v("auto"), leaf: v("leaf"), bus: v("bus"), paper: v("paper"), street: dark ? v("teal") : v("metro"), glow: dark ? v("metro") : v("metro"), dark };
 }
 
 function trace(points: Pt[]): Path2D {
@@ -33,11 +34,17 @@ function trace(points: Pt[]): Path2D {
 }
 
 /**
- * A transit map behind every page. Streets light up around the mouse or finger, a tap sends out a ripple,
- * and coaches run along the lines. With reduced motion it is a still picture that ignores the pointer.
+ * A subtle transit map behind pages. Pauses automatically when the tab is hidden or
+ * reduced motion is enabled, and stays quieter on working screens.
  */
 export function LiveBackground() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const pathname = usePathname();
+  const quiet = pathname !== "/" && pathname !== "/home";
+  const quietRef = useRef(quiet);
+  useEffect(() => {
+    quietRef.current = quiet;
+  }, [quiet]);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -218,6 +225,10 @@ export function LiveBackground() {
     };
 
     const tick = (now: number) => {
+      if (document.hidden) {
+        frame = 0;
+        return;
+      }
       frame = requestAnimationFrame(tick);
       const busy = light.power > 0.01 || light.on || ripples.length > 0;
       if (!busy && now - last < IDLE_FRAME_MS) return;
@@ -232,6 +243,7 @@ export function LiveBackground() {
 
     const start = () => {
       cancelAnimationFrame(frame);
+      frame = 0;
       still = lessMotion();
       if (still) {
         light.on = false;
@@ -239,7 +251,20 @@ export function LiveBackground() {
         ripples = [];
         full = true;
         draw(0);
-      } else frame = requestAnimationFrame(tick);
+      } else if (!document.hidden) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else if (!still && !frame) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
     };
 
     const resize = () => {
@@ -272,7 +297,7 @@ export function LiveBackground() {
     };
 
     const moveTo = (x: number, y: number) => {
-      if (still) return;
+      if (still || quietRef.current) return;
       if (light.power < 0.02) {
         light.x = x;
         light.y = y;
@@ -305,7 +330,7 @@ export function LiveBackground() {
     };
     const onTouch = (e: TouchEvent) => moveTo(e.touches[0].clientX, e.touches[0].clientY);
     const onDown = (e: PointerEvent) => {
-      if (!still) ripples = [...ripples.slice(-3), { x: e.clientX, y: e.clientY, t: performance.now() }];
+      if (!still && !quietRef.current) ripples = [...ripples.slice(-2), { x: e.clientX, y: e.clientY, t: performance.now() }];
     };
 
     const deviceDark = window.matchMedia("(prefers-color-scheme: dark)");
@@ -323,6 +348,7 @@ export function LiveBackground() {
     window.addEventListener("touchend", off, opts);
     window.addEventListener("touchcancel", off, opts);
     document.documentElement.addEventListener("pointerleave", off, opts);
+    document.addEventListener("visibilitychange", onVisibility, opts);
     window.addEventListener(THEME_EVENT, recolor, opts);
     window.addEventListener(MOTION_EVENT, start, opts);
     deviceDark.addEventListener("change", recolor, opts);
@@ -335,5 +361,11 @@ export function LiveBackground() {
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 -z-10 h-lvh w-full print:hidden" />;
+  return (
+    <canvas
+      ref={ref}
+      aria-hidden
+      className={`pointer-events-none fixed left-0 top-0 -z-10 h-lvh w-full transition-opacity duration-300 print:hidden ${quiet ? "opacity-40" : "opacity-85"}`}
+    />
+  );
 }

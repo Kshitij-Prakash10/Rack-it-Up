@@ -12,7 +12,7 @@ import { SidebarNav } from "./Sidebar";
 
 export function Header({ theme }: { theme: Theme | null }) {
   const pathname = usePathname();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -37,13 +37,13 @@ export function Header({ theme }: { theme: Theme | null }) {
 
   // The landing page (/) has its own top bar.
   if (pathname === "/" || pathname === "/welcome") return null;
-  const here = pageLabel(pathname, t);
+  const here = pageLabel(pathname, t, locale);
 
   return (
     <>
-    <header className="sticky top-0 z-[1000] border-b border-line bg-paper/80 backdrop-blur-md">
+    <header className="sticky top-0 z-[1000] border-b border-line bg-paper/85 backdrop-blur-md">
       <div className="flex h-[60px] items-center justify-between gap-3 px-4">
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2.5">
           <button
             ref={menuButton}
             type="button"
@@ -51,7 +51,7 @@ export function Header({ theme }: { theme: Theme | null }) {
             aria-label={t.shell.openMenu}
             aria-expanded={open}
             aria-controls="mobile-nav"
-            className="press grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-card lg:hidden"
+            className="press grid h-9 w-9 shrink-0 place-items-center rounded-[12px] border border-line bg-card lg:hidden"
           >
             <span aria-hidden className="flex flex-col gap-[3px]">
               <span className="block h-0.5 w-4 rounded bg-ink" />
@@ -60,14 +60,14 @@ export function Header({ theme }: { theme: Theme | null }) {
             </span>
           </button>
           <Link href="/home" className="group flex items-center gap-2" aria-label={t.nav.home}>
-            <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+            <span className="transition-transform duration-[var(--t-panel)] group-hover:-rotate-6 group-hover:scale-105">
               <LogoMark />
             </span>
             <span className="hidden font-display text-[17px] font-extrabold leading-none tracking-tight min-[400px]:inline">
               SmartJourney<span className="text-metro"> AI</span>
             </span>
           </Link>
-          {here ? <span className="hidden truncate rounded-full bg-metro-soft px-2.5 py-1 text-xs font-bold text-metro md:inline">{here}</span> : null}
+          {here ? <span className="hidden truncate rounded-full bg-elevated px-2.5 py-1 text-xs font-bold text-metro md:inline">{here}</span> : null}
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -76,7 +76,7 @@ export function Header({ theme }: { theme: Theme | null }) {
         </div>
       </div>
       {/* Reading progress: CSS scroll timeline, hidden where unsupported or with reduced motion. */}
-      <div aria-hidden className="scroll-progress absolute inset-x-0 bottom-[-1px] h-[3px] bg-gradient-to-r from-metro via-[#e0569b] to-auto" />
+      <div aria-hidden className="scroll-progress absolute inset-x-0 bottom-[-1px] h-[2px] bg-gradient-to-r from-metro via-teal to-auto" />
     </header>
 
       {/* Mobile drawer (outside the header: its backdrop-filter would trap a fixed child) */}

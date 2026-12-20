@@ -9,20 +9,20 @@ import { CITY_INFO } from "@/lib/seed/cities";
 import { CountUp } from "../motion/CountUp";
 import { AtlasSearch } from "./AtlasSearch";
 import { BucketList } from "./BucketList";
+import { destinationLabels } from "./destinationLabels";
 import { Quiz } from "./Quiz";
 import { REGION_EMOJI, regionColor, regionInk } from "./regionStyle";
 import { SpinWheel } from "./SpinWheel";
 import { StatePanel } from "./StatePanel";
 import { SwipeDeck } from "./SwipeDeck";
-import { TABS, type Tab } from "./tabs";
+import { type Tab } from "./tabs";
 import { TileMap } from "./TileMap";
 import { isString, useBucket, useStored } from "./useStored";
 import { useI18n } from "@/i18n/client";
 import { cityName } from "@/i18n/names";
 
-
 const TAB_EMOJI: Record<Tab, string> = { atlas: "🗺️", swipe: "💘", spin: "🎡", quiz: "🧠", bucket: "🧳" };
-
+const SECONDARY_TABS: readonly Tab[] = ["quiz", "spin", "swipe", "bucket"];
 const LIVE = Object.keys(CITY_INFO) as City[];
 
 export function ExploreIndia({ states, initialState, initialTab }: { states: AtlasState[]; initialState: string | null; initialTab: Tab }) {
@@ -32,8 +32,9 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
   const [searched, setSearched] = useState(0);
   const [homeId, setHomeId] = useStored<string>("sj_home_city", "", isString);
   const bucket = useBucket();
-  const { t: tr } = useI18n();
+  const { locale, t: tr } = useI18n();
   const E = tr.explore;
+  const L = destinationLabels[locale];
   const panelRef = useRef<HTMLDivElement>(null);
 
   const stats = useMemo(() => atlasStats(states), [states]);
@@ -77,81 +78,126 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
 
   return (
     <div className="space-y-8">
-      {/* Hero */}
-      {/* The blobs are clipped by their own layer, not the section, so the search dropdown can hang below the card. */}
-      <section className="relative z-10 rounded-[32px] bg-night p-6 text-on-night sm:p-10">
-        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[32px]">
-          <div className="sj-blob absolute -left-16 -top-24 h-72 w-72 rounded-full bg-[#f47230] opacity-40 blur-3xl" />
-          <div className="sj-blob absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-[#00b894] opacity-30 blur-3xl [animation-delay:-6s]" />
-          <div className="sj-blob absolute right-1/3 top-10 h-48 w-48 rounded-full bg-[#6a4ce2] opacity-35 blur-3xl [animation-delay:-3s]" />
+      {/* Hero — decorative layers stay inside their own overflow-hidden child so AtlasSearch dropdown is NEVER clipped */}
+      <section className="relative z-30 rounded-[20px] bg-gradient-to-br from-[#0e0b22] via-[#211548] to-[#0f383a] p-6 text-on-night shadow-[0_24px_60px_-32px_rgba(14,11,34,0.7)] sm:p-8">
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[20px]">
+          <div className="absolute -left-16 -top-24 h-72 w-72 rounded-full bg-[#5324c4]/30 blur-3xl" />
+          <div className="absolute -bottom-24 right-0 h-72 w-72 rounded-full bg-[#00b894]/25 blur-3xl" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,200,55,0.08),transparent_60%)]" />
         </div>
-        <div className="relative grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-          <div className="space-y-4">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ffc861]">{E.kicker}</p>
-            <h1 className="font-display text-4xl font-extrabold leading-[1.02] sm:text-6xl">
-              {E.title}
-              <br />
-              <span className="text-gradient">{E.titleEm}</span>
+
+        <div className="relative grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-end">
+          <div className="space-y-3">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-auto">{E.kicker}</p>
+            <h1 className="font-display text-4xl font-extrabold leading-[1.04] sm:text-5xl">
+              {E.title}{" "}
+              <span className="text-auto">{E.titleEm}</span>
             </h1>
-            <p className="max-w-xl text-base opacity-85 sm:text-lg">
+            <p className="max-w-xl text-sm text-white/85 sm:text-base">
               {E.lede}
             </p>
           </div>
-          <dl className="grid grid-cols-2 gap-3">
+          <dl className="grid grid-cols-2 gap-3 tabular-nums">
             {[
               { n: stats.states, l: E.stats[0] },
               { n: stats.uts, l: E.stats[1] },
               { n: stats.cities, l: E.stats[2] },
               { n: stats.liveCities, l: E.stats[3] },
             ].map((x) => (
-              <div key={x.l} className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 backdrop-blur">
-                <dd className="font-display text-4xl font-extrabold">
+              <div key={x.l} className="rounded-xl bg-white/10 p-3.5 ring-1 ring-white/15 backdrop-blur-sm">
+                <dd className="font-display text-3xl font-extrabold text-white sm:text-4xl">
                   <CountUp to={x.n} />
                 </dd>
-                <dt className="text-xs font-semibold uppercase tracking-[0.1em] opacity-75">{x.l}</dt>
+                <dt className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-white/75">{x.l}</dt>
               </div>
             ))}
           </dl>
         </div>
-        <div className="relative mt-8 max-w-2xl">
+
+        <div className="relative z-40 mt-6">
           <AtlasSearch states={states} onSelect={onSearch} />
         </div>
       </section>
 
-      {/* Tabs */}
-      <div role="tablist" aria-label={E.modes} className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-        {TABS.map((t) => {
-          const on = tab === t;
-          return (
-            <button
-              key={t}
-              role="tab"
-              id={`tab-${t}`}
-              aria-selected={on}
-              aria-controls={`panel-${t}`}
-              type="button"
-              onClick={() => goTab(t)}
-              className={`press flex shrink-0 items-center gap-2 rounded-2xl border-2 px-4 py-2.5 text-left transition ${on ? "border-ink bg-ink text-paper shadow-[4px_4px_0_0_var(--color-auto)]" : "border-line bg-card hover:border-ink"}`}
-            >
-              <span aria-hidden className="text-xl">{TAB_EMOJI[t]}</span>
-              <span>
-                <span className="block text-sm font-extrabold leading-tight">
-                  {E.tabs[t].label}
-                  {t === "bucket" && bucket.ids.length ? <span className="ml-1.5 rounded-full bg-auto px-1.5 text-[11px] text-on-auto">{bucket.ids.length}</span> : null}
-                </span>
-                <span className={`block text-[11px] ${on ? "opacity-75" : "text-ink-soft"}`}>{E.tabs[t].hint}</span>
-              </span>
-            </button>
-          );
-        })}
+      {/* Navigation: Primary destination discovery + clearly separated secondary interactive modes */}
+      <div
+        role="tablist"
+        aria-label={E.modes}
+        className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-line bg-card p-3"
+      >
+        {/* Primary experience */}
+        <button
+          role="tab"
+          id="tab-atlas"
+          aria-selected={tab === "atlas"}
+          aria-controls="panel-atlas"
+          type="button"
+          onClick={() => goTab("atlas")}
+          className={`press flex items-center gap-2.5 rounded-xl border px-4 py-2.5 text-left transition ${
+            tab === "atlas"
+              ? "border-metro bg-metro text-white shadow-sm"
+              : "border-line bg-paper text-ink hover:border-metro"
+          }`}
+        >
+          <span aria-hidden className="text-lg">{TAB_EMOJI.atlas}</span>
+          <span>
+            <span className="block text-sm font-extrabold leading-tight">{E.tabs.atlas.label}</span>
+            <span className={`block text-[11px] ${tab === "atlas" ? "text-white/80" : "text-ink-soft"}`}>
+              {E.tabs.atlas.hint}
+            </span>
+          </span>
+        </button>
+
+        {/* Secondary interactive modes group */}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="hidden text-[11px] font-bold uppercase tracking-[0.12em] text-ink-soft sm:inline">
+            {L.secondaryModes}
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {SECONDARY_TABS.map((t) => {
+              const on = tab === t;
+              return (
+                <button
+                  key={t}
+                  role="tab"
+                  id={`tab-${t}`}
+                  aria-selected={on}
+                  aria-controls={`panel-${t}`}
+                  type="button"
+                  onClick={() => goTab(t)}
+                  className={`press flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                    on
+                      ? "border-ink bg-ink text-paper"
+                      : "border-line bg-paper text-ink hover:border-ink"
+                  }`}
+                >
+                  <span aria-hidden>{TAB_EMOJI[t]}</span>
+                  <span>{E.tabs[t].label}</span>
+                  {t === "bucket" && bucket.ids.length ? (
+                    <span className="rounded-full bg-auto px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums text-on-auto">
+                      {bucket.ids.length}
+                    </span>
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       <section role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} key={tab} className="sj-rise">
         {tab === "atlas" ? (
-          <div className="space-y-5">
+          <div className="space-y-6">
             <div className="flex flex-wrap items-center gap-2">
               <span className="mr-1 text-xs font-bold uppercase tracking-[0.12em] text-ink-soft">{E.regions}</span>
-              <button type="button" aria-pressed={region === null} onClick={() => setRegion(null)} className={`press rounded-full border-2 px-3 py-1 text-xs font-bold ${region === null ? "border-ink bg-ink text-paper" : "border-line bg-card"}`}>
+              <button
+                type="button"
+                aria-pressed={region === null}
+                onClick={() => setRegion(null)}
+                className={`press rounded-xl border px-3 py-1.5 text-xs font-bold ${
+                  region === null ? "border-ink bg-ink text-paper" : "border-line bg-card text-ink hover:border-ink"
+                }`}
+              >
                 {E.all}
               </button>
               {REGIONS.map((r) => (
@@ -160,7 +206,9 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
                   type="button"
                   aria-pressed={region === r}
                   onClick={() => setRegion(region === r ? null : r)}
-                  className={`press flex items-center gap-1.5 rounded-full border-2 px-3 py-1 text-xs font-bold ${region === r ? "border-ink" : "border-transparent"}`}
+                  className={`press flex items-center gap-1.5 rounded-xl border-2 px-3 py-1 text-xs font-bold ${
+                    region === r ? "border-ink" : "border-transparent"
+                  }`}
                   style={{ background: regionColor(r), color: regionInk(r) }}
                 >
                   <span aria-hidden>{REGION_EMOJI[r]}</span>
@@ -169,7 +217,11 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
               ))}
               <label className="ml-auto flex items-center gap-2 text-xs font-semibold text-ink-soft">
                 {E.distancesFrom}
-                <select value={home ? homeId : ""} onChange={(e) => setHomeId(e.target.value)} className="rounded-full border border-line bg-card px-3 py-1.5 text-xs font-bold text-ink">
+                <select
+                  value={home ? homeId : ""}
+                  onChange={(e) => setHomeId(e.target.value)}
+                  className="rounded-xl border border-line bg-card px-3 py-1.5 text-xs font-bold text-ink focus-visible:outline-2 focus-visible:outline-metro"
+                >
                   <option value="">{E.pickHome}</option>
                   {LIVE.map((c) => (
                     <option key={c} value={c}>
@@ -179,9 +231,17 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
                 </select>
               </label>
             </div>
-            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)]">
               <div className="lg:sticky lg:top-24 lg:self-start">
-                <TileMap states={states} selectedId={state.id} region={region} onSelect={(id) => { setSelected(id); sync("atlas", id); }} />
+                <TileMap
+                  states={states}
+                  selectedId={state.id}
+                  region={region}
+                  onSelect={(id) => {
+                    setSelected(id);
+                    sync("atlas", id);
+                  }}
+                />
                 <p className="mt-3 text-xs text-ink-soft">
                   {E.tileNote}
                 </p>
@@ -207,7 +267,11 @@ export function ExploreIndia({ states, initialState, initialTab }: { states: Atl
         ) : (
           <BucketList
             items={savedCities}
-            onMove={(a, b) => bucket.move(bucket.ids.indexOf(savedCities[a].id), bucket.ids.indexOf(savedCities[b].id))} onRemove={bucket.remove} onClear={bucket.clear} onOpenState={openState} />
+            onMove={(a, b) => bucket.move(bucket.ids.indexOf(savedCities[a].id), bucket.ids.indexOf(savedCities[b].id))}
+            onRemove={bucket.remove}
+            onClear={bucket.clear}
+            onOpenState={openState}
+          />
         )}
       </section>
 
