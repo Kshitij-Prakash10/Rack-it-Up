@@ -233,15 +233,15 @@ export default async function Home() {
         <dl className="stagger grid grid-cols-2 gap-3 md:grid-cols-4">
           {[
             { n: stats.liveCities, l: H.stats[0], c: "bg-auto text-on-auto" },
-            { n: stats.states + stats.uts, l: H.stats[1], c: "bg-metro text-card" },
-            { n: stats.cities, l: H.stats[2], c: "bg-leaf text-card" },
-            { n: 0, l: H.stats[3], c: "bg-night text-on-night border border-line/80", prefix: "₹" },
+            { n: stats.states + stats.uts, l: H.stats[1], c: "bg-metro text-white" },
+            { n: stats.cities, l: H.stats[2], c: "bg-leaf text-white" },
+            { n: 0, l: H.stats[3], c: "bg-gradient-to-br from-[#231942] via-[#1c1438] to-[#2e1e59] text-white border border-metro/35", prefix: "₹" },
           ].map((x) => (
             <div key={x.l} className={`rounded-[22px] p-5 shadow-[0_16px_40px_-28px_rgba(23,18,43,0.45)] ${x.c}`}>
               <dd className="font-display text-4xl font-extrabold sm:text-5xl">
                 <CountUp to={x.n} prefix={x.prefix ?? ""} />
               </dd>
-              <dt className="mt-1 text-xs font-bold uppercase tracking-[0.1em] opacity-85">{x.l}</dt>
+              <dt className="mt-1 text-xs font-bold uppercase tracking-[0.1em] opacity-90">{x.l}</dt>
             </div>
           ))}
         </dl>
