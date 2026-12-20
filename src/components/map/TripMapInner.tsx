@@ -18,9 +18,9 @@ function Fit({ stops }: { stops: TripStop[] }) {
 
 // The number is the only HTML here; names go through Leaflet's text options and React.
 const PIN = 28;
-const pin = (n: number, [dx, dy]: [number, number], active: boolean) =>
+const pin = (n: number, [dx, dy]: [number, number], active: boolean, day?: number) =>
   L.divIcon({
-    className: active ? "trip-pin trip-pin-active" : "trip-pin",
+    className: [`trip-pin`, day ? `trip-pin-d${((day - 1) % 7) + 1}` : "", active ? "trip-pin-active" : ""].filter(Boolean).join(" "),
     html: String(n),
     iconSize: [PIN, PIN],
     iconAnchor: [PIN / 2 - dx, PIN / 2 - dy],
@@ -31,12 +31,15 @@ function Pins({
   stops,
   activeLandmarkId,
   onPickLandmark,
+  dayLabel,
 }: {
   stops: TripStop[];
   activeLandmarkId: string | null;
   onPickLandmark?: (id: string) => void;
+  dayLabel?: (day: number) => string;
 }) {
   const map = useMap();
+  // Fit is rendered after Pins, so this listener exists before Fit zooms the map.
   const [zoom, setZoom] = useState(() => map.getZoom());
   useMapEvents({ zoomend: () => setZoom(map.getZoom()) });
   const nudges = spreadPins(stops.map((s) => map.project([s.lat, s.lon], zoom)), PIN + 1);
@@ -45,15 +48,15 @@ function Pins({
     return (
       // The list below the map names every stop, so markers don't add tab stops.
       <Marker
-        key={s.id}
+        key={s.key ?? s.id}
         position={[s.lat, s.lon]}
-        icon={pin(s.n, nudges[i], active)}
+        icon={pin(s.n, nudges[i], active, s.day)}
         keyboard={false}
         alt={s.label}
         eventHandlers={onPickLandmark ? { click: () => onPickLandmark(s.id) } : undefined}
       >
         <Tooltip key={nudges[i].join()} direction="top" offset={[nudges[i][0], nudges[i][1] - PIN / 2]}>
-          {s.label}
+          {s.day ? `${dayLabel?.(s.day) ?? s.day} · ` : ""}{s.label}
         </Tooltip>
       </Marker>
     );
@@ -66,12 +69,14 @@ export default function TripMapInner({
   activeLandmarkId = null,
   onPickLandmark,
   onTilesFailed,
+  dayLabel,
 }: {
   stops: TripStop[];
   lines: TripLine[];
   activeLandmarkId?: string | null;
   onPickLandmark?: (id: string) => void;
   onTilesFailed: () => void;
+  dayLabel?: (day: number) => string;
 }) {
   const tileEvents = useTileWatch(onTilesFailed);
   const activeStop = activeLandmarkId ? stops.find((s) => s.id === activeLandmarkId) ?? null : null;
@@ -83,7 +88,6 @@ export default function TripMapInner({
         maxZoom={19}
         eventHandlers={tileEvents}
       />
-      <Fit stops={stops} />
       {lines.map(({ id, mode, from, to }) => {
         const positions: Array<[number, number]> = [[from.lat, from.lon], [to.lat, to.lon]];
         const connected =
@@ -112,7 +116,9 @@ export default function TripMapInner({
           </Fragment>
         );
       })}
-      <Pins stops={stops} activeLandmarkId={activeLandmarkId} onPickLandmark={onPickLandmark} />
+      <Pins stops={stops} activeLandmarkId={activeLandmarkId} onPickLandmark={onPickLandmark} dayLabel={dayLabel} />
+      {/* After Pins: its zoom listener must be registered before this effect zooms the map. */}
+      <Fit stops={stops} />
     </MapContainer>
   );
 }

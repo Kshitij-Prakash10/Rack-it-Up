@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Constraints, ParseResponse, PlanResponse, RebudgetResponse, Source } from "@/lib/schemas";
+import type { Constraints, Itinerary, ItineraryItem, ParseResponse, PlanResponse, RebudgetResponse, Source } from "@/lib/schemas";
 import { useI18n } from "@/i18n/client";
 import { ApiClientError, errorMessage, isAbort, postJson } from "../api";
-import { formatInr, prettifyId } from "../format";
+import { formatCo2, formatInr, prettifyId } from "../format";
 import { useLandmarks } from "../landmarks";
 import { TripMap } from "../map/TripMap";
 import { PromptBox } from "../PromptBox";
@@ -23,6 +23,7 @@ import { planLink, type SharedTrip } from "./shareLink";
 import { requestRescue, TripRescue, type RescueReplay } from "./TripRescue";
 import type { RescueResult } from "@/features/planner/rescueContract";
 import { rescueMessages } from "./rescueMessages";
+import { EDIT_COPY } from "./editCopy";
 import { isVagueRequest, VAGUE_COPY } from "./vague";
 
 type Phase = "idle" | "parsing" | "planning" | "rebudgeting" | "rescuing";
@@ -41,6 +42,7 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
   const { nameOf } = useLandmarks();
   const { locale, t } = useI18n();
   const rescueText = rescueMessages(locale);
+  const editText = EDIT_COPY[locale];
   const [phase, setPhase] = useState<Phase>(initialQuery ? "parsing" : "idle");
   const [error, setError] = useState<{ stage: Stage; message: string; budget?: number; coverage?: CoverageDetails | null } | null>(null);
   const [parseSource, setParseSource] = useState<Source | null>(null);
@@ -63,6 +65,10 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
     showDiff: boolean;
   } | null>(null);
   const [rescueNote, setRescueNote] = useState<"share" | "replay" | null>(null);
+  // Stops removed by hand: each entry can be undone, newest first.
+  const [edits, setEdits] = useState<Array<{ title: string; base: ShownPlan; before: ShownPlan; beforeTotal: number; beforeCo2: number }>>([]);
+  const [removingId, setRemovingId] = useState<string | null>(null);
+  const [editError, setEditError] = useState(false);
   const [promptKey, setPromptKey] = useState(0);
 
   const ctrl = useRef<AbortController | null>(null);
@@ -104,6 +110,8 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
       const view: ShownPlan = { plan: res, budget, sliderValue };
       setRescue(null);
       setRescueNote(null);
+      setEdits([]);
+      setEditError(false);
       setOriginal(view);
       setCurrent(view);
       setPlanned(c);
@@ -129,6 +137,8 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
     setError(null);
     setRescue(null);
     setRescueNote(null);
+    setEdits([]);
+    setEditError(false);
     setConstraints(null);
     setPlanned(null);
     plannedRef.current = null;
@@ -275,6 +285,41 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
     setRescueNote(null);
   }
 
+  /** Remove a stop: the server rebuilds the rides around it and re-adds every total in code. */
+  async function removeStop(item: ItineraryItem) {
+    const base = originalRef.current;
+    const before = currentRef.current;
+    const c = plannedRef.current;
+    if (!base || !before || !c || removingId) return;
+    setRemovingId(item.id);
+    setEditError(false);
+    try {
+      const res = await postJson<{ itinerary: Itinerary }>("/api/plan/edit", { itinerary: before.plan.itinerary, constraints: c, removeItemId: item.id });
+      if (currentRef.current !== before) return;
+      const view: ShownPlan = { ...before, plan: { ...before.plan, itinerary: res.itinerary } };
+      setEdits((list) => [{ title: item.title, base, before, beforeTotal: before.plan.itinerary.totals.totalInr, beforeCo2: before.plan.itinerary.totals.co2g }, ...list]);
+      // The slider continues from the edited plan with its original range, like a rescue.
+      setOriginal({ ...view, sliderBase: base.sliderBase ?? base.budget ?? undefined });
+      setCurrent(view);
+      setDiff(null);
+      setShowDiff(false);
+    } catch {
+      setEditError(true);
+    } finally {
+      setRemovingId(null);
+    }
+  }
+
+  function undoEdit() {
+    const [last, ...rest] = edits;
+    if (!last) return;
+    setOriginal(last.base);
+    setCurrent(last.before);
+    setSlider(last.before.sliderValue);
+    setEdits(rest);
+    setEditError(false);
+  }
+
   // Auto-run once when arriving with ?q=
   useEffect(() => {
     if (!initialQuery) return;
@@ -414,6 +459,21 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
                   onRetry={error.budget !== undefined ? () => void applyBudget(error.budget as number) : undefined}
                 />
               ) : null}
+              {edits[0] ? (
+                <Card className="diff-in flex flex-wrap items-center justify-between gap-3 border-leaf/40 bg-leaf-soft p-3" role="status">
+                  <div className="min-w-0 text-sm">
+                    <p className="font-bold">{editText.removed(edits[0].title)}</p>
+                    <p>
+                      {editText.total(formatInr(edits[0].beforeTotal), formatInr(plan.itinerary.totals.totalInr))}
+                      {" · "}
+                      {editText.co2(formatCo2(edits[0].beforeCo2), formatCo2(plan.itinerary.totals.co2g))}
+                    </p>
+                    <p className="text-xs text-ink-soft">🧮 {editText.how}</p>
+                  </div>
+                  <Button variant="secondary" size="sm" disabled={busy || removingId !== null} onClick={undoEdit}>{editText.undo}</Button>
+                </Card>
+              ) : null}
+              {editError ? <p role="status" className="text-sm text-signal">{editText.failed}</p> : null}
               <TripMap itinerary={plan.itinerary} />
               <Card className="rounded-[20px] p-4 sm:p-5">
                 <ItineraryView
@@ -422,6 +482,8 @@ export function PlanView({ initialQuery, shared }: { initialQuery: string; share
                   nameOf={nameOf}
                   changedLegIds={changedLegIds}
                   rescuedItemIds={rescuedItemIds}
+                  onRemove={rescue || busy ? undefined : (item) => void removeStop(item)}
+                  removingId={removingId}
                 />
               </Card>
             </div>

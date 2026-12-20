@@ -4,7 +4,8 @@ import Link from "next/link";
 import type { Constraints, Itinerary, ItineraryItem, Leg } from "@/lib/schemas";
 import { useI18n } from "@/i18n/client";
 import { stopOrder } from "../map/tripStops";
-import { EstBadge } from "../ui";
+import { EstBadge, Spinner } from "../ui";
+import { EDIT_COPY } from "./editCopy";
 import { formatCo2, formatInr, formatMinutes, MODE_META } from "../format";
 
 const KIND_ICON: Record<ItineraryItem["kind"], string> = { visit: "🏛️", food: "🍛", stay: "🛏️", transit: "🚉" };
@@ -90,8 +91,9 @@ function LegRow({ leg, constraints, nameOf, highlighted }: {
 }
 
 /** `stop` is the place's number on the trip map. */
-function ItemRow({ item, stop, rescued }: { item: ItineraryItem; stop: number | null; rescued: boolean }) {
-  const { t } = useI18n();
+function ItemRow({ item, stop, onRemove, removing, busy, rescued }: { item: ItineraryItem; stop: number | null; rescued: boolean; onRemove?: (item: ItineraryItem) => void; removing?: boolean; busy?: boolean }) {
+  const { t, locale } = useI18n();
+  const canRemove = onRemove && (item.kind === "visit" || item.kind === "food");
   return (
     <li className="relative pl-11">
       <span aria-hidden className="absolute bottom-0 left-[18px] top-0 w-[3px] bg-metro/20" />
@@ -116,6 +118,18 @@ function ItemRow({ item, stop, rescued }: { item: ItineraryItem; stop: number | 
               {item.costEstimated && item.estCostInr !== 0 ? <EstBadge /> : null}
             </span>
           ) : null}
+          {canRemove ? (
+            <button
+              type="button"
+              onClick={() => onRemove(item)}
+              disabled={busy}
+              aria-label={EDIT_COPY[locale].remove(item.title)}
+              title={EDIT_COPY[locale].remove(item.title)}
+              className="press ml-auto grid h-7 w-7 place-items-center rounded-full border border-line text-xs font-bold text-ink-soft hover:border-signal hover:text-signal disabled:opacity-50"
+            >
+              {removing ? <Spinner /> : "✕"}
+            </button>
+          ) : null}
         </div>
         {item.note ? <p className="mt-1 text-sm leading-relaxed text-ink-soft">{item.note}</p> : null}
       </div>
@@ -123,12 +137,15 @@ function ItemRow({ item, stop, rescued }: { item: ItineraryItem; stop: number | 
   );
 }
 
-export function ItineraryView({ itinerary, constraints, nameOf, changedLegIds, rescuedItemIds }: {
+export function ItineraryView({ itinerary, constraints, nameOf, changedLegIds, rescuedItemIds, onRemove, removingId = null }: {
   itinerary: Itinerary;
   constraints: CompareConstraints;
   nameOf: (id: string) => string;
   changedLegIds: Set<string>;
   rescuedItemIds?: Set<string>;
+  /** Remove a sightseeing or food stop (re-priced on the server). Omit to hide the buttons. */
+  onRemove?: (item: ItineraryItem) => void;
+  removingId?: string | null;
 }) {
   const { t } = useI18n();
   const days = Array.from(new Set([...itinerary.items.map((i) => i.day), ...itinerary.legs.map((l) => l.day)])).sort((a, b) => a - b);
@@ -155,7 +172,7 @@ export function ItineraryView({ itinerary, constraints, nameOf, changedLegIds, r
             <ol>
               {rowsForDay(items, legs).map((r) =>
                 r.type === "item" ? (
-                  <ItemRow key={r.item.id} item={r.item} stop={stopOf(r.item.placeLandmarkId)} rescued={rescuedItemIds?.has(r.item.id) ?? false} />
+                  <ItemRow key={r.item.id} item={r.item} stop={stopOf(r.item.placeLandmarkId)} rescued={rescuedItemIds?.has(r.item.id) ?? false} onRemove={onRemove} removing={removingId === r.item.id} busy={removingId !== null} />
                 ) : (
                   <LegRow key={r.leg.id} leg={r.leg} constraints={{ ...constraints, city: itinerary.city }} nameOf={nameOf} highlighted={changedLegIds.has(r.leg.id)} />
                 ),
