@@ -354,22 +354,31 @@ export function Landing({ theme, accounts, google, user, stats, headlines, tiles
               </label>
               <div className="mt-1 flex flex-col gap-2 sm:flex-row sm:items-center">
                 <div className="relative min-w-0 flex-1">
-                  {!query ? (
-                    <div
-                      aria-hidden
-                      className="pointer-events-none absolute inset-0 flex items-center truncate px-2.5 font-display text-sm font-bold text-ink/80 sm:text-base"
-                    >
+                  {/* Every example sits invisibly in one grid cell, so the box is as tall as the longest
+                      one in this language and never jumps while the typewriter runs. Long prompts wrap. */}
+                  <div aria-hidden className="pointer-events-none grid px-2.5 py-2 font-display text-sm font-bold leading-snug text-ink/80 sm:text-base">
+                    {tr.landing.prompts.map((p) => (
+                      <span key={p} className="invisible col-start-1 row-start-1">“{p}”</span>
+                    ))}
+                    <span className={`col-start-1 row-start-1 h-0 overflow-visible ${query ? "invisible" : ""}`}>
                       “<Typewriter />”
-                    </div>
-                  ) : null}
-                  <input
+                    </span>
+                  </div>
+                  <textarea
                     id="landing-hero-prompt"
-                    type="text"
+                    rows={1}
                     value={query}
-                    onChange={(e) => setQuery(e.target.value)}
+                    onChange={(e) => setQuery(e.target.value.replace(/\n/g, " "))}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                        e.preventDefault();
+                        e.currentTarget.form?.requestSubmit();
+                      }
+                    }}
                     maxLength={500}
                     aria-label={tr.prompt.label}
-                    className="w-full rounded-[10px] bg-transparent px-2.5 py-2 font-display text-sm font-bold text-ink focus:outline-none sm:text-base"
+                    enterKeyHint="go"
+                    className="absolute inset-0 h-full w-full resize-none overflow-y-auto rounded-[10px] bg-transparent px-2.5 py-2 font-display text-sm font-bold leading-snug text-ink focus:outline-none sm:text-base"
                   />
                 </div>
                 <button
