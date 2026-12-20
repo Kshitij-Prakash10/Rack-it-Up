@@ -64,6 +64,7 @@ export function PackingList({ states, defaultMonth }: { states: AtlasState[]; de
     return tpl ? fill(tpl, { count: /^(\d+)/.exec(i.why)?.[1] ?? "" }) : i.why;
   };
   const done = items.filter((i) => checked.has(i.id)).length;
+  const pct = items.length ? Math.round((done / items.length) * 100) : 0;
   const inSeason = monthsFromBestTime(atlasEn(state).bestTime).includes(config.month);
 
   const update = (patch: Partial<Config>, nextChecked = [...checked]) =>
@@ -89,36 +90,59 @@ export function PackingList({ states, defaultMonth }: { states: AtlasState[]; de
     <div ref={host} className="relative space-y-6">
       <header className="space-y-2">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{P.kicker}</p>
-        <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">
-          {P.title} <span className="text-gradient">{stateName(t, state)}</span> 🎒
+        <h1 className="font-display text-3xl font-extrabold leading-tight sm:text-5xl">
+          {P.title} <span className="text-gradient">{stateName(t, state)}</span>
         </h1>
-        <p className="max-w-2xl text-ink-soft">{P.lede}</p>
+        <p className="max-w-2xl text-sm text-ink-soft sm:text-base">{P.lede}</p>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
-        {/* Controls */}
-        <aside className="space-y-5 rounded-[24px] border border-line bg-card p-5 lg:sticky lg:top-24 lg:self-start print:hidden">
+      <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
+        {/* Trip Controls */}
+        <aside className="space-y-5 rounded-[20px] border border-line bg-card p-5 lg:sticky lg:top-24 lg:self-start print:hidden">
           <label className="block text-sm font-bold">
             {P.destination}
-            <select value={config.stateId} onChange={(e) => update({ stateId: e.target.value })} className="mt-1 block w-full rounded-xl border border-line bg-paper px-3 py-2.5 font-semibold">
+            <select
+              value={config.stateId}
+              onChange={(e) => update({ stateId: e.target.value })}
+              className="mt-1.5 block w-full rounded-xl border border-line bg-paper px-3 py-2.5 text-sm font-semibold text-ink focus-visible:outline-2 focus-visible:outline-metro"
+            >
               {states.map((s) => (
                 <option key={s.id} value={s.id}>{stateName(t, s)}</option>
               ))}
             </select>
           </label>
+
           <label className="block text-sm font-bold">
             {P.month}
-            <select value={config.month} onChange={(e) => update({ month: Number(e.target.value) })} className="mt-1 block w-full rounded-xl border border-line bg-paper px-3 py-2.5 font-semibold">
+            <select
+              value={config.month}
+              onChange={(e) => update({ month: Number(e.target.value) })}
+              className="mt-1.5 block w-full rounded-xl border border-line bg-paper px-3 py-2.5 text-sm font-semibold text-ink focus-visible:outline-2 focus-visible:outline-metro"
+            >
               {MONTH_NAMES.map((m, i) => (
                 <option key={m} value={i}>{t.names.months[i] ?? m}</option>
               ))}
             </select>
-            <span className={`mt-1 block text-xs font-semibold ${inSeason ? "text-leaf" : "text-ink-soft"}`}>{inSeason ? P.bestSeason(state.bestTime) : P.bestSeasonIs(state.bestTime)}</span>
+            <span className={`mt-1.5 block text-xs font-semibold ${inSeason ? "text-leaf" : "text-ink-soft"}`}>
+              {inSeason ? P.bestSeason(state.bestTime) : P.bestSeasonIs(state.bestTime)}
+            </span>
           </label>
+
           <label className="block text-sm font-bold">
-            {P.length} <span className="text-metro">{P.days(config.days)}</span>
-            <input type="range" min={1} max={21} value={config.days} onChange={(e) => update({ days: Number(e.target.value) })} className="mt-2 w-full accent-[var(--color-metro)]" />
+            <span className="flex items-center justify-between">
+              <span>{P.length}</span>
+              <span className="tabular-nums text-metro">{P.days(config.days)}</span>
+            </span>
+            <input
+              type="range"
+              min={1}
+              max={21}
+              value={config.days}
+              onChange={(e) => update({ days: Number(e.target.value) })}
+              className="mt-2 w-full accent-[var(--color-metro)]"
+            />
           </label>
+
           <fieldset>
             <legend className="text-sm font-bold">{P.what}</legend>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -130,7 +154,9 @@ export function PackingList({ states, defaultMonth }: { states: AtlasState[]; de
                     type="button"
                     aria-pressed={on}
                     onClick={() => update({ activities: on ? config.activities.filter((x) => x !== a) : [...config.activities, a] })}
-                    className={`press rounded-full border-2 px-3 py-1.5 text-xs font-bold transition ${on ? "border-ink bg-ink text-paper" : "border-line bg-paper hover:border-ink"}`}
+                    className={`press rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+                      on ? "border-metro bg-metro text-white" : "border-line bg-paper text-ink hover:border-metro"
+                    }`}
                   >
                     {P.activities[a]}
                   </button>
@@ -138,43 +164,98 @@ export function PackingList({ states, defaultMonth }: { states: AtlasState[]; de
               })}
             </div>
           </fieldset>
-          {state.tip ? <p className="rounded-xl bg-signal-soft p-3 text-xs"><strong>{P.headsUp}</strong> {state.tip}</p> : null}
+
+          {state.tip ? (
+            <p className="rounded-xl border border-auto-deep/30 bg-auto/15 p-3 text-xs leading-relaxed text-ink">
+              <strong className="font-bold">{P.headsUp}</strong> {state.tip}
+            </p>
+          ) : null}
         </aside>
 
         {/* Checklist */}
         <section className="space-y-4">
-          <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-card p-4">
-            <div className="min-w-[160px] flex-1">
-              <p className="text-sm font-bold">{P.packed(done, items.length)} {done === items.length && items.length ? "🎉" : ""}</p>
-              <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-line">
-                <div className="h-full rounded-full bg-gradient-to-r from-leaf to-[#00b894] transition-[width] duration-500" style={{ width: `${items.length ? (done / items.length) * 100 : 0}%` }} />
+          {/* Visible completion progress bar */}
+          <div className="flex flex-wrap items-center gap-4 rounded-[20px] border border-line bg-card p-4 sm:p-5">
+            <div className="min-w-[180px] flex-1">
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="text-sm font-extrabold tabular-nums text-ink">
+                  {P.packed(done, items.length)} {done === items.length && items.length ? "🎉" : ""}
+                </p>
+                <span className="font-display text-sm font-extrabold tabular-nums text-leaf">{pct}%</span>
+              </div>
+              <div
+                className="mt-2 h-3 overflow-hidden rounded-full bg-line"
+                role="progressbar"
+                aria-valuenow={done}
+                aria-valuemin={0}
+                aria-valuemax={items.length}
+                aria-label={P.packed(done, items.length)}
+              >
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-leaf to-[#00b894] transition-[width] duration-500 motion-reduce:transition-none"
+                  style={{ width: `${pct}%` }}
+                />
               </div>
             </div>
             <div className="flex gap-2 print:hidden">
-              <button type="button" onClick={() => update({}, [])} className="press rounded-full border border-line px-3 py-1.5 text-xs font-bold hover:border-ink">{P.untick}</button>
-              <button type="button" onClick={() => window.print()} className="press rounded-full bg-ink px-3 py-1.5 text-xs font-bold text-paper">{P.print}</button>
+              <button
+                type="button"
+                onClick={() => update({}, [])}
+                className="press rounded-xl border border-line bg-paper px-3.5 py-2 text-xs font-bold text-ink hover:border-ink"
+              >
+                {P.untick}
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="press rounded-xl bg-ink px-3.5 py-2 text-xs font-bold text-paper"
+              >
+                {P.print}
+              </button>
             </div>
           </div>
 
+          {/* Grouped categories */}
           <div className="grid gap-4 md:grid-cols-2">
             {GROUPS.map((g) => {
               const list = items.filter((i) => i.group === g);
               if (!list.length) return null;
+              const groupDone = list.filter((i) => checked.has(i.id)).length;
               return (
-                <div key={g} className="rounded-2xl border border-line bg-card p-4">
-                  <h2 className="mb-2 font-display text-lg font-extrabold"><span aria-hidden>{GROUP_EMOJI[g]}</span> {P.groups[g] ?? g}</h2>
+                <div key={g} className="rounded-[20px] border border-line bg-card p-4">
+                  <div className="mb-3 flex items-center justify-between gap-2 border-b border-line pb-2.5">
+                    <h2 className="font-display text-base font-extrabold text-ink">
+                      <span aria-hidden className="mr-1.5">{GROUP_EMOJI[g]}</span>
+                      {P.groups[g] ?? g}
+                    </h2>
+                    <span className={`rounded-lg px-2 py-0.5 text-xs font-bold tabular-nums ${groupDone === list.length ? "bg-leaf-soft text-leaf" : "bg-paper text-ink-soft"}`}>
+                      {groupDone}/{list.length}
+                    </span>
+                  </div>
                   <ul className="space-y-1">
                     {list.map((i) => {
                       const on = checked.has(i.id);
                       return (
                         <li key={i.id}>
-                          <label className={`flex cursor-pointer items-start gap-3 rounded-xl px-2 py-1.5 transition hover:bg-paper ${on ? "opacity-60" : ""}`}>
-                            <input type="checkbox" checked={on} onChange={() => tick(i.id)} className="peer sr-only" />
-                            <span aria-hidden className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 text-[11px] font-black transition peer-focus-visible:outline-2 peer-focus-visible:outline-metro ${on ? "scale-110 border-leaf bg-leaf text-white" : "border-line"}`}>
+                          <label className={`flex cursor-pointer items-start gap-3 rounded-xl px-2.5 py-2 transition hover:bg-paper ${on ? "opacity-65" : ""}`}>
+                            <input
+                              type="checkbox"
+                              checked={on}
+                              onChange={() => tick(i.id)}
+                              className="peer sr-only"
+                            />
+                            <span
+                              aria-hidden
+                              className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 text-[11px] font-black transition motion-reduce:transition-none peer-focus-visible:outline-2 peer-focus-visible:outline-metro ${
+                                on ? "border-leaf bg-leaf text-white" : "border-line bg-paper"
+                              }`}
+                            >
                               {on ? "✓" : ""}
                             </span>
-                            <span className="min-w-0">
-                              <span className={`block text-sm font-semibold ${on ? "line-through" : ""}`}>{itemLabel(i)}</span>
+                            <span className="min-w-0 flex-1">
+                              <span className={`block text-sm font-semibold leading-snug ${on ? "line-through text-ink-soft" : "text-ink"}`}>
+                                {itemLabel(i)}
+                              </span>
                               {i.why ? <span className="block text-xs text-ink-soft">{itemWhy(i)}</span> : null}
                             </span>
                           </label>
@@ -187,21 +268,43 @@ export function PackingList({ states, defaultMonth }: { states: AtlasState[]; de
             })}
           </div>
 
+          {/* Add custom item */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               addCustom();
             }}
-            className="flex gap-2 print:hidden"
+            className="flex items-center gap-2 print:hidden"
           >
-            <input value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={40} placeholder={config.custom.length >= 12 ? P.max : P.add} disabled={config.custom.length >= 12} className="min-w-0 flex-1 rounded-full border border-line bg-card px-4 py-2.5 text-sm" aria-label={P.addLabel} />
-            <VoiceButton lang={speechLang(locale)} getText={() => ""} setText={(t) => setDraft(t.slice(0, 40))} />
-            <button type="submit" className="press rounded-full bg-auto px-4 py-2 text-sm font-extrabold text-on-auto" disabled={!draft.trim()}>{P.addButton}</button>
+            <input
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              maxLength={40}
+              placeholder={config.custom.length >= 12 ? P.max : P.add}
+              disabled={config.custom.length >= 12}
+              className="min-w-0 flex-1 rounded-xl border border-line bg-card px-4 py-2.5 text-sm text-ink placeholder:text-ink-soft/75 focus-visible:outline-2 focus-visible:outline-metro"
+              aria-label={P.addLabel}
+            />
+            <VoiceButton lang={speechLang(locale)} getText={() => ""} setText={(spoken) => setDraft(spoken.slice(0, 40))} />
+            <button
+              type="submit"
+              className="press shrink-0 rounded-xl bg-auto px-4 py-2.5 text-sm font-extrabold text-on-auto disabled:opacity-50"
+              disabled={!draft.trim()}
+            >
+              {P.addButton}
+            </button>
           </form>
+
           {config.custom.length ? (
             <div className="flex flex-wrap gap-1.5 print:hidden">
               {config.custom.map((x, i) => (
-                <button key={`${x}-${i}`} type="button" onClick={() => update({ custom: config.custom.filter((_, j) => j !== i) })} className="press rounded-full border border-line px-2.5 py-1 text-xs font-semibold hover:border-signal" aria-label={P.remove(x)}>
+                <button
+                  key={`${x}-${i}`}
+                  type="button"
+                  onClick={() => update({ custom: config.custom.filter((_, j) => j !== i) })}
+                  className="press rounded-xl border border-line bg-card px-3 py-1 text-xs font-semibold text-ink hover:border-signal hover:text-signal"
+                  aria-label={P.remove(x)}
+                >
                   {x} ✕
                 </button>
               ))}

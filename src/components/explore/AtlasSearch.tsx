@@ -2,11 +2,12 @@
 
 import { useId, useMemo, useRef, useState } from "react";
 import type { AtlasState } from "@/features/explore/atlas";
+import { destinationLinks, destinationRoutes } from "@/features/explore/destinations";
 import { searchAtlas, type SearchHit } from "@/features/explore/search";
-import { flattenCities } from "@/features/explore/shared";
-import { destinationLabels } from "./destinationLabels";
+import { flattenCities, REGION_LABEL } from "@/features/explore/shared";
+import { categoryLabel, destinationLabels } from "./destinationLabels";
 import { atlasEn, cityLabel } from "@/i18n/atlas/display";
-import { regionColor, regionInk } from "./regionStyle";
+import { REGION_EMOJI, regionColor, regionInk } from "./regionStyle";
 import { useI18n } from "@/i18n/client";
 import type { Messages } from "@/i18n/messages";
 import { speechLang } from "../voice/speech";
@@ -44,13 +45,16 @@ export function AtlasSearch({ states, onSelect }: { states: AtlasState[]; onSele
   const inputRef = useRef<HTMLInputElement>(null);
   const { locale, t } = useI18n();
   const S = t.explore.search;
+  const L = destinationLabels[locale];
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   // Search the English text (what people type, and what search.ts can normalise); show the UI language.
   const searchable = useMemo(() => states.map((s) => ({ ...s, ...atlasEn(s) })), [states]);
   const byId = useMemo(() => new Map(states.map((s) => [s.id, s])), [states]);
-  const labels = useMemo(() => new Map(flattenCities(states).map((c) => [c.id, cityLabel(c)])), [states]);
+  const allCities = useMemo(() => flattenCities(states), [states]);
+  const cityById = useMemo(() => new Map(allCities.map((c) => [c.id, c])), [allCities]);
+  const labels = useMemo(() => new Map(allCities.map((c) => [c.id, cityLabel(c)])), [allCities]);
   const hits = useMemo(() => {
     const found = searchAtlas(searchable, q, { limit: 8 });
     // Also match state names typed in the UI language (e.g. "गोवा").
@@ -71,8 +75,8 @@ export function AtlasSearch({ states, onSelect }: { states: AtlasState[]; onSele
   }
 
   return (
-    <div className="relative w-full max-w-xl">
-      <div className="flex items-center gap-2 rounded-full border-2 border-ink bg-card px-4 py-2.5 shadow-[4px_4px_0_0_var(--color-metro)] focus-within:shadow-[2px_2px_0_0_var(--color-metro)] transition-shadow">
+    <div className="relative z-40 w-full max-w-2xl">
+      <div className="flex items-center gap-2 rounded-xl border border-white/25 bg-card px-4 py-2.5 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.65)] ring-1 ring-black/10 transition-shadow focus-within:border-auto focus-within:ring-2 focus-within:ring-auto/40">
         <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-metro" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" />
@@ -100,7 +104,7 @@ export function AtlasSearch({ states, onSelect }: { states: AtlasState[]; onSele
               setActive((a) => Math.max(0, Math.min(a + 1, hits.length - 1)));
             } else if (e.key === "ArrowUp") {
               e.preventDefault();
-              setActive((a) => Math.max(a - 1, 0));
+              setActive((a) => Math.max(0, a - 1));
             } else if (e.key === "Enter") {
               e.preventDefault();
               choose(hits[active]);
@@ -109,63 +113,114 @@ export function AtlasSearch({ states, onSelect }: { states: AtlasState[]; onSele
             }
           }}
           placeholder={S.placeholder}
-          className="min-w-0 flex-1 bg-transparent text-[16px] font-medium text-ink placeholder:text-ink-soft/70 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent text-[16px] font-medium text-ink placeholder:text-ink-soft/75 focus:outline-none"
         />
         <VoiceButton
           size="sm"
           lang={speechLang(locale)}
           getText={() => ""}
-          setText={(t) => {
-            setQ(t);
+          setText={(spoken) => {
+            setQ(spoken);
             setActive(0);
             setOpen(true);
           }}
         />
         {q ? (
-          <button type="button" onClick={() => setQ("")} aria-label={S.clear} className="press grid h-6 w-6 place-items-center rounded-full bg-paper text-xs font-bold text-ink-soft hover:text-ink">
+          <button
+            type="button"
+            onClick={() => setQ("")}
+            aria-label={S.clear}
+            className="press grid h-7 w-7 shrink-0 place-items-center rounded-xl bg-paper text-xs font-bold text-ink-soft hover:text-ink"
+          >
             ✕
           </button>
         ) : null}
       </div>
 
       {open && hits.length > 0 ? (
-        <ul id={listId} role="listbox" className="stagger absolute inset-x-0 top-full z-50 mt-2 max-h-80 overflow-auto rounded-2xl border border-line bg-card p-1.5 shadow-[0_24px_60px_-24px_rgba(30,21,55,0.45)]">
-          {hits.map((h, i) => (
-            <li
-              key={`${h.kind}:${h.id}`}
-              id={`${id}-opt-${i}`}
-              role="option"
-              aria-selected={i === active}
-              onPointerDown={(e) => {
-                e.preventDefault();
-                choose(h);
-              }}
-              onPointerEnter={() => setActive(i)}
-              className={`flex cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 ${i === active ? "bg-metro-soft" : ""}`}
-            >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg font-display text-xs font-extrabold" style={{ background: regionColor(h.region), color: regionInk(h.region) }}>
-                {h.code}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-bold text-ink">
-                  {h.kind === "state" ? "🗺️ " : "📍 "}
-                  {h.kind === "state" ? (t.names.states[h.id] ?? h.name) : (labels.get(h.id) ?? h.name)}
+        <ul
+          id={listId}
+          role="listbox"
+          className="stagger absolute inset-x-0 top-full z-50 mt-2 max-h-88 overflow-y-auto rounded-[20px] border border-line bg-card p-2 text-ink shadow-[0_28px_64px_-20px_rgba(10,8,21,0.55)]"
+        >
+          {hits.map((h, i) => {
+            const stateObj = byId.get(h.stateId);
+            const cityObj = h.kind === "city" ? cityById.get(h.id) : undefined;
+            const route = h.kind === "city" ? destinationRoutes[h.id] : undefined;
+            const links = cityObj ? destinationLinks(h.id, cityObj, t.planQuery) : null;
+            const hasPlan = h.kind === "city" ? Boolean(links?.planHref) : Boolean(h.live);
+            const hasTransport = h.kind === "city" ? Boolean(links?.moveHref) : Boolean(h.live);
+            const cat = h.kind === "city"
+              ? categoryLabel(L, route?.category)
+              : stateObj?.type === "ut"
+                ? t.names.ut
+                : t.names.state;
+            const regionText = t.names.regions[h.region] ?? REGION_LABEL[h.region];
+
+            return (
+              <li
+                key={`${h.kind}:${h.id}`}
+                id={`${id}-opt-${i}`}
+                role="option"
+                aria-selected={i === active}
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  choose(h);
+                }}
+                onPointerEnter={() => setActive(i)}
+                className={`flex cursor-pointer items-start gap-3 rounded-xl px-3 py-2.5 transition-colors ${i === active ? "bg-metro-soft" : "hover:bg-paper"}`}
+              >
+                <span
+                  className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl font-display text-xs font-extrabold"
+                  style={{ background: regionColor(h.region), color: regionInk(h.region) }}
+                >
+                  {h.code}
                 </span>
-                <span className="block truncate text-xs text-ink-soft">{localSub(h, t, byId.get(h.stateId))}</span>
-              </span>
-              {h.live ? <span className="shrink-0 rounded-full bg-leaf-soft px-2 py-0.5 text-[10px] font-bold text-leaf">{destinationLabels[locale].transport}</span> : null}
-            </li>
-          ))}
+                <span className="min-w-0 flex-1 space-y-1">
+                  <span className="flex flex-wrap items-center gap-1.5">
+                    <span className="truncate font-display text-sm font-extrabold text-ink">
+                      {h.kind === "state" ? (t.names.states[h.id] ?? h.name) : (labels.get(h.id) ?? h.name)}
+                    </span>
+                    {cat ? (
+                      <span className="rounded-md bg-paper px-1.5 py-0.5 text-[10px] font-bold text-ink-soft ring-1 ring-line">
+                        {cat}
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="block truncate text-xs text-ink-soft">
+                    {localSub(h, t, stateObj)} · {REGION_EMOJI[h.region]} {regionText}
+                  </span>
+                  <span className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                    {hasPlan ? (
+                      <span className="rounded-full bg-metro-soft px-2 py-0.5 text-[10px] font-bold text-metro">
+                        {L.plan}
+                      </span>
+                    ) : null}
+                    {hasTransport ? (
+                      <span className="rounded-full bg-leaf-soft px-2 py-0.5 text-[10px] font-bold text-leaf">
+                        {L.transport}
+                      </span>
+                    ) : null}
+                    {!hasPlan && !hasTransport ? (
+                      <span className="rounded-full bg-paper px-2 py-0.5 text-[10px] font-semibold text-ink-soft ring-1 ring-line">
+                        {L.discovery}
+                      </span>
+                    ) : null}
+                  </span>
+                </span>
+              </li>
+            );
+          })}
         </ul>
       ) : null}
       {open && q.trim() && hits.length === 0 ? (
-        <p className="absolute inset-x-0 top-full z-50 mt-2 rounded-2xl border border-line bg-card px-4 py-3 text-sm text-ink-soft shadow-lg">
+        <p className="absolute inset-x-0 top-full z-50 mt-2 rounded-[20px] border border-line bg-card px-4 py-3 text-sm text-ink-soft shadow-xl">
           {S.none(q)}
         </p>
       ) : null}
 
-      <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
-        <span className="font-semibold text-ink-soft">{S.try}</span>
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+        <span className="font-semibold text-white/75">{S.try}</span>
         {EXAMPLES.map((ex) => (
           <button
             key={ex}
@@ -176,7 +231,7 @@ export function AtlasSearch({ states, onSelect }: { states: AtlasState[]; onSele
               setOpen(true);
               inputRef.current?.focus();
             }}
-            className="press rounded-full border border-line bg-card px-2.5 py-1 font-semibold text-ink-soft hover:border-metro hover:text-metro"
+            className="press rounded-xl border border-white/20 bg-white/10 px-2.5 py-1 font-semibold text-white/90 transition hover:border-auto hover:bg-white/20"
           >
             {ex}
           </button>
