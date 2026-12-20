@@ -233,8 +233,8 @@ export default async function Home() {
         <dl className="stagger grid grid-cols-2 gap-3 md:grid-cols-4">
           {[
             { n: stats.liveCities, l: H.stats[0], c: "bg-auto text-on-auto" },
-            { n: stats.states + stats.uts, l: H.stats[1], c: "bg-metro text-white" },
-            { n: stats.cities, l: H.stats[2], c: "bg-leaf text-white" },
+            { n: stats.states + stats.uts, l: H.stats[1], c: "bg-metro text-card" },
+            { n: stats.cities, l: H.stats[2], c: "bg-leaf text-card" },
             { n: 0, l: H.stats[3], c: "bg-night text-on-night border border-line/80", prefix: "₹" },
           ].map((x) => (
             <div key={x.l} className={`rounded-[22px] p-5 shadow-[0_16px_40px_-28px_rgba(23,18,43,0.45)] ${x.c}`}>

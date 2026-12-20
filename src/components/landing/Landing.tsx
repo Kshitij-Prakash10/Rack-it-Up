@@ -217,7 +217,7 @@ export function Landing({ theme, accounts, google, user, stats, headlines, tiles
             </p>
             <div className="rounded-2xl border border-line bg-card/95 p-3.5 shadow-[0_14px_34px_-20px_rgba(23,18,43,0.22)]">
               <p className="text-xs font-semibold text-metro">{L.typeIt}</p>
-              <p className="mt-1 min-h-[1.6rem] font-display text-base font-bold sm:text-lg">“<Typewriter />”</p>
+              <p className="mt-1 min-h-[4.6rem] font-display text-base font-bold sm:min-h-[3.4rem] sm:text-lg">“<Typewriter />”</p>
             </div>
             <div className="flex flex-wrap gap-3 pt-1">
               <button type="button" onClick={() => join("signup")} className="press rounded-full border-2 border-ink bg-auto px-6 py-3 font-extrabold text-on-auto shadow-[4px_4px_0_0_var(--color-ink)]">{L.getStarted}</button>
