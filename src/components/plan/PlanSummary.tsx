@@ -6,6 +6,7 @@ import { useI18n } from "@/i18n/client";
 import { Badge, Card } from "../ui";
 import { formatCo2, formatInr, formatMinutes } from "../format";
 import { budgetSliderRange, budgetStatus, budgetUsedPct, type BudgetStatus } from "./budget";
+import { FinancialBreakdown } from "./FinancialBreakdown";
 import { TripReceipt } from "./receipt/TripReceipt";
 
 export function TotalsCard({ itinerary, budget, partySize }: { itinerary: Itinerary; budget: number | null; partySize: number }) {
@@ -18,12 +19,12 @@ export function TotalsCard({ itinerary, budget, partySize }: { itinerary: Itiner
   const pct = budgetUsedPct(totals.totalInr, budget);
   const over = status.kind === "over";
   return (
-    <Card className="p-4">
+    <Card className="rounded-[20px] p-4 sm:p-5">
       <div className="flex items-start justify-between gap-2">
         <h2 className="text-lg font-bold">{t.totals.title}</h2>
         <StatusBadge status={status} />
       </div>
-      <p className="font-display mt-1 text-4xl font-extrabold">
+      <p className="font-display mt-1 text-4xl font-extrabold tabular-nums">
         {formatInr(totals.totalInr)}
         {budget !== null ? <span className="text-lg font-semibold text-ink-soft"> / {formatInr(budget)}</span> : null}
       </p>
@@ -32,17 +33,8 @@ export function TotalsCard({ itinerary, budget, partySize }: { itinerary: Itiner
           <div className={`h-full rounded-full ${over ? "bg-signal" : "bg-leaf"}`} style={{ width: `${pct}%` }} />
         </div>
       ) : null}
-      <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
-        <div className="rounded-xl bg-paper px-3 py-2">
-          <dt className="text-ink-soft">{t.totals.activities}</dt>
-          <dd className="font-semibold">{formatInr(totals.activitiesInr)}</dd>
-        </div>
-        <div className="rounded-xl bg-paper px-3 py-2">
-          <dt className="text-ink-soft">{t.totals.transport}</dt>
-          <dd className="font-semibold">{formatInr(totals.transportInr)}</dd>
-        </div>
-      </dl>
-      <p className="mt-2 text-xs text-ink-soft">
+      <FinancialBreakdown itinerary={itinerary} partySize={partySize} />
+      <p className="mt-3 text-xs text-ink-soft">
         {t.totals.group(Math.max(1, Math.round(partySize)))} {t.totals.estimates}
       </p>
       {warnings.length > 0 ? (

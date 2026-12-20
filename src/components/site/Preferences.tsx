@@ -40,7 +40,7 @@ export function ThemeToggle({ initial }: { initial: Theme | null }) {
       }}
       aria-label={next === "dark" ? t.prefs.toDark : t.prefs.toLight}
       title={next === "dark" ? t.prefs.toDark : t.prefs.toLight}
-      className="theme-toggle grid h-9 w-9 place-items-center rounded-full border-2 border-metro/30 bg-paper text-ink-soft transition-colors hover:border-metro hover:text-metro"
+      className="theme-toggle grid h-9 w-9 place-items-center rounded-[12px] border border-line bg-card text-ink-soft transition-colors hover:border-metro hover:text-metro"
     >
       {/* The lamp is lit at night: a streetlight, not a sun/moon cliché */}
       <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden>
@@ -71,7 +71,7 @@ export function LanguagePicker() {
           // Re-render server components in the new language; client state (a plan on screen) is kept.
           startTransition(() => router.refresh());
         }}
-        className="h-9 appearance-none rounded-full border-2 border-metro/30 bg-paper pl-3 pr-7 text-[13px] font-semibold text-ink-soft transition-colors hover:border-metro hover:text-metro sm:text-sm"
+        className="h-9 appearance-none rounded-[12px] border border-line bg-card pl-3 pr-7 text-[13px] font-semibold text-ink transition-colors hover:border-metro hover:text-metro sm:text-sm"
       >
         {LOCALES.map((l) => (
           <option key={l} value={l} lang={l}>

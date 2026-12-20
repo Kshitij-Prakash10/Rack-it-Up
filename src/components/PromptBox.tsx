@@ -160,7 +160,7 @@ export function PromptBox({
         e.preventDefault();
         if (trimmed && !busy) onSubmit(trimmed.slice(0, 500));
       }}
-      className="rounded-[22px] border border-line bg-card p-2 shadow-[0_14px_32px_-20px_rgba(23,18,43,0.22)] transition-[border-color,box-shadow] duration-200 focus-within:border-2 focus-within:border-metro focus-within:shadow-[0_14px_34px_-16px_color-mix(in_oklab,var(--color-metro)_45%,transparent)]"
+      className="rounded-[20px] border border-line bg-card p-2.5 shadow-[var(--lift-soft)] transition-[border-color,box-shadow] duration-[var(--t-panel)] focus-within:border-metro focus-within:ring-2 focus-within:ring-metro/20"
     >
       {/* Multilingual language selector + English-keyboard transliteration bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-2 pb-2 pt-0.5">
@@ -189,7 +189,7 @@ export function PromptBox({
               onClick={() => setAutoConvert((v) => !v)}
               aria-pressed={autoConvert}
               title={t.ui.prompt.autoTitle}
-              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold transition-colors ${
+              className={`inline-flex items-center gap-1 rounded-[10px] border px-2.5 py-0.5 text-[11px] font-bold transition-colors ${
                 autoConvert
                   ? "border-leaf/35 bg-leaf-soft text-leaf"
                   : "border-line bg-paper text-ink-soft hover:text-ink"
@@ -207,7 +207,7 @@ export function PromptBox({
               type="button"
               onClick={handleConvertAll}
               disabled={converting}
-              className="rounded-full border border-auto-deep/40 bg-auto/25 px-2.5 py-1 text-[11px] font-bold text-ink transition-colors hover:bg-auto/45 disabled:opacity-60"
+              className="rounded-[10px] border border-auto-deep/40 bg-auto/25 px-2.5 py-1 text-[11px] font-bold text-ink transition-colors hover:bg-auto/45 disabled:opacity-60"
             >
               {converting ? t.ui.prompt.converting : t.ui.prompt.convert(activeLang.shortLabel)}
             </button>
@@ -220,7 +220,7 @@ export function PromptBox({
             id="prompt-language-select"
             value={activeLang.code}
             onChange={handleLangChange}
-            className="rounded-full border border-metro/35 bg-metro-soft px-3 py-1 text-xs font-bold text-metro transition-colors hover:border-metro focus:border-metro focus:outline-none focus:ring-2 focus:ring-metro/25"
+            className="rounded-[10px] border border-metro/30 bg-elevated px-3 py-1 text-xs font-bold text-metro transition-colors hover:border-metro focus:border-metro focus:outline-none focus:ring-2 focus:ring-metro/25"
           >
             {PROMPT_LANGUAGES.map((lang) => (
               <option key={lang.code} value={lang.code} className="bg-card text-ink">
@@ -232,7 +232,7 @@ export function PromptBox({
       </div>
 
       {canTransliterate && autoConvert && (
-        <p className="px-3 pt-1.5 text-[11px] font-medium text-ink-soft">
+        <p className="px-3 pt-1.5 text-[11px] font-medium leading-relaxed text-ink-soft">
           {t.ui.prompt.tip} <strong className="text-ink">{t.ui.prompt.tipEnglish}</strong> {t.ui.prompt.tipPress}{" "}
           <kbd className="rounded border border-line bg-paper px-1 py-0.5 font-sans text-[10px] font-bold text-ink">
             {t.ui.prompt.tipSpace}
@@ -254,32 +254,33 @@ export function PromptBox({
         maxLength={500}
         autoFocus={autoFocus}
         placeholder={placeholderText}
-        className="block max-h-56 w-full resize-none rounded-2xl bg-transparent px-3 py-2.5 text-[17px] leading-snug text-ink [field-sizing:content] placeholder:text-ink-soft/70 focus:outline-none max-sm:min-h-[5.6rem]"
+        className="block max-h-56 w-full resize-none rounded-[12px] bg-transparent px-3 py-3 text-[17px] leading-relaxed text-ink [field-sizing:content] placeholder:text-ink-soft/75 focus:outline-none max-sm:min-h-[5.6rem]"
       />
-      <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 px-1.5 pb-1 pt-1">
         <div className="flex min-w-0 max-w-full flex-wrap gap-1.5">
           {activeLang.examples.map((p) => (
             <button
               key={p}
               type="button"
               onClick={() => setText(p)}
-              className="max-w-full rounded-2xl border border-metro/25 bg-metro-soft px-3 py-1 text-left text-[13px] text-metro hover:border-metro"
+              className="max-w-full whitespace-normal break-words rounded-[12px] border border-line bg-elevated/80 px-3 py-1.5 text-left text-[13px] leading-relaxed text-ink transition-colors hover:border-metro/60 hover:text-metro"
               title={p}
             >
               “{p}”
             </button>
           ))}
         </div>
-        <VoiceButton
-          lang={speechLang(activeLang.code)}
-          getText={() => textareaRef.current?.value ?? text}
-          setText={setText}
-          className="ml-auto"
-        />
-        <Button type="submit" disabled={!trimmed || busy}>
-          {busy ? <Spinner /> : null}
-          {buttonText}
-        </Button>
+        <div className="ml-auto flex items-center gap-2">
+          <VoiceButton
+            lang={speechLang(activeLang.code)}
+            getText={() => textareaRef.current?.value ?? text}
+            setText={setText}
+          />
+          <Button type="submit" disabled={!trimmed || busy}>
+            {busy ? <Spinner /> : null}
+            {buttonText}
+          </Button>
+        </div>
       </div>
     </form>
   );

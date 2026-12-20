@@ -14,15 +14,17 @@ const COPY: Record<Locale, { title: string; body: string; plan: string; explore:
 export default async function NotFound() {
   const c = COPY[await getLocale()];
   return (
-    <div className="mx-auto max-w-xl py-16 text-center">
-      <p aria-hidden className="text-6xl">🧭</p>
-      <p className="mt-4 font-display text-sm font-bold uppercase tracking-[0.18em] text-metro">404</p>
-      <h1 className="mt-2 font-display text-4xl font-extrabold">{c.title}</h1>
-      <p className="mt-3 text-ink-soft">{c.body}</p>
-      <div className="mt-6 flex flex-wrap justify-center gap-2">
-        <Link href="/plan" className="press rounded-full bg-metro px-5 py-2.5 font-bold text-card">{c.plan}</Link>
-        <Link href="/explore" className="press rounded-full border border-line bg-card px-5 py-2.5 font-bold">{c.explore}</Link>
-        <Link href="/home" className="press rounded-full border border-line bg-card px-5 py-2.5 font-bold">{c.home}</Link>
+    <div className="mx-auto max-w-xl py-16">
+      <div className="rounded-[20px] border border-line bg-card p-8 text-center">
+        <p aria-hidden className="text-5xl">🧭</p>
+        <p className="mt-4 font-display text-xs font-bold uppercase tracking-[0.18em] text-metro">404</p>
+        <h1 className="mt-2 font-display text-3xl font-extrabold sm:text-4xl">{c.title}</h1>
+        <p className="mt-3 text-sm text-ink-soft sm:text-base">{c.body}</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          <Link href="/plan" className="press rounded-xl bg-metro px-5 py-2.5 text-sm font-bold text-white">{c.plan}</Link>
+          <Link href="/explore" className="press rounded-xl border border-line bg-paper px-5 py-2.5 text-sm font-bold text-ink hover:border-metro">{c.explore}</Link>
+          <Link href="/home" className="press rounded-xl border border-line bg-paper px-5 py-2.5 text-sm font-bold text-ink hover:border-metro">{c.home}</Link>
+        </div>
       </div>
     </div>
   );

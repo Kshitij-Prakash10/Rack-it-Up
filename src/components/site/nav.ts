@@ -1,57 +1,95 @@
+import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
+import { TRUST_COPY } from "../trust/copy";
+import { NAV_COPY } from "./navCopy";
 
-/** Every section of the site, as shown in the left sidebar. `id` picks the translated label and hint from t.shell.items. */
-type ItemId = keyof Messages["shell"]["items"];
+export type NavItemId =
+  | "home"
+  | "plan"
+  | "move"
+  | "match"
+  | "explore"
+  | "seasons"
+  | "passport"
+  | "packing"
+  | "dashboard"
+  | "account"
+  | "settings"
+  | "trust";
+
+export type NavGroupId = "journey" | "discovery" | "personal";
 
 export interface NavItem {
   href: string;
-  id: ItemId;
-  emoji: string;
+  id: NavItemId;
 }
 
-export const NAV_GROUPS: { id: keyof Messages["shell"]["groups"]; items: NavItem[] }[] = [
+export const NAV_GROUPS: { id: NavGroupId; items: NavItem[] }[] = [
   {
-    id: "start",
+    id: "journey",
     items: [
-      { href: "/home", id: "home", emoji: "🏠" },
-      { href: "/dashboard", id: "dashboard", emoji: "📊" },
-      { href: "/", id: "about", emoji: "✨" },
+      { href: "/home", id: "home" },
+      { href: "/plan", id: "plan" },
+      { href: "/move", id: "move" },
+      { href: "/match", id: "match" },
     ],
   },
   {
-    id: "tools",
+    id: "discovery",
     items: [
-      { href: "/plan", id: "plan", emoji: "📝" },
-      { href: "/move", id: "move", emoji: "🚇" },
-      { href: "/match", id: "match", emoji: "🤝" },
+      { href: "/explore", id: "explore" },
+      { href: "/seasons", id: "seasons" },
+      { href: "/passport", id: "passport" },
+      { href: "/packing", id: "packing" },
     ],
   },
   {
-    id: "discover",
+    id: "personal",
     items: [
-      { href: "/explore", id: "explore", emoji: "🗺️" },
-      { href: "/seasons", id: "seasons", emoji: "🌦️" },
-      { href: "/passport", id: "passport", emoji: "🛂" },
-      { href: "/packing", id: "packing", emoji: "🎒" },
+      { href: "/dashboard", id: "dashboard" },
+      { href: "/account", id: "account" },
+      { href: "/settings", id: "settings" },
+      { href: "/trust", id: "trust" },
     ],
-  },
-  {
-    id: "play",
-    items: [
-      { href: "/explore?tab=swipe", id: "swipe", emoji: "💘" },
-      { href: "/explore?tab=spin", id: "spin", emoji: "🎡" },
-      { href: "/explore?tab=quiz", id: "quiz", emoji: "🧠" },
-    ],
-  },
-  {
-    id: "you",
-    items: [{ href: "/settings", id: "settings", emoji: "⚙️" }],
   },
 ];
 
+export const MOBILE_PRIMARY_ITEMS: NavItem[] = [
+  { href: "/home", id: "home" },
+  { href: "/plan", id: "plan" },
+  { href: "/move", id: "move" },
+  { href: "/explore", id: "explore" },
+];
+
+export const MOBILE_MORE_ITEMS: NavItem[] = [
+  { href: "/match", id: "match" },
+  { href: "/dashboard", id: "dashboard" },
+  { href: "/seasons", id: "seasons" },
+  { href: "/passport", id: "passport" },
+  { href: "/packing", id: "packing" },
+  { href: "/account", id: "account" },
+  { href: "/settings", id: "settings" },
+  { href: "/trust", id: "trust" },
+];
+
+export function navItemText(id: NavItemId, t: Messages, locale: Locale): { label: string; hint: string } {
+  if (id === "account") {
+    return { label: t.shell.pages.account, hint: NAV_COPY[locale].accountHint };
+  }
+  if (id === "trust") {
+    return { label: NAV_COPY[locale].trustLabel, hint: NAV_COPY[locale].trustHint };
+  }
+  return t.shell.items[id];
+}
+
 /** Readable name of a page in the UI language, for the back bar and header. */
-export function pageLabel(pathname: string, t: Messages): string {
-  for (const g of NAV_GROUPS) for (const i of g.items) if (i.href === pathname) return t.shell.items[i.id].label;
+export function pageLabel(pathname: string, t: Messages, locale: Locale = "en"): string {
+  for (const g of NAV_GROUPS) {
+    for (const i of g.items) {
+      if (i.href === pathname) return navItemText(i.id, t, locale).label;
+    }
+  }
+  if (pathname === "/trust") return TRUST_COPY[locale].title;
   if (pathname === "/account") return t.shell.pages.account;
   if (pathname === "/settings") return t.shell.pages.settings;
   if (pathname === "/login") return t.shell.pages.login;

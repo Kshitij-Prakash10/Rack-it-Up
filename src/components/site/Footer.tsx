@@ -26,8 +26,8 @@ export function Footer() {
     { href: "/trust", label: TRUST_COPY[locale].title },
   ];
   return (
-    <footer className="relative mt-20 overflow-hidden border-t border-line bg-card/60">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-auto via-metro to-leaf" />
+    <footer className="relative mt-16 overflow-hidden border-t border-line bg-card/70 pb-20 lg:pb-0">
+      <div aria-hidden className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-metro via-teal to-auto" />
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Link href="/" className="inline-flex items-center gap-2">

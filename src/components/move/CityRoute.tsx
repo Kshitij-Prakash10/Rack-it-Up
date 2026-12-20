@@ -110,30 +110,77 @@ export function IntercityResults({ from, to }: { from: City; to: City }) {
   const suggestions = intercityDestinations(from);
 
   return (
-    <Card className="space-y-4 p-4 sm:p-6">
-      <h2 className="text-xl font-extrabold">{c.heading}</h2>
-      <p role="status" className="text-sm text-ink-soft">{options.length ? c.verify : c.unavailable}</p>
+    <Card className="space-y-4 rounded-[20px] p-4 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 pb-3">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-metro">{c.heading}</p>
+          <h2 className="mt-0.5 text-2xl font-extrabold text-ink">
+            {name(from)} <span aria-hidden className="text-metro">→</span> {name(to)}
+          </h2>
+        </div>
+        <span className="rounded-full border border-line bg-paper px-3 py-1 text-xs font-semibold tabular-nums text-ink-soft">
+          {options.length} {options.length === 1 ? "operator" : "operators"}
+        </span>
+      </div>
+
+      <p role="status" className="rounded-xl bg-paper px-3.5 py-2.5 text-sm text-ink-soft">
+        {options.length ? c.verify : c.unavailable}
+      </p>
+
       {options.length ? (
         <ul className="grid gap-3 sm:grid-cols-2">
           {options.map((option) => (
-            <li key={option.id} className="space-y-2 rounded-xl border border-line bg-paper p-4">
-              <p className="text-xs font-bold uppercase tracking-wide text-metro">{option.mode === "train" ? c.train : t.modes.bus}</p>
-              <h3 className="text-lg font-bold">{option.name}</h3>
-              {option.stations ? <p className="text-sm text-ink-soft">{name(from)} ({option.stations[0]}) → {name(to)} ({option.stations[1]})</p> : null}
-              <a href={option.href} rel="noopener noreferrer" target="_blank" className="inline-block py-2 text-sm font-semibold text-metro underline underline-offset-4">{c.check} {option.name} <span aria-hidden>↗</span></a>
+            <li key={option.id} className="flex flex-col justify-between space-y-2 rounded-xl border border-line bg-paper p-4">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="rounded-full bg-metro-soft px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-metro">
+                    {option.mode === "train" ? c.train : t.modes.bus}
+                  </span>
+                  {option.stations ? (
+                    <span className="rounded-lg border border-line bg-card px-2 py-0.5 font-mono text-xs font-bold text-ink">
+                      {option.stations[0]} → {option.stations[1]}
+                    </span>
+                  ) : null}
+                </div>
+                <h3 className="mt-2 text-lg font-bold text-ink">{option.name}</h3>
+                {option.stations ? (
+                  <p className="mt-0.5 text-sm text-ink-soft">
+                    {name(from)} ({option.stations[0]}) → {name(to)} ({option.stations[1]})
+                  </p>
+                ) : null}
+              </div>
+              <a
+                href={option.href}
+                rel="noopener noreferrer"
+                target="_blank"
+                className="inline-flex items-center gap-1 pt-1 text-sm font-semibold text-metro underline underline-offset-4 hover:text-ink"
+              >
+                {c.check} {option.name} <span aria-hidden>↗</span>
+              </a>
             </li>
           ))}
         </ul>
       ) : suggestions.length ? (
         <div>
-          <p className="mb-2 text-sm font-semibold">{c.try}</p>
+          <p className="mb-2 text-sm font-semibold text-ink">{c.try}</p>
           <ul className="flex flex-wrap gap-2">
-            {suggestions.map((city) => <li key={city}><Link className={buttonClass("secondary", "sm")} href={`/move?fromCity=${from}&toCity=${city}`}>{name(city)}</Link></li>)}
+            {suggestions.map((city) => (
+              <li key={city}>
+                <Link className={buttonClass("secondary", "sm")} href={`/move?fromCity=${from}&toCity=${city}`}>
+                  {name(city)}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       ) : null}
-      <div className="flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-3">
-        {[from, to].map((city) => <Link key={city} href={`/move?city=${city}`} className="py-1 text-sm font-semibold text-metro underline underline-offset-4">{c.local} · {name(city)}</Link>)}
+
+      <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3">
+        {[from, to].map((city) => (
+          <Link key={city} href={`/move?city=${city}`} className={buttonClass("secondary", "sm")}>
+            {c.local} · {name(city)}
+          </Link>
+        ))}
       </div>
     </Card>
   );
