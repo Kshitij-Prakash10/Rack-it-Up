@@ -23,21 +23,30 @@ function setCookie(name: string, value: string, maxAge = YEAR) {
 
 function Row({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-4 last:border-0">
-      <div className="min-w-0">
-        <p className="font-bold">{title}</p>
-        {hint ? <p className="text-sm text-ink-soft">{hint}</p> : null}
+    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line py-4 last:border-0">
+      <div className="min-w-0 flex-1 basis-52">
+        <p className="font-bold leading-snug text-ink">{title}</p>
+        {hint ? <p className="mt-0.5 text-sm leading-relaxed text-ink-soft">{hint}</p> : null}
       </div>
-      <div className="flex flex-wrap items-center gap-2">{children}</div>
+      <div className="flex shrink-0 flex-wrap items-center gap-2">{children}</div>
     </div>
   );
 }
 
 function Segmented<T extends string>({ value, options, onChange, label }: { value: T; options: { v: T; l: string }[]; onChange: (v: T) => void; label: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex rounded-full border border-line bg-paper p-1">
+    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap rounded-xl border border-line bg-paper p-1">
       {options.map((o) => (
-        <button key={o.v} type="button" role="radio" aria-checked={value === o.v} onClick={() => onChange(o.v)} className={`press rounded-full px-3 py-1.5 text-sm font-bold transition ${value === o.v ? "bg-ink text-paper" : "text-ink-soft hover:text-ink"}`}>
+        <button
+          key={o.v}
+          type="button"
+          role="radio"
+          aria-checked={value === o.v}
+          onClick={() => onChange(o.v)}
+          className={`press rounded-lg px-3 py-1.5 text-xs font-bold transition sm:text-sm ${
+            value === o.v ? "bg-ink text-paper" : "text-ink-soft hover:text-ink"
+          }`}
+        >
           {o.l}
         </button>
       ))}
@@ -61,8 +70,11 @@ const subscribeMotion = (cb: () => void) => {
 
 function Card({ title, emoji, children }: { title: string; emoji: string; children: ReactNode }) {
   return (
-    <section className="rounded-[24px] border border-line bg-card px-5 sm:px-6">
-      <h2 className="flex items-center gap-2 border-b border-line py-4 font-display text-xl font-extrabold"><span aria-hidden>{emoji}</span> {title}</h2>
+    <section className="rounded-[20px] border border-line bg-card px-5 sm:px-6">
+      <h2 className="flex items-center gap-2 border-b border-line py-4 font-display text-lg font-extrabold text-ink sm:text-xl">
+        <span aria-hidden>{emoji}</span>
+        <span>{title}</span>
+      </h2>
       {children}
     </section>
   );
@@ -122,43 +134,61 @@ export function Settings({ theme, user, features }: {
   }
 
   const status = (on: boolean, yes: string, no: string) => (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${on ? "bg-leaf-soft text-leaf" : "bg-paper text-ink-soft"}`}>
-      <span aria-hidden className={`h-2 w-2 rounded-full ${on ? "bg-leaf" : "bg-ink-soft/50"}`} /> {on ? yes : no}
+    <span className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1 text-xs font-bold ${on ? "bg-leaf-soft text-leaf" : "bg-paper text-ink-soft"}`}>
+      <span aria-hidden className={`h-2 w-2 rounded-full ${on ? "bg-leaf" : "bg-ink-soft/50"}`} />
+      <span>{on ? yes : no}</span>
     </span>
   );
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <header>
+      <header className="space-y-1">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{S.kicker}</p>
-        <h1 className="font-display text-4xl font-extrabold">{S.title}</h1>
-        <p className="text-ink-soft">{S.lede}</p>
+        <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{S.title}</h1>
+        <p className="text-sm text-ink-soft sm:text-base">{S.lede}</p>
       </header>
 
       <Card title={S.appearance} emoji="🎨">
-        <Row title={S.theme} hint={S.themeHint}>
-          <Segmented label={S.theme} value={mode} onChange={setTheme} options={[{ v: "light", l: S.day }, { v: "dark", l: S.night }, { v: "device", l: S.device }]} />
-        </Row>
         <Row title={S.language} hint={S.languageHint}>
           <LanguagePicker />
         </Row>
+        <Row title={S.theme} hint={S.themeHint}>
+          <Segmented label={S.theme} value={mode} onChange={setTheme} options={[{ v: "light", l: S.day }, { v: "dark", l: S.night }, { v: "device", l: S.device }]} />
+        </Row>
         <Row title={S.reduce} hint={S.reduceHint}>
-          <button type="button" role="switch" aria-checked={reduced} onClick={() => setReduced(!reduced)} className={`relative h-7 w-12 rounded-full transition ${reduced ? "bg-metro" : "bg-line"}`}>
-            <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${reduced ? "left-6" : "left-1"}`} />
-            <span className="sr-only">{S.reduce}</span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={reduced}
+            aria-label={S.reduce}
+            onClick={() => setReduced(!reduced)}
+            className={`relative h-7 w-12 shrink-0 rounded-full transition motion-reduce:transition-none ${reduced ? "bg-metro" : "bg-line"}`}
+          >
+            <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all motion-reduce:transition-none ${reduced ? "left-6" : "left-1"}`} />
           </button>
         </Row>
         <Row title={S.compact} hint={S.compactHint}>
-          <button type="button" role="switch" aria-checked={collapsed} onClick={() => setCollapsed(!collapsed)} className={`relative h-7 w-12 rounded-full transition ${collapsed ? "bg-metro" : "bg-line"}`}>
-            <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${collapsed ? "left-6" : "left-1"}`} />
-            <span className="sr-only">{S.compact}</span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={collapsed}
+            aria-label={S.compact}
+            onClick={() => setCollapsed(!collapsed)}
+            className={`relative h-7 w-12 shrink-0 rounded-full transition motion-reduce:transition-none ${collapsed ? "bg-metro" : "bg-line"}`}
+          >
+            <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all motion-reduce:transition-none ${collapsed ? "left-6" : "left-1"}`} />
           </button>
         </Row>
       </Card>
 
       <Card title={S.travel} emoji="🧭">
         <Row title={S.homeCity} hint={S.homeCityHint}>
-          <select aria-label={S.homeCity} value={home} onChange={(e) => setHome(e.target.value)} className="rounded-full border border-line bg-paper px-3 py-2 text-sm font-bold">
+          <select
+            aria-label={S.homeCity}
+            value={home}
+            onChange={(e) => setHome(e.target.value)}
+            className="max-w-full rounded-xl border border-line bg-paper px-3.5 py-2 text-sm font-bold text-ink focus-visible:outline-2 focus-visible:outline-metro"
+          >
             <option value="">{S.notSet}</option>
             {CITIES.map((c) => <option key={c} value={c}>{cityName(t, c, CITY_INFO[c].label)}</option>)}
           </select>
@@ -168,23 +198,23 @@ export function Settings({ theme, user, features }: {
       <Card title={S.account} emoji="👤">
         {user ? (
           <Row title={user.name} hint={user.provider === "google" ? S.googleSynced : S.usernameSynced}>
-            <Link href="/account" className="press rounded-full border border-line px-4 py-2 text-sm font-bold hover:border-ink">{S.details}</Link>
-            <form action={signOut}><button type="submit" className="press rounded-full border border-signal/40 px-4 py-2 text-sm font-bold text-signal hover:bg-signal-soft">{S.signOut}</button></form>
+            <Link href="/account" className="press rounded-xl border border-line bg-paper px-4 py-2 text-sm font-bold text-ink hover:border-metro">{S.details}</Link>
+            <form action={signOut}><button type="submit" className="press rounded-xl border border-signal/40 px-4 py-2 text-sm font-bold text-signal hover:bg-signal-soft">{S.signOut}</button></form>
           </Row>
         ) : (
           <Row title={S.guest} hint={S.guestHint}>
-            <Link href="/login" className="press rounded-full border border-line px-4 py-2 text-sm font-bold hover:border-ink">{S.logIn}</Link>
-            <Link href="/signup" className="press rounded-full bg-ink px-4 py-2 text-sm font-bold text-paper">{S.signUp}</Link>
+            <Link href="/login" className="press rounded-xl border border-line bg-paper px-4 py-2 text-sm font-bold text-ink hover:border-metro">{S.logIn}</Link>
+            <Link href="/signup" className="press rounded-xl bg-metro px-4 py-2 text-sm font-bold text-white">{S.signUp}</Link>
           </Row>
         )}
       </Card>
 
       <Card title={S.data} emoji="🗂️">
         <Row title={S.download} hint={S.downloadHint}>
-          <button type="button" onClick={exportData} className="press rounded-full border border-line px-4 py-2 text-sm font-bold hover:border-ink">{S.export}</button>
+          <button type="button" onClick={exportData} className="press rounded-xl border border-line bg-paper px-4 py-2 text-sm font-bold text-ink hover:border-metro">{S.export}</button>
         </Row>
         <Row title={S.clearDevice} hint={S.clearHint}>
-          <button type="button" onClick={clearDevice} className="press rounded-full border border-signal/40 px-4 py-2 text-sm font-bold text-signal hover:bg-signal-soft">{cleared ? S.cleared : S.clear}</button>
+          <button type="button" onClick={clearDevice} className="press rounded-xl border border-signal/40 px-4 py-2 text-sm font-bold text-signal hover:bg-signal-soft">{cleared ? S.cleared : S.clear}</button>
         </Row>
       </Card>
 
