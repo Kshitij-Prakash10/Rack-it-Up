@@ -2,19 +2,17 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { continueAsGuest } from "@/app/account/actions";
 import type { Region } from "@/features/explore/shared";
 import { useI18n } from "@/i18n/client";
-import type { Theme } from "@/i18n/config";
+import type { Locale, Theme } from "@/i18n/config";
 import { stateName } from "@/i18n/names";
-import type { Mode } from "@/lib/schemas";
 import { AuthForm, Divider, GoogleButton } from "../account/AccountForm";
 import { regionColor, regionInk } from "../explore/regionStyle";
 import {
   ExploreIcon,
   MetroIcon,
-  ModeIcon,
   PackingIcon,
   PassportIcon,
   PlanIcon,
@@ -27,21 +25,8 @@ import { lessMotion } from "../motion/lessMotion";
 import { HANDOFF_PARAM, sessionStore, stashQuery } from "../plan/handoff/store";
 import { LogoMark } from "../site/Logo";
 import { LanguagePicker, ThemeToggle } from "../site/Preferences";
-import { HeroComposition } from "../travel/HeroComposition";
+import { TravelScene } from "../travel/TravelScene";
 import { TRUST_COPY } from "../trust/copy";
-
-export interface ScoredPreviewOption {
-  id: string;
-  mode: Mode;
-  label: string;
-  costMinInr: number;
-  costMaxInr: number;
-  costEstimated: boolean;
-  minutes: number;
-  co2g: number;
-  winner: boolean;
-  note: string;
-}
 
 interface Tile {
   id: string;
@@ -60,14 +45,39 @@ interface Props {
   google: boolean;
   user: { name: string } | null;
   stats: { states: number; uts: number; places: number; live: number };
-  preview: ScoredPreviewOption[];
-  previewHref: string;
+  headlines: { locale: Locale; name: string; text: string }[];
   tiles: Tile[];
 }
 
-function formatFare(o: ScoredPreviewOption): string {
-  const range = o.costMinInr === o.costMaxInr ? `${o.costMinInr}` : `${o.costMinInr}–${o.costMaxInr}`;
-  return `${o.costEstimated ? "~" : ""}₹${range}`;
+/** Cycles through example prompts like someone typing them (whole prompts under reduced motion). */
+function Typewriter() {
+  const { t } = useI18n();
+  const prompts = t.landing.prompts;
+  const [i, setI] = useState(0);
+  const [n, setN] = useState(0);
+
+  useEffect(() => {
+    const full = prompts[i] ?? "";
+    const still = lessMotion();
+    const timer = setTimeout(
+      () => {
+        if (n < full.length) setN(still ? full.length : n + 1);
+        else {
+          setN(0);
+          setI((x) => (x + 1) % prompts.length);
+        }
+      },
+      n < full.length ? (still ? 0 : 42) : still ? 3500 : 1800,
+    );
+    return () => clearTimeout(timer);
+  }, [i, n, prompts]);
+
+  return (
+    <span>
+      {(prompts[i] ?? "").slice(0, n)}
+      <span aria-hidden className="sj-type-caret ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[2px] bg-metro" />
+    </span>
+  );
 }
 
 function AuthCard({
@@ -85,9 +95,13 @@ function AuthCard({
 }) {
   const { t } = useI18n();
   const L = t.landing;
+
   if (user) {
     return (
-      <div className="space-y-4 text-center">
+      <div className="space-y-4 py-2 text-center">
+        <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-metro-soft text-metro">
+          <PlanIcon size={24} />
+        </div>
         <h2 className="font-display text-2xl font-extrabold text-ink">{L.welcomeBack(user.name)}</h2>
         <p className="text-sm text-ink-soft">{L.signedIn}</p>
         <Link
@@ -102,8 +116,9 @@ function AuthCard({
       </div>
     );
   }
+
   return (
-    <div className="space-y-3.5">
+    <div className="space-y-3">
       <div role="tablist" aria-label={L.account} className="grid grid-cols-2 rounded-[12px] border border-line bg-paper p-1">
         {(["signup", "login"] as const).map((m) => (
           <button
@@ -120,10 +135,10 @@ function AuthCard({
           </button>
         ))}
       </div>
-      <div key={mode} className="space-y-3">
+      <div key={mode} className="sj-rise space-y-3">
         <div>
           <h2 className="font-display text-xl font-extrabold text-ink">{mode === "signup" ? L.createFree : L.welcome}</h2>
-          <p className="text-sm text-ink-soft">{mode === "signup" ? L.signupSub : L.loginSub}</p>
+          <p className="text-xs text-ink-soft sm:text-sm">{mode === "signup" ? L.signupSub : L.loginSub}</p>
         </div>
         <GoogleButton enabled={google} />
         <Divider label={mode === "signup" ? L.orSignup : L.orLogin} />
@@ -133,14 +148,14 @@ function AuthCard({
       <form action={continueAsGuest.bind(null, "/home")} className="grid gap-2 sm:grid-cols-2">
         <button
           type="submit"
-          className="press rounded-[12px] bg-auto px-4 py-2.5 text-sm font-extrabold text-on-auto transition-opacity hover:opacity-95"
+          className="press sj-cta-sheen rounded-[12px] bg-auto px-4 py-2.5 text-sm font-extrabold text-on-auto shadow-xs transition-opacity hover:opacity-95"
         >
           {L.guest}
         </button>
         <button
           type="submit"
           formAction={continueAsGuest.bind(null, "/explore")}
-          className="press rounded-[12px] border border-line bg-paper px-4 py-2.5 text-sm font-bold text-ink hover:border-metro hover:text-metro"
+          className="press rounded-[12px] border border-line bg-paper px-4 py-2.5 text-sm font-bold text-ink transition-colors hover:border-metro hover:text-metro"
         >
           {L.exploreIndia}
         </button>
@@ -149,16 +164,22 @@ function AuthCard({
   );
 }
 
-export function Landing({ theme, accounts, google, user, stats, preview, previewHref, tiles }: Props) {
+export function Landing({ theme, accounts, google, user, stats, headlines, tiles }: Props) {
   const router = useRouter();
   const { t: tr, locale } = useI18n();
   const L = tr.landing;
   const trustCopy = TRUST_COPY[locale];
 
   const [mode, setMode] = useState<"signup" | "login">("signup");
-  const [pick, setPick] = useState(0);
+  const [lang, setLang] = useState(0);
   const [query, setQuery] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (lessMotion()) return;
+    const timer = setInterval(() => setLang((x) => (x + 1) % headlines.length), 2400);
+    return () => clearInterval(timer);
+  }, [headlines.length]);
 
   const join = (m: "signup" | "login") => {
     setMode(m);
@@ -181,8 +202,6 @@ export function Landing({ theme, accounts, google, user, stats, preview, preview
   };
 
   const byCell = new Map(tiles.map((t) => [`${t.row}:${t.col}`, t]));
-  const selected = preview[pick] ?? preview[0] ?? null;
-  const maxFare = Math.max(...preview.map((o) => o.costMaxInr), 1);
 
   const pillars = [
     {
@@ -218,9 +237,9 @@ export function Landing({ theme, accounts, google, user, stats, preview, preview
   ];
 
   return (
-    <div className="-mt-5 space-y-14 sm:-mt-7">
-      {/* Top bar */}
-      <header className="sticky top-0 z-[1000] -mx-4 border-b border-line bg-paper/85 px-4 backdrop-blur-md sm:-mx-6 sm:px-6">
+    <div className="-mt-5 space-y-16 sm:-mt-7">
+      {/* Top bar: seamless glass strip over the page canvas */}
+      <header className="sticky top-0 z-[1000] -mx-4 border-b border-line/70 bg-paper/80 px-4 backdrop-blur-md sm:-mx-6 sm:px-6">
         <div className="flex h-15 items-center justify-between gap-3">
           <Link href="/" className="group flex items-center gap-2" aria-label="SmartJourney AI">
             <span className="transition-transform duration-[var(--t-panel)] group-hover:-rotate-6 group-hover:scale-105">
@@ -234,7 +253,7 @@ export function Landing({ theme, accounts, google, user, stats, preview, preview
             {[
               ["#benefits", L.sections.benefits],
               ["#explore", L.sections.explore],
-              ["#join", L.account],
+              ["#trust", L.trustKicker],
             ].map(([h, l]) => (
               <a key={h} href={h} className="rounded-[10px] px-3 py-1.5 transition-colors hover:bg-elevated hover:text-metro">
                 {l}
@@ -250,7 +269,7 @@ export function Landing({ theme, accounts, google, user, stats, preview, preview
             {user ? (
               <Link
                 href="/dashboard"
-                className="press sj-cta-primary hidden rounded-[12px] px-3.5 py-2 text-sm font-bold text-white sm:inline-block"
+                className="press sj-cta-primary hidden rounded-[12px] px-3.5 py-1.5 text-sm font-bold text-white sm:inline-block"
               >
                 {L.dashboard}
               </Link>
@@ -276,182 +295,140 @@ export function Landing({ theme, accounts, google, user, stats, preview, preview
         </div>
       </header>
 
-      {/* Hero Showcase: midnight-blue -> royal-violet -> deep-teal, fits above the fold on 1366x768 */}
-      <section className="sj-hero-gradient relative overflow-hidden rounded-[24px] border border-white/10 shadow-[0_24px_60px_-24px_rgba(11,18,40,0.65)]">
-        <div className="relative z-10 grid items-center gap-7 px-5 pb-6 pt-7 sm:px-8 sm:pt-9 lg:grid-cols-[1.16fr_0.84fr] lg:gap-9 lg:px-10 lg:pb-4 lg:pt-10">
-          {/* Desktop Left: Identity, crisp value prop, natural-language prompt, primary/secondary/guest CTAs */}
+      {/* First Screen Hero: blends seamlessly into the outer page canvas, near-full-viewport height */}
+      <section className="relative flex min-h-[calc(100svh-5.25rem)] flex-col justify-between gap-4 pt-1">
+        {/* Soft ambient blobs that melt directly into the outer page color */}
+        <div aria-hidden className="sj-blob -left-24 top-4 h-72 w-72 bg-metro/35" />
+        <div aria-hidden className="sj-blob right-1/3 top-36 h-72 w-72 bg-teal/30 [animation-delay:-6s]" />
+        <div aria-hidden className="sj-blob -right-12 top-8 h-60 w-60 bg-auto/30 [animation-delay:-10s]" />
+
+        {/* Gliding sky-lane airplane above the hero */}
+        <div className="-mx-2 -mb-2 overflow-hidden">
+          <TravelScene variant="sky" className="h-10 sm:h-12" />
+        </div>
+
+        {/* Main 2-column hero composition */}
+        <div className="relative z-10 my-auto grid items-center gap-8 py-2 lg:grid-cols-[1.18fr_0.82fr] lg:gap-10">
+          {/* Left side: Brand, multilingual tagline, interactive prompt + typewriter, primary actions */}
           <div className="space-y-4">
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white/95 backdrop-blur-xs">
-              <span aria-hidden className="sj-live-dot h-2 w-2 rounded-full bg-[#65dfa5]" />
-              <span>{L.pill}</span>
-            </div>
+            <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-line bg-card/85 px-3 py-1 text-xs font-semibold text-ink shadow-xs backdrop-blur-xs">
+              <span aria-hidden className="sj-live-dot h-2 w-2 rounded-full bg-leaf" />
+              {L.pill}
+            </p>
 
-            <div className="space-y-2">
-              <h1 className="font-display text-[clamp(2.1rem,4.6vw,3.35rem)] font-extrabold leading-[1.02] tracking-tight text-white">
-                SmartJourney AI
-                <span className="mt-1 block text-[clamp(1.25rem,2.4vw,1.75rem)] font-bold text-[#55ddc7]">
-                  {tr.home.title}
+            <h1 className="font-display font-extrabold leading-[0.95] tracking-tight text-ink">
+              <span className="block text-[clamp(2.75rem,6.4vw,4.6rem)]">
+                Smart<span className="text-gradient">Journey</span>
+              </span>
+              <span className="mt-1.5 inline-flex flex-wrap items-center gap-2.5 text-[clamp(1.7rem,3.8vw,2.6rem)]">
+                AI
+                <span className="rounded-full bg-night px-3.5 py-1 text-[0.46em] font-bold tracking-normal text-on-night ring-1 ring-metro/25">
+                  {tr.nav.plan} · {tr.nav.move} · {tr.nav.match}
                 </span>
-              </h1>
-              <p className="max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
-                {tr.home.lede}
-              </p>
-            </div>
+              </span>
+            </h1>
 
-            {/* Natural-language trip input right in the hero */}
+            <p className="text-xl font-bold sm:text-2xl" aria-live="off">
+              <span key={lang} lang={headlines[lang].locale} className="sj-rise inline-block text-metro">
+                {headlines[lang].text}
+              </span>
+              <span className="ml-2 align-middle text-xs font-semibold text-ink-soft">
+                ({headlines[lang].name})
+              </span>
+            </p>
+
+            <p className="max-w-xl text-base leading-relaxed text-ink-soft sm:text-[17px]">
+              {L.lede}
+            </p>
+
+            {/* Interactive prompt box with live typewriter hint when empty */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 launchPrompt();
               }}
-              className="rounded-[16px] border border-white/20 bg-white/10 p-1.5 backdrop-blur-md transition-colors focus-within:border-[#55ddc7]/70 focus-within:bg-white/14"
+              className="rounded-[18px] border border-line bg-card/90 p-2 shadow-[var(--lift-soft)] backdrop-blur-xs transition-colors focus-within:border-metro"
             >
-              <label htmlFor="landing-hero-prompt" className="sr-only">
-                {tr.prompt.label}
+              <label htmlFor="landing-hero-prompt" className="block px-2.5 pt-1 text-xs font-semibold text-metro">
+                {L.typeIt}
               </label>
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                <input
-                  id="landing-hero-prompt"
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  maxLength={500}
-                  placeholder={L.prompts[0] ?? tr.prompt.placeholder}
-                  className="min-w-0 flex-1 rounded-[10px] bg-transparent px-3 py-2.5 text-sm font-medium text-white placeholder:text-white/65 focus:outline-none sm:text-[15px]"
-                />
+              <div className="mt-1 flex flex-col gap-2 sm:flex-row sm:items-center">
+                <div className="relative min-w-0 flex-1">
+                  {!query ? (
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute inset-0 flex items-center truncate px-2.5 font-display text-sm font-bold text-ink/80 sm:text-base"
+                    >
+                      “<Typewriter />”
+                    </div>
+                  ) : null}
+                  <input
+                    id="landing-hero-prompt"
+                    type="text"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    maxLength={500}
+                    aria-label={tr.prompt.label}
+                    className="w-full rounded-[10px] bg-transparent px-2.5 py-2 font-display text-sm font-bold text-ink focus:outline-none sm:text-base"
+                  />
+                </div>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="press shrink-0 rounded-[12px] bg-[#ffb547] px-5 py-2.5 text-sm font-extrabold text-[#151b30] shadow-sm transition-opacity hover:opacity-95 disabled:opacity-70"
+                  className="press sj-cta-primary sj-cta-sheen shrink-0 rounded-[12px] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm disabled:opacity-70"
                 >
                   {tr.prompt.submit} →
                 </button>
               </div>
             </form>
 
-            {/* Primary / Secondary / Guest access clearly above the fold */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+            <div className="flex flex-wrap items-center gap-3 pt-0.5">
               <Link
                 href="/explore"
-                className="press inline-flex items-center gap-2 rounded-[12px] border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/20"
+                className="press inline-flex items-center gap-2 rounded-[12px] border border-line bg-card/90 px-4 py-2.5 text-sm font-bold text-ink transition-colors hover:border-metro hover:text-metro"
               >
                 <ExploreIcon size={16} />
                 {tr.shell.items.explore.label}
               </Link>
-              <form action={continueAsGuest.bind(null, "/home")}>
-                <button
-                  type="submit"
-                  className="press inline-flex items-center gap-1.5 rounded-[12px] border border-[#55ddc7]/40 bg-[#55ddc7]/15 px-4 py-2 text-sm font-bold text-[#f5f7ff] transition-colors hover:bg-[#55ddc7]/25"
-                >
-                  {L.guest}
-                </button>
-              </form>
               <Link
                 href="/trust"
-                className="text-xs font-semibold text-white/75 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
+                className="text-sm font-semibold text-ink-soft underline decoration-line underline-offset-4 transition-colors hover:text-metro hover:decoration-metro"
               >
                 {trustCopy.kicker}
               </Link>
             </div>
+
+            <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-semibold text-ink-soft">
+              {L.checks(stats.live).map((c) => (
+                <li key={c}>
+                  <span className="text-leaf" aria-hidden>✓</span> {c}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Desktop Right: Real-scored interactive trip preview */}
-          <aside
-            aria-label={tr.homePage.previewLabel}
-            className="rounded-[20px] border border-white/15 bg-[#0b1020]/70 p-4 text-[#f5f7ff] shadow-xl backdrop-blur-md sm:p-5"
+          {/* Right side: Clean Finals AuthCard (Sign up / Log in / Google / Guest) */}
+          <div
+            id="join"
+            className="relative scroll-mt-24 rounded-[22px] border border-line bg-card/95 p-5 shadow-[0_20px_50px_-24px_rgba(21,27,48,0.2)] backdrop-blur-sm sm:p-6"
           >
-            <div className="flex items-start justify-between gap-2 border-b border-white/12 pb-3">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#55ddc7]">
-                  {tr.homePage.sampleKicker}
-                </p>
-                <p className="font-display text-base font-extrabold text-white">
-                  {tr.homePage.sampleRoute}
-                </p>
-              </div>
-              <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[11px] font-bold text-[#ffb547]">
-                {tr.homePage.sampleTime}
-              </span>
-            </div>
-
-            {preview.length > 0 ? (
-              <>
-                <div role="radiogroup" aria-label={L.rideOption} className="mt-3 space-y-2">
-                  {preview.map((opt, idx) => {
-                    const active = pick === idx;
-                    const barWidth = Math.max(14, Math.round((opt.costMaxInr / maxFare) * 100));
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={active}
-                        onClick={() => setPick(idx)}
-                        className={`press w-full rounded-[14px] border p-3 text-left transition-colors ${
-                          active
-                            ? "border-[#55ddc7]/65 bg-white/14"
-                            : "border-white/10 bg-white/[0.04] hover:bg-white/[0.09]"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex min-w-0 items-center gap-2">
-                            <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-[8px] ${active ? "bg-[#55ddc7]/20 text-[#55ddc7]" : "bg-white/10 text-white/80"}`}>
-                              <ModeIcon mode={opt.mode} size={15} />
-                            </span>
-                            <span className="truncate font-display text-sm font-bold text-white">
-                              {opt.label}
-                            </span>
-                            {opt.winner ? (
-                              <span className="shrink-0 rounded-full bg-[#ffb547] px-2 py-0.5 text-[10px] font-extrabold text-[#151b30]">
-                                {tr.homePage.options[0]?.badge}
-                              </span>
-                            ) : null}
-                          </div>
-                          <span className="shrink-0 font-display text-base font-extrabold text-white">
-                            {formatFare(opt)}
-                          </span>
-                        </div>
-
-                        <div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-white/75">
-                          <span>
-                            {opt.minutes} {L.min} · {(opt.co2g / 1000).toFixed(2)} kg CO₂
-                          </span>
-                          <span>{opt.costEstimated ? tr.common.est : tr.home.sample.official}</span>
-                        </div>
-                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10" aria-hidden>
-                          <div
-                            className="h-full rounded-full transition-[width] duration-[var(--t-result)]"
-                            style={{
-                              width: `${barWidth}%`,
-                              background: opt.winner ? "linear-gradient(90deg, #65dfa5, #55ddc7)" : "rgba(183, 161, 255, 0.75)",
-                            }}
-                          />
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {selected ? (
-                  <div className="mt-3 flex items-center justify-between gap-2 rounded-[12px] border border-white/12 bg-white/[0.06] px-3 py-2 text-xs">
-                    <span className="truncate text-white/85">{selected.note}</span>
-                    <Link href={previewHref} className="shrink-0 font-bold text-[#55ddc7] hover:underline">
-                      {tr.homePage.tryMove}
-                    </Link>
-                  </div>
-                ) : null}
-              </>
-            ) : null}
-          </aside>
+            <span
+              aria-hidden
+              className="absolute -right-2.5 -top-3 rotate-3 rounded-full bg-metro px-3 py-1 text-xs font-extrabold text-white shadow-sm"
+            >
+              {L.freeForever}
+            </span>
+            <AuthCard accounts={accounts} google={google} user={user} mode={mode} setMode={setMode} />
+          </div>
         </div>
 
-        {/* Coherent original SVG travel composition along hero horizon */}
-        <div className="relative z-0 -mt-1">
-          <HeroComposition className="h-[88px] sm:h-[110px]" />
+        {/* Blended horizon TravelScene panorama (plane, metro, auto, bus) */}
+        <div className="relative z-10 -mx-2 border-t border-line/50 pt-1">
+          <TravelScene variant="full" className="h-[84px] sm:h-[104px]" />
         </div>
       </section>
 
-      {/* Dynamic Coverage Counts (read directly from bundled data) */}
+      {/* Dynamic Coverage Counts */}
       <section aria-label={L.inNumbers} className="reveal">
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
@@ -473,7 +450,7 @@ export function Landing({ theme, accounts, google, user, stats, preview, preview
         </dl>
       </section>
 
-      {/* 3 Concise Benefits linked directly to Plan / Move / Match */}
+      {/* 3 Pillars linked directly to Plan / Move / Match */}
       <section id="benefits" className="reveal scroll-mt-24 space-y-5">
         <div className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-metro">{tr.home.modulesKicker}</p>
@@ -508,10 +485,10 @@ export function Landing({ theme, accounts, google, user, stats, preview, preview
         </div>
       </section>
 
-      {/* Visually Attractive Explore India Preview */}
+      {/* Explore India Preview */}
       <section
         id="explore"
-        className="reveal grid scroll-mt-24 gap-8 rounded-[24px] border border-line bg-card p-6 shadow-[var(--lift-soft)] sm:p-8 lg:grid-cols-[1fr_1.05fr] lg:items-center"
+        className="reveal grid scroll-mt-24 gap-8 rounded-[22px] border border-line bg-card p-6 shadow-[var(--lift-soft)] sm:p-8 lg:grid-cols-[1fr_1.05fr] lg:items-center"
       >
         <div className="space-y-4">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal">{L.exploreKicker}</p>
@@ -562,50 +539,51 @@ export function Landing({ theme, accounts, google, user, stats, preview, preview
         </nav>
       </section>
 
-      {/* Trust & Account Secondary Section */}
-      <section id="join" className="reveal grid scroll-mt-24 gap-6 lg:grid-cols-[1fr_0.95fr] lg:items-start">
-        <div className="space-y-4 rounded-[20px] border border-line bg-card p-6 shadow-[var(--lift-soft)] sm:p-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-leaf/25 bg-leaf-soft px-3 py-1 text-xs font-bold text-leaf">
-            <ShieldIcon size={14} />
-            <span>{L.trustKicker}</span>
+      {/* Trust & Transparency */}
+      <section
+        id="trust"
+        className="reveal scroll-mt-24 space-y-5 rounded-[22px] border border-line bg-card p-6 shadow-[var(--lift-soft)] sm:p-8"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl space-y-2">
+            <div className="inline-flex items-center gap-2 rounded-full border border-leaf/25 bg-leaf-soft px-3 py-1 text-xs font-bold text-leaf">
+              <ShieldIcon size={14} />
+              <span>{L.trustKicker}</span>
+            </div>
+            <h2 className="font-display text-3xl font-extrabold leading-tight text-ink">
+              {L.trustTitle}
+            </h2>
+            <p className="text-sm leading-relaxed text-ink-soft sm:text-base">{L.trustBody}</p>
           </div>
-          <h2 className="font-display text-3xl font-extrabold leading-tight text-ink">
-            {L.trustTitle}
-          </h2>
-          <p className="text-sm leading-relaxed text-ink-soft sm:text-base">{L.trustBody}</p>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {L.trust.slice(0, 4).map((item) => (
-              <li key={item.title} className="rounded-[14px] border border-line bg-paper/75 p-3.5">
-                <p className="font-display text-sm font-extrabold text-ink">✓ {item.title}</p>
-                <p className="mt-1 text-xs leading-relaxed text-ink-soft">{item.body}</p>
-              </li>
-            ))}
-          </ul>
           <Link
             href="/trust"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-metro hover:underline"
+            className="inline-flex items-center gap-1.5 rounded-[12px] border border-line bg-paper px-4 py-2 text-sm font-bold text-metro transition-colors hover:border-metro"
           >
             {trustCopy.title} <span aria-hidden>→</span>
           </Link>
         </div>
-
-        <div className="rounded-[20px] border border-line bg-card p-6 shadow-[var(--lift-soft)] sm:p-7">
-          <AuthCard accounts={accounts} google={google} user={user} mode={mode} setMode={setMode} />
-        </div>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {L.trust.slice(0, 4).map((item) => (
+            <li key={item.title} className="rounded-[14px] border border-line bg-paper/75 p-4">
+              <p className="font-display text-sm font-extrabold text-ink">✓ {item.title}</p>
+              <p className="mt-1 text-xs leading-relaxed text-ink-soft">{item.body}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* Final CTA */}
-      <section className="sj-hero-gradient reveal rounded-[24px] border border-white/10 p-7 text-center sm:p-11">
+      {/* Final CTA: soft blended surface instead of a harsh dark box */}
+      <section className="reveal rounded-[22px] border border-metro/20 bg-elevated/85 p-7 text-center shadow-[var(--lift-soft)] sm:p-10">
         <div className="mx-auto max-w-2xl space-y-4">
-          <h2 className="font-display text-3xl font-extrabold leading-tight text-white sm:text-4xl">
-            {L.ready} <span className="text-[#55ddc7]">{tr.home.title}</span>
+          <h2 className="font-display text-3xl font-extrabold leading-tight text-ink sm:text-4xl">
+            {L.ready} <span className="text-gradient">{tr.home.title}</span>
           </h2>
-          <p className="text-sm text-white/80 sm:text-base">{L.readySub}</p>
+          <p className="text-sm text-ink-soft sm:text-base">{L.readySub}</p>
           <div className="flex flex-wrap justify-center gap-3 pt-1">
             {user ? (
               <Link
                 href="/dashboard"
-                className="press rounded-[12px] bg-[#ffb547] px-6 py-3 text-sm font-extrabold text-[#151b30]"
+                className="press sj-cta-primary rounded-[12px] px-6 py-3 text-sm font-extrabold text-white shadow-sm"
               >
                 {L.openDashboard}
               </Link>
@@ -613,14 +591,14 @@ export function Landing({ theme, accounts, google, user, stats, preview, preview
               <>
                 <Link
                   href="/plan"
-                  className="press rounded-[12px] bg-[#ffb547] px-6 py-3 text-sm font-extrabold text-[#151b30]"
+                  className="press sj-cta-primary sj-cta-sheen rounded-[12px] px-6 py-3 text-sm font-extrabold text-white shadow-sm"
                 >
                   {tr.prompt.submit} →
                 </Link>
                 <form action={continueAsGuest.bind(null, "/home")}>
                   <button
                     type="submit"
-                    className="press rounded-[12px] border border-white/25 bg-white/10 px-6 py-3 text-sm font-bold text-white hover:bg-white/20"
+                    className="press rounded-[12px] border border-line bg-card px-6 py-3 text-sm font-bold text-ink transition-colors hover:border-metro hover:text-metro"
                   >
                     {L.guestPlain}
                   </button>
