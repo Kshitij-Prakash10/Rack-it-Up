@@ -12,6 +12,7 @@ beforeEach(() => {
   vi.stubEnv("GROQ_API_KEY", "");
   vi.stubEnv("OPENAI_API_KEY", "");
   vi.stubEnv("OPENROUTER_API_KEY", "");
+  vi.stubEnv("ANTHROPIC_API_KEY", "");
   vi.stubEnv("RATE_LIMIT_PER_10MIN", "1000");
 });
 

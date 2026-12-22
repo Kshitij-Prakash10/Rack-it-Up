@@ -407,6 +407,7 @@ Default weights by user preference (design choice — tune with tests, document 
 | **Gemini API** | parse / plan / reason / embeddings | key | per **project**; free Flash ≈ 20 RPD, Flash-Lite ≈ 500 RPD (third-party, Sep–Nov 2026); `gemini-embedding-001` $0.15 / 1M paid tokens | — | fallback provider |
 | **Groq** | dev / fallback LLM | key | per org & model; console only (third-party ~30 RPM / ~1,000 RPD unconfirmed; an unverified blog claims a cut on 14 Dec 2026) | — | fixture |
 | **OpenRouter** `:free` | optional fallback | key | 20 req/min; **50/day**, or 1,000/day after buying ≥10 credits | — | fixture |
+| **Claude API** (Anthropic) | optional primary / fallback LLM, incl. fare photos | key | paid: Claude Opus 5.6 is $4 / $20 per 1M input / output tokens; needs 30-day data retention; rate limits per organization | — | fallback provider |
 
 Footer on every page: "Routing © OpenStreetMap contributors (OSRM) · Weather: Open-Meteo (CC BY 4.0) · Map tiles © OpenStreetMap contributors · Fares: official tariffs where available, otherwise ~est."
 
@@ -416,11 +417,11 @@ Footer on every page: "Routing © OpenStreetMap contributors (OSRM) · Weather: 
 
 | Name | Scope | Required | Notes |
 |---|---|---|---|
-| `AI_PROVIDER` | server | no | e.g. `google` \| `groq` \| `openai` \| `openrouter` |
+| `AI_PROVIDER` | server | no | e.g. `google` \| `groq` \| `openai` \| `openrouter` \| `anthropic` |
 | `AI_MODEL` | server | no | provider default if empty |
 | `AI_FALLBACK_PROVIDER` / `AI_FALLBACK_MODEL` | server | recommended | second provider in chain |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | server | if Google | default env name for `@ai-sdk/google` (verify) |
-| `GROQ_API_KEY` / `OPENAI_API_KEY` / `OPENROUTER_API_KEY` | server | per provider | never `NEXT_PUBLIC_` |
+| `GROQ_API_KEY` / `OPENAI_API_KEY` / `OPENROUTER_API_KEY` / `ANTHROPIC_API_KEY` | server | per provider | never `NEXT_PUBLIC_` |
 | `AI_TIMEOUT_MS` | server | no | default 18000 |
 | `OSRM_BASE_URL` | server | no | default FOSSGIS host |
 | `GEOCODER_USER_AGENT` | server | no | sent with OSRM requests |

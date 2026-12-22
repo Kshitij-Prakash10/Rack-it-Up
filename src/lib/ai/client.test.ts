@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { generateReason, generateStructured } from "./client";
-import { AI_KEY_ENVS } from "./providers";
+import { generateFromImage, generateReason, generateStructured } from "./client";
+import { AI_KEY_ENVS, providerChain } from "./providers";
 
 vi.mock("server-only", () => ({}));
 const fetchMock = vi.fn<typeof fetch>();
@@ -124,4 +124,64 @@ it.each([
   expect(fields.day).toMatchObject({ minimum: 1, maximum: 7 });
   expect(fields.order).toMatchObject({ minimum: 0, maximum: 20 });
   expect(fields.at).not.toHaveProperty("pattern");
+});
+
+function claude(stop_reason: string, text: string) {
+  return Response.json({
+    id: "test", type: "message", role: "assistant", model: "claude-opus-5-6",
+    content: [{ type: "text", text }], stop_reason, stop_sequence: null,
+    usage: { input_tokens: 1, output_tokens: 1 },
+  });
+}
+
+function useClaude() {
+  vi.stubEnv("AI_PROVIDER", "anthropic");
+  vi.stubEnv("ANTHROPIC_API_KEY", "mock");
+  vi.stubEnv("ANTHROPIC_BASE_URL", "https://api.anthropic.com/v1");
+  vi.stubEnv("AI_COOLDOWN_MS", "0");
+}
+
+const sentBody = (call = 0) => JSON.parse(String(fetchMock.mock.calls[call][1]?.body));
+
+it("sends Claude Opus 5.6 low effort and native structured output, without temperature or a forced tool", async () => {
+  useClaude();
+  fetchMock.mockResolvedValueOnce(claude("end_turn", '{"day":2}'));
+  const result = await generateStructured({ ...base, prompt: "claude shape", schema: z.object({ day: z.number().int().min(1).max(7) }) });
+  expect(result).toEqual({ data: { day: 2 }, provider: "anthropic:claude-opus-5-6" });
+  const body = sentBody();
+  expect(body).toMatchObject({
+    model: "claude-opus-5-6", max_tokens: 16000, fallbacks: "default", thinking: { type: "adaptive" },
+    output_config: { effort: "low", format: { type: "json_schema" } },
+  });
+  for (const key of ["temperature", "tools", "tool_choice"]) expect(body).not.toHaveProperty(key);
+  // The API rejects numeric bounds, so the SDK must not send them as schema keywords.
+  expect(body.output_config.format.schema.properties.day).not.toHaveProperty("minimum");
+});
+
+it("reads images with Claude", async () => {
+  useClaude();
+  fetchMock.mockResolvedValueOnce(claude("end_turn", '{"answer":186}'));
+  const image = { base64: "aGk=", mediaType: "image/jpeg", digest: "claude-image" } as const;
+  expect(await generateFromImage({ ...base, prompt: "read", schema, image })).toMatchObject({ data: { answer: 186 } });
+  expect(sentBody().messages[0].content[1]).toMatchObject({ type: "image", source: { type: "base64", media_type: "image/jpeg" } });
+});
+
+it("drops a declined Claude answer and one that missed the schema, then uses the fallback provider", async () => {
+  useClaude();
+  vi.stubEnv("OPENROUTER_API_KEY", "mock");
+  fetchMock.mockResolvedValueOnce(claude("refusal", "Partial")).mockResolvedValueOnce(completion("Full answer"));
+  expect(await generateReason({ ...base, prompt: "refusal" })).toMatchObject({ text: "Full answer", provider: expect.stringMatching(/^openrouter:/) });
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+  fetchMock.mockReset().mockImplementation(async (url) =>
+    String(url).includes("anthropic") ? claude("schema_enforcement_failed", '{"answer":1}') : completion('{"answer":3}'));
+  expect(await generateStructured({ ...base, prompt: "schema failed", schema })).toMatchObject({ data: { answer: 3 } });
+});
+
+it("keeps the existing provider when an Anthropic key is added without AI_PROVIDER", () => {
+  vi.stubEnv("AI_PROVIDER", "");
+  vi.stubEnv("AI_FALLBACK_PROVIDER", "");
+  vi.stubEnv("GROQ_API_KEY", "");
+  vi.stubEnv("GOOGLE_GENERATIVE_AI_API_KEY", "mock");
+  vi.stubEnv("ANTHROPIC_API_KEY", "mock");
+  expect(providerChain().map((p) => p.name.split(":")[0])).toEqual(["google"]);
 });

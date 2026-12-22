@@ -211,7 +211,7 @@ Design rule: **code owns every rupee, minute and gram of CO2. The LLM only trans
 <br>
 
 - **Next.js** (App Router, TypeScript, Tailwind), a single app on **Vercel**. Route handlers run on the Node runtime.
-- **Vercel AI SDK + Zod** for structured LLM output. Provider chain: Gemini / Groq / OpenAI / OpenRouter → fallback provider → rule-based fallback (parse fixtures in `DEMO_MODE`).
+- **Vercel AI SDK + Zod** for structured LLM output. Provider chain: Gemini / Groq / OpenAI / OpenRouter / Claude → fallback provider → rule-based fallback (parse fixtures in `DEMO_MODE`).
 - **JSON seed data** in the repo for 35 cities: fares, speeds, CO2, landmarks and places, plus fictional profiles for Bengaluru. The only database is the optional one for accounts.
 - **OSRM** (public FOSSGIS server) for routing on Move, with a committed cache and haversine × detour as fallbacks. Plan and re-budget always route offline (cache or haversine). **Open-Meteo** for rain.
 - **react-leaflet** with OpenStreetMap tiles (`tile.openstreetmap.org`), loaded client-only.
@@ -310,8 +310,8 @@ The app deploys as-is: no `vercel.json` and no build settings to change. It buil
 
    | Variable | Needed? | What it does |
    |---|---|---|
-   | `GOOGLE_GENERATIVE_AI_API_KEY` / `GROQ_API_KEY` / `OPENAI_API_KEY` / `OPENROUTER_API_KEY` | Optional, one or two | Turns on live AI parsing and explanations. Without one, the UI says "AI offline — rule-based mode". |
-   | `AI_PROVIDER`, `AI_MODEL`, `AI_FALLBACK_PROVIDER`, `AI_FALLBACK_MODEL` | Optional | Pin a provider/model and a fallback. Empty means the first key found. |
+   | `GOOGLE_GENERATIVE_AI_API_KEY` / `GROQ_API_KEY` / `OPENAI_API_KEY` / `OPENROUTER_API_KEY` / `ANTHROPIC_API_KEY` | Optional, one or two | Turns on live AI parsing and explanations. Without one, the UI says "AI offline — rule-based mode". |
+   | `AI_PROVIDER`, `AI_MODEL`, `AI_FALLBACK_PROVIDER`, `AI_FALLBACK_MODEL` | Optional | Pin a provider/model and a fallback. Empty means the first key found, in the order of the row above. |
    | `AI_TIMEOUT_MS` | Optional | LLM timeout, default `18000`. |
    | `AUTH_DATABASE_URL` + `AUTH_DATABASE_TOKEN` (or `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN`) | Optional, for sign-in | A hosted libSQL/Turso database (`libsql://…` URL and its token). The `TURSO_*` names, which Turso's Vercel integration creates, also work; `AUTH_*` wins if both are set. A `file:` URL is ignored on Vercel because its disk is read-only, so accounts stay off. |
    | `GOOGLE_CLIENT_ID` + `GOOGLE_CLIENT_SECRET` | Optional, for "Continue with Google" | OAuth client (Web application) from Google Cloud Console. Add `https://<your-domain>/api/auth/google/callback` as an authorised redirect URI. Needs the accounts database too; without these the Google button shows "not set up yet". |

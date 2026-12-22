@@ -36,7 +36,7 @@ it.each(AI_KEY_ENVS)("key %s present -> ai, reporting only the provider family",
   vi.stubEnv(key, "test-only");
   expect(healthMode()).toBe("ai");
   const family = primaryProvider("ai");
-  expect(family).toMatch(/^(google|groq|openai|openrouter)$/);
+  expect(family).toMatch(/^(google|groq|openai|openrouter|anthropic)$/);
   expect(providerChain()[0].name.startsWith(`${family}:`)).toBe(true);
 });
 

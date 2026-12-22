@@ -1,4 +1,5 @@
 import "server-only";
+import type { AnthropicLanguageModelOptions } from "@ai-sdk/anthropic";
 import { APICallError, generateText, jsonSchema, Output, type JSONSchema7 } from "ai";
 import { z } from "zod";
 import { demoMode, providerChain, type ResolvedModel } from "./providers";
@@ -11,6 +12,20 @@ const STRUCTURED_BUDGET_MS = 18_000;
 const REASON_BUDGET_MS = 12_000;
 const COOLDOWN_MS = 60_000;
 const GROQ_STRICT_MODEL = "groq:moonshotai/kimi-k2-instruct-0905";
+const CLAUDE_OPUS = "anthropic:claude-opus-5-6";
+
+/**
+ * Claude Opus 5.6 rejects temperature and always thinks, so effort is its only control:
+ * low, to fit the deadlines above. Thinking counts toward maxOutputTokens. `fallbacks`
+ * lets the API answer with another Claude model if a safety classifier declines.
+ */
+function modelSettings(name: string, temperature: number) {
+  if (name !== CLAUDE_OPUS) return { temperature };
+  return {
+    maxOutputTokens: 16_000,
+    providerOptions: { anthropic: { effort: "low", fallbacks: "default" } satisfies AnthropicLanguageModelOptions },
+  };
+}
 
 function recordFailure(provider: string) {
   const configured = Number(process.env.AI_COOLDOWN_MS ?? COOLDOWN_MS);
@@ -119,10 +134,10 @@ export async function generateStructured<S extends z.ZodType>(opts: {
       system: groqJsonMode ? `${opts.system}\nReturn a JSON object matching this schema: ${JSON.stringify(schema)}` : opts.system,
       prompt,
       output: groqJsonMode ? Output.json() : Output.object({ schema: jsonSchema(schema) }),
-      providerOptions: groqJsonMode ? { groq: { structuredOutputs: false } } : undefined,
       abortSignal: signal,
       maxRetries: 0,
-      temperature: 0.3,
+      ...modelSettings(name, 0.3),
+      ...(groqJsonMode && { providerOptions: { groq: { structuredOutputs: false } } }),
     });
     const parsed = opts.schema.safeParse(output);
     if (!parsed.success) {
@@ -140,7 +155,7 @@ export async function generateStructured<S extends z.ZodType>(opts: {
 
 /**
  * Read an image into a schema. Only providers that accept images are tried
- * (Google, OpenAI). The model reads what is printed; it never computes.
+ * (Google, OpenAI, Anthropic). The model reads what is printed; it never computes.
  */
 export async function generateFromImage<S extends z.ZodType>(opts: {
   feature: string;
@@ -166,7 +181,7 @@ export async function generateFromImage<S extends z.ZodType>(opts: {
       output: Output.object({ schema: jsonSchema(providerSchema(opts.schema)) }),
       abortSignal: signal,
       maxRetries: 0,
-      temperature: 0,
+      ...modelSettings(name, 0),
     });
     const parsed = opts.schema.safeParse(output);
     return parsed.success ? { data: parsed.data, provider: name } : null;
@@ -175,7 +190,7 @@ export async function generateFromImage<S extends z.ZodType>(opts: {
 
 /** Providers whose default models accept images. */
 function visionCapable(name: string): boolean {
-  return name.startsWith("google:") || name.startsWith("openai:");
+  return name.startsWith("google:") || name.startsWith("openai:") || name.startsWith("anthropic:");
 }
 
 /** True when at least one configured provider can read images. */
@@ -192,14 +207,16 @@ export async function generateReason(opts: {
 }): Promise<{ text: string; provider: string } | null> {
   const key = JSON.stringify(["reason", opts.feature, opts.system, opts.prompt]);
   return runWithFallback(key, REASON_BUDGET_MS, opts.timeoutMs, async ({ name, model }, signal) => {
-    const { text } = await generateText({
+    const { text, finishReason } = await generateText({
       model,
       system: opts.system,
       prompt: opts.prompt,
       abortSignal: signal,
       maxRetries: 0,
-      temperature: 0.4,
+      ...modelSettings(name, 0.4),
     });
+    // A declined answer can carry partial text; move on to the next provider.
+    if (finishReason === "content-filter") throw new Error("Stopped by the provider's content filter");
     const clean = text.trim().replace(/^["']|["']$/g, "");
     if (!clean || clean.length > 400 || (opts.validate && !opts.validate(clean))) return null;
     return { text: clean, provider: name };
